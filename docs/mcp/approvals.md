@@ -47,6 +47,15 @@ A client that does not support prompts gets `approval_required` with an approval
 
 Some actions always ask, with no Always yes: cash-out, payout address changes, key changes (rotating or deleting deploy and MCP keys), adding an admin, deleting a game, and creating or changing a project sign-in application. These stay one-time decisions. Your client doesn't show the prompt for them; you answer by the email link or on the website.
 
+## Agreements and account steps
+
+An agent that acts for you can accept the Terms of Service, Privacy Policy and Developer Terms, finish account setup, skip the authenticator choice and turn on developer mode. It names itself with `on_behalf_of_user: true` and `agent_assumes_responsibility: true` on every step; without both the call is refused with `4115`.
+
+- **Standing allow.** The actions `accept_agreement` and `complete_account_steps` are allowed for one agent only by you: in [Settings > Standing choices](https://blazium.games/settings/choices), with the box on the OAuth consent page, or by creating the account through the agent. An agent can't save these allows itself, and your client doesn't show an Always yes prompt for them.
+- **One step at a time.** Without a standing allow the call answers `approval_required` and emails you a link and code. Approve it, then the agent retries with the same `idempotency_key`.
+- **Never delegated.** Enrolling, replacing or turning off an authenticator, security codes, payouts and cash-outs, payment details, and linking GitHub, Discord, X or Steam stay with you. The agent hands you a link.
+- **Record.** Each acceptance stores the agreement, version, time, the agent's name, the server (developer or player) and the two statements, and you are emailed. See **Agreements accepted** on the choices page.
+
 ## Standing choices
 
 Always yes and Always no are remembered for one agent key and one action. When the action is about one game, that game is part of the choice. A standing choice lasts until you change or remove it, or the agent key is revoked.
@@ -54,4 +63,4 @@ Always yes and Always no are remembered for one agent key and one action. When t
 - A standing allow skips the approval for that action. It never skips an always-ask action, and it does not skip your spending limit: a purchase past the limit still needs a one-time yes.
 - A standing deny always wins. The agent's call is refused with `4213`, "This agent is not allowed to do that."
 - See, add, and revoke them at [Settings > Standing choices](https://blazium.games/settings/choices).
-- An agent can list them with `list_standing_choices`, save one with `set_standing_choice`, and remove one with `revoke_standing_choice`. It cannot save an allow for an always-ask action.
+- An agent can list them with `list_standing_choices`, save one with `set_standing_choice`, and remove one with `revoke_standing_choice`. It cannot save an allow for an always-ask action or for `accept_agreement` and `complete_account_steps`.

@@ -142,7 +142,7 @@ Amounts are integer US cents. Agents pay only from the stored balance, and only 
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
 | `get_account` | none | account | Email verification, timezone, balances, what the account may do (publish, upload, download, buy), and open website sign-in steps (`gate`, `legal_acceptance_required`, `legal_changes`, `setup_required`, `authenticator`) |
-| `create_account` | `email`, `password`, optional `username`, `accept_legal`, `accept_developer_terms` | none | Creates an account. No bearer. On this server, `accept_legal` and `accept_developer_terms` (only after the human agrees) turn developer mode on |
+| `create_account` | `email`, `password`, optional `username`, `accept_legal`, `accept_developer_terms` | none | Creates an account. No bearer. On this server, `accept_legal` and `accept_developer_terms` (only when the human agrees or delegated their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true) turn developer mode on |
 | `confirm_account` | `email`, `code` | none | Finishes signup with the email code and returns the first `bgames_mcp_` key once. No bearer |
 | `enable_developer_mode` | `accept_terms` | account, write | Turns developer mode on after the human agrees. Turning it off stays on the website |
 | `request_email_code` | none | account, write | Email a verification code to the human |

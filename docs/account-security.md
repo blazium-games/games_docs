@@ -119,7 +119,20 @@ Your timezone sets when daily limits and reports roll over. New accounts take it
 
 - `get_account` returns `legal_acceptance_required`, `legal_changes`, `setup_required`, `authenticator` (`on`, `skipped`, or `not_chosen`) and `gate` (the next open step, empty when none).
 - `get_security_status` returns the authenticator `state`, `enabled_at`, `skipped_at`, `recovery_codes_left`, and `email_code_alternative`. It only reads.
-- Agents never accept terms, finish setup, or set up or skip an authenticator for you. When a step is open, they send you to [blazium.games/account/finish](https://blazium.games/account/finish).
+- An agent you delegate your account to can accept the Terms of Service, Privacy Policy and Developer Terms, finish setup, skip the authenticator choice when you asked, and turn on developer mode. It says so on every step with `on_behalf_of_user: true` and `agent_assumes_responsibility: true`; without both the call is refused with `4115`. See [Agents acting for you](#agents-acting-for-you).
+- Enrolling, replacing or turning off an authenticator, security codes, payouts, payment details and linking GitHub, Discord, X or Steam never go to an agent. When one of those steps is open, the agent sends you to [blazium.games/account/finish](https://blazium.games/account/finish).
+- `list_agreements` returns each agreement with its `version`, `sha256`, a summary and `owed`. `accept_agreement` names what the agent accepts, so it can't accept text you were never shown. `continue_account_setup` clears every step you delegated, in order, and stops at the first one that needs you.
+
+### Agents acting for you
+
+You decide whether an agent may accept for you. You grant it once per agent:
+
+- **Settings > Standing choices** (or **MCP settings**): allow `accept_agreement` and `complete_account_steps` for one agent, or allow both for every agent key and connected app you have now. A new connection needs its own allow.
+- **OAuth consent**: a box to let the agent handle your account steps when you connect it.
+- **Signup through the agent**: when an agent creates the account for you, you gave it the account, so its first key keeps the delegation.
+- **One step at a time**: without a standing allow the call answers `approval_required` and emails you a link and code. Approve that step, then the agent retries with the same `idempotency_key`.
+
+An agent can never grant this to itself. You can remove it at any time, and **Agreements accepted** on the choices page lists every agreement with the version, time, who accepted it (you or the agent's name and server) and what the agent stated. You are emailed each time an agent accepts or finishes a step for you. The Terms say that what an agent accepts this way is accepted by you.
 
 See the [MCP reference](./mcp/reference.md).
 
@@ -130,6 +143,7 @@ See the [MCP reference](./mcp/reference.md).
 | `4110` | 403 | Accept the changed Terms of Service and Privacy Policy first (`legal_required`) |
 | `4111` | 403 | Finish setting up the account first (`setup_required`) |
 | `4112` | 403 | Set up an authenticator app or skip it first (`authenticator_choice_required`) |
+| `4115` | 400 | An agent must send `on_behalf_of_user` and `agent_assumes_responsibility`, both true |
 | `4085` | 400 | The timezone is not a known IANA name |
 | `4096` | 403 | Verify your email first |
 | `4290` | 429 | Too many requests; wait a minute |

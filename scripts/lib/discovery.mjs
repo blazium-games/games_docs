@@ -212,7 +212,7 @@ export function buildSkillMd(skills) {
     "",
     "## Rules that hold for every skill",
     "",
-    "- Send `accept_legal`, `accept_developer_terms`, and authenticator choices only after the person agrees. Never accept terms for them.",
+    "- Accept agreements and finish account setup for the person only with their delegation: send `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise 4115), on `accept_legal`, `accept_developer_terms`, `accept_agreement`, `finish_account_setup`, `continue_account_setup` and `enable_developer_mode`. Call `list_agreements` first and name the slug, version and sha256 you accept. The person grants this once on the website, with OAuth consent or by creating the account through you; otherwise the call returns `approval_required`, they approve by the emailed link or code, and you retry with the same `idempotency_key`. Enrolling, replacing or turning off an authenticator, payouts, payment details and linking sign-in accounts stay with the person: hand them the link.",
     "- Never print or commit a key. A developer key starts with `bgames_mcp_`, a player key with `bgames_play_`, and a deploy key is per game.",
     "- A token belongs to one server. Buying and the wallet are only on the player server and need the person's spending limit.",
     "- Risky actions, such as rotating a key, deleting a build, or promoting to stable, wait for the owner's approval by email.",

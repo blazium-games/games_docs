@@ -8,8 +8,12 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 |------|-------|---------|
 | `get_account` | read | Email verification, timezone, balances, what the account may do, and open website sign-in steps (`gate`, `legal_acceptance_required`, `setup_required`, `authenticator`) |
 | `list_mcp_activity` | read | Tool calls this account's agents made over MCP, newest first, with outcome and request id. Kept 30 days |
-| `create_account` | none | Creates an account. No bearer. Send `accept_legal` only after the person agrees. The account stays a player |
+| `create_account` | none | Creates an account. No bearer. Send `accept_legal` only when the person agrees or told you to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true. The account stays a player |
 | `confirm_account` | none | Finishes signup with the email code and returns the first `bgames_play_` key once. No bearer |
+| `list_agreements` | read | The agreements the account can accept with `slug`, `version`, `sha256`, summary and `owed`, plus `next_gate`, `agent_can_clear`, `needs_approval` and `human_only` |
+| `accept_agreement` | write | Accept agreements for the person who delegated their account. Name the `slug`, `version` and `sha256` from `list_agreements`. Send `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise `4115`). Without a standing allow it returns `approval_required`; the person approves by email, then retry with the same `idempotency_key` |
+| `finish_account_setup` | write | Finish setup with the username the person chose. Same flags. A missing password is asked on a form |
+| `continue_account_setup` | write | Clear every step the person delegated, in order, and stop at the first one that needs them. Same flags. Optional `skip_authenticator` only when they asked |
 | `request_email_code` | write | Email a verification code to the human |
 | `verify_email` | write | Verify the email with the human's code |
 | `set_timezone` | write | Replace the saved timezone with the human's IANA name, when `get_account` timezone is empty or the human asks. Do not use the agent's machine timezone. Unknown names: `4085` |
