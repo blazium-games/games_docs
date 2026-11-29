@@ -215,21 +215,21 @@ The same codes come back through `api.blazium.online` when the website, chauffeu
 | Calls per minute per player | 30 | 120 | 300 |
 | Calls running at once | 4 | 16 | 48 |
 | Data operations per call | 16 | 64 | 128 |
-| Time per call | 250 ms | 1 s | 2.5 s |
-| Memory per call | 2 MiB | 8 MiB | 16 MiB |
+| Time per call | 500 ms | 1.5 s | 3 s |
+| Memory per call | 4 MiB | 12 MiB | 16 MiB |
 | Outbound calls per call | 2 | 4 | 8 |
 | Outbound calls per hour | 120 | 5,000 | 50,000 |
 | Outbound timeout | 3 s | 5 s | 8 s |
 | Outbound response | 64 KiB | 256 KiB | 1 MiB |
 | Internal calls per request (`api.call`, `lobby.*`)* | 16 | 64 | 256 |
 | Internal calls per hour* | 20,000 | 500,000 | 5,000,000 |
-| Pack size | 256 KiB | 2 MiB | 8 MiB |
-| Logic files | 20 | 100 | 250 |
-| Packs kept | 3 | 10 | 25 |
-| Schedules | 2 | 10 | 50 |
+| Pack size | 1 MiB | 4 MiB | 16 MiB |
+| Logic files | 64 | 200 | 500 |
+| Packs kept | 8 | 20 | 50 |
+| Schedules | 5 | 20 | 100 |
 | Shortest schedule interval | 1 hour | 5 minutes | 1 minute |
-| Secrets | 5 | 25 | 100 |
-| Config values | 50 | 500 | 2,000 |
+| Secrets | 10 | 50 | 200 |
+| Config values | 100 | 1,000 | 4,000 |
 | Leaderboards | 2 | 20 | 100 |
 | Entries per leaderboard | 1,000 | 50,000 | 250,000 |
 | Log lines kept | 1,000 | 20,000 | 100,000 |
