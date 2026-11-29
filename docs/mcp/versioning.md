@@ -32,7 +32,7 @@ Developer and player servers 1.29:
 
 Developer and player servers 1.28:
 
-- The live cards listed 257 developer tools and 97 player tools.
+- At 1.28 the cards listed 257 developer and 97 player-server tools.
 - Payouts and earnings are developer-only. The player server no longer lists `start_payout_setup`, `get_payout_dashboard_link`, `cash_out`, `cancel_cash_out` or `set_payout_currency`, and a player token that calls a payout route gets `4034`. The payout tools return the Earnings page (`/dashboard/earnings`).
 - New developer tools `get_payout_methods`, `set_paypal_payouts` (up to 14 business days) and `set_crypto_payouts` (off by default, up to 28 business days). A saved PayPal email or crypto address satisfies the payment requirement. `cash_out` takes an optional `method` and returns `method` and `due_by`.
 - Refunds are a human action. `request_refund` no longer only explains where to ask. It and the new `get_refund_request` are listed only for an account Blazium staff turned MCP refunds on for, and every other account gets `4084`. When on, the owner approves each request.
