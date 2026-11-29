@@ -8,7 +8,7 @@ description: Connect an agent to your Blazium Games account as a player to get r
 
 The player server acts for you as a player. It can recommend games and say why, search the catalog, review games you own and report bugs, see your account, wallet, and library, top up your balance, buy games and donate within the spending limit you set, set up payouts and cash out your earnings, fetch download links, and hand installs and launches to the Blazium launcher. It cannot touch game pages, builds, crash reports, analytics, or keys; those are on the [developer server](./index.md).
 
-No token is required to connect. Call `initialize`, then `prompts/get` for `setup_account` or `sign_in`. The prompt list, tool list, and resource list are readable with no token. A call that needs an account names that prompt, or `elevate_session` when a key already exists. Do not set Authorization and do not call the server with Python. `accept_legal` is sent only after the person agrees. The account stays a player. Developer mode is turned on only when the account is created on the developer server, or later with `enable_developer_mode` there. Builds, images, and symbol files are uploaded with the chauffeur CLI, not from either MCP server.
+No token is required to connect. Call `initialize`, then `prompts/get` for `setup_account` or `sign_in`. The prompt list, tool list, and resource list are readable with no token. A call that needs an account names that prompt, or `elevate_session` when a key already exists. Do not set Authorization and do not call the server with Python. `accept_legal` is sent only when the person agrees or told the agent to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true. The account stays a player. Developer mode is turned on only when the account is created on the developer server, or later with `enable_developer_mode` there. Builds, images, and symbol files are uploaded with the chauffeur CLI, not from either MCP server.
 
 | | Developer server | Player server |
 |---|---|---|
@@ -28,7 +28,7 @@ Call `initialize` with no token. `tools/list`, `prompts/list`, `prompts/get`, `r
 
 `create_account` shows Continue or Generate only when the call has no password. Generate shows a 20-character password. `login` never offers Generate. A password already on either call skips the form. The checkbox "Do not return this password. I will copy it." keeps it out of the agent result. When `create_account` or `set_timezone` has no timezone, the person gets Enter a timezone or Use this machine. Use this machine is the only time the agent may send the machine's IANA zone.
 
-Send `accept_legal` only after the person agrees. The account stays a player. An existing address gets the same answer and is not revealed. The connection becomes logged in only after sign-in succeeds. `confirm_account` returns this server's first `bgames_play_` key once and does not return the website session. A later call does not rotate a key that already exists. A later connection calls `elevate_session`. Do not set Authorization and do not call the server with Python. Developer mode is turned on only on the developer server. An authenticator challenge, and choosing or skipping an authenticator, stay on the website.
+Send `accept_legal` only when the person agrees or told you to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise `4115`). The account keeps that delegation for its first key. The account stays a player. An existing address gets the same answer and is not revealed. The connection becomes logged in only after sign-in succeeds. `confirm_account` returns this server's first `bgames_play_` key once and does not return the website session. A later call does not rotate a key that already exists. A later connection calls `elevate_session`. Do not set Authorization and do not call the server with Python. Developer mode is turned on only on the developer server. An authenticator challenge, and setting up, replacing or turning off an authenticator, stay on the website. When the human asked, `skip_authenticator` records the choice to skip.
 
 Website signup at [blazium.games/signup](https://blazium.games/signup) still works. OAuth consent, below, still works when the client opens the website.
 
@@ -80,10 +80,14 @@ A refund is a human action on the Library page of the website. `request_refund` 
 |------|--------|-------|-------|
 | `get_account` | none | read | Email verification, timezone, balances, what the account may do, and the website sign-in steps still open (`legal_acceptance_required`, `legal_changes`, `setup_required`, `authenticator`, `gate`) |
 | `list_mcp_activity` | optional `tool`, `status`, `request_id`, `since`, `until`, `limit`, `cursor` | read | Tool calls this account's agents made over MCP, newest first, with outcome, timing, request id, and arguments with secrets removed. Kept 30 days |
-| `create_account` | `email`, optional `password`, `username`, `timezone`, `accept_legal` | none | Creates an account. Continue or Generate only when password is omitted. Enter a timezone or Use this machine when timezone is omitted |
+| `create_account` | `email`, optional `password`, `username`, `timezone`, `accept_legal`, `on_behalf_of_user`, `agent_assumes_responsibility` | none | Creates an account. Continue or Generate only when password is omitted. Enter a timezone or Use this machine when timezone is omitted |
 | `login` | `email`, optional `password` | none | The person types the password. Generate is not offered. The connection is elevated only when sign-in succeeds. `otp_required` means call `confirm_account` |
 | `confirm_account` | `email`, `code` | none | Exchanges the email code, elevates this connection, and returns this server's first `bgames_play_` key once. A later call does not rotate an existing key |
 | `elevate_session` | `key` | none | Signs this connection in with a saved `bgames_play_` key. No Authorization header |
+| `list_agreements` | none | read | Each agreement with `slug`, `version`, `sha256`, summary, link and `owed`, plus `next_gate`, `agent_can_clear`, `needs_approval`, `denied` and `human_only` |
+| `accept_agreement` | `agreements` (each `slug`, `version`, `sha256`), `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | write | Accepts the Terms of Service and Privacy Policy for the person. Empty `agreements` accepts everything owed. Needs their standing allow or a one-time approval (`approval_required`, then retry with the same `idempotency_key`). `4115` without both flags |
+| `finish_account_setup` | `username`, optional `password`, `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | write | Finishes setup with the username the person chose. A missing password is asked on a form |
+| `continue_account_setup` | `skip_authenticator`, `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | write | Clears every delegated step in order and stops at the first one that needs the person, with a link |
 | `request_email_code` | none | write | Emails a verification code to you |
 | `verify_email` | `code` | write | Verifies your email with the code |
 | `set_timezone` | `timezone` | write | Sets your IANA timezone, replacing the saved one. The agent uses your zone, not the machine it is running on |
@@ -205,7 +209,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 
 | Tool | What it does |
 |------|--------------|
-| `open_account_finish` | Returns the website page where the human finishes account setup, accepts changed terms, and sets up, replaces, or turns off an authenticator. An agent never does these steps for the human. When the human asks to skip the authenticator, call `skip_authenticator`. |
+| `open_account_finish` | Returns the website page for the steps an agent can't do: a password the human types, setting up, replacing or turning off an authenticator, and linking sign-in accounts. With the human's delegation the agent accepts agreements and finishes setup itself with `continue_account_setup`. When the human asks to skip the authenticator, call `skip_authenticator`. |
 | `open_password_settings` | Returns the website page where the human changes the password. Never ask the human for the new password in the chat. |
 | `start_email_change` | Email a confirmation code for a new address. The human enters that code on the website. This tool does not confirm the change. |
 | `sign_out` | Sign this token's website session out. |

@@ -25,9 +25,14 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer and player servers 1.29:
+
+- The live cards list 262 developer tools and 101 player tools.
+- An agent can accept agreements and finish account setup for the person it acts for. New tools: `list_agreements`, `accept_agreement`, `finish_account_setup` and `continue_account_setup` (and `enable_developer_mode` on the developer server). Each takes `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or the call is refused with `4115`. The person grants it once on the website, with OAuth consent or by creating the account through the agent; otherwise each step returns `approval_required`. New standing-choice actions `accept_agreement` and `complete_account_steps` can only be granted by the person. Security factors, payouts, payment details and linked accounts stay human-only. See [Agents acting for you](../account-security.md#agents-acting-for-you).
+
 Developer and player servers 1.28:
 
-- The live cards list 257 developer tools and 97 player tools.
+- The live cards listed 257 developer tools and 97 player tools.
 - Payouts and earnings are developer-only. The player server no longer lists `start_payout_setup`, `get_payout_dashboard_link`, `cash_out`, `cancel_cash_out` or `set_payout_currency`, and a player token that calls a payout route gets `4034`. The payout tools return the Earnings page (`/dashboard/earnings`).
 - New developer tools `get_payout_methods`, `set_paypal_payouts` (up to 14 business days) and `set_crypto_payouts` (off by default, up to 28 business days). A saved PayPal email or crypto address satisfies the payment requirement. `cash_out` takes an optional `method` and returns `method` and `due_by`.
 - Refunds are a human action. `request_refund` no longer only explains where to ask. It and the new `get_refund_request` are listed only for an account Blazium staff turned MCP refunds on for, and every other account gets `4084`. When on, the owner approves each request.

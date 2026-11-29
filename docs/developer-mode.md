@@ -44,4 +44,4 @@ The current developer terms are version `2026-09-30`. The version you accepted i
 
 ## API
 
-`POST /api/v1/private/account/developer` with `{"enabled": true, "accept_terms": true}` turns it on, and `{"enabled": false}` turns it off. It returns `developer`, `developer_enabled_at`, `developer_terms_version` (what you accepted), and `current_developer_terms_version`. It only works with a website session; MCP tokens are refused.
+`POST /api/v1/private/account/developer` with `{"enabled": true, "accept_terms": true}` turns it on, and `{"enabled": false}` turns it off. It returns `developer`, `developer_enabled_at`, `developer_terms_version` (what you accepted), and `current_developer_terms_version`. It only works with a website session; MCP tokens are refused. An agent you delegated your account to uses `enable_developer_mode` on the developer server instead, after `accept_agreement` for the Developer Terms. See [Agents acting for you](./account-security.md#agents-acting-for-you).

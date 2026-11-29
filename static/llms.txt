@@ -59,7 +59,7 @@ Call `initialize` with no token. `tools/list`, `prompts/list`, `prompts/get`, `r
 
 ### 4. What the human does
 
-Send `accept_legal`, and on the developer server `accept_developer_terms`, only after the person agrees. Do not invent a password. `create_account` shows Continue or Generate only when the call has no password. `login` never offers Generate. An authenticator challenge, and choosing or skipping an authenticator, stay on https://blazium.games/account/finish. The agent does not accept terms or skip an authenticator.
+Send `accept_legal`, and on the developer server `accept_developer_terms`, only when the person agrees or told the agent to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise error 4115). Do not invent a password. `create_account` shows Continue or Generate only when the call has no password. `login` never offers Generate. An authenticator challenge, and setting up, replacing or turning off an authenticator, stay on https://blazium.games/account/finish. After sign-in the agent can accept agreements and finish setup with `list_agreements`, `accept_agreement`, `finish_account_setup` and `continue_account_setup` when the person delegated their account; otherwise the person approves each step by the emailed link or code.
 
 ### 5. The key
 

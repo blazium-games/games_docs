@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: November 28, 2026**
+**Effective Date: November 29, 2026**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -43,6 +43,7 @@ you agree to these Terms. If you do not agree, do not use the Service.
 - You are responsible for keeping your credentials, keys, and tokens confidential and for all activity under your account.
 - You agree to provide accurate information and notify us of any unauthorized use.
 - You must accept these Terms and the [Privacy Policy](https://blazium.games/privacy-policy) when you create an account. We record which version you accepted and when.
+- **An agent you authorize can accept for you.** You may authorize an AI agent connected through our MCP server to accept these Terms, the Privacy Policy, the Developer Terms and other agreements for you, and to finish account setup (your username and password, the authenticator choice, and turning on developer mode). You authorize it at [MCP settings](https://blazium.games/settings/mcp) or when you connect it, or you approve a step by emailed link or code. An agent that does this says that it acts on your behalf and takes responsibility for the step. Your acceptance is then yours: the agreement binds you as if you had clicked it. We record each acceptance with the agreement, version, time, the agent's name, the server it used (developer or player) and the two statements it made, and we email you when an agent acts for you. You can turn this off at any time at [MCP settings](https://blazium.games/settings/mcp); an agent can never grant itself this permission. Security codes, authenticator changes, payouts, payment details and linking another sign-in account stay with you.
 - After you sign in, you finish any account setup you left incomplete, and you either set up an authenticator app or choose to skip it. We record that choice; you can set one up later in [Settings](https://blazium.games/settings/authenticator).
 
 ## 4. Where You Use the Service From
@@ -160,6 +161,7 @@ Your account can hold money in three parts:
 - At [MCP settings](https://blazium.games/settings/mcp) you can let an agent spend on its own: without a limit, or up to a monthly, yearly, or one-time limit of up to $1,000 (UTC periods). Anything beyond that still needs your approval. Agents can only pay from your account balance, never by card, and cannot change their own limits.
 - An agent with access to your wallet (the `player:buy` permission on the player server, or `mcp:write` or `mcp:money` on the developer server) can send you to Balance. `start_payout_setup` and `get_payout_dashboard_link` return that page. You open Stripe from Set up payouts with Stripe. A cash-out always waits until you approve it, whether the agent used a developer key or a player key. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow ($29/month per game), or 6% + $0.25 on Scale ($99/month per game), from the best plan that account owns. The transfer goes only to the Express account on that same account, and we email you after every cash-out an agent makes. Only give that access to agents you trust, and revoke their keys at [MCP settings](https://blazium.games/settings/mcp) if something looks wrong.
 - Purchases an agent makes within the limits you set, or that you approve, are purchases made by you. The refund rules in section 11 apply to them the same way.
+- **Agreements and account steps.** If you authorize it (section 3), an agent can accept agreements and finish account setup for you. It must name the exact text and version it accepts, and the agreements that changed are accepted together. Without your standing permission, each step waits for you to approve it by emailed link or code. Everything an agent accepts or does this way is done by you, and the agent is responsible to you for it. The Developer Terms (section 19) can be accepted this way on the developer server only.
 
 ## 14. User-Generated Content (UGC)
 

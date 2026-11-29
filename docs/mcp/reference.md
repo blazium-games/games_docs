@@ -303,16 +303,20 @@ See [Listings and search](../listings.md) for the allowed values and the listing
 
 Amounts are integer US cents. See [Payments](../payments/index.md) for the rules behind these tools.
 
-Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 257 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
+Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 262 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_account` | none | Email verification, timezone, balances, what the account may do, and the website sign-in steps still open: `legal_acceptance_required` (with `legal_changes`), `setup_required`, `authenticator` (`on`, `skipped`, or `not_chosen`), and `gate` (empty when none). Send the human to blazium.games/account/finish for an open step. Authenticator setup and skipping it stay on the website. Account only |
-| `create_account` | `email`, optional `password`, `username`, `timezone`, `accept_legal`, `accept_developer_terms` | Creates an account. Continue or Generate only when password is omitted. Enter a timezone or Use this machine when timezone is omitted. Send `accept_legal` and `accept_developer_terms` only after the human agrees |
+| `get_account` | none | Email verification, timezone, balances, what the account may do, and the website sign-in steps still open: `legal_acceptance_required` (with `legal_changes`), `setup_required`, `authenticator` (`on`, `skipped`, or `not_chosen`), and `gate` (empty when none). With the human's delegation call `continue_account_setup`; otherwise send the human to blazium.games/account/finish for an open step. Authenticator setup, replacement and turn-off stay on the website. Account only |
+| `create_account` | `email`, optional `password`, `username`, `timezone`, `accept_legal`, `accept_developer_terms`, `on_behalf_of_user`, `agent_assumes_responsibility` | Creates an account. Continue or Generate only when password is omitted. Enter a timezone or Use this machine when timezone is omitted. Send `accept_legal` and `accept_developer_terms` only when the human agrees or told you to handle their account, with both flags true (otherwise `4115`). The new account keeps that delegation for its first key |
 | `login` | `email`, optional `password` | The person types the password. Generate is not offered. The connection is elevated only when sign-in succeeds. `otp_required` means call `confirm_account` |
 | `confirm_account` | `email`, `code` | Exchanges the email code, elevates this connection, and returns this server's first `bgames_mcp_` key once. A later call does not rotate an existing key |
 | `elevate_session` | `key` | Signs this connection in with a saved `bgames_mcp_` key. No Authorization header |
-| `enable_developer_mode` | `accept_terms` | Turns developer mode on. Send `accept_terms` only after the human agrees. Turning it off stays on the website. Account only, write |
+| `enable_developer_mode` | `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | Turns developer mode on for the human once the Developer Terms are accepted (`accept_agreement` with slug `developer-terms`). Developer server only. Turning it off stays on the website. Needs the human's delegation or a one-time approval. Account only, write |
+| `list_agreements` | none | Each agreement the account can accept with its `slug`, `version`, `sha256`, summary, link and `owed`, plus `next_gate`, `agent_can_clear`, `needs_approval`, `denied` and `human_only`. Account only, read |
+| `accept_agreement` | `agreements` (each `slug`, `version`, `sha256`), `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | Accepts the Terms of Service, Privacy Policy and, on the developer server, the Developer Terms for the human. Empty `agreements` accepts everything owed. A changed text is refused with the current one, and changed documents are accepted together. Without a standing allow it returns `approval_required`: the human approves by the emailed link or code, then retry with the same `idempotency_key`. Both flags are required (`4115`). Account only, write |
+| `finish_account_setup` | `username`, optional `password`, `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | Finishes setup with the username the human chose. A missing password is asked from the person on a form. Account only, write |
+| `continue_account_setup` | `skip_authenticator`, `enable_developer_mode`, `on_behalf_of_user`, `agent_assumes_responsibility`, `idempotency_key` | Clears every step the human delegated, in order (agreements, optional authenticator skip, optional developer mode) and stops at the first step that needs the human, with a link. Call it again after the human acts. Account only, write |
 | `request_email_code` | none | Emails a verification code to the account owner. Account only, write |
 | `verify_email` | `code` | Verifies the email with the code the human received. Account only, write |
 | `set_timezone` | `timezone` | Replaces the saved timezone with the human's IANA name. Call it when `get_account` timezone is empty or the human asks to change it. Do not send the machine's timezone. Unknown names return `4085`. Account only, write |
@@ -439,6 +443,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4109` | Anonymous downloads were turned on without `confirm_no_license` |
 | `4113` | Anonymous downloads are only available on a free listing |
 | `4114` | A price or an edition was set while anonymous downloads are on |
+| `4115` | An agent acting for the account holder must send `on_behalf_of_user` and `agent_assumes_responsibility`, both true |
 | `4071` | A taxonomy value isn't allowed; `validate_listing` lists the allowed values |
 | `4072` | A similar title isn't a public game, or is this game |
 | `4225` | The listing check failed, so the page can't go public (HTTP 422, report in `data.lint`) |
@@ -509,7 +514,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 
 | Tool | What it does |
 |------|--------------|
-| `open_account_finish` | Returns the website page where the human finishes account setup, accepts changed terms, and sets up, replaces, or turns off an authenticator. An agent never does these steps for the human. When the human asks to skip the authenticator, call `skip_authenticator`. |
+| `open_account_finish` | Returns the website page for the steps an agent can't do: a password the human types, setting up, replacing or turning off an authenticator, payouts, payment details and linking sign-in accounts. With the human's delegation the agent accepts agreements and finishes setup itself with `continue_account_setup`. When the human asks to skip the authenticator, call `skip_authenticator`. |
 | `open_password_settings` | Returns the website page where the human changes the password. Never ask the human for the new password in the chat. |
 | `start_email_change` | Email a confirmation code for a new address. The human enters that code on the website. This tool does not confirm the change. |
 | `sign_out` | Sign this token's website session out. |
@@ -538,7 +543,7 @@ Read it with `list_mcp_activity`, on **Settings, AI tools** (with a download), o
 | Tool | What it does |
 |------|--------------|
 | `list_standing_choices` | Lists every standing allow or deny for this account, with its key, action, and game. Spend limit and developer mode stay on the website. |
-| `set_standing_choice` | Stores an allow or a deny for one action on this agent. Always-ask actions (cash-out, payout address, key changes, add admin, delete game, project sign-in apps) cannot be stored as allow. Always no wins. See [Approvals](./approvals.md). |
+| `set_standing_choice` | Stores an allow or a deny for one action on this agent. Always-ask actions (cash-out, payout address, key changes, add admin, delete game, project sign-in apps) and the delegation actions `accept_agreement` and `complete_account_steps` cannot be stored as allow by an agent. Always no wins. See [Approvals](./approvals.md). |
 | `revoke_standing_choice` | Removes one standing choice by `uid`. |
 
 ### Wallet, purchases and patrons

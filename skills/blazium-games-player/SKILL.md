@@ -27,7 +27,7 @@ The player server acts for one player. It sees the account, wallet, and library,
 
 ## 2. Check the account
 
-1. Call `get_account`. If `email_verified` is false, call `request_email_code`, ask the human for the code from their inbox, and call `verify_email`. Downloading and buying need a verified email. If `timezone` is empty, call `set_timezone`. The person chooses Enter a timezone or Use this machine. Use this machine is the only time you send the machine's IANA zone. If `gate` is not empty, tell the human to finish that step at https://blazium.games/account/finish (accept changed terms, finish setup, or choose about an authenticator app). Never do those steps for them.
+1. Call `get_account`. If `email_verified` is false, call `request_email_code`, ask the human for the code from their inbox, and call `verify_email`. Downloading and buying need a verified email. If `timezone` is empty, call `set_timezone`. The person chooses Enter a timezone or Use this machine. Use this machine is the only time you send the machine's IANA zone. If `gate` is not empty, call `continue_account_setup` with `on_behalf_of_user` and `agent_assumes_responsibility`, both true, when the human delegated their account to you (it accepts changed terms and finishes setup, and stops at the first step that needs them). Otherwise tell the human to finish that step at https://blazium.games/account/finish. Setting up, replacing or turning off an authenticator app is always theirs.
 2. Call `get_agent_policy` to see this agent's limit: `unset` (every purchase needs approval), `unlimited`, `monthly`, `yearly`, or `one_time`. Only the human changes it, on the website.
 3. Call `get_wallet` for the available balance.
 
