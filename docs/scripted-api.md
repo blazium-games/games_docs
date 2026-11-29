@@ -269,14 +269,14 @@ The **Analytics** page of the game shows Scripted API calls per day, errors, bud
 
 | | Free | Grow | Scale |
 |---|---|---|---|
-| Pack size | 256 KiB | 2 MiB | 8 MiB |
-| Logic files | 20 | 100 | 250 |
-| Packs kept | 3 | 10 | 25 |
+| Pack size | 1 MiB | 4 MiB | 16 MiB |
+| Logic files | 64 | 200 | 500 |
+| Packs kept | 8 | 20 | 50 |
 | Stored data per game | 50 MiB | 2 GiB | 25 GiB |
 | Calls per minute per game | 600 | 6,000 | 30,000 |
 | Calls per minute per player | 30 | 120 | 300 |
-| Time per call | 250 ms | 1 s | 2.5 s |
-| Schedules (shortest interval) | 2 (1 hour) | 10 (5 minutes) | 50 (1 minute) |
+| Time per call | 500 ms | 1.5 s | 3 s |
+| Schedules (shortest interval) | 5 (1 hour) | 20 (5 minutes) | 100 (1 minute) |
 | Leaderboards (entries each) | 2 (1,000) | 20 (50,000) | 100 (250,000) |
 | Third-party outbound calls per request / per hour | 2 / 120 (3 s, 64 KiB) | 4 / 5,000 (5 s, 256 KiB) | 8 / 50,000 (8 s, 1 MiB) |
 | Internal calls (`api.call`, `lobby.*`) per request / per hour* | 16 / 20,000 | 64 / 500,000 | 256 / 5,000,000 |
