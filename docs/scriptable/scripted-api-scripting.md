@@ -135,10 +135,11 @@ All pack, storage, CPU, memory, schedule, leaderboard, and log limits are listed
    ```bash
    chauffeur sapi test --dir my-pack
    ```
-3. **Run the local dev emulator** (`http://127.0.0.1:8787/v1/dev/<logic>`):
+3. **Try it on a test channel of the live game** (publishes and activates the pack on that release channel, using your game's deploy key):
    ```bash
-   chauffeur sapi dev --dir my-pack --port 8787
+   chauffeur sapi dev --dir my-pack --channel beta
    ```
+   Then call `https://sapi.blazium.online/v1/<game_uid>/<logic>` with the channel your client uses. Players on that channel get the pack too.
 4. **Publish and activate** (uses your game's deploy key):
    ```bash
    chauffeur sapi publish --dir my-pack --channel beta --activate

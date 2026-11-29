@@ -132,12 +132,12 @@ A token stops working when the login session it came from is signed out or expir
 
 ## Test locally
 
-`chauffeur sapi` runs the same engine on your machine:
+`chauffeur sapi validate` and `chauffeur sapi test` run the same engine on your machine, and `chauffeur sapi dev` tries the pack on a channel of the live game:
 
 ```bash
 chauffeur sapi validate --dir my-pack --plan free
 chauffeur sapi test --dir my-pack
-chauffeur sapi dev --dir my-pack --port 8787
+chauffeur sapi dev --dir my-pack --channel beta
 ```
 
 `validate` checks the pack against a plan's limits. `test` runs every `*.test.luau` file:
@@ -153,9 +153,9 @@ return {
 }
 ```
 
-`dev` serves the folder at `http://127.0.0.1:8787/v1/dev/{logic}` (the game id is `dev`) and reloads when a file changes. Data stays in memory. The token `dev-user-1` signs in as a test player and `X-Sapi-Key: dev-service` acts as a server. `--users users.json` adds players as `{"tokens": {"token": {"id": "u1", "username": "ada"}}}`.
+`dev` checks the pack, publishes it with your game's deploy key, and activates it on the channel you name, so players on that channel get it. Name a release channel meant for testing, such as `beta`. It writes real data to the game's store for that channel, and you call it at `https://sapi.blazium.online/v1/{game_uid}/{logic}` like any published pack. There is no local server, port, test token or in-memory data.
 
-The emulator is the `games_sapi` Linux binary. chauffeur looks for it in `--binary`, `SAPI_BINARY`, `PATH`, and its own cache, and downloads it on Linux x86_64 when none is found. On Windows, run chauffeur inside WSL.
+`validate` and `test` use a `games_sapi` Linux binary that you supply with `--binary`, `SAPI_BINARY`, or `PATH`; chauffeur does not download one. The CI-tested binary is published as a `sha-<commit>` release of `blazium-games/games_sapi`. On Windows, run chauffeur inside WSL to use it.
 
 ## Publish
 

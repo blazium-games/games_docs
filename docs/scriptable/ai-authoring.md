@@ -63,8 +63,9 @@ Run this loop before and after publishing:
    ```bash
    chauffeur sapi validate --dir ./sapi --plan free
    chauffeur sapi test --dir ./sapi
-   chauffeur sapi dev --dir ./sapi --port 8787
+   chauffeur sapi dev --dir ./sapi --channel beta
    ```
+   `dev` publishes to the live game and serves the pack on the `beta` channel, so use a release channel that is meant for testing.
 3. **Publish**:
    ```bash
    chauffeur sapi publish --dir ./sapi --channel beta --activate

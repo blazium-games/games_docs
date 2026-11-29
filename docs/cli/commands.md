@@ -210,7 +210,7 @@ See [Multiplayer](../multiplayer.md).
 |---------|--------------|
 | `chauffeur sapi validate --dir <path> [--plan free]` | Check a pack against a plan's limits with the local engine |
 | `chauffeur sapi test --dir <path>` | Run the pack's `*.test.luau` files |
-| `chauffeur sapi dev --dir <path> [--port 8787] [--users users.json]` | Serve the pack at `http://127.0.0.1:8787/v1/dev/<logic>` and reload on change |
+| `chauffeur sapi dev --dir <path> --channel <name> [--plan free]` | Publish the pack to the live game and activate it on that channel. Players on that channel get it, so name a beta or dev channel. Needs the game's deploy key |
 | `chauffeur sapi publish --dir <path> [--channel stable] [--activate]` | Zip every `.lua` and `.luau` file and upload it as a pack |
 | `chauffeur sapi status` | Settings, active pack per channel, and the plan's limits |
 | `chauffeur sapi packs` | Stored packs |
@@ -232,7 +232,7 @@ See [Multiplayer](../multiplayer.md).
 | `chauffeur sapi feature disable <feature> [--cascade]` | Turn a feature off. A deploy key can never turn one on |
 | `chauffeur sapi feature enable <feature>` | Prints what to ask the game owner and the link they use. It changes nothing |
 
-`validate`, `test` and `dev` run the `games_sapi` binary from `--binary`, `SAPI_BINARY`, `PATH` or chauffeur's cache. On Linux x86_64 chauffeur downloads it when none is found. A value that is not JSON is stored as a string. Secret values are at most 16 KiB; when the deploy secret also comes from stdin (`--secret-stdin`), pass the value with `--from-file`. `data reset` needs `--scope` and `--confirm` with the game's id. A deploy key cannot delete all of a game's data; do that on the website.
+`validate` and `test` run a `games_sapi` binary you already have, from `--binary`, `SAPI_BINARY` or `PATH`. chauffeur downloads nothing; without the binary, `validate` still checks the pack against the plan's limits but does not compile the Luau. `dev` needs no local binary because it runs on the live service. A value that is not JSON is stored as a string. Secret values are at most 16 KiB; when the deploy secret also comes from stdin (`--secret-stdin`), pass the value with `--from-file`. `data reset` needs `--scope` and `--confirm` with the game's id. A deploy key cannot delete all of a game's data; do that on the website.
 
 ```bash
 chauffeur sapi test --dir sapi
