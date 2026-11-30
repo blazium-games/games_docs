@@ -1,7 +1,7 @@
 ---
 title: Store images
 sidebar_position: 4
-description: "Reference for chauffeur media: list, replace, add, delete, move and order the cover, thumbnail and gallery images of a store page."
+description: "Reference for chauffeur media: list, replace, add, delete, move, order and download the cover, thumbnail and gallery images of a store page."
 ---
 
 
@@ -200,3 +200,28 @@ chauffeur media order uid-3 uid-1 uid-2
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
 **Fails when.** The uids are not every gallery image exactly once.
+
+### `chauffeur media pull`
+
+Save the cover, thumbnail and gallery images to a directory.
+
+Save the store page images of the game into `--dir`: `cover.<ext>`, `thumbnail.<ext>` and `gallery-<position>-<uid>.<ext>`. The extension comes from the image itself. An image already there is kept (--force fetches it again). One failed image does not stop the others; the command exits 2 when any failed.
+
+```bash
+chauffeur media pull [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--dir` | text | `.` | Directory to save into |
+| `--force` | yes/no |  | Fetch images again even when they are already in --dir |
+
+```bash
+chauffeur media pull --dir ./store-art
+```
+
+**Output.** Prints one line per image (`saved`, `kept` or `failed`) and a summary. With `--json`: `{"ok": true, "dir": "...", "images": [{"id", "name", "status", "bytes", "error"}], "count": 6, "failed": 0}`. Store images are public files, so no key is sent to the image host.
+
+**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
+
+**Fails when.** An image is not a PNG, JPEG, GIF or WebP (checked from the bytes), or larger than 40 MB (exit 2 after the other images are saved).

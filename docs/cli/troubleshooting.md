@@ -20,7 +20,7 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | Code | Meaning | What to do |
 |------|---------|------------|
 | `1` | Usage or validation error; nothing was sent | Fix the flag or YAML value named in the message |
-| `2` | The API rejected the request | Look up the code below |
+| `2` | The API rejected the request, or a `pull` could not save every file (it saves the rest first) | Look up the code below; for a `pull`, read the per-file errors it printed |
 | `3` | Network error after retries | Check connectivity and proxies, then run it again |
 
 ## Error codes
@@ -41,8 +41,12 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | `4047` | Another chunk of the same upload is still in progress | Don't run the same upload twice at once; retry when the first finishes |
 | `4049` | Not a Breakpad `.sym` file, or a `.zip` with other files | See [Symbols](./symbols.md) |
 | `4096` | The game owner's email isn't verified | Verify it at [blazium.games/settings/verify](https://blazium.games/settings/verify) |
+| `4035` | A web build's files are hosted by Blazium and cannot be downloaded | Pull a native build's files instead |
+| `4090` | A crash's dump or log is not uploaded yet | Run `chauffeur crashes pull` again later; it keeps what it has |
+| `4099` | A build file is still being virus scanned | Wait a minute and run `builds files pull` again |
 | `4150` to `4154` | Store image problems | See [Store images](./media.md#errors) |
 | `4166` | A `builds list` filter is invalid | Use the values in [platform values](./configuration.md#platform-values) |
+| `4220` | The virus scan rejected a build file | It is not downloadable. Upload a clean build |
 | `4290` | Rate limited | Wait, then run it again. See [limits](./uploads.md#limits) |
 | `4291` | Too many open upload sessions (8) | Wait for one to finish or expire |
 | `5xx` | Server error | chauffeur retries chunks with backoff; if it still fails, try again later |
@@ -60,6 +64,12 @@ With `--json` the same information is in `code`, `error` and `hint`.
 **An upload failed while the upload service was being updated.** Chunked upload sessions survive restarts of the service. chauffeur retries failed chunks with backoff and carries on from where the server stopped, so a large upload usually finishes on its own. If it gave up, run the same command again.
 
 **A file stays `pending` or `scanning`.** Scans usually finish within minutes, longer for multi-GB files. Check the Builds tab or `chauffeur builds list`. An `infected` or `error` result removes the file and lists it under **Rejected uploads**.
+
+**A crash has no `dump` or `stack` file.** The game uploads the dump after it reports the crash, and the stack trace needs a dump and symbols for that build. `crashes pull` skips what is not there yet and fetches it on the next run; upload symbols with [`chauffeur symbols`](./symbols.md) so stack traces exist. A crash older than the plan's retention window is gone.
+
+**A download stopped part-way.** chauffeur keeps `<file>.part` and resumes it from the same byte with the next run, then checks the size or sha256 before renaming it into place. A link that expired mid-download is replaced by a new one automatically. `--max-size` (default 2GiB) refuses larger files; raise it for a big build.
+
+**`sapi call` says the server key is missing.** Set `BLAZIUM_SAPI_KEY`, or pipe it with `--sapi-key-stdin`. It is a game server key from `request_server_key`, not the deploy key, and is never accepted as a flag.
 
 **macOS says the binary can't be opened.** Run `xattr -d com.apple.quarantine chauffeur`.
 

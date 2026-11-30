@@ -72,4 +72,6 @@ The cover and thumbnail replace the current ones; gallery images are appended.
 | `4154` | The order doesn't list every gallery uid exactly once |
 | `4290` | Too many image changes this hour |
 
+To save the current cover, thumbnail and gallery, run `chauffeur media pull --dir ./store-art`. It writes `cover.<ext>`, `thumbnail.<ext>` and `gallery-<position>-<uid>.<ext>`, and keeps files already there unless you add `--force`.
+
 Every `media` command and flag is in the [command reference](./reference/media.md).

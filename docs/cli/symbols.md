@@ -8,7 +8,7 @@ description: Generate Breakpad symbol files for a Blazium or Godot export and up
 
 A crash dump from a release build only has memory addresses. Breakpad symbol files (`.sym`) map those addresses back to function names, source files and line numbers. Upload them for a build and every crash from that build is stackwalked with them.
 
-Symbols are private. Only the game's owner and admins can list or delete them: on the **Builds** tab (open **Symbols and bundle check** under a build) or with MCP `list_build_symbols` and `delete_build_symbols`. Uploading is only possible with chauffeur and the game's deploy key.
+Symbols are private. Only the game's owner and admins can list or delete them: on the **Builds** tab (open **Symbols and bundle check** under a build) or with MCP `list_build_symbols` and `delete_build_symbols`. Uploading is only possible with chauffeur and the game's deploy key. The same key can download a build's symbols with `chauffeur builds symbols pull <build-id> --dir symbols`, which writes them as `<module>/<DEBUG_ID>/<module>.sym`, the layout `minidump_stackwalk` reads, and checks each file's sha256. Over MCP, `request_symbol_download` returns a one-hour link for one file.
 
 ## 1. Build with debug information
 

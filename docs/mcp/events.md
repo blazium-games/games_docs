@@ -15,7 +15,7 @@ Events carry ids and a few triage fields, never text a player wrote. Read the de
 | Event | Server | Arguments | Scope | Read it with |
 |-------|--------|-----------|-------|--------------|
 | `bug.created` | developer | `game_uid` | `mcp:bugs.read` | `get_bug_ticket` |
-| `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash` |
+| `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, or `chauffeur crashes pull <crash_id>` |
 | `sale.completed` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `refund.created` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `review.created` | developer | `game_uid` | `mcp:read` | `list_reviews` |
@@ -63,6 +63,8 @@ The developer server also has tools, for agents and MCP Apps views that cannot c
 | `revoke_event_subscription` | `sub_id` | Stops one subscription |
 
 The `watch_game_events` prompt walks an agent through choosing events and a delivery mode.
+
+A game's deploy key can read `bug.created`, `build.scanned` and `crash.created` for its own game with `chauffeur events list` and `chauffeur events tail`, which suits CI. See [Bug reports and events](../cli/reference/bugs-and-events.md#chauffeur-events).
 
 ## Errors
 

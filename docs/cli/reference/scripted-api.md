@@ -1,13 +1,13 @@
 ---
 title: Scripted API
 sidebar_position: 9
-description: "Reference for chauffeur sapi: create, test, publish, pull and activate Scripted API packs, and read their logs, usage, analytics and audit log."
+description: "Reference for chauffeur sapi: create, test, publish, pull and activate Scripted API packs, add custom endpoints and features, call a live endpoint, and read logs, usage, analytics and the audit log."
 ---
 
 
 # Scripted API
 
-`sapi` authors and publishes [Scripted API](../../scripted-api.md) packs for the deploy key's game. The commands here take a pack from an empty folder to a live channel: `init` and `feature add` write starter scripts, `validate` and `test` check them locally, `dev` and `publish` upload them, `activate` and `pull` move packs between channels and folders, and `status`, `packs`, `logs`, `usage`, `analytics`, `audit` and `schedules` read what is running.
+`sapi` authors and publishes [Scripted API](../../scripted-api.md) packs for the deploy key's game. The commands here take a pack from an empty folder to a live channel: `init`, `feature add` and `logic add` write scripts (a feature's starter, or your own custom endpoint), `logics` lists them, `call` sends one request to a live endpoint, `validate` and `test` check them locally, `dev` and `publish` upload them, `activate` and `pull` move packs between channels and folders, and `status`, `packs`, `logs`, `usage`, `analytics`, `audit` and `schedules` read what is running.
 
 Stored data, config and secrets, and features have their own pages: [Scripted API data](./scripted-api-data.md), [config and secrets](./scripted-api-config-and-secrets.md) and [features](./scripted-api-features.md).
 
@@ -68,6 +68,72 @@ chauffeur sapi feature add quests --dir sapi --force
 
 Scaffolding only adds files. Nothing runs until the game owner turns the feature on from the Scripted API page.
 
+### `chauffeur sapi logic`
+
+Add custom endpoints to a Scripted API pack.
+
+A custom endpoint is one of your own routes, as opposed to a feature that the owner switches on and off. `logic add` is the only subcommand.
+
+#### `chauffeur sapi logic add`
+
+Create a custom endpoint and its test in the pack.
+
+A custom endpoint is a logic file of your own, such as `craft.luau`. It is a route at `/v1/{game_uid}/craft` that you write, as opposed to a feature such as `daily`, which the owner switches on and off. The Scripted API itself being enabled is all a custom endpoint needs. [Custom endpoints and features in one pack](../../scripted-api.md#custom-endpoints-and-features-in-one-pack) says which to use.
+
+`logic add` writes `<name>.luau` and `<name>.test.luau` built on the shared router (so you can add actions), and copies the `lib/` helpers in if the pack has none. Nothing is uploaded: run `chauffeur sapi test`, then `chauffeur sapi publish`.
+
+```bash
+chauffeur sapi logic add <name> [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--auth` | text | `user` | Who may call it: anonymous, user, service or signed |
+| `--dir` | text | `.` | Directory of the pack |
+| `--force` | yes/no |  | Overwrite files that already exist |
+| `--methods` | text | `GET,POST` | Comma separated HTTP methods: GET, POST, PUT, PATCH, DELETE |
+| `--schedule` | text |  | Make it a scheduled job: a five-field UTC cron expression such as "0 3 * * *" |
+
+```bash
+chauffeur sapi logic add craft --dir sapi
+chauffeur sapi logic add webhook --auth signed --methods POST --dir sapi
+chauffeur sapi logic add nightly_cleanup --schedule "0 3 * * *" --dir sapi
+```
+
+**Output.** Prints a `wrote` or `kept` line for each file, then the commands to run next. With `--json`: `{"ok": true, "dir", "logic", "auth", "methods", "schedule", "written", "skipped"}`.
+
+**Needs.** Nothing. It works offline.
+
+**Fails when.** The name is not 1-64 lowercase letters, digits, `_` or `-`, or is `lib` (exit 1). The name is a feature id such as `daily` or `wheel` (exit 1): the file of a feature is switched on and off by that feature, so use [`sapi feature add`](#chauffeur-sapi-feature-add). `--auth` is not one of the four values, a method is not an HTTP verb, or `--schedule` is not a five-field cron (exit 1). A file that already exists is kept; `--force` overwrites it.
+
+An `--auth signed` endpoint reads its signing secret from `<name>_hook` (a `-` in the name becomes `_`): store it with `chauffeur sapi secret set <name>_hook`. A `--schedule` job gets auth `service` and method `POST`, and runs on the stable channel in UTC; run it by hand with [`sapi schedules run`](#chauffeur-sapi-schedules-run).
+
+### `chauffeur sapi logics`
+
+List the logic files of a pack: custom endpoints, features and schedules.
+
+List the top-level logic files of a pack with their auth, methods and schedule, read from the manifest as text (nothing is run). A file named after a feature (daily, wheel, ...) is marked as that feature: it is switched on and off by the feature, not by the Scripted API as a whole.
+
+```bash
+chauffeur sapi logics [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--dir` | text | `.` | Directory of the pack |
+
+```bash
+chauffeur sapi logics
+chauffeur sapi logics --dir sapi --json
+```
+
+**Output.** Prints one line per file: name, kind (`custom`, `feature` or `scheduled`), auth, methods, schedule and whether a `.test.luau` exists. With `--json`: `{"ok": true, "dir", "logics": [{"name", "kind", "feature", "auth", "methods", "schedule", "description", "test", "file"}]}`.
+
+**Needs.** Nothing. It works offline.
+
+**Fails when.** `--dir` is not a readable directory (exit 1).
+
+`validate`, `publish` and `dev` also print a note when a top-level file is named like a feature but is not that feature's starter: it is gated by the feature, so the owner has to turn the feature on for it to run.
 ### `chauffeur sapi validate`
 
 Check a pack against a plan's limits before publishing.
@@ -372,3 +438,44 @@ chauffeur sapi schedules run daily_reset
 **Output.** Runs the scheduled logic now and prints the result.
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
+
+### `chauffeur sapi call`
+
+Call a live Scripted API endpoint as a game server.
+
+Send one request to the game's live Scripted API as a game server (the service caller), for smoke tests and automation. The answer is printed; with --json it is one object with the status and the parsed body. A 4xx or 5xx answer exits 2, a network failure exits 3.
+
+The server key is read from `BLAZIUM_SAPI_KEY` or, with `--sapi-key-stdin`, from the first line of stdin. It is never accepted as a flag value, never printed, and sent only to the Scripted API host. Redirects are not followed.
+
+The game is the one that owns the deploy key; pass `--game <uid>` to skip that lookup and use no deploy key. The base URL is `https://sapi.blazium.online/v1`; `BLAZIUM_SAPI_URL` overrides it (https, or localhost for a local server).
+
+Without `--method` the call is a GET, or a POST when it has a body. Use `--idempotency-key` on POSTs a retry might repeat.
+
+```bash
+chauffeur sapi call <logic>[/action][?query] [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--body` | text |  | JSON request body (up to 1 MiB) |
+| `--body-file` | text |  | Read the JSON request body from this file |
+| `--channel` | text |  | Release channel to call, such as beta (default stable) |
+| `--game` | text |  | Game uid to call; skips the deploy-key lookup |
+| `--idempotency-key` | text |  | Idempotency-Key header, so a retried POST runs once |
+| `--method` | text |  | GET, POST, PUT, PATCH or DELETE (default GET, or POST with a body) |
+| `--sapi-key-stdin` | yes/no |  | Read the server key from the first line of stdin |
+| `--timeout` | duration | `30s` | How long to wait for the answer (1s to 5m) |
+| `--user` | text |  | Act for this player id (X-Sapi-User); a service call otherwise |
+
+```bash
+chauffeur sapi call craft
+chauffeur sapi call daily/status --user player-42 --channel beta
+chauffeur sapi call craft/make --body '{"item":"sword"}' --idempotency-key craft-42-1 --json
+printf '%s' "$KEY" | chauffeur sapi call craft --game 8d1f... --sapi-key-stdin
+```
+
+**Output.** Prints the answer body. With `--json`: `{"ok": true, "status": 200, "body": {...}}`. A 4xx or 5xx answer is an error carrying the logic's own error key and message.
+
+**Needs.** A [game server key](../../scripted-api.md#who-can-call) (`BLAZIUM_SAPI_KEY`). The deploy key is only used to find the game, and not at all with `--game`. The key is checked for this game by the Scripted API, and the call counts as a real request in [analytics](#chauffeur-sapi-analytics) and quotas.
+
+**Fails when.** The body is not valid JSON, is over 1 MiB, or is sent with GET or DELETE; the logic name, channel, user or idempotency key is malformed (exit 1). The server key is missing (exit 1). The endpoint answers with an error (exit 2) or does not answer (exit 3).

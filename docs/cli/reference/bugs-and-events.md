@@ -1,13 +1,13 @@
 ---
 title: Bugs and events
 sidebar_position: 6
-description: "Reference for chauffeur bugs and chauffeur events: read bug reports, save screenshots and logs, and wait for new bug and build-scan events."
+description: "Reference for chauffeur bugs and chauffeur events: read bug reports, save screenshots, logs and linked crashes, and wait for new bug, build-scan and crash events."
 ---
 
 
 # Bugs and events
 
-`bugs` reads the bug reports players filed for the deploy key's game and saves each report's screenshot and log. `events` reads the game's [MCP events](../../mcp/events.md) feed: `bug.created` and `build.scanned`. Neither can change a bug's status; do that on the website or through MCP. The guide is [Bug reports](../bugs.md).
+`bugs` reads the bug reports players filed for the deploy key's game and saves each report's screenshot and log. `events` reads the game's [MCP events](../../mcp/events.md) feed: `bug.created`, `build.scanned` and `crash.created`. Neither can change a bug's status; do that on the website or through MCP. The guide is [Bug reports](../bugs.md).
 
 ## `chauffeur bugs`
 
@@ -93,24 +93,28 @@ chauffeur bugs pull BUG_UID [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--dir` | text | `.` | Directory for the screenshot and the log |
+| `--max-size` | text | `2GiB` | Refuse a file larger than this, such as 500MiB or 4GiB |
+| `--quiet` | yes/no |  | No progress lines on stderr |
+| `--with-crash` | yes/no |  | Also save the crash report linked to this bug report (dump, log, stack trace) |
 
 ```bash
 chauffeur bugs pull bug_11111111-1111-4111-8111-111111111111 --dir ./bugs
+chauffeur bugs pull bug_11111111-1111-4111-8111-111111111111 --dir ./bugs --with-crash
 ```
 
-**Output.** Creates `--dir` if needed and writes `<bug uid>-screenshot` and `<bug uid>-log.txt` into it. A screenshot or log the report does not have is skipped, not an error.
+**Output.** Creates `--dir` if needed and writes `<bug uid>-screenshot` and `<bug uid>-log.txt` into it. A screenshot or log the report does not have is skipped, not an error. With `--with-crash`, a bug report that has a linked crash (the `crash_id` that `chauffeur bugs` prints) also gets the files `chauffeur crashes pull` writes, plus `index.json`; one with no linked crash prints a note. See [Crashes](./crashes.md).
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
 ## `chauffeur events`
 
-Read bug report and build scan events for the deploy key's game.
+Read bug report, build scan and crash events for the deploy key's game.
 
 Read the MCP events feed for the game this deploy key belongs to.
 
-A deploy key can read bug.created (a player filed a bug report) and build.scanned (a virus scan finished on a build file). Events carry ids and triage fields only; read the ticket with chauffeur bugs. Agents with an MCP key use events/poll, events/stream or a webhook for every event type.
+A deploy key can read bug.created (a player filed a bug report), build.scanned (a virus scan finished on a build file) and crash.created (a crash report arrived). Events carry ids and triage fields only; read the ticket with chauffeur bugs, or the crash with chauffeur crashes. Agents with an MCP key use events/poll, events/stream or a webhook for every event type.
 
-A deploy key reads `bug.created` and `build.scanned` for its own game, and nothing else. Agents with an MCP key use the [MCP events](../../mcp/events.md) methods for every event type. While MCP events are off, both subcommands exit with code 2 and the hint `MCP events are not turned on yet.`
+A deploy key reads `bug.created`, `build.scanned` and `crash.created` for its own game, and nothing else. A `crash.created` event carries the crash id and build; read the crash with [`chauffeur crashes`](./crashes.md). Agents with an MCP key use the [MCP events](../../mcp/events.md) methods for every event type. While MCP events are off, both subcommands exit with code 2 and the hint `MCP events are not turned on yet.`
 
 ### `chauffeur events list`
 
@@ -122,7 +126,7 @@ chauffeur events list [flags]
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
-| `--event` | text | `bug.created` | Event: bug.created or build.scanned |
+| `--event` | text | `bug.created` | Event: bug.created, build.scanned or crash.created |
 | `--game` | text |  | Game uid (optional; a deploy key reads only its own game) |
 | `--limit` | number | `50` | Most events to print |
 | `--since` | duration | `24h0m0s` | How far back to read (at most 720h) |
@@ -130,6 +134,7 @@ chauffeur events list [flags]
 ```bash
 chauffeur events list
 chauffeur events list --event build.scanned --since 2h
+chauffeur events list --event crash.created --since 24h
 ```
 
 **Output.** Prints recent events. With `--json`: `{"ok": true, "events": [...], "cursor": "..."}`. Each event has `eventId`, `name`, `timestamp`, `data` (ids and triage fields, never player text) and `cursor`.
@@ -153,12 +158,12 @@ chauffeur events tail [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--cursor` | text |  | Resume after this cursor (printed by list and tail) instead of starting now |
-| `--event` | text | `bug.created` | Event: bug.created or build.scanned |
+| `--event` | text | `bug.created` | Event: bug.created, build.scanned or crash.created |
 | `--game` | text |  | Game uid (optional; a deploy key reads only its own game) |
 
 ```bash
 chauffeur events tail
-chauffeur events tail --event build.scanned --json
+chauffeur events tail --event crash.created --json
 ```
 
 **Output.** Prints each new event until Ctrl+C. With `--json`, one JSON line per event. Pass `--cursor` with a printed cursor to resume after that event.

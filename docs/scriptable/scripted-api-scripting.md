@@ -24,6 +24,8 @@ my-pack/
 - Top-level `.luau` / `.lua` filenames become route names (`1`–`64` characters of `a-z`, `0-9`, `_`, `-`).
 - Subdirectory files are modules imported via `require("folder.module")` and are not reachable as HTTP routes.
 - `*.test.luau` files run only under `chauffeur sapi test` and are ignored by production loaders.
+- **Custom endpoint or feature?** Any top-level file is a route. A file named after a feature id (`daily`, `wheel`, `chests`, `quests`, `leaderboards`, `competitions`, `economy`, `lives`, `meta`, `hub`) is gated by that feature, which the game owner switches on and off. A custom endpoint such as `crafting.luau` is on whenever the Scripted API is. Never give a custom file a feature's name.
+- Scaffold a custom endpoint with `chauffeur sapi logic add crafting --dir my-pack` (add `--auth signed` for a webhook or `--schedule "0 3 * * *"` for a cron job) and a feature with `chauffeur sapi feature add daily --dir my-pack`. `chauffeur sapi logics --dir my-pack` lists both kinds.
 - Use [`types/sapi.d.luau`](https://github.com/blazium-games/scripted_api_examples/blob/master/types/sapi.d.luau) with `luau-lsp` for editor autocompletion and static analysis.
 
 ## The manifest table
@@ -146,7 +148,11 @@ All pack, storage, CPU, memory, schedule, leaderboard, and log limits are listed
    chauffeur sapi packs
    chauffeur sapi activate <checksum> --channel stable
    ```
-5. **Inspect logs, analytics, and stored packs**:
+5. **Call it as a game server** (a server key from `request_server_key`, in `BLAZIUM_SAPI_KEY`, never a flag):
+   ```bash
+   chauffeur sapi call crafting/make --body '{"item":"sword"}' --channel beta --user player-42 --json
+   ```
+6. **Inspect logs, analytics, and stored packs**:
    ```bash
    chauffeur sapi logs --channel beta --since 30m
    chauffeur sapi usage

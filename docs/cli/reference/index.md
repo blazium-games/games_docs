@@ -22,12 +22,13 @@ This section documents every `chauffeur` command and every flag. There is one pa
 |------|----------|
 | [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
 | [Symbols](./symbols.md) | `symbols` |
-| [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order` |
-| [Game info](./game-info.md) | `info`, `builds list` |
-| [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull`, `events list`, `events tail` |
+| [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
+| [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
+| [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
+| [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
 | [Lobby data](./lobby-data.md) | `lobby data`, `lobby config`, `lobby secret`, `lobby usage` |
-| [Scripted API](./scripted-api.md) | `sapi init`, `feature add`, `validate`, `test`, `dev`, `publish`, `pull`, `status`, `packs`, `activate`, `logs`, `usage`, `analytics`, `audit`, `schedules` |
+| [Scripted API](./scripted-api.md) | `sapi init`, `feature add`, `logic add`, `logics`, `validate`, `test`, `dev`, `publish`, `pull`, `status`, `packs`, `activate`, `logs`, `usage`, `analytics`, `audit`, `schedules`, `call` |
 | [Scripted API data](./scripted-api-data.md) | `sapi data` |
 | [Scripted API config and secrets](./scripted-api-config-and-secrets.md) | `sapi config`, `sapi secret` |
 | [Scripted API features](./scripted-api-features.md) | `sapi features`, `sapi feature status`, `enable`, `disable`, `history` |
@@ -42,9 +43,10 @@ This section documents every `chauffeur` command and every flag. There is one pa
 
 | Needs | Commands |
 |-------|----------|
-| The game's [deploy key](../authentication.md) | everything except the two rows below |
+| The game's [deploy key](../authentication.md) | everything except the rows below |
+| A game server key (`BLAZIUM_SAPI_KEY` or `--sapi-key-stdin`), plus the deploy key to find the game (or `--game`) | `sapi call` |
 | The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron` |
-| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
+| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
 
 ## Global flags
 
@@ -66,7 +68,7 @@ Every command takes these. They are described in full on [chauffeur CLI](../inde
 |------|---------|
 | `0` | Success |
 | `1` | Usage or validation error. Nothing was sent |
-| `2` | The API rejected the request. The message includes the error code and a hint |
+| `2` | The API rejected the request. The message includes the error code and a hint. A `pull` that saved some files but could not save others, or a download that failed its checksum, also exits `2` |
 | `3` | Network error after retries |
 
 ## Output conventions

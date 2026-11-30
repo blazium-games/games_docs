@@ -13,11 +13,11 @@ chauffeur uses the game's **deploy key**. A deploy key is two values for one pro
 | | Deploy key | MCP key |
 |---|---|---|
 | Used by | chauffeur, CI, the upload API | Agents through the MCP server |
-| Scope | Upload builds, symbols and store images for one game; read that game's info and builds | Manage store pages, read analytics and crashes, and more, depending on scopes |
+| Scope | Upload builds, symbols and store images for one game; read that game's info, builds, bug reports and crash reports, and download their files | Manage store pages, read analytics and crashes, and more, depending on scopes |
 | Can upload files | Yes | No |
 | Issued on | The game's edit page, **Deploy keys** tab, or MCP `request_deploy_key` | Settings, or MCP `request_mcp_key` |
 
-An MCP key can't upload, and a deploy key can't change the store page's text, price or channels.
+An MCP key can't upload, and a deploy key can't change the store page's text, price or channels. A deploy key also can't change or delete a bug ticket or a crash, and can't read another game's data. Its crash downloads are limited to 300 a minute per game, and every download is logged.
 
 ## Where chauffeur reads the key
 

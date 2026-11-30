@@ -137,4 +137,54 @@ BLAZIUM_GAMES_BUILD_ID=5f1c2d3e-…
 
 Register the build before exporting so the export can include its `build_id`: in Blazium Engine, set `application/crash_reporter/app_id` and `build_id` in the export's project settings. Each OS, arch and channel is a separate build with its own `build_id`. See [Crash reporting](../crash-reporting.md).
 
+## Pull crashes on a schedule
+
+A scheduled job can save the last day's crashes with their dumps, logs and stack traces, so a debugger or an agent can read them without opening the website. `crashes pull` keeps files it already has, so each run downloads only what is new.
+
+```yaml
+name: Pull Blazium Games crashes
+on:
+  schedule:
+    - cron: "0 6 * * *"
+
+jobs:
+  crashes:
+    runs-on: ubuntu-latest
+    env:
+      BLAZIUM_ACCESS_TOKEN: ${{ secrets.BLAZIUM_ACCESS_TOKEN }}
+      BLAZIUM_SECRET_KEY: ${{ secrets.BLAZIUM_SECRET_KEY }}
+    steps:
+      - name: Install chauffeur
+        run: |
+          curl -fsSL -o chauffeur.zip https://cdn.blazium.online/tools/chauffeur/linux-amd64/latest/archive/default
+          unzip -o chauffeur.zip chauffeur && chmod +x chauffeur
+      - name: Pull the last day
+        run: ./chauffeur crashes pull --since 24h --dir crashes --quiet --json | tee pull.json
+      - name: Fetch the symbols of the newest crash's build
+        run: |
+          build=$(jq -r '.crashes[0].build_id // empty' pull.json)
+          [ -z "$build" ] || ./chauffeur builds symbols pull "$build" --dir symbols --quiet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crashes
+          path: |
+            crashes
+            symbols
+          retention-days: 7
+```
+
+`crashes pull` exits `2` when any crash could not be saved, after saving the rest and writing `crashes/index.json`; treat that as a warning if you want the job to continue. A dump can hold memory from a player's machine, so keep the artifact private and short-lived.
+
+To react to a crash instead of polling, run `chauffeur events tail --event crash.created --json`: it prints one JSON object per new crash with its id, and `chauffeur crashes pull <crash-id>` saves it.
+
+## Call a Scripted API endpoint
+
+After a deploy, a smoke test can call the live endpoint as a game server. The server key comes from the environment or stdin, never from a flag, and goes only to the Scripted API host:
+
+```bash
+BLAZIUM_SAPI_KEY="${{ secrets.BLAZIUM_SAPI_KEY }}" ./chauffeur sapi call craft/status --user ci-check --json
+```
+
+Add custom endpoints with `chauffeur sapi logic add`, test them with `chauffeur sapi test`, and publish with `chauffeur sapi publish`. See [Scripted API](../scripted-api.md).
+
 Every command and flag you can call from a pipeline is in the [command reference](./reference/index.md).

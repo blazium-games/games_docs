@@ -44,6 +44,20 @@ my-pack/
 
 Top-level file names become routes and must be 1 to 64 characters of `a-z`, `0-9`, `_` and `-`. Files in folders are modules that logic loads with `require("lib.scores")`. Files ending in `.test.luau` hold tests.
 
+### Custom endpoints and features in one pack
+
+A pack can hold both kinds of logic side by side. Any top-level file is a route. What differs is who switches it on:
+
+| Kind | File | Switched on by | Add it with |
+|---|---|---|---|
+| Custom endpoint | Any name that is not a feature id, such as `craft.luau` or `webhook.luau` | The game's Scripted API being on | `chauffeur sapi logic add craft` |
+| Scheduled job | A custom file with `schedule = { cron = "..." }` | The Scripted API being on | `chauffeur sapi logic add nightly --schedule "0 3 * * *"` |
+| Feature | A file named after a feature id: `daily`, `wheel`, `chests`, `quests`, `leaderboards`, `competitions`, `economy`, `lives`, `meta`, `hub` | The owner, on the **Features** panel | `chauffeur sapi feature add daily` |
+
+Do not give a custom endpoint a feature's name. A file named `daily.luau` is gated by the `daily` feature: until the owner turns it on, calls answer that the feature is off, whatever your file does. `chauffeur sapi logic add` refuses a feature id and points you to `feature add`. `chauffeur sapi logics` lists a pack's files with their kind, auth, methods and schedule, and `validate`, `publish` and `dev` print a note for a top-level file that is named like a feature but is not that feature's starter. `get_sapi_features` lists the feature ids over MCP.
+
+`chauffeur sapi logic add` writes the logic and a test built on the shared router, so you add actions as `actions["POST:craft"]`. See the [custom endpoint example](https://github.com/blazium-games/scripted_api_examples/tree/master/examples/custom-endpoint).
+
 Each logic file returns a table. `handler` gets the request and returns the reply:
 
 ```lua
@@ -172,6 +186,15 @@ chauffeur sapi activate none --channel beta
 `publish` zips the folder and uploads it. Without `--activate` the pack is stored but not served. `activate` serves a stored pack on a channel; activating an older checksum is how you roll back. `none` stops a channel. The plan keeps the last few packs (3 on Free) and the active ones.
 
 The **Scripted API** tab and the MCP tools `list_sapi_packs` and `activate_sapi_pack` do the same. MCP never uploads a pack.
+
+To smoke-test a published endpoint from a script or CI job, call it as a game server:
+
+```bash
+export BLAZIUM_SAPI_KEY=...            # a game server key, from request_server_key
+chauffeur sapi call craft/make --body '{"item":"sword"}' --user player-42 --idempotency-key craft-42-1 --json
+```
+
+`chauffeur sapi call` reads the server key from `BLAZIUM_SAPI_KEY` (or the first line of stdin with `--sapi-key-stdin`), never from a flag. It sends the key only to the Scripted API host, follows no redirects, and exits `2` when the endpoint answers `4xx` or `5xx`. `--channel beta` calls another channel and `--game <uid>` skips the deploy-key lookup of the game. It counts as a real request in analytics and quotas.
 
 ## Release channels
 
