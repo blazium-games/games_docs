@@ -1,8 +1,9 @@
 name: Propagate discovery files
 
 # On every push to master: test the generator, then open or update a refresh PR in games_nginx
-# (public/llms.txt, llms-full.txt, skill.md, .well-known/agent-skills) and games_mcp (llms.txt,
-# llms-full.txt). Each repo pins the games_docs commit in docs-ref and checks it in CI.
+# (public/llms.txt, llms-full.txt, skill.md, .well-known/agent-skills, .well-known/ai-catalog.json)
+# and games_mcp (llms.txt, llms-full.txt, skills/). Each repo pins the games_docs commit in
+# docs-ref and checks it in CI.
 on:
   push:
     branches: [master]
@@ -40,7 +41,7 @@ jobs:
           - repo: games_mcp
             flag: --mcp
             dir: .
-            paths: llms.txt llms-full.txt docs-ref
+            paths: llms.txt llms-full.txt skills docs-ref
     env:
       BOT_TOKEN: ${{ secrets.GAMES_COMMON_BOT_TOKEN }}
       BRANCH: chore/discovery-refresh

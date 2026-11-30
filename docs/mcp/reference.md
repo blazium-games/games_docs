@@ -175,6 +175,16 @@ Players review games they own and file bug tickets from the [player server](./pl
 | `set_anonymous_downloads` | `uid`, `enabled`, `confirm_no_license` | Turns the switch on or off. When on, signed-out visitors can download the files and play the full web build and the web demo, with no license. Turning it on needs `confirm_no_license` after the human agrees. Needs `mcp:write`. A missing confirm is `4109`. A paid game or an edition is `4113`. A price while it is on is `4114` |
 Only the game's owner and admins can read bug tickets and download their attachments.
 
+### Events
+
+The same feed as the `events/*` methods (see [Events](./events.md)), for agents and views that only call tools. They answer only while events are turned on.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `list_event_subscriptions` | optional `uid` | This account's webhook subscriptions: event, game, callback host, agent, last delivery, and whether delivery is active. Never returns a callback URL or a secret |
+| `list_game_events` | `uid`, optional `event` (`bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `build.scanned`; default `bug.created`), `cursor` | The `events/poll` answer for one game. The first call starts from now; pass the returned `cursor` next time |
+| `revoke_event_subscription` | `sub_id` | Stops one subscription at once. `events/subscribe` makes a new one |
+
 ### Copyright notices
 
 Paid copyright (DMCA) notices that name the account's content. Notices appear only once the claimant has paid. See [Copyright (DMCA) notices](../storefront/dmca.md#if-a-notice-names-your-content).
@@ -300,7 +310,7 @@ See [Listings and search](../listings.md) for the allowed values and the listing
 
 Amounts are integer US cents. See [Payments](../payments/index.md) for the rules behind these tools.
 
-Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 262 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
+Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 265 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
@@ -386,6 +396,7 @@ Field values:
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |
+| `watch_game_events` | `uid`, optional `events` and `delivery` (`poll`, `stream`, or `webhook`) | Choose events for a game and a delivery mode, then set it up. See [Events](./events.md) |
 
 ## Resources
 
@@ -404,10 +415,28 @@ Field values:
 | `ui://blazium-games/analytics.html` | Visitor analytics |
 | `ui://blazium-games/sales.html` | Sales, and a price form that saves when you click |
 | `ui://blazium-games/crashes.html` | Crash reports and a private download link |
+| `ui://blazium-games/bugs.html` | Bug tickets, with buttons to mark one fixed, unidentified, closed, or open, and the log |
+| `ui://blazium-games/builds.html` | Builds, virus scans, build health, and the browser player choice |
+| `ui://blazium-games/reviews.html` | Player reviews and a public reply that saves when you click |
+| `ui://blazium-games/events.html` | Webhook subscriptions with a revoke button, and a game's events since the page opened |
 
-A host that supports MCP Apps renders these `ui://` resources (`text/html;profile=mcp-app`) beside the tool result. You confirm a price change in the sales view. Other hosts keep the text result. Key-issuing tools, payout setup, and cash-out stay text-only. Buying views are on the player server.
+A host that supports [MCP Apps](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx) (`2026-01-26`) renders these `ui://` resources (`text/html;profile=mcp-app`) beside the tool result. You confirm a price change, a bug status, a review reply, or a revoke in the view. Other hosts keep the text result. Key-issuing tools, payout setup, and cash-out stay text-only. Buying views are on the player server.
+
+The `skill://{+path}` template reads the files of the skills listed by `skills/list`, starting with `skill://<name>/SKILL.md`. See [Skills over MCP](./skills.md).
 
 Template `{uid}` values must be a uid or vanity name made of letters, digits, `-` and `_`. Anything else, including dots or slashes, returns an error instead of calling the API.
+
+## Protocol details
+
+Both servers speak MCP `2026-07-28` and the earlier versions listed on the [server card](./oauth.md#server-cards-and-the-ai-catalog).
+
+- **Tool metadata.** Every tool has a `title`, the four annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and an icon. A destructive tool always has a human in the loop: an owner [approval](./approvals.md), a `confirm` field the agent sets only after the person agrees, or a change the person can undo. `tools/list` is sorted by name, and a signed-in token lists only the tools its scopes allow.
+- **Output schemas.** `list_games`, `get_game`, `get_game_analytics`, `list_game_crashes`, `get_crash`, `list_bug_tickets`, `list_game_builds` (and `get_wallet` and `get_library` on the player server) declare an `outputSchema`. The schemas name no required fields, because an `approval_required` answer has a different shape.
+- **Completions.** `completion/complete` suggests your games (vanity name and uid) for `uid`, `game_uid` and `like_uid` in prompts and resource templates, and skill paths for `skill://`.
+- **`Game-Uid` header.** The game uid input of every game tool carries `x-mcp-header: Game-Uid`, so a `2026-07-28` client sends `Mcp-Param-Game-Uid` on `tools/call`. A header that does not match the body is refused. Calls naming one game are capped at 4 times the per-key limit across all keys.
+- **Cache hints.** Lists and reads carry `ttlMs` and `cacheScope`. `ui://` pages, skills, prompts and templates are `public` for an hour. `tools/list` and `resources/list` are `private` for 10 minutes after sign-in. `blazium-games://` reads are `private` for 30 seconds.
+- **Prompts for the person.** The server asks the person only through multi round-trip `inputRequests` on a tool result, never through a separate `elicitation/create`. Owner approvals, payout setup, the account finish page and password settings open as URL prompts when the client declares URL elicitation, and as a link otherwise.
+- **Not offered.** Resource subscriptions (`resources.subscribe` is `false`; use [Events](./events.md)) and the Tasks extension (long waits use `approval_required` with a retry, `scan_status`, and the `build.scanned` event).
 
 ## Errors
 

@@ -72,4 +72,6 @@ A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `un
 
 `list_bug_tickets` returns 50 tickets a page. Follow `next_page`. `get_bug_ticket` reads one. `request_bug_screenshot` returns a one-hour link, not the image. `get_bug_log` returns at most 16 KiB; call it again with `next_offset` until that field is absent.
 
+An agent that should hear about new tickets can use the MCP [Events](./mcp/events.md) feed instead of a webhook: `bug.created` for the game, by poll, stream, or its own signed webhook. The event carries the ticket id and triage fields only, never the player's message. Hosts that support MCP Apps show the tickets in the bugs view, where a click sets the status.
+
 `chauffeur bugs` lists the same tickets with the game's deploy key. `chauffeur bugs screenshot`, `chauffeur bugs log`, and `chauffeur bugs pull` save the files. The deploy key cannot change status and cannot read crash dumps.

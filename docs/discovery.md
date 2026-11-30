@@ -67,8 +67,10 @@ The root site's `llms.txt`, `llms-full.txt`, `skill.md`, and agent skills index,
 - Status: [https://status.blazium.games/](https://status.blazium.games/)
 - [https://blazium.games/llms.txt](https://blazium.games/llms.txt)
 - Agent skills: [skill.md](https://blazium.games/skill.md) as a service-doc, and the [skills index](https://blazium.games/.well-known/agent-skills/index.json) as a describedby.
-- Developer server card: [https://mcp.blazium.games/.well-known/mcp/server-card.json](https://mcp.blazium.games/.well-known/mcp/server-card.json)
-- Player server card: [https://mcp.blazium.games/.well-known/mcp/player-server-card.json](https://mcp.blazium.games/.well-known/mcp/player-server-card.json)
+- Developer server card: [https://mcp.blazium.games/developer/server-card](https://mcp.blazium.games/developer/server-card) (`application/mcp-server-card+json`)
+- Player server card: [https://mcp.blazium.games/player/server-card](https://mcp.blazium.games/player/server-card)
+- AI Catalog: [https://blazium.games/.well-known/ai-catalog.json](https://blazium.games/.well-known/ai-catalog.json) (`application/ai-catalog+json`), the same document as `https://mcp.blazium.games/.well-known/ai-catalog.json`. It lists both server cards
+- Legacy cards with the full tool list, kept until MCP 1.31.0: [developer](https://mcp.blazium.games/.well-known/mcp/server-card.json) and [player](https://mcp.blazium.games/.well-known/mcp/player-server-card.json)
 - OAuth protected-resource metadata (RFC 9728) for [the developer server](https://mcp.blazium.games/.well-known/oauth-protected-resource/mcp) and [the player server](https://mcp.blazium.games/.well-known/oauth-protected-resource/player)
 - The public API's OpenAPI 3.1 description, as the `service-desc` of `https://api.blazium.online/api/v1/public/`: [JSON](https://api.blazium.online/api/v1/public/openapi.json) and [YAML](https://api.blazium.online/api/v1/public/openapi.yaml). Its `service-doc` is the [public API reference](./api-reference.md).
 - The [editor asset library](./editor-asset-library.md) repository URL: `https://api.blazium.online/api/v1/public/asset-library`

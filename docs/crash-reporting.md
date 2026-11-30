@@ -193,6 +193,8 @@ A URL is included only for a file that is already stored. `dump_url`, `log_url`,
 
 A report with no dump and no log is delivered as soon as it is accepted. After a dump or log upload finishes, and again after the stack is stored, the same webhooks are called once more. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
 
+An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. These crash webhooks and their signing key are separate from event subscriptions.
+
 ## Reading crashes
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:

@@ -37,11 +37,17 @@ When your client uses MCP protocol `2026-07-28` or later and supports the `elici
 | Always yes | Allow this call and save a standing allow for this agent and action. |
 | Always no | Refuse this call and save a standing deny for this agent and action. |
 
-The agent repeats the call with your answer. The answer is tied to the exact tool, arguments, and connection it was asked for, and it expires after 15 minutes, so it can't be reused for a different call.
+The agent repeats the call with your answer. The answer is tied to the exact tool, arguments, and connection it was asked for, and it expires after 15 minutes, so it can't be reused for a different call. The server never sends a separate `elicitation/create` request; every prompt arrives this way.
+
+## Answer on the website
+
+Some approvals only the account owner can give, such as rotating a key, deleting a game, or a spend over the agent's limit. When your client supports URL elicitation (`elicitation.url`), it opens the Blazium Games approval page for you instead of showing choices. Payout setup, the account finish page and password settings open the same way. Only `https://blazium.games/` pages are opened. The agent never sees what you type there.
 
 ## Answer by email
 
 A client that does not support prompts gets `approval_required` with an approval id and a confirm link, and we email you. You approve or decline from that email or from the website. The agent checks with `get_approval` and tries the call again, with the same `idempotency_key`, once you approve.
+
+Each approval is decided once. After it is approved, denied or expired, the link and `confirm_approval` no longer change it. On its own an agent can only deny its pending request; approving needs your answer to the prompt, the website, or the emailed code. An agent connected to the [Events](./events.md) feed can wait for `approval.decided` instead of polling `get_approval`.
 
 ## Always ask
 

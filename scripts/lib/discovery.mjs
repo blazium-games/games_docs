@@ -32,8 +32,13 @@ const MCP_HEADER = [
 
 const MCP_DISCOVERY = `## Discovery
 
-- [Developer server card](https://mcp.blazium.games/.well-known/mcp/server-card.json): Authentication, tools, prompts, resources, and deprecations.
-- [Player server card](https://mcp.blazium.games/.well-known/mcp/player-server-card.json): The player server's tools and authentication.
+- [AI Catalog](https://mcp.blazium.games/.well-known/ai-catalog.json): Lists both server cards. The same catalog is at https://blazium.games/.well-known/ai-catalog.json.
+- [Developer server card](https://mcp.blazium.games/developer/server-card): Name, version, endpoint, and protocol versions (SEP-2127). Tools, prompts, and resources come from the live server.
+- [Player server card](https://mcp.blazium.games/player/server-card): The same for the player server.
+- [Legacy developer card](https://mcp.blazium.games/.well-known/mcp/server-card.json): Authentication, tools, prompts, resources, and deprecations. Kept until 1.31.0; use the server card above.
+- [Legacy player card](https://mcp.blazium.games/.well-known/mcp/player-server-card.json): The player server's tools and authentication. Kept until 1.31.0.
+- Skills over MCP: \`skills/list\`, \`skills/get\`, and \`resources/read\` on \`skill://<name>/SKILL.md\` (extension \`io.modelcontextprotocol/skills\`). Each server serves its own skills with a sha256 digest per file.
+- Events over MCP: \`events/list\`, \`events/poll\`, \`events/stream\`, \`events/subscribe\` (extension \`io.modelcontextprotocol/events\`). New bugs, crashes, sales, refunds, reviews, scans, approvals, purchases, friend requests, and game updates. See https://docs.blazium.games/docs/mcp/events.
 - [Developer protected resource](https://mcp.blazium.games/.well-known/oauth-protected-resource/developer): RFC 9728 discovery for the developer endpoint. \`https://mcp.blazium.games/mcp\` is the same server.
 - [Player protected resource](https://mcp.blazium.games/.well-known/oauth-protected-resource/player): RFC 9728 discovery for the player endpoint.
 - [Player authorization server](https://mcp.blazium.games/.well-known/oauth-authorization-server/player): RFC 8414 discovery for the player endpoint.
@@ -147,9 +152,27 @@ export function buildMcpLlms(docsMap) {
   ].join("\n");
 }
 
+/** Points a served file's relative links at the repository, resolved from the file's own folder. */
+function absoluteLinks(text, name, rel) {
+  const folder = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/") + 1) : "";
+  return text.replace(/\]\(((?!https?:|mailto:|#|\/)[^)\s]+)\)/g, (_, target) => `](${SKILL_SOURCE}/${name}/${folder}${target})`);
+}
+
+/** Every file under a skill's folder, as sorted `/` paths relative to it. */
+function skillFiles(dir, prefix = "") {
+  const out = [];
+  for (const entry of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) out.push(...skillFiles(dir, rel));
+    else out.push(rel);
+  }
+  return out.sort();
+}
+
 /**
- * Skill files as they are served from /.well-known/agent-skills/<name>/SKILL.md.
- * A skill's relative links (references/...) would break there, so they point at the repository.
+ * Skill files as they are served from /.well-known/agent-skills/<name>/SKILL.md and
+ * over MCP as skill://<name>/... . Relative links would break on the root site, so
+ * every served file points them at the repository. Both hosts serve the same bytes.
  */
 export function readSkills(root) {
   const dir = join(root, "skills");
@@ -160,11 +183,28 @@ export function readSkills(root) {
     const raw = lf(readFileSync(file, "utf8"));
     const fm = parseFrontMatter(raw);
     if (!fm || !fm.name || !fm.description) throw new Error(`skills/${name}/SKILL.md: missing name or description`);
-    const served = raw.replace(/\]\(((?!https?:|mailto:|#|\/)[^)\s]+)\)/g, (_, target) => `](${SKILL_SOURCE}/${name}/${target})`);
-    skills.push({ name: fm.name, description: fm.description, text: served, digest: `sha256:${sha256(served)}` });
+    if (fm.name !== name) throw new Error(`skills/${name}/SKILL.md: name ${fm.name} does not match the folder`);
+    const served = absoluteLinks(raw, name, "SKILL.md");
+    const files = skillFiles(join(dir, name)).map(rel => {
+      const text = rel === "SKILL.md" ? served : rel.endsWith(".md") ? absoluteLinks(lf(readFileSync(join(dir, name, rel), "utf8")), name, rel) : lf(readFileSync(join(dir, name, rel), "utf8"));
+      return { path: rel, text, digest: `sha256:${sha256(text)}` };
+    });
+    skills.push({ name: fm.name, description: fm.description, text: served, digest: `sha256:${sha256(served)}`, files });
   }
   if (skills.length === 0) throw new Error("skills/: no skills found");
   return skills;
+}
+
+/** The AI Catalog the root site serves; it points at the MCP server cards. */
+export function buildAiCatalog() {
+  const card = "application/mcp-server-card+json";
+  return JSON.stringify({
+    specVersion: "1.0",
+    entries: [
+      { identifier: "urn:air:blazium.games:mcp:developer", type: card, url: "https://mcp.blazium.games/developer/server-card" },
+      { identifier: "urn:air:blazium.games:mcp:player", type: card, url: "https://mcp.blazium.games/player/server-card" },
+    ],
+  }, null, 2) + "\n";
 }
 
 export function buildSkillIndex(skills) {
@@ -201,6 +241,8 @@ export function buildSkillMd(skills) {
     "- Add the URL only. Do not set an `Authorization` header: the first tool call opens the sign-in and consent page, or the agent calls `elevate_session` with a saved key.",
     "- The step-by-step guide is [llms.txt](https://mcp.blazium.games/llms.txt). The whole documentation is [llms-full.txt](https://blazium.games/llms-full.txt).",
     "- MCP never uploads files. Builds, images, and symbols go through the [chauffeur CLI](https://docs.blazium.games/docs/cli).",
+    "- Discovery: the [AI Catalog](" + SITE + "/.well-known/ai-catalog.json) lists the [developer](https://mcp.blazium.games/developer/server-card) and [player](https://mcp.blazium.games/player/server-card) server cards.",
+    "- Connected agents can call `skills/list` and read `skill://<name>/SKILL.md` instead of fetching these files; the bytes and digests are the same. `events/list` shows the events a server can send (new bugs, crashes, sales, reviews, approvals, purchases).",
     "",
     "## Skills",
     "",
@@ -231,7 +273,9 @@ export function buildAll(root) {
   out.set("site/skill.md", buildSkillMd(skills));
   out.set(`site${SKILLS_BASE}/index.json`, buildSkillIndex(skills));
   for (const s of skills) out.set(`site${SKILLS_BASE}/${s.name}/SKILL.md`, s.text);
+  out.set("site/.well-known/ai-catalog.json", buildAiCatalog());
   out.set("mcp/llms.txt", buildMcpLlms(docsMap));
   out.set("mcp/llms-full.txt", full);
+  for (const s of skills) for (const f of s.files) out.set(`mcp/skills/${s.name}/${f.path}`, f.text);
   return out;
 }
