@@ -16,7 +16,7 @@ On the listing's **Bug reporter** tab, or with `set_bug_reporter`:
 - `daily_cap`, from 1 to 10000, default 10. The store route and the in-game route share this cap, per game and per reporter.
 - up to five `https` webhook URLs. A sixth is rejected. `http://127.0.0.1` is accepted only for a local receiver.
 
-The first time the reporter is turned on, that game gets its own signing key. It is shown in the settings so you can copy it into your receiver. **Refresh signing key** replaces only that game's key. A signature from one game does not verify another game's webhook or screenshot.
+The first time the reporter is turned on, that game gets its own signing key. It is returned once, in the reply to that save, so copy it into your receiver then. Reading the settings later (`get_bug_reporter` or the tab) never returns it. **Refresh signing key** (`refresh_signing_key`) replaces only that game's key and returns the new key once. A signature from one game does not verify another game's webhook or screenshot.
 
 `get_bug_reporter` needs `mcp:bugs.read`. `set_bug_reporter` and `update_bug_ticket` need `mcp:bugs.write`. `mcp:crash.read` does not cover these.
 
@@ -35,7 +35,7 @@ Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest 
 
 Over the daily cap returns code `4291`.
 
-The Godot plugin, the Unity package, the Unreal plugin, and the C++ SDK expose two calls. `report_bug` is the short store-style report and does not send `X-Build-Id`, the log, or the screenshot. The longer in-game call (`report_ingame_bug` on the engine, `ReportInGameBug` on the native library) sends those fields. Godot, Unity, and Unreal take the extra fields on their `report_bug` entry point and send the in-game call when a build id or a screenshot path is set. A screenshot path has to sit under the game's user directory, and the read stops at 32 MiB. They send the Blazium JWT, or the Steam session from `sign_in_with_steam_ticket`, and they do not link Steamworks. See [Engines](./engines.md).
+The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal plugin's `ReportBug` always send the in-game report. An empty build id, log, or screenshot path leaves that part out. On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot. On the engine, `report_ingame_bug` is the in-game call and `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses. A screenshot path has to sit under the game's user directory, and the read stops at 32 MiB. They send the Blazium JWT, or the Steam session from `sign_in_with_steam_ticket`, and they do not link Steamworks. See [Engines](./engines.md).
 
 ## From the browser player
 

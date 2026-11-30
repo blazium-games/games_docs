@@ -9,10 +9,10 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: November 28, 2026**
+**Effective Date: November 30, 2026**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
-It sits alongside our [Privacy Policy](https://blazium.games/privacy-policy), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
+It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
 
 ## Linked accounts and sign-in
 
@@ -116,14 +116,14 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | Scope | Server | Allows |
 | --- | --- | --- |
 | `mcp:read` | Developer | Reading your games, builds, analytics, crash reports, setup details, balance, and library. |
-| `mcp:write` | Developer | Creating and updating game pages, setting prices, issuing deploy keys, and (until October 28, 2026) buying from your balance within the limits you set, in addition to everything `mcp:read` allows. |
+| `mcp:write` | Developer | Creating and updating game pages, setting prices, and issuing deploy keys, in addition to everything `mcp:read` allows. It cannot buy or top up. |
 | `mcp:catalog.write` | Developer | Changing game pages (text, taxonomy, similar titles, dependencies, engine compatibility, license kind, images, admins) and replying to player reviews. Reads of your profile and games are always included. |
 | `mcp:build.write` | Developer | Managing builds and release channels, and reading deploy info and scan status. |
-| `mcp:crash.read` | Developer | Reading crash reports and crash groups, running crash analysis, and reading the crash webhook setting and that game's signing key. |
-| `mcp:crash.write` | Developer | Changing crash webhooks and refreshing that game's signing key. Also covers the crash read routes. |
-| `mcp:bugs.read` | Developer | Reading player bug tickets and the in-game bug reporter settings, including that game's signing key. |
+| `mcp:crash.read` | Developer | Reading crash reports and crash groups, running crash analysis, and reading the crash webhook setting. The signing key is never shown back. |
+| `mcp:crash.write` | Developer | Changing crash webhooks and refreshing that game's signing key, which is shown once. Also covers the crash read routes. |
+| `mcp:bugs.read` | Developer | Reading player bug tickets and the in-game bug reporter settings. The signing key is never shown back. |
 | `mcp:bugs.write` | Developer | Updating bug tickets and changing the in-game bug reporter. |
-| `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, and turning Steam auth on or off. The Web API key and ticket secret can be replaced but are never shown back. |
+| `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, turning Steam auth on or off, syncing the Steam item schema, and turning on inventory and transfers. The Web API key and ticket secret can be replaced but are never shown back. |
 | `mcp:analytics.read` | Developer | Reading visitor analytics and custom events. |
 | `mcp:keys.manage` | Developer | Listing and rotating deploy keys and MCP keys. |
 | `mcp:money` | Developer | Pricing, sales, game keys and gift links, wallet, library, and downloads. |
@@ -137,7 +137,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 
 ### How it is limited
 - The consent screen has a **Read-only access** option. Tick it and the tool only gets `mcp:read` (or `player:read`); any attempt to change data is refused.
-- On the developer server you can pick a narrower preset on the consent screen (store page, CI, crash triage, keys, money, or read-only), so the tool only gets the scopes that job needs.
+- On the developer server you can pick a narrower preset on the consent screen (store page, CI, crash triage, bugs, Steam, keys, money, anticheat, or read-only), so the tool only gets the scopes that job needs.
 - On the player server the tool can't buy unless you tick **Allow purchases**.
 - Over MCP, rotating or creating MCP and deploy keys, deleting a deploy key, promoting a build to stable, deleting a game or build, creating more than 100 game keys at once, and adding a project admin wait until you approve them by the emailed link or code, even with full access.
 - A token is either for your whole account or for a single game (project). A project token is refused (error 4030) for any other game and for account-level actions: your profile, balance, wallet, library, account analytics, MCP keys, creating games, and buying.
@@ -157,8 +157,8 @@ AI tools connected through MCP can buy games and send donations for you, but onl
 - At [MCP settings](https://blazium.games/settings/mcp) you can let an agent spend on its own: unlimited, or up to a monthly, yearly, or one-time limit (up to $1,000, UTC periods). Anything beyond the limit waits for your approval. Agents cannot change their own limits.
 - An approval covers one purchase, for the amount shown, and expires after 30 minutes.
 - The limit counts each purchase's total, including tax. Refunded purchases stop counting.
-- Buying needs a player token with `player:buy`, or until October 28, 2026 a developer token with `mcp:write` for your whole account. Read-only and single-game (project) tokens can never buy (error 4030).
-- From October 28, 2026 the developer server no longer buys: its buying tools are removed and direct requests get error 4034. Use the player server instead.
+- Buying needs a player token with `player:buy`. Read-only and single-game (project) tokens can never buy (error 4030).
+- The developer server does not buy or top up: it has no buying tools, and direct requests get error 4034. Use the player server instead.
 - Agents pay only from your account balance, never by card. They cannot request refunds unless Blazium staff turn MCP refunds on for your account, and each request then waits for your approval.
 - Your email must be verified before agents can buy.
 - Each agent purchase is recorded with the agent that made it, and shows in your wallet transactions and library.
@@ -170,14 +170,14 @@ AI tools connected through MCP can buy games and send donations for you, but onl
 
 ## Agent payouts
 
-An agent can send you to Balance. A cash-out always waits until you approve it, including a player key.
+Payouts are a developer feature, on the developer server only. The player server has no payout tools. A cash-out always waits until you approve it.
 
-- Wallet access means a player token with `player:buy`, or a developer token with `mcp:write` or `mcp:money`. Read-only and single-game (project) tokens cannot.
-- `start_payout_setup` and `get_payout_dashboard_link` return the Balance page. You open Stripe from Set up payouts with Stripe. Identity, tax, and bank details are entered on Stripe only after you open that page, and they never pass through the agent or us.
-- An agent can ask to cash out available earnings of $25 or more. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow ($29/mo per game), or 6% + $0.25 on Scale ($99/mo per game), from the best plan that account owns. You approve each cash-out, including when the agent used a player key. The transfer goes only to the Express account on that same account.
+- Payout access means a developer token for your whole account with `mcp:write` or `mcp:money`. Read-only, single-game (project) and player tokens cannot.
+- `start_payout_setup` and `get_payout_dashboard_link` return [Earnings and payouts](https://blazium.games/dashboard/earnings). You open Stripe from Set up payouts with Stripe. Identity, tax, and bank details are entered on Stripe only after you open that page, and they never pass through the agent or us.
+- An agent can ask to cash out available earnings of $25 or more. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow ($29/mo per game), or 6% + $0.25 on Scale ($99/mo per game), from the best plan that account owns. You approve each cash-out. The money goes only to a payout method on that same account: its Stripe Express account, its PayPal email, or its USDC address.
 - We email you after every cash-out an agent makes, with the amount and the agent's name.
 - Your email must be verified before agents can set up payouts or cash out.
-- Payouts are processed on weekdays from 8:00am to 5:00pm Pacific.
+- A cash-out waits 64 business hours (weekdays from 8:00am to 5:00pm Pacific) before it is sent. PayPal can then take up to 14 business days and USDC up to 28.
 - To stop an agent, revoke its key or disconnect it at [/settings/mcp](https://blazium.games/settings/mcp).
 
 ## Keys
@@ -223,4 +223,4 @@ You can change your choice at any time with **Cookie settings** in the site foot
 - **Steam:** OpenID gives Blazium Games no ongoing access, so there is nothing to remove on Steam. Unlink it at [/settings/connections](https://blazium.games/settings/connections).
 - **Agent spending:** set any agent back to **Ask me each time** at [MCP settings](https://blazium.games/settings/mcp).
 - **MCP keys and tokens:** rotate keys at [/settings/mcp](https://blazium.games/settings/mcp). OAuth access tokens expire after 1 hour and refresh tokens after 30 days; all of them stop working when your account is deleted.
-- **Everything:** email [privacy@blazium.games](mailto:privacy@blazium.games) to delete your account. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account).
+- **Everything:** email [privacy@blazium.games](mailto:privacy@blazium.games) to delete your account. See the [Privacy Policy](./privacy-policy.md#6-deleting-your-account).

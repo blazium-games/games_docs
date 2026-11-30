@@ -64,9 +64,9 @@ A developer who has turned on Steam auth verification can also turn on inventory
 - Unlink Steam at [Linked accounts](https://blazium.games/settings/connections). Games then no longer learn your Blazium Games account from Steam.
 - OpenID gives us no ongoing access, so there is nothing to remove in your Steam settings.
 - A game's developer can revoke its session tokens at any time, and turning off Steam auth verification revokes them all.
-- To delete your account and the Steam link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days, and Steam game sessions stop naming your account. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account) for what deletion covers.
+- To delete your account and the Steam link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days, and Steam game sessions stop naming your account. See the [Privacy Policy](./privacy-policy.md#6-deleting-your-account) for what deletion covers.
 
-See also the [GitHub API disclosure](./github-api-disclosure.md), the [X API disclosure](./x-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), [Permissions & Scopes](./permissions.md), and the [Steam import](../steam-import.md) and [Steam auth verification](../steam-auth.md) guides.
+See also the [GitHub API disclosure](./github-api-disclosure.md), the [X API disclosure](./x-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), and [Permissions & Scopes](./permissions.md).
 
 ## Contact
 

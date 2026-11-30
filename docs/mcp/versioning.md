@@ -28,6 +28,7 @@ Write clients that ignore fields they don't know.
 Developer and player servers 1.29:
 
 - The live cards list 262 developer tools and 101 player tools.
+- Doc correction (2026-11-30): the tools listed under 1.20 below are registered as `delete_build` and `import_steam` (not `delete_game_build` and `import_steam_game`), and as `unfriend`, `get_my_inventory` and `list_market` on the player server. `get_account_analytics`, `set_adult_content`, `get_inventory`, `list_listings`, `create_listing`, `cancel_listing` and `remove_friend` are not registered on either server. Adult content is set per listing with `adult` on `create_game` and `update_game`. Both servers also have `set_presence`.
 - An agent can accept agreements and finish account setup for the person it acts for. New tools: `list_agreements`, `accept_agreement`, `finish_account_setup` and `continue_account_setup` (and `enable_developer_mode` on the developer server). Each takes `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or the call is refused with `4115`. The person grants it once on the website, with OAuth consent or by creating the account through the agent; otherwise each step returns `approval_required`. New standing-choice actions `accept_agreement` and `complete_account_steps` can only be granted by the person. Security factors, payouts, payment details and linked accounts stay human-only. See [Agents acting for you](../account-security.md#agents-acting-for-you).
 
 Developer and player servers 1.28:

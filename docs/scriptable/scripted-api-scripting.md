@@ -88,7 +88,7 @@ Your `handler(req)` receives:
   - `webhook.send` *(needs `"webhook"` + `http.allow`)*
 - **`api.http(req)`** *(needs `"http"` + `http.allow`)*: synchronous HTTPS-only outbound request (max 64 KiB body, no redirects, public IPs only).
 - **`api.call(target, body, opts)`**: calls another logic or `"logic/action"` inside the pack up to **4** levels deep.
-- **`lobby.*`** *(needs `"lobby"` capability on Grow or Scale)*: `list()`, `get(id)`, `broadcast(id, event, data)`, `send_user(user, event, data)`, `kick(id, user, { ban_seconds? })`, `set_data(id, key, val)`, `call(id, name, body)` (max 16 KiB payload per bridge message).
+- **`lobby.*`** *(needs the `"lobby"` capability, any plan)*: `list()`, `get(id)`, `broadcast(id, event, data)`, `send_user(user, event, data)`, `kick(id, user, { ban_seconds? })`, `set_data(id, key, val)`, `call(id, name, body)` (max 16 KiB payload per bridge message).
 - **`std.*` & `log.*`**: `std.time`, `std.crypto`, `std.random`, `std.validate`, `std.ratelimit`, `std.json` / `api.json`, and `log.debug/info/warn/error` (never `os`, `debug`, `loadstring`, `getfenv`, `setfenv`, or `collectgarbage`).
 
 See the full signatures in [Scripted API reference](../scripted-api-reference.md) and focused recipes in [`examples/`](https://github.com/blazium-games/scripted_api_examples/tree/master/examples).

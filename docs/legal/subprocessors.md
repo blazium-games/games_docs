@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/subprocessors
 
 # Subprocessors
 
-**Effective Date: October 8, 2026**
+**Effective Date: November 30, 2026**
 
 These are the third-party services that process data on behalf of Divine Games, Inc., which operates Blazium Games.
 We will update this page before adding a new subprocessor.
@@ -17,10 +17,11 @@ We will update this page before adding a new subprocessor.
 | Subprocessor | What it does for us | Data involved | Location |
 | --- | --- | --- | --- |
 | DigitalOcean | Cloud hosting, databases, file storage, and content delivery. | All account, game, analytics, and crash data; uploaded files and builds. | United States |
-| GitHub | GitHub Actions for our CI, and GitHub Pages for this documentation. Signing in with GitHub is covered below. | Source code and build logs. | United States |
+| GitHub | GitHub Actions for our CI, and GitHub Pages for our [documentation](https://blazium-games.github.io/games_docs/). Signing in with GitHub is covered below. | Source code and build logs. | United States |
 | Google Analytics | Site usage statistics. **Only runs if you accept analytics cookies.** | Pages visited, device and browser details, approximate location. | United States |
 | Google STUN server | Part of the browser fingerprint used for visit analytics. **Only contacted if you accept analytics cookies.** | Your IP address, as seen by Google's server. | United States |
 | Stripe | Card payments (Checkout), sales tax calculation (Stripe Tax), refunds, disputes, USDC payment records, and payouts to developers through Stripe Connect. | Email address, display name, an internal account ID, billing address, payment details (entered on Stripe's pages, never sent to us), purchase and top-up amounts, and for developers the identity, tax, and bank details Stripe Connect collects. For balance purchases with no billing address, your IP address is used to estimate tax. | United States |
+| PayPal | Sends the PayPal cash-outs that developers choose. Our staff send each one from our PayPal account. | The developer's PayPal email address and the amount. | United States |
 | Coinbase (Developer Platform) | Checks and settles USDC top-ups made with x402. | The signed payment from your wallet, including your wallet address, the amount, and the network. | United States |
 | Valve (Steam Web API) | Checks Steam session tickets and game ownership for games that turn on Steam auth verification, confirms the Steam sign-in when you link Steam, and supplies the public store page when a developer imports a game. | The Steam session ticket a game sends, Steam IDs, the app ID, and the developer's Steamworks Web API key. | United States |
 | Discord | Internal team communication and operational notifications. | Limited details from support messages, crash reports, and account or payment events. | United States |
@@ -29,7 +30,6 @@ We will update this page before adding a new subprocessor.
 
 These are not subprocessors, because we operate them on our own servers:
 
-- **Game sign-in, lobbies, and peer connections:** these run on our own servers. DigitalOcean hosts the machines. No extra company sits in that path.
 - **Mail:** our own mail service handles mail to and from @blazium.games.
 - **Virus scanning:** uploaded files are scanned with an open-source malware scanner.
 - **Country lookup:** we turn IP addresses into countries with a local copy of the MaxMind GeoLite2 database. No IP address is sent to MaxMind. This product includes GeoLite2 data created by MaxMind, available from [maxmind.com](https://www.maxmind.com).

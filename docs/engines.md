@@ -79,7 +79,9 @@ The Unity package and the Unreal plugin also have an engine-native player sessio
 
 ## Bug reports
 
-The short call is `report_bug`. It sends the message, version, OS, architecture, and an optional log. The in-game call is `report_ingame_bug` on the engine and `ReportInGameBug` on the native library. Godot, Unity, and Unreal expose that in-game call as `report_bug` or `ReportBug` when a build id or screenshot path is set. That call sends `X-Build-Id`, the log, and the screenshot. The short call does not.
+The Godot addon's `report_bug`, Unity's `ReportBug`, and Unreal's `ReportBug` always send the in-game report. They take the message, version, OS, architecture, log, build id, and screenshot path, and an empty value leaves that part out. The build id goes in `X-Build-Id`.
+
+On the native library, `ReportInGameBug` sends every field. `ReportBug` sends the same in-game report with the log but without a build id or screenshot. On the engine, `report_ingame_bug` is the in-game call. `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses.
 
 A screenshot path has to stay under the game user directory (`user://` on Godot) and stops at 32 MiB. The service redacts the log before storage. See [Bug reporter](./bug-reporter.md).
 
@@ -88,6 +90,38 @@ A screenshot path has to stay under the game user directory (`user://` on Godot)
 Godot, Unity, and Unreal share ownership, achievement unlocks, stat writes, funnel events, a progress read of unlocks and stat values, `SetPresence` when the client may write presence, and the patch-note pull described in [Deploy builds](./deploy.md).
 
 The Godot addon also transfers an item. Unity and Unreal export the item calls and the server progress read. All three call the Scripted API: the SDK asks the host for a short-lived token for the game (`RequestToken` in the native library), and the Unity and Unreal clients send that token, never the login token. A browser build asks the play origin instead. See [Scripted API](./scripted-api.md#tokens). `record_standard_events` on all three is one batch with zero times, the same kind of call the native library makes.
+
+## Scoped tokens from the engine host
+
+`Blazium.request_token(audience, game_uid = "")` asks blazium.games for a short-lived token for one game and one audience: `"sapi"` for the [Scripted API](./scripted-api.md#tokens) or `"lobby"` for lobby routes. The native library's `RequestToken(audience)` sends the same request to the host over the SDK pipe (wire message 33), which is how Unity and Unreal get their tokens in a native build.
+
+The host signs in with its own login session, posts `POST /api/v1/private/games/{game_uid}/tokens`, and returns only these keys. The login token never leaves the host. A scoped token works only for that game and audience and stops working when the player signs out.
+
+| Key | Value |
+|---|---|
+| `ok` | `true` |
+| `token` | The scoped token. Treat it as a secret and do not log it. |
+| `audience` | `sapi` or `lobby` |
+| `game_uid` | The game the token is for |
+| `expires_at`, `expires_in` | When it expires, and the seconds left |
+
+An SDK connection is bound to one game. An empty `game_uid` means that game, and any other game fails. On failure the dictionary has `ok = false`, an `error` message, and one of these codes:
+
+| Code | Meaning |
+|---|---|
+| `bad_audience` | The audience is not `sapi` or `lobby` |
+| `game_mismatch` | `game_uid` is not a project UUID, or not the game this connection is bound to |
+| `not_logged_on` | The launcher is not signed in, or the session was refused (`401`) |
+| `not_owned` | The player neither owns the game nor holds a license |
+| `forbidden` | The caller is not allowed to ask for tokens (`4033`) |
+| `unknown_game` | No such game |
+| `feature_off` | The game's Scripted API or lobby is off (`4097`) |
+| `rate_limited` | Too many requests for this player |
+| `tokens_unavailable` | Staff turned scoped tokens off (`5031`) |
+| `no_service` | The platform could not be reached |
+| `refused` | Any other refusal |
+
+It needs a Blazium engine build that includes games_module #67. With an older host the native library returns `host_too_old`. With a native library older than SDK 2.1 the Unity package returns `sdk_too_old`.
 
 Inside a Discord activity, only the Blazium module and the Godot addon open the proxied login, lobby, and API addresses. Unity and Unreal do not. A Telegram Mini App uses the public hosts instead. See [Multiplayer](./multiplayer.md).
 

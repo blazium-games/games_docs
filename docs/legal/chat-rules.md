@@ -11,7 +11,7 @@ Canonical version: https://blazium.games/chat-rules
 
 **Effective Date: October 9, 2026**
 
-These rules cover Blazium Games chat: the IRC network at `irc.blazium.online`, the chat on the website, and chat inside games and the Blazium Games app. They are part of the [Terms of Service](https://blazium.games/terms-of-service). If something isn't covered here, the Terms apply.
+These rules cover Blazium Games chat: the IRC network at `irc.blazium.online`, the chat on the website, and chat inside games and the Blazium Games app. They are part of the [Terms of Service](./terms-of-service.md). If something isn't covered here, the Terms apply.
 
 ## 1. The short version
 
@@ -35,7 +35,7 @@ These rules cover Blazium Games chat: the IRC network at `irc.blazium.online`, t
 - We can lock your account out of all chat, for a set time or indefinitely, or suspend the account.
 - Serious violations, and anything involving harm to a child, can lead to harsher action, up to closing your account and reporting to the authorities where the law requires it.
 
-Moderation decisions are ours, as described in section 17 of the [Terms of Service](https://blazium.games/terms-of-service#17-moderation-is-our-decision).
+Moderation decisions are ours, as described in section 17 of the [Terms of Service](./terms-of-service.md#17-moderation-is-our-decision).
 
 ## 4. Your chat token
 
@@ -54,7 +54,7 @@ Messages are not logged, and we don't keep chat transcripts. We do keep:
 - **Moderation records.** Channel bans, mutes, and chat locks, with who set them, the reason, and when they end.
 - **Your token.** A hash of your chat token, when you created it, and when it was last used.
 
-See the [Privacy Policy](https://blazium.games/privacy-policy) for how long account data is kept.
+See the [Privacy Policy](./privacy-policy.md) for how long account data is kept.
 
 ## 6. Reporting
 

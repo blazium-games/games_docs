@@ -47,9 +47,9 @@ That is the only use. We make one X API request per link or sign-in and none aft
 
 - Unlink X at [Linked accounts](https://blazium.games/settings/connections). After that, X can no longer be used to log in to your account.
 - Revoke Blazium Games at any time under [X > Settings > Security and account access > Apps and sessions](https://x.com/settings/connected_apps). This does not unlink X here, so unlink it as well if you want to stop X sign-in.
-- To delete your account and the X link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account) for what deletion covers.
+- To delete your account and the X link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days. See the [Privacy Policy](./privacy-policy.md#6-deleting-your-account) for what deletion covers.
 
-See also the [GitHub API disclosure](./github-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), [Permissions & Scopes](./permissions.md), and the [Linked accounts and sign-in](../linked-accounts.md) guide.
+See also the [GitHub API disclosure](./github-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), and [Permissions & Scopes](./permissions.md).
 
 ## Contact
 
