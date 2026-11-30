@@ -6,7 +6,7 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 # Crash reporting
 
-Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard and through the MCP tools `list_game_crashes` and `get_crash`. Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
+Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
 
 Crash ingest needs no secret. It identifies the game with two headers:
 
@@ -193,7 +193,7 @@ A URL is included only for a file that is already stored. `dump_url`, `log_url`,
 
 A report with no dump and no log is delivered as soon as it is accepted. After a dump or log upload finishes, and again after the stack is stored, the same webhooks are called once more. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
 
-An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. These crash webhooks and their signing key are separate from event subscriptions.
+An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. A deploy key can read the same event with `chauffeur events tail --event crash.created`. These crash webhooks and their signing key are separate from event subscriptions.
 
 ## Reading crashes
 
@@ -205,8 +205,28 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 - `get_bug_ticket`, `request_bug_screenshot` (a link, not the image), and `get_bug_log` (one page; follow `next_offset`)
 - `update_bug_ticket` to mark a player bug report `fixed`, `unidentified`, or `closed`, or reopen it with `open`
 - `get_crash` for metadata, the player's message, and the stack excerpt
+- `get_crash_stack` for the whole stackwalk, one page at a time (follow `next_offset`)
 - `request_crash_download` with `kind` `stack`, `log`, or `dump` for a private link valid for 1 hour
+- `request_symbol_download` for a private link to one Breakpad symbol file of a build (from `list_build_symbols`)
+
+`list_game_crashes` takes `group`, `build_id`, `since` and `limit` (1 to 100), and returns a `next` cursor for the following page.
 
 Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message, app version, and OS. A new report can take a few minutes to join a group.
 
 In Cursor, the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
+
+## Pulling crashes with chauffeur
+
+For automation, CI and offline debugging, [`chauffeur`](./cli/index.md) saves crash files with the game's [deploy key](./cli/authentication.md). It reads only that game's crashes, inside the plan's retention window, and cannot change or delete anything.
+
+```bash
+chauffeur crashes --since 24h                       # list the last day
+chauffeur crashes groups                            # crash groups with counts
+chauffeur crashes stack <crash-id>                  # print the stack trace
+chauffeur crashes pull --since 24h --dir ./crashes  # dump, log, stack and metadata per crash
+chauffeur builds symbols pull <build-id> --dir ./symbols
+```
+
+`crashes pull` writes `<id>-crash.json`, `<id>-dump.dmp`, `<id>-log.txt` and `<id>-stackwalk.txt` for each crash, plus an `index.json`. A file already in the directory is kept, so a scheduled job downloads only what is new. Downloads stream to disk, resume after a dropped connection and are checked before they replace anything. `builds symbols pull` saves a build's symbols as `<module>/<DEBUG_ID>/<module>.sym`, the layout `minidump_stackwalk` reads. The download links the service hands out last an hour, so a job that stalls longer asks for a new one.
+
+A dump is a raw minidump and can hold memory from a player's machine. Keep pulled dumps private, and see [Privacy](./legal/privacy-policy.md) for what players are told. To wake a job when a crash arrives, use `chauffeur events tail --event crash.created`, or an MCP event subscription. The [CI recipes](./cli/ci.md) show a nightly pull. The commands are in the [Crashes reference](./cli/reference/crashes.md).

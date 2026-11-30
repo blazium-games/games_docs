@@ -19,7 +19,7 @@ You do not have to write everything from scratch:
 
 1. **Base scripts as-is**: copy the ten ready-made [Scripted API base features](./base-scripts.md) (`hub`, `daily`, `wheel`, `chests`, `quests`, `leaderboards`, `competitions`, `economy`, `lives`, `meta`) and shared `lib/` modules directly into a pack, tune values with remote config (`chauffeur sapi config set`), and ask the game owner to turn on the features you want.
 2. **Adapted base scripts**: keep the `lib/` architecture (`lib.router`, `lib.guard`, `lib.state`, `lib.plan`, `lib.reward`) and guest-merge contracts, change built-in defaults, or add your own `actions["POST:custom/..."]` sub-routes alongside the standard ones.
-3. **Custom scripts from scratch**: author focused Scripted API routes (`hello.luau`, `submit_score.luau`), cron jobs (`daily_reset.luau`), or a custom [Scripted Lobby pack](./scripted-lobby-scripting.md) (`blazium.json` + `.luau` callbacks) tailored to your game rules.
+3. **Custom scripts from scratch**: author focused Scripted API routes (`hello.luau`, `submit_score.luau`), cron jobs (`daily_reset.luau`), or a custom [Scripted Lobby pack](./scripted-lobby-scripting.md) (`blazium.json` + `.luau` callbacks) tailored to your game rules. `chauffeur sapi logic add <name>` scaffolds a custom endpoint and its test, and `chauffeur sapi call <name>` tries it live. A custom endpoint must not be named after a feature (`daily`, `wheel`, ...): a file with a feature's name is switched on and off by that feature, so use `chauffeur sapi feature add` for features.
 
 ## Decision table
 
@@ -27,7 +27,8 @@ You do not have to write everything from scratch:
 |---|---|---|
 | Daily login streak, lucky wheel, milestone chests, rotating quests, rank meta, or lives | **Base scripts as-is** (configure via remote config) | [Base Scripts](./base-scripts.md) |
 | Standard shop, gacha, or run settlement with custom recipes, crafting, or extra routes | **Adapted base scripts** (copy base + add `custom/*` actions or sibling logic) | [Base Scripts](./base-scripts.md#extending-and-customizing) |
-| Score submission, webhooks, scheduled resets, custom server validation, or external HTTPS integrations | **Custom Scripted API pack** | [Scripted API Scripting](./scripted-api-scripting.md) |
+| Score submission, webhooks, scheduled resets, custom server validation, or external HTTPS integrations | **Custom Scripted API pack**: `chauffeur sapi logic add` | [Scripted API Scripting](./scripted-api-scripting.md) |
+| A custom endpoint next to features such as `daily` in the same pack | **Both in one pack**: custom files for your routes, `chauffeur sapi feature add` for features (never name a custom file after a feature) | [Scripted API](../scripted-api.md#custom-endpoints-and-features-in-one-pack) |
 | Server-authoritative lobby admission, chat filtering, lobby actions, turn timers, or room state | **Scripted Lobby pack** | [Scripted Lobby Scripting](./scripted-lobby-scripting.md) |
 | Lobbies that read player currency/progress or award items & coins at match end | **Combined Scripted Lobby + Scripted API** (`sapi.call`, `sapi.read`, `lobby.call`) | [Scripted Lobby Scripting](./scripted-lobby-scripting.md#calling-the-scripted-api) |
 | Ready-made JSON request/response contracts or client integration test fixtures | **Payload cookbook** | [Payloads Cookbook](./payloads.md) |

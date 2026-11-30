@@ -8,7 +8,7 @@ description: Upload game builds, debug symbols, and store images to Blazium Game
 
 A deploy has two steps: register a build (version, OS, arch, channel), then upload its files as a zip. Every build gets a `build_id` that crash reporters send as `X-Build-Id`.
 
-Uploads go through the [chauffeur CLI](./cli/index.md) or the upload API with the game's deploy key. The website and MCP can list, promote, and delete builds and symbols, but not upload them.
+Uploads go through the [chauffeur CLI](./cli/index.md) or the upload API with the game's deploy key. The website and MCP can list, promote, and delete builds and symbols, but not upload them. Downloads work from chauffeur and MCP: see [Pulling crashes with chauffeur](./crash-reporting.md#pulling-crashes-with-chauffeur).
 
 ## 1. Get deploy keys
 
@@ -74,6 +74,8 @@ chauffeur media cover art/cover.png
 chauffeur media thumbnail art/thumbnail.png
 chauffeur media add shots/*.png
 ```
+
+The same deploy key also downloads: `chauffeur builds symbols pull <build-id>` and `chauffeur builds files pull <build-id>` save a build's symbols and files (checked against their sha256, resumed after a dropped connection), `chauffeur crashes pull` saves crash dumps, logs and stack traces, and `chauffeur media pull` saves the store images. A file that is still being virus scanned, was rejected by the scan, or belongs to a web build is not served. See [Crash reporting](./crash-reporting.md#pulling-crashes-with-chauffeur).
 
 See [Symbols](./cli/symbols.md) and [Store images](./cli/media.md).
 

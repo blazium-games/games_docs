@@ -49,9 +49,12 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 | `request_mint_key` | `uid`, `name` | Returns the 128-character secret once. It can mint, set stats, socket, unsocket, and use items. A player token cannot |
 | `rename_mint_key` | `uid`, `key_id`, `name` | Covered by `mcp:keys.manage` |
 | `revoke_mint_key` | `uid`, `key_id` | Covered by `mcp:keys.manage` |
-| `list_game_crashes` | `uid` | Recent crash reports |
+| `list_game_crashes` | `uid`, optional `group`, `build_id`, `since`, `limit`, `next` | Crash reports, newest first, up to 100 a page. Filter by crash group (from `list_crash_groups`), build id, or an RFC 3339 time, and follow `next` for the following page. `chauffeur crashes pull` saves reports, dumps and logs for automation |
 | `get_crash` | `uid`, `crash_id` | One crash report including stack excerpt |
+| `get_crash_stack` | `uid`, `crash_id`, optional `offset` | One page (at most 16 KiB) of the crash's symbolicated stackwalk as text. Call again with `next_offset` until it is absent. An error when the crash has no stackwalk yet (`has_stack` in `get_crash`). `chauffeur crashes stack` writes the whole file. Covered by `mcp:crash.read` |
 | `request_crash_download` | `uid`, `crash_id`, `kind` | Private download URL for `dump`, `log`, or `stack`, valid for 1 hour. Covered by `mcp:crash.read` |
+| `request_symbol_download` | `uid`, `build_id`, `symbol_uid` | Private download URL for one Breakpad symbol file of a build (`symbol_uid` from `list_build_symbols`), valid for 1 hour. `chauffeur builds symbols pull` downloads every file of a build |
+| `request_build_file_download` | `uid`, `build_id`, `file_uid` | Short-lived private download URL for one scanned file of a build you manage (`file_uid` from `list_game_builds`), valid for 5 minutes. Web builds are not downloaded, and a file that is still being scanned or was rejected answers an error. `chauffeur builds files pull` downloads every file of a build |
 | `get_crash_reporter` | `uid` | Reads crash webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned (refresh it with `set_crash_reporter`). The key is not the bug reporter key. Covered by `mcp:crash.read` |
 | `set_crash_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns crash webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:crash.write` |
 | `list_mcp_keys` | none | Account key prefixes only. Account only |
@@ -68,7 +71,7 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 
 ### Scripted API
 
-See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sapi publish` does, with the game's deploy key.
+See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sapi publish` does, with the game's deploy key. A pack can hold custom endpoints (any top-level file that is not named like a feature; scaffold one with `chauffeur sapi logic add`) next to features (files named after a feature id, switched on by the owner). Never name a custom file after a feature id: `get_sapi_features` lists them. See [Custom endpoints and features in one pack](../scripted-api.md#custom-endpoints-and-features-in-one-pack).
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
@@ -310,7 +313,7 @@ See [Listings and search](../listings.md) for the allowed values and the listing
 
 Amounts are integer US cents. See [Payments](../payments/index.md) for the rules behind these tools.
 
-Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 265 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
+Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 268 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|

@@ -74,4 +74,4 @@ A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `un
 
 An agent that should hear about new tickets can use the MCP [Events](./mcp/events.md) feed instead of a webhook: `bug.created` for the game, by poll, stream, or its own signed webhook. The event carries the ticket id and triage fields only, never the player's message. Hosts that support MCP Apps show the tickets in the bugs view, where a click sets the status.
 
-`chauffeur bugs` lists the same tickets with the game's deploy key. `chauffeur bugs screenshot`, `chauffeur bugs log`, and `chauffeur bugs pull` save the files. The deploy key cannot change status and cannot read crash dumps.
+`chauffeur bugs` lists the same tickets with the game's deploy key. `chauffeur bugs screenshot`, `chauffeur bugs log`, and `chauffeur bugs pull` save the files. The deploy key cannot change status. `chauffeur bugs pull --with-crash` also saves the dump, log and stack trace of the crash linked to a ticket; see [Pulling crashes with chauffeur](./crash-reporting.md#pulling-crashes-with-chauffeur).

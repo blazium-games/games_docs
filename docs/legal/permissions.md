@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: December 1, 2026**
+**Effective Date: December 2, 2026**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
 It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
@@ -201,7 +201,7 @@ Payouts are a developer feature, on the developer server only. The player server
 
 - **MCP keys** (account keys and project keys) are shown once when you create them and are stored only as a hash. You can rotate them at [/settings/mcp](https://blazium.games/settings/mcp) or on a game's MCP tab; rotating invalidates the previous key.
 - **Player keys** (starting `bgames_play_`) work only on the player server. They are shown once, stored only as a hash, and rotated at [/settings/mcp](https://blazium.games/settings/mcp) separately from MCP keys.
-- **Deploy keys** are two values for one project: an access token and a secret. chauffeur and CI need both. The access token stays on the Deploy keys tab. The secret is shown once. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. They can also list that game's bug reports and download their screenshot and log. They cannot read crash dumps or change a ticket's status.
+- **Deploy keys** are two values for one project: an access token and a secret. chauffeur and CI need both. The access token stays on the Deploy keys tab. The secret is shown once. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. They can also list that game's bug reports and crash reports, and download the bug screenshots and logs, the crash dumps, logs and stack traces, and the symbol files and build files of that game's builds (web builds, and files that are still being virus scanned or failed the scan, are not served). Each download is logged. They cannot change or delete a ticket or a crash, and they cannot read another game's data.
 - **Steamworks Web API keys** that developers enter to import a game from Steam are used for that import and discarded. With Steam auth verification on, the key is stored encrypted, never shown again, and never available to AI agents.
 - **Steam auth keys** (128 characters) sign a game's Steam session tokens and let its servers call Blazium Games. They are stored encrypted, can be shown to the game's owner and admins on its Steam tab, and are never available to AI agents. Making a new one revokes every session token.
 

@@ -29,9 +29,16 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.31:
+
+- The live card lists 268 developer tools and 101 player tools.
+- New developer tools `get_crash_stack`, `request_symbol_download` and `request_build_file_download`. `list_game_crashes` takes `group`, `build_id`, `since`, `limit` and `next`. See [Crash reporting](../crash-reporting.md#reading-crashes).
+- A game's deploy key can read the `crash.created` event, and download crashes, symbols and build files with `chauffeur crashes`, `chauffeur builds symbols pull` and `chauffeur builds files pull`. See [Pulling crashes with chauffeur](../crash-reporting.md#pulling-crashes-with-chauffeur).
+- `chauffeur sapi logic add`, `sapi logics` and `sapi call` for custom Scripted API endpoints. See [Custom endpoints and features in one pack](../scripted-api.md#custom-endpoints-and-features-in-one-pack).
+
 Developer and player servers 1.30:
 
-- The live cards list 265 developer tools and 101 player tools.
+- The live cards listed 265 tools on the developer server and 101 on the player server.
 - [Server cards](./oauth.md#server-cards-and-the-ai-catalog) (SEP-2127) at `/developer/server-card` and `/player/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` on both hosts.
 - [Skills over MCP](./skills.md): `skills/list`, `skills/get`, `skill://` reads and `resources/directory/read`, with no sign-in.
 - [Events](./events.md): `events/list`, `events/poll`, `events/stream`, `events/subscribe` and `events/unsubscribe`, advertised while events are turned on. New developer tools `list_event_subscriptions`, `list_game_events` and `revoke_event_subscription`, and the `watch_game_events` prompt. Subscriptions are listed and revoked on **Settings, MCP** and the game's MCP tab.
