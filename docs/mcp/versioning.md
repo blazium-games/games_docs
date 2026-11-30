@@ -38,7 +38,7 @@ Developer server 1.31:
 
 Developer and player servers 1.30:
 
-- The live cards list 265 developer tools and 101 player tools.
+- The live cards listed 265 tools on the developer server and 101 on the player server.
 - [Server cards](./oauth.md#server-cards-and-the-ai-catalog) (SEP-2127) at `/developer/server-card` and `/player/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` on both hosts.
 - [Skills over MCP](./skills.md): `skills/list`, `skills/get`, `skill://` reads and `resources/directory/read`, with no sign-in.
 - [Events](./events.md): `events/list`, `events/poll`, `events/stream`, `events/subscribe` and `events/unsubscribe`, advertised while events are turned on. New developer tools `list_event_subscriptions`, `list_game_events` and `revoke_event_subscription`, and the `watch_game_events` prompt. Subscriptions are listed and revoked on **Settings, MCP** and the game's MCP tab.
