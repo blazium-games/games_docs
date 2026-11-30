@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/privacy-policy
 
 # Privacy Policy
 
-**Effective Date: November 30, 2026**
+**Effective Date: December 1, 2026**
 
 This Privacy Policy describes how Divine Games, Inc. ("we," "us," or "our"), which operates Blazium Games, collects,
 uses, and discloses information when you use blazium.games, its game pages on
@@ -49,6 +49,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Game tokens:** a game can ask for a short-lived token that names your account and the game, for its Scripted API, lobby or server. It lasts 60 to 900 seconds (10 minutes by default) and is not stored.
 - **Anticheat:** for a game that uses our anticheat, the events the game or its server reports about your play (the event, your account ID, the time and its details), and any bans, mutes, notes or screenshots the game's staff record. The game's managers and our staff see them.
 - **Developer webhooks:** a developer can have us send notices to web addresses they choose. Sale and refund notices include the buyer's username and the sale; review notices include the review and the reviewer's username; bug and crash notices include the game, build and platform and links to attachments, but not your username or email address.
+- **Events for AI agents:** an AI agent connected through MCP can watch for events on the account or games its key covers, by asking us, by holding a connection open, or by having us send them to a web address it chooses. A developer's agent can see that a game got a bug ticket or a crash report (the ticket or crash ID, build, version, operating system and architecture), a sale or a refund (the purchase ID, the amount, the currency and how it was paid), a review (the review ID, whether the player enjoyed it, the quality score and the play time), or a finished virus scan. These events do not include your username, your email address, your review text or your bug report text. A player's agent can see their own purchases, friend requests (the sender's username), new builds of games in their library, and decisions on the agent's own approval requests.
 
 ### Payment information
 - **Card payments** go through Stripe Checkout. Your card number and billing address are entered on Stripe's page and kept by Stripe; we never see or store your full card number. We keep the ID Stripe gives your customer record and the IDs of each payment.
@@ -87,6 +88,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Only if you accept analytics cookies:** your IP address, a browser fingerprint (hashes of canvas, font, feature, WebGL, network, and battery characteristics, which involves a request to Google's STUN server), your time zone and language, and Google Analytics.
 - If you decline, visits are counted by session only. We do not store your IP address or a fingerprint.
 - **Request logs:** our servers log requests, including IP address and user agent, to run and secure the Service.
+- **MCP event subscriptions:** when your AI agent asks us to send events to a web address, we keep the event it chose, the game, the address, the signing secret it gave us (encrypted, never shown again), the agent's name, when the subscription expires, and the result of the last delivery. Each call your agent makes to read or manage events is in the MCP activity log below, with the address and secret blanked.
 - **MCP activity log:** for each tool an AI tool calls with your MCP key or token: the tool name, the game it named, whether it succeeded or why it failed, how long it took, the client's name, the server it used (developer or player), and a redacted summary of the arguments. Passwords, codes, keys, tokens, webhook URLs and email addresses are blanked, and text you typed is kept only as a length. The tool's results are not stored. We also record the API requests the tool made for you (key, game, method and path). You can read both on **Settings, AI tools**, in the game's **MCP** tab if you manage it, and in your account export, and you can download your log. Our staff can read it to find a fault, and each time they do we record who looked.
 - **Build provenance:** for each uploaded build file, which deploy key uploaded it, so a game's developers can see where a build came from.
 - **Crash reports:** games built with the Blazium engine can send crash reports when a player agrees. A report contains technical details about the crash, the game version, the device's operating system, and an optional message from the player. It is visible to the game's developers and to our staff.
@@ -113,7 +115,8 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 
 - **Subprocessors:** services that host and run the Service for us, listed on [Subprocessors](./subprocessors.md). This includes Stripe for payments, tax, and payouts, Coinbase for checking USDC payments, and PayPal for PayPal cash-outs.
 - **Public content:** game pages, profiles, and anything else you publish are public.
-- **Game developers:** see analytics, crash reports and bug tickets for their own games, the data their game stores for you, their game's anticheat records, and their patrons as described above. For sales, they see the buyer's username, the amount, the date, and the status, never payment details. If they turn on webhooks, we send them the notices described above.
+- **Game developers:** see analytics, crash reports and bug tickets for their own games, the data their game stores for you, their game's anticheat records, and their patrons as described above. For sales, they see the buyer's username, the amount, the date, and the status, never payment details. If they turn on webhooks, we send them the notices described above. Their AI agents can receive the events described above.
+- **Web addresses your AI agent chooses:** if your agent subscribes to events, we send those events, signed, to the address it gave. That address is chosen by you or your agent, not by us, and what happens there is up to whoever runs it. We send them only to public https addresses that first confirm they asked for them. You can see and end every subscription in [MCP settings](https://blazium.games/settings/mcp), and revoking the agent's key ends them.
 - **Legal requirements:** only when a federal or state court of the United States has ordered us to disclose it and the order was properly served, or when a United States statute requires a report, such as a report of child sexual abuse material or a tax information return for payouts. We do not answer subpoenas without a court order, informal requests, or requests from authorities outside the United States. See section 5 of the [Terms of Service](./terms-of-service.md#5-governing-law-venue-and-legal-process).
 - **Business transfers:** in connection with a merger, acquisition, or asset sale.
 
@@ -124,6 +127,7 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **Steam game sessions:** removed 30 days after the session token expires.
 - **Chat:** channel history lasts at most a day in memory. A chat token's hash is removed when you regenerate or revoke it.
 - **MCP call log:** 30 days after each call, and at most the newest 5,000 calls per account. It is deleted with your account.
+- **MCP event subscriptions:** deleted when they expire (at most 24 hours after your agent last renewed them), when you, your agent or our staff end them, when the agent's key loses access, and with your account. Events are not stored separately; they are read from the records described above.
 - **Mail delivery records:** for each email we send you (the address, the kind of email, and when it was asked for, sent, and accepted by the receiving server), kept for 30 days so we can find delivery problems.
 - **Inbound mail:** messages sent to Blazium support mailboxes, such as support@blazium.games and privacy@blazium.games, are stored for 30 days, and our staff can read them, subject to our staff mail policy.
 - **Bug tickets:** a ticket marked fixed or closed is deleted, with its attachments, 90 days later.
@@ -144,7 +148,8 @@ When we delete an account:
 - your email address is erased from the account, so you can sign up again with it;
 - game pages you own are taken down, and your admin access to other games is removed;
 - your linked GitHub, X, Discord, and Steam accounts are unlinked, and Steam game sessions are revoked and no longer name your account;
-- your sign-ins to games' own applications are revoked, and the values games stored for you in the Scripted API and lobby data stores are deleted.
+- your sign-ins to games' own applications are revoked, and the values games stored for you in the Scripted API and lobby data stores are deleted;
+- your AI agents' event subscriptions are deleted.
 
 Some records may be kept in a deactivated state for a limited time, for example so we can restore an account at your request or meet legal obligations. Downloaded content licenses persist.
 Before you ask for deletion, cash out any available earnings. A top-up can be cashed out, and the cash-out fee for the best plan on the account applies: 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale. A refund of a purchase stays account credit that cannot be cashed out. Payment records are kept as described in [Retention](#5-retention).
