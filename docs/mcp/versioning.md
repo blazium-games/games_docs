@@ -38,6 +38,7 @@ Developer and player servers 1.30:
 - New developer views (MCP Apps `2026-01-26`): bugs, builds, reviews and events. `list_bug_tickets`, `get_bug_ticket`, `get_bug_log`, `update_bug_ticket`, `list_game_builds`, `get_game_build`, `scan_status`, `get_build_health`, `get_web_player`, `list_reviews` and `reply_to_review` now carry a `ui://` view.
 - Every tool has a `title`, all four annotations and an icon; nine read tools declare an `outputSchema`; `completion/complete` suggests games and skill paths; game tools mark their uid with `x-mcp-header: Game-Uid`; lists and reads carry cache hints. See [Protocol details](./reference.md#protocol-details).
 - Owner approvals, payout setup, the account finish page and password settings open as URL prompts in clients that support URL elicitation. An approval link is used once.
+- `finish_account_setup` on an account with no password no longer asks for it in a form. The human sets it on the website finish page.
 
 Developer and player servers 1.29:
 
