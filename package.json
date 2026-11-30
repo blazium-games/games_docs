@@ -16,6 +16,7 @@
     "audit:prod": "node scripts/audit-prod.mjs",
     "discovery": "node scripts/discovery.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:cli-docs": "node scripts/check-cli-docs.mjs",
     "test": "node --test scripts/test_discovery.mjs"
   },
   "dependencies": {

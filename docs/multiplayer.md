@@ -63,4 +63,4 @@ To use the other store, a lobby script lists `"sapi"` in `uses` and calls `sapi.
 
 \* Internal calls are counted separately from third-party HTTP calls and are currently tracked in log-only mode without blocking normal games. See [Scripted Lobby Scripting](./scriptable/scripted-lobby-scripting.md#limits) for runtime budgets and manifest rules.
 
-Read and change lobby data from the terminal with `chauffeur lobby data`, `lobby config`, `lobby secret` and `lobby usage` (see [commands](./cli/commands.md#lobby-data)), or with `get_lobby_data`, `set_lobby_data` and the other [lobby data tools](./mcp/reference.md#lobby-data) over MCP. A reset of a whole scope needs `--confirm` with the game's id, and over MCP waits for the owner's approval.
+Read and change lobby data from the terminal with `chauffeur lobby data`, `lobby config`, `lobby secret` and `lobby usage` (see [lobby data reference](./cli/reference/lobby-data.md)), or with `get_lobby_data`, `set_lobby_data` and the other [lobby data tools](./mcp/reference.md#lobby-data) over MCP. A reset of a whole scope needs `--confirm` with the game's id, and over MCP waits for the owner's approval.

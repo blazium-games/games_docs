@@ -153,4 +153,4 @@ All pack, storage, CPU, memory, schedule, leaderboard, and log limits are listed
    chauffeur sapi pull active --dir my-pack --channel stable
    ```
 
-See [chauffeur CLI commands → Scripted API](../cli/commands.md#scripted-api).
+See [chauffeur command reference → Scripted API](../cli/reference/scripted-api.md).

@@ -80,3 +80,5 @@ Uploading a symbol file with the same module and debug id again replaces it.
 ## Delete
 
 On the Builds tab, open **Symbols and bundle check** under the build and use **Delete** or **Delete all symbols**. Over MCP, `delete_build_symbols` removes one file when you pass a `symbol_uid`, or all of the build's files without one.
+
+Every flag of `chauffeur symbols` is in the [command reference](./reference/symbols.md).

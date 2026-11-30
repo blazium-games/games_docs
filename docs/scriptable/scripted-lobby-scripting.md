@@ -249,4 +249,4 @@ A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and 
    chauffeur lobby usage
    ```
 
-See [`github.com/blazium-games/scripted_lobby_examples`](https://github.com/blazium-games/scripted_lobby_examples) for complete pack examples and test patterns, and [chauffeur CLI commands → Lobby data](../cli/commands.md#lobby-data) for the full command list.
+See [`github.com/blazium-games/scripted_lobby_examples`](https://github.com/blazium-games/scripted_lobby_examples) for complete pack examples and test patterns, and [chauffeur command reference → Lobby data](../cli/reference/lobby-data.md) for the full command list.

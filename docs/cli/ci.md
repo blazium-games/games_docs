@@ -136,3 +136,5 @@ BLAZIUM_GAMES_BUILD_ID=5f1c2d3e-…
 ```
 
 Register the build before exporting so the export can include its `build_id`: in Blazium Engine, set `application/crash_reporter/app_id` and `build_id` in the export's project settings. Each OS, arch and channel is a separate build with its own `build_id`. See [Crash reporting](../crash-reporting.md).
+
+Every command and flag you can call from a pipeline is in the [command reference](./reference/index.md).

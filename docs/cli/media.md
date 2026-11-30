@@ -71,3 +71,5 @@ The cover and thumbnail replace the current ones; gallery images are appended.
 | `4153` | A public listing needs its cover and thumbnail; replace them instead |
 | `4154` | The order doesn't list every gallery uid exactly once |
 | `4290` | Too many image changes this hour |
+
+Every `media` command and flag is in the [command reference](./reference/media.md).
