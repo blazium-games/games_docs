@@ -99,6 +99,10 @@ Your AI tools (Cursor, Claude, and any other MCP client) keep their own access u
 
 **Settings, AI tools** also lists the tool calls your agents made: the tool, whether it worked, the error, how long it took, the client, and the arguments with secrets removed. The tool's results are not stored. Calls are kept for 30 days, and you can download them. See the [MCP reference](./mcp/reference.md#mcp-activity-log).
 
+## MCP event subscriptions
+
+An agent can ask for events (a new bug report, a sale, a finished virus scan) to be sent to a web address it chooses. **Settings, AI tools** lists each of these event subscriptions: the event, the game, the host it sends to, the agent that made it, whether the address was verified, when it expires, and the last delivery error. A game's **MCP** tab lists that game's. **Revoke** stops it at once, and the receiver is told it ended. Subscriptions expire within 24 hours unless the agent renews them, and signing out of all AI tools or revoking the key ends them too. Report a subscription you did not set up to [support](https://github.com/blazium-games/support/issues); staff can end it. See [MCP events](./mcp/events.md).
+
 ## Your timezone
 
 Your timezone sets when daily limits and reports roll over. New accounts take it from your browser. Change it at [Settings](https://blazium.games/settings). Agents connected over MCP can set it with `set_timezone`, using your timezone, never the timezone of the machine they run on.

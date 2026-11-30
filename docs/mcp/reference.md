@@ -359,6 +359,8 @@ Payout setup and cash-out need `mcp:write` or `mcp:money` and an account-level t
 
 `get_sale_reporter` and `set_sale_reporter` use `mcp:money`. `get_review_reporter` is a catalog read, so `mcp:read` can read it, and `set_review_reporter` needs `mcp:catalog.write`. Each list stores up to five URLs and its own signing key. Refreshing one key does not change the others. A Discord webhook URL receives an embed and no file. Any other https URL receives JSON. `http` is allowed only for localhost. The `signature` is base64 HMAC-SHA1 of the JSON body before that field is added, using that list's key. Each URL is posted up to three times with the same signed body. A 2xx stops the retries. One URL failing does not skip the others, and a failed delivery does not fail the sale, refund, or review. The settings response includes `last_delivery` for each URL.
 
+These game webhooks are set by the developer and send the full notice. An agent that only needs to know something happened can watch `sale.completed`, `refund.created` or `review.created` on the [Events](./events.md) feed instead: those events carry ids and amounts, never the review text, and their subscriptions use Standard Webhooks signatures and their own per-subscription secret, not these keys.
+
 A paid purchase or donation, after it commits. `purchase_uid` is the idempotency key. `kind` is `purchase` or `donation`. `buyer` is the username only.
 
 ```json
