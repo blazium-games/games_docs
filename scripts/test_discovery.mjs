@@ -89,6 +89,48 @@ test("served skills have no relative links left", () => {
   }
 });
 
+test("the MCP skills tree serves the indexed bytes", () => {
+  const index = JSON.parse(get("site/.well-known/agent-skills/index.json"));
+  for (const entry of index.skills) {
+    const mcpSkill = get(`mcp/skills/${entry.name}/SKILL.md`);
+    assert.equal(mcpSkill, get(`site${entry.url}`), `${entry.name}: MCP and site SKILL.md differ`);
+    assert.equal(`sha256:${createHash("sha256").update(mcpSkill, "utf8").digest("hex")}`, entry.digest);
+  }
+  const mcpFiles = [...files.keys()].filter(p => p.startsWith("mcp/skills/"));
+  for (const name of skillNames) {
+    const want = [];
+    const walk = rel => {
+      for (const e of readdirSync(join(root, "skills", name, rel), { withFileTypes: true })) {
+        const path = rel ? `${rel}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(path);
+        else want.push(`mcp/skills/${name}/${path}`);
+      }
+    };
+    walk("");
+    for (const path of want) assert.ok(mcpFiles.includes(path), `${path} is not served over MCP`);
+  }
+  for (const path of mcpFiles.filter(p => p.endsWith(".md"))) {
+    const text = get(path).replace(/```[\s\S]*?```/g, "");
+    for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      assert.ok(/^(https?:|mailto:|#)/.test(target), `${path}: relative link ${target}`);
+    }
+  }
+});
+
+test("the AI Catalog points at both server cards", () => {
+  const cat = JSON.parse(get("site/.well-known/ai-catalog.json"));
+  assert.equal(cat.specVersion, "1.0");
+  assert.deepEqual(cat.entries.map(e => e.identifier), ["urn:air:blazium.games:mcp:developer", "urn:air:blazium.games:mcp:player"]);
+  for (const e of cat.entries) {
+    assert.equal(e.type, "application/mcp-server-card+json");
+    assert.match(e.url, /^https:\/\/mcp\.blazium\.games\/(developer|player)\/server-card$/);
+  }
+  const txt = get("mcp/llms.txt");
+  for (const want of ["/.well-known/ai-catalog.json", "/developer/server-card", "/player/server-card", "skills/list", "events/poll"]) {
+    assert.ok(txt.includes(want), `mcp llms.txt misses ${want}`);
+  }
+});
+
 test("skill.md routes to every skill", () => {
   const md = get("site/skill.md");
   const fm = parseFrontMatter(md);

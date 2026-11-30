@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: November 30, 2026**
+**Effective Date: December 1, 2026**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
 It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
@@ -144,9 +144,26 @@ When you approve a tool, it gets a token for one server only, with one or more o
 - Access tokens last 1 hour. Refresh tokens last 30 days from when you approved the tool. Each refresh issues a new refresh token and the old one stops working; if an old one is used again, the whole chain is revoked and the tool has to ask you again. All of them stop working if your account is deleted.
 - Every tool call made with an MCP key or token is recorded in an activity log: the tool, the game, the outcome, the timing, the client name, and a redacted summary of the arguments (secrets, codes, webhook URLs and emails are blanked, and typed text is kept only as a length; results are not stored). The API requests behind it (key, game, method, and path) are recorded too. You can read and download your own log, and you can end every AI tool's access with **Sign out of all AI tools**. Calls are kept for 30 days.
 
+### Events
+An AI tool can watch for events instead of asking again and again. It needs the same scope as the tool that reads that data, and only sees events for the account or game its token covers:
+
+| Event | Server | Needs |
+| --- | --- | --- |
+| A bug ticket or a crash report on your game | Developer | `mcp:bugs.read` or `mcp:crash.read` |
+| A sale or a refund of your game | Developer | The scope that reads your game's sales |
+| A review of your game, or a finished virus scan of its build | Developer | `mcp:read` |
+| A decision on the tool's own approval request | Both | `mcp:read` or `player:read` |
+| Your purchase, a friend request, or a new build of a game in your library | Player | `player:read` |
+
+- The tool can ask for events, hold a connection open for them, or have us send them to a public https web address it chooses. That address must confirm it asked before anything is sent, and each delivery is signed with a secret the tool gave us. We keep the secret encrypted and never show it again.
+- A tool can hold at most 50 web address subscriptions, and each one ends after 24 hours unless the tool renews it. Access is checked again before every delivery, so a subscription stops when the key is revoked or loses the scope or the game.
+- Events carry IDs and a few details, never a player's username, email address, review text or bug report text. The tool reads the rest with its normal tools.
+- See and end every subscription at [MCP settings](https://blazium.games/settings/mcp) or on a game's MCP tab.
+
 ### We will never
 - Accept a read-only token for a change.
 - Share your keys or tokens with third parties.
+- Let an event approve, buy, or change anything. Acting on an event is a normal tool call with the usual limits and approvals.
 
 ## Agent spending
 
@@ -222,5 +239,6 @@ You can change your choice at any time with **Cookie settings** in the site foot
 - **Discord:** remove Blazium Games under Discord **User Settings > Authorized Apps**.
 - **Steam:** OpenID gives Blazium Games no ongoing access, so there is nothing to remove on Steam. Unlink it at [/settings/connections](https://blazium.games/settings/connections).
 - **Agent spending:** set any agent back to **Ask me each time** at [MCP settings](https://blazium.games/settings/mcp).
+- **MCP event subscriptions:** end any of them at [/settings/mcp](https://blazium.games/settings/mcp). Revoking or rotating the key that made them ends them too.
 - **MCP keys and tokens:** rotate keys at [/settings/mcp](https://blazium.games/settings/mcp). OAuth access tokens expire after 1 hour and refresh tokens after 30 days; all of them stop working when your account is deleted.
 - **Everything:** email [privacy@blazium.games](mailto:privacy@blazium.games) to delete your account. See the [Privacy Policy](./privacy-policy.md#6-deleting-your-account).

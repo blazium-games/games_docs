@@ -23,11 +23,26 @@ Write clients that ignore fields they don't know.
 - Making an optional input required
 - Changing what an existing field or error code means
 
+## Scheduled removals
+
+- **1.31.0:** the legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` stop listing tools, prompts and resources, then go away. Read the [server cards](./oauth.md#server-cards-and-the-ai-catalog) at `/developer/server-card` and `/player/server-card`, or the AI Catalog, instead. Until then the legacy cards carry `_meta["games.blazium/legacy"]` with `removeAfter: "1.31.0"`.
+
 ## Recent additions
+
+Developer and player servers 1.30:
+
+- The live cards list 265 developer tools and 101 player tools.
+- [Server cards](./oauth.md#server-cards-and-the-ai-catalog) (SEP-2127) at `/developer/server-card` and `/player/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` on both hosts.
+- [Skills over MCP](./skills.md): `skills/list`, `skills/get`, `skill://` reads and `resources/directory/read`, with no sign-in.
+- [Events](./events.md): `events/list`, `events/poll`, `events/stream`, `events/subscribe` and `events/unsubscribe`, advertised while events are turned on. New developer tools `list_event_subscriptions`, `list_game_events` and `revoke_event_subscription`, and the `watch_game_events` prompt. Subscriptions are listed and revoked on **Settings, MCP** and the game's MCP tab.
+- New developer views (MCP Apps `2026-01-26`): bugs, builds, reviews and events. `list_bug_tickets`, `get_bug_ticket`, `get_bug_log`, `update_bug_ticket`, `list_game_builds`, `get_game_build`, `scan_status`, `get_build_health`, `get_web_player`, `list_reviews` and `reply_to_review` now carry a `ui://` view.
+- Every tool has a `title`, all four annotations and an icon; nine read tools declare an `outputSchema`; `completion/complete` suggests games and skill paths; game tools mark their uid with `x-mcp-header: Game-Uid`; lists and reads carry cache hints. See [Protocol details](./reference.md#protocol-details).
+- Owner approvals, payout setup, the account finish page and password settings open as URL prompts in clients that support URL elicitation. An approval link is used once.
+- `finish_account_setup` on an account with no password no longer asks for it in a form. The human sets it on the website finish page.
 
 Developer and player servers 1.29:
 
-- The live cards list 262 developer tools and 101 player tools.
+- At 1.29 the cards listed 262 developer and 101 player-server tools.
 - Doc correction (2026-11-30): the tools listed under 1.20 below are registered as `delete_build` and `import_steam` (not `delete_game_build` and `import_steam_game`), and as `unfriend`, `get_my_inventory` and `list_market` on the player server. `get_account_analytics`, `set_adult_content`, `get_inventory`, `list_listings`, `create_listing`, `cancel_listing` and `remove_friend` are not registered on either server. Adult content is set per listing with `adult` on `create_game` and `update_game`. Both servers also have `set_presence`.
 - An agent can accept agreements and finish account setup for the person it acts for. New tools: `list_agreements`, `accept_agreement`, `finish_account_setup` and `continue_account_setup` (and `enable_developer_mode` on the developer server). Each takes `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or the call is refused with `4115`. The person grants it once on the website, with OAuth consent or by creating the account through the agent; otherwise each step returns `approval_required`. New standing-choice actions `accept_agreement` and `complete_account_steps` can only be granted by the person. Security factors, payouts, payment details and linked accounts stay human-only. See [Agents acting for you](../account-security.md#agents-acting-for-you).
 

@@ -171,6 +171,23 @@ chauffeur bugs pull bug_123 --dir ./bugs
 
 See [Bug reports](./bugs.md).
 
+### `chauffeur events`
+
+Read the [MCP events](../mcp/events.md) feed for this deploy key's game. A deploy key reads `bug.created` and `build.scanned` only, for its own game.
+
+| Command | Flags |
+|---------|-------|
+| `chauffeur events list` | `--event` (`bug.created` default, or `build.scanned`), `--since` (default `24h`, at most `720h`), `--limit` (default 50, at most 1000), `--game` (optional; must be the key's game) |
+| `chauffeur events tail` | `--event`, `--game`, `--cursor` (resume after a printed event instead of starting now) |
+
+`tail` polls at the interval the server asks for, at least every 10 seconds, until Ctrl+C. It waits and retries through rate limits, server errors and network errors. With `--json`, `list` prints one object with `events` and `cursor`, and `tail` prints one JSON line per event. Each event has `eventId`, `name`, `timestamp`, `data` (ids and triage fields, never player text) and `cursor`. While MCP events are off, both commands exit with code 2 and the hint `MCP events are not turned on yet.`
+
+```bash
+chauffeur events list --since 2h
+chauffeur events tail --event build.scanned --json
+chauffeur events tail --cursor v1.MTc2NDQxMjAwMDAwMDAwMC40Mg
+```
+
 ### `chauffeur builds list`
 
 List the game's builds, newest first, with their files and how many symbol files each has.

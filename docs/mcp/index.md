@@ -8,7 +8,7 @@ description: Connect Cursor, VS Code, Claude Code, or any MCP client to the host
 
 # MCP for Blazium Games
 
-Blazium Games is a game publishing platform, with an infrastructure focus. The developer MCP server lets AI agents create and update pages for those projects, ship and promote builds, fill in press kits, link pages on other stores, read analytics, crash reports, reviews, bug tickets, and copyright notices, moderate game chat, manage game keys, set up payouts (Stripe, PayPal or crypto) and cash out earnings, and issue deploy credentials. Version 1.29.0 has 262 developer tools and 101 player tools. A project can register sign-in applications with list_oauth_apps and the create, update, rotate, and delete tools. Buying, wallet, and library are only on the player server. A developer token that purchases or tops up gets `4034`.
+Blazium Games is a game publishing platform, with an infrastructure focus. The developer MCP server lets AI agents create and update pages for those projects, ship and promote builds, fill in press kits, link pages on other stores, read analytics, crash reports, reviews, bug tickets, and copyright notices, moderate game chat, manage game keys, set up payouts (Stripe, PayPal or crypto) and cash out earnings, and issue deploy credentials. Version 1.30.0 has 265 developer tools and 101 player tools. A project can register sign-in applications with list_oauth_apps and the create, update, rotate, and delete tools. Buying, wallet, and library are only on the player server. A developer token that purchases or tops up gets `4034`.
 
 No token is required to connect. Call `initialize`, then `prompts/get` for `setup_account` or `sign_in`. The prompt list, tool list, and resource list are readable with no token. A call that needs an account names that prompt, or `elevate_session` when a key already exists. Do not set Authorization and do not call the server with Python. The developer server turns developer mode on when the human has agreed to the developer terms. The player server leaves the account a player. An existing player turns developer mode on later with `enable_developer_mode` on the developer server. Builds, images, and symbol files stay on the chauffeur CLI. MCP never uploads files.
 
@@ -108,5 +108,7 @@ Never commit a key. Keep it in your client's config or a secret store.
 - [OAuth and discovery](./oauth.md): OAuth details for client authors
 - [Reference](./reference.md): every tool, prompt, and resource
 - [Player MCP](./player.md): the player server, its scopes, and player keys
+- [Events](./events.md): bug tickets, crashes, sales, reviews, scans and approvals by poll, stream, or signed webhook
+- [Skills over MCP](./skills.md): load the agent skills straight from the server
 - [Versioning](./versioning.md): what can change and how much notice you get
 - [Deploy builds](../deploy.md) and [Crash reporting](../crash-reporting.md)

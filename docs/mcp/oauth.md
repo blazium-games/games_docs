@@ -26,10 +26,19 @@ This page is for MCP client authors. If you use Cursor, VS Code, or Claude Code,
 
 Clients and agents can find the server without any configuration:
 
-- MCP server card: [`https://mcp.blazium.games/.well-known/mcp/server-card.json`](https://mcp.blazium.games/.well-known/mcp/server-card.json) (also `https://mcp.blazium.games/.well-known/mcp.json`, and redirected from `https://blazium.games/.well-known/mcp.json`).
+- Server cards ([SEP-2127](https://modelcontextprotocol.io/community/seps/2127-mcp-server-cards)): see [Server cards and the AI Catalog](#server-cards-and-the-ai-catalog).
 - Protected resource metadata (RFC 9728): `https://mcp.blazium.games/.well-known/oauth-protected-resource/mcp`.
 - Authorization server metadata (RFC 8414): `https://mcp.blazium.games/.well-known/oauth-authorization-server` (also `/.well-known/openid-configuration`). The path-suffixed forms `/.well-known/oauth-authorization-server/mcp` and `/player` also work; as RFC 8414 requires, they report the suffixed URL as `issuer` and set `authorization_response_iss_parameter_supported` to `false`.
-- Player server: `https://mcp.blazium.games/.well-known/mcp/player-server-card.json`, `https://mcp.blazium.games/.well-known/oauth-protected-resource/player`, and `https://mcp.blazium.games/.well-known/oauth-authorization-server/player`.
+- Player server: `https://mcp.blazium.games/.well-known/oauth-protected-resource/player` and `https://mcp.blazium.games/.well-known/oauth-authorization-server/player`.
 - [llms.txt](https://blazium.games/llms.txt) lists the server for AI agents.
 
-The server card is generated from the running server, so it always matches the [reference](./reference.md).
+## Server cards and the AI Catalog
+
+| URL | What it is |
+|-----|------------|
+| [`https://mcp.blazium.games/developer/server-card`](https://mcp.blazium.games/developer/server-card) | Server card v1 for the developer server (`application/mcp-server-card+json`): name, version, endpoint, supported protocol versions, extensions and authorization. Tools, prompts and resources come from the live server |
+| [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card) | The same for the player server |
+| [`https://mcp.blazium.games/.well-known/ai-catalog.json`](https://mcp.blazium.games/.well-known/ai-catalog.json) | AI Catalog listing both cards. The same catalog is at `https://blazium.games/.well-known/ai-catalog.json` |
+| `https://mcp.blazium.games/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` | Legacy cards that also list every tool, prompt and resource. They carry `_meta["games.blazium/legacy"]` and are removed in 1.31.0 (see [Versioning](./versioning.md)). `https://mcp.blazium.games/.well-known/mcp.json` and `https://blazium.games/.well-known/mcp.json` lead to the legacy developer card until then |
+
+The v1 cards and the catalog carry an `ETag` and answer `304` to `If-None-Match`. All cards are generated from the running server, so they always match the [reference](./reference.md).

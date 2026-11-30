@@ -4,7 +4,7 @@
 //
 //   node scripts/discovery.mjs --out <dir>              write both trees under <dir>/site and <dir>/mcp
 //   node scripts/discovery.mjs --site <dir> [--check]   write (or verify) the root site's public files in <dir>
-//   node scripts/discovery.mjs --mcp <dir> [--check]    write (or verify) the MCP server's llms files in <dir>
+//   node scripts/discovery.mjs --mcp <dir> [--check]    write (or verify) the MCP server's llms files and skills/ tree in <dir>
 //
 // --check writes nothing, prints each file that differs, and exits 1 on any difference.
 
@@ -39,23 +39,32 @@ function emit(prefix, dir) {
       writeFileSync(target, text);
     }
   }
-  if (prefix === "site") dropStaleSkills(dir);
+  if (prefix === "site") dropStale(dir, ".well-known/agent-skills", "site");
+  if (prefix === "mcp") dropStale(dir, "skills", "mcp");
 }
 
-// A skill that is removed from skills/ must not stay served from the root site.
-function dropStaleSkills(dir) {
-  const skillsDir = join(dir, ".well-known", "agent-skills");
+// A skill, or a skill file, that is removed from skills/ must not stay served.
+function dropStale(dir, base, prefix) {
+  const skillsDir = join(dir, base);
   if (!existsSync(skillsDir)) return;
-  const wanted = new Set([...files.keys()].filter(p => p.startsWith("site/.well-known/agent-skills/")).map(p => p.split("/")[3]));
-  for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || wanted.has(entry.name)) continue;
-    if (check) {
-      console.error(`stale: ${join(skillsDir, entry.name)}`);
-      bad++;
-    } else {
-      rmSync(join(skillsDir, entry.name), { recursive: true, force: true });
+  const wanted = new Set([...files.keys()].filter(p => p.startsWith(`${prefix}/${base}/`)).map(p => p.slice(prefix.length + base.length + 2)));
+  const walk = rel => {
+    for (const entry of readdirSync(join(skillsDir, rel), { withFileTypes: true })) {
+      const path = rel ? `${rel}/${entry.name}` : entry.name;
+      const keep = entry.isDirectory() ? [...wanted].some(w => w.startsWith(`${path}/`)) : wanted.has(path);
+      if (keep) {
+        if (entry.isDirectory()) walk(path);
+        continue;
+      }
+      if (check) {
+        console.error(`stale: ${join(skillsDir, path)}`);
+        bad++;
+      } else {
+        rmSync(join(skillsDir, path), { recursive: true, force: true });
+      }
     }
-  }
+  };
+  walk("");
 }
 
 const out = flag("--out");
