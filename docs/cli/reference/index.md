@@ -1,0 +1,77 @@
+---
+title: Command reference
+sidebar_position: 1
+description: Every chauffeur command, grouped on one page per command group, with every flag, an example, the output, what it needs and when it fails.
+---
+
+# Command reference
+
+This section documents every `chauffeur` command and every flag. There is one page for each command group. Each command has:
+
+- its usage line and a flag table (type, default, meaning, and which flags are required)
+- examples you can copy
+- **Output**: what it prints, and the `--json` shape
+- **Needs**: the key or token it uses
+- **Fails when**: what makes it stop, and with which exit code
+
+`chauffeur <command> --help` prints the same text for your binary. The hidden `chauffeur gendocs --dir <folder>` writes the whole reference as Markdown, so it always matches the version you have. See [Completion and gendocs](./completion-and-gendocs.md).
+
+## Command groups
+
+| Page | Commands |
+|------|----------|
+| [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
+| [Symbols](./symbols.md) | `symbols` |
+| [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order` |
+| [Game info](./game-info.md) | `info`, `builds list` |
+| [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull`, `events list`, `events tail` |
+| [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
+| [Lobby data](./lobby-data.md) | `lobby data`, `lobby config`, `lobby secret`, `lobby usage` |
+| [Scripted API](./scripted-api.md) | `sapi init`, `feature add`, `validate`, `test`, `dev`, `publish`, `pull`, `status`, `packs`, `activate`, `logs`, `usage`, `analytics`, `audit`, `schedules` |
+| [Scripted API data](./scripted-api-data.md) | `sapi data` |
+| [Scripted API config and secrets](./scripted-api-config-and-secrets.md) | `sapi config`, `sapi secret` |
+| [Scripted API features](./scripted-api-features.md) | `sapi features`, `sapi feature status`, `enable`, `disable`, `history` |
+| [Progress](./progress.md) | `progress apply`, `progress show` |
+| [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
+| [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
+| [Blog](./blog.md) | `blog`, `blog show` |
+| [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |
+| [Completion and gendocs](./completion-and-gendocs.md) | `completion`, `gendocs` |
+
+## Who each command talks to
+
+| Needs | Commands |
+|-------|----------|
+| The game's [deploy key](../authentication.md) | everything except the two rows below |
+| The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron` |
+| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
+
+## Global flags
+
+Every command takes these. They are described in full on [chauffeur CLI](../index.md#global-flags).
+
+| Flag | Meaning |
+|------|---------|
+| `--access` | Deploy key access token; overrides `BLAZIUM_ACCESS_TOKEN` |
+| `--secret-stdin` | Read the deploy key secret from the first line of stdin |
+| `--secret` | Deploy key secret. Visible to other processes, so chauffeur warns; prefer the environment or `--secret-stdin` |
+| `--url` | API base URL; overrides `BLAZIUM_API_URL` |
+| `--upload` | Upload service base URL; overrides `BLAZIUM_UPLOAD_URL` |
+| `--json` | Print the result, or the error, as one JSON object on stdout. Progress goes to stderr |
+| `--version` | Print the version |
+
+## Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Success |
+| `1` | Usage or validation error. Nothing was sent |
+| `2` | The API rejected the request. The message includes the error code and a hint |
+| `3` | Network error after retries |
+
+## Output conventions
+
+- Without `--json`, a command prints text for people, and progress and messages go to stderr.
+- With `--json`, a command prints exactly one JSON object on stdout and progress goes to stderr, so the output can be piped into `jq`. A failure is printed as a JSON error object and still exits with the codes above.
+- A command that has no text form of its own (the `items` and `mint-key` commands, `progress show` and `lobby list`) prints the service's result as indented JSON, with or without `--json`.
+- Text that comes from the service or from players is shown with control characters made inert, so it cannot rewrite your terminal.

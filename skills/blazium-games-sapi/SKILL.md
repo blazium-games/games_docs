@@ -55,7 +55,7 @@ Ten ready-made features (`hub`, `daily`, `wheel`, `chests`, `quests`, `leaderboa
 
 Do not write these ten features from scratch. Copy a base script, then adapt it. They live in `base/` of the public repo https://github.com/blazium-games/scripted_api_examples, next to `base/lib/` (`router`, `guard`, `state`, `plan`, `reward`). Reference: https://docs.blazium.games/docs/scriptable/base-scripts.
 
-- `chauffeur sapi init --dir sapi --features hub,daily` creates a pack with `lib/` and the starter scripts you pick; `chauffeur sapi add <feature>` copies one more into an existing pack. Neither turns the feature on.
+- `chauffeur sapi init --dir sapi --features hub,daily` creates a pack with `lib/` and the starter scripts you pick; `chauffeur sapi feature add <feature>` copies one more into an existing pack. Neither turns the feature on.
 - Prefer configuration to code: change the feature's config (`daily_config`, `wheel_config`, `economy_config`, and so on) with `set_sapi_config` or `chauffeur sapi config set <name> '<json>'`.
 - When you do copy a script, copy `lib/` with it, keep the `CALL:merge` action so guest sign-ins still merge, and add sub-routes such as `actions["POST:custom/craft"]`. Examples: `examples/extend-base-feature`, `examples/custom-feature`.
 - `CALL:*` actions are internal. They run through `api.call` inside the pack, and a public HTTP client cannot send them. Server-only routes check `guard.server(req)`.
