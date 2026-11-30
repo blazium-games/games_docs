@@ -51,8 +51,8 @@ A script can only do what its logic table lists in `uses`. A few of those uses a
 | `progress` | Write achievements, stats and events. | Free |
 | `inbox` | Write to other players' inboxes. Sensitive. | Free |
 | `profiles` | Look up player profiles for boards. | Free |
-| `lobby` | Call between Scripted API scripts and [scripted lobbies](./multiplayer.md). Sensitive. | Grow |
-| `lobby_data` | Lobby scripts keep data in the [lobby data store](./multiplayer.md#lobby-data). Sensitive. | Grow |
+| `lobby` | Call between Scripted API scripts and [scripted lobbies](./multiplayer.md). Sensitive. | Free |
+| `lobby_data` | Lobby scripts keep data in the [lobby data store](./multiplayer.md#lobby-data). Sensitive. | Free |
 
 Turning a feature on also turns on the capabilities it uses, and `get_sapi_features` lists exactly which.
 

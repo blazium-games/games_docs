@@ -44,9 +44,9 @@ That is the only use. We do not call the GitHub API again after sign-in or linki
 
 - Unlink GitHub at [Linked accounts](https://blazium.games/settings/connections). After that, GitHub can no longer be used to log in to your account.
 - Revoke Blazium Games at any time under [GitHub > Settings > Applications > Authorized OAuth Apps](https://github.com/settings/applications). This does not unlink GitHub here, so unlink it as well if you want to stop GitHub sign-in.
-- To delete your account and the GitHub link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account) for what deletion covers.
+- To delete your account and the GitHub link, email [privacy@blazium.games](mailto:privacy@blazium.games). We process deletion requests within 30 days. See the [Privacy Policy](./privacy-policy.md#6-deleting-your-account) for what deletion covers.
 
-See also the [X API disclosure](./x-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), [Permissions & Scopes](./permissions.md), and the [Linked accounts and sign-in](../linked-accounts.md) guide.
+See also the [X API disclosure](./x-api-disclosure.md), the [Discord API disclosure](./discord-api-disclosure.md), and [Permissions & Scopes](./permissions.md).
 
 ## Contact
 

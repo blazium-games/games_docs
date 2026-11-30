@@ -126,13 +126,12 @@ A refund is a human action on the Library page of the website. `request_refund` 
 | `report_bug` | `uid`, `message`, `build_id`, `os`, `arch`, `include_dump`, `include_log` | write | Files a bug ticket with the developers. `include_dump` and `include_log` return one-time upload URLs (`PUT`, 24 hours) |
 | `games_friends_play` | `live_only` | read | What your friends are playing now, then what they played in the last 14 days, with store links. See [Friends](#friends) |
 | `list_friends` | none | read | Friends with their presence (playing, online, offline) and pending requests with their `request_uid` |
-| `remove_friend` | `username` | write | Removes a friend |
+| `unfriend` | `username` | write | Removes a friend, or cancels an outgoing request |
 | `get_presence` | none | read | What you are playing, and whether that is shared |
+| `set_presence` | `state` (`online`, `playing`, `offline`), and `game_uid` (optional `build_id`) for `playing` | write | Sets your presence. Playing requires a game you own |
 | `set_presence_sharing` | `share` | write | Shows or hides what you are playing |
-| `get_inventory` | optional `cursor` | read | Items you hold. Page with `cursor` from the previous `next` |
-| `list_listings` | none | read | Your marketplace listings |
-| `create_listing` | `uid`, `price_cents`, and `item_ids` or `itemdef_id` with `count` | write | Lists items for sale |
-| `cancel_listing` | `listing_id` | write | Cancels one of your listings |
+| `get_my_inventory` | none | read | Items in this account's inventory |
+| `list_market` | `uid` | read | The public item market for a game |
 | `send_friend_request` | `username` | write | Sends a friend request. If that person already asked you, it accepts theirs |
 | `respond_friend_request` | `request_uid`, `accept` | write | Accepts or declines an incoming request |
 | `get_chat_connection` | none | write | Chat host, TLS port 6697, the browser websocket, and a SASL PLAIN sign-in token that works for 10 minutes, so the agent can join chat itself. See [Chat](#chat) |

@@ -20,7 +20,7 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 | `get_game` | `uid` | One game's settings |
 | `get_lobby` | `uid` | Lobby settings and published packs: enabled, relay or scripted, TURN, the active checksum, and pack history |
 | `set_lobby` | `uid` (required), `enabled`, `lobby_type` (`relay` or `scripted`), `ice_enabled` | Only the fields you pass change. Write |
-| `create_game` | `name` (required), `tagline`, `description`, `visibility`, `asset_type`, `vanity_name`, `adult`, `indexable`, `parent` | New store page. Tools, mods and plugins need a `parent` before they can go public. Needs [developer mode](../developer-mode.md) (`4105`). Account only, write |
+| `create_game` | `name` and `idempotency_key` (required), `tagline`, `description`, `visibility`, `asset_type`, `vanity_name`, `adult`, `indexable`, `parent` | New store page. Tools, mods and plugins need a `parent` before they can go public. Needs [developer mode](../developer-mode.md) (`4105`). Account only, write |
 | `update_game` | `uid` (required), `name`, `tagline`, `description`, `visibility`, `asset_type`, `adult`, `indexable`, `parent` | Update a page; only the fields you pass change. Setting `public` fails with `4225` until the listing check passes. An empty `parent` object clears the parent. Write |
 | `get_game_analytics` | `uid`, optional `build` | Visitor analytics, the 30-day `downloads` block, and registered funnel events (count, unique devices, daily series). See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
 | `get_web_player` | `uid` | Browser player settings: enabled, full build, demo build, size, embed, Discord, Telegram, connect hosts, and share links |
@@ -52,17 +52,16 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 | `list_game_crashes` | `uid` | Recent crash reports |
 | `get_crash` | `uid`, `crash_id` | One crash report including stack excerpt |
 | `request_crash_download` | `uid`, `crash_id`, `kind` | Private download URL for `dump`, `log`, or `stack`, valid for 1 hour. Covered by `mcp:crash.read` |
-| `get_crash_reporter` | `uid` | Reads crash webhooks: enabled, webhook URLs, and that game's signing key. The key is not the bug reporter key. Covered by `mcp:crash.read` |
+| `get_crash_reporter` | `uid` | Reads crash webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned (refresh it with `set_crash_reporter`). The key is not the bug reporter key. Covered by `mcp:crash.read` |
 | `set_crash_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns crash webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:crash.write` |
 | `list_mcp_keys` | none | Account key prefixes only. Account only |
 | `get_setup` | none | Account, games, public URLs, latest `build_id`. No secrets. Account only |
 | `get_deploy_info` | `uid` | Upload, crash, and page URLs, and the build list. get_deploy_info lists the short code only. It does not include the access token or the secret |
 | `list_game_builds` | `uid` | Builds. `build_id` is the build UID for CI and crash reporters (`X-Build-Id`), not a version string |
-| `delete_game_build` | `uid`, `build_id`, optional `idempotency_key` | Deletes one build. The owner approves this. Write |
+| `delete_build` | `uid`, `build_id` | Deletes one build. A public game must keep a clean build. The owner approves this. Write |
 | `add_game_admin` | `uid`, `invite`, optional `idempotency_key` | Invites an admin. Only the owner can invite, and the owner approves this. Write |
 | `remove_game_admin` | `uid`, `admin_id` | Removes an admin. Only the owner can remove one. Write |
 | `delete_game` | `uid`, optional `idempotency_key` | Deletes a game the caller owns. The owner approves this. Write |
-| `get_account_analytics` | none | Analytics across the signed-in account's games. Account only |
 | `get_game_build` | `uid`, `build_id` | One build, its files, and crash reporter headers |
 | `request_mcp_key` | `idempotency_key` (optional) | New account key. **Revokes all previous account keys.** Needs the human's approval. Account only, write |
 | `request_deploy_key` | `uid`, `idempotency_key` (optional) | Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. Returns both values once, after the project owner approves. The access token can be copied later from the Deploy keys tab. The secret cannot. Write |
@@ -99,7 +98,7 @@ See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sap
 
 ### Lobby data
 
-See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the Scripted API's data, with the same shape. It needs the Grow or Scale plan.
+See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the Scripted API's data, with the same shape. It works on every plan; Grow and Scale raise the quota.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
@@ -157,7 +156,7 @@ Players review games they own and file bug tickets from the [player server](./pl
 | Tool | Inputs | Notes |
 |------|--------|-------|
 | `list_reviews` | `uid`, `unreplied`, `page` | Reviews, newest first, with the summary: `count`, `enjoyed`, `quality_avg`, `quality_counts` (1 to 5), and `would_play_with_friends`. `unreplied` lists only reviews without a reply |
-| `get_review_reporter` | `uid` | Reads new-review webhooks: enabled, webhook URLs, and that game's signing key. The key is not the sale, crash, or bug reporter key. Covered by `mcp:read` |
+| `get_review_reporter` | `uid` | Reads new-review webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the sale, crash, or bug reporter key. Covered by `mcp:read` |
 | `set_review_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns new-review webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:catalog.write` |
 | `reply_to_review` | `uid`, `review_uid`, `text` | Public reply shown under the review on the store page (up to 2000 characters). Empty text removes it. Write |
 | `list_bug_tickets` | `uid`, `status` (`open`, `fixed`, `unidentified`, `closed`), `page` | 50 tickets a page, newest first, with counts by status. Follow `next_page` until it is absent. `has_screenshot` and `has_log` say which files exist. A dump or log also has a `crash_id` for `get_crash` and `request_crash_download` |
@@ -165,17 +164,15 @@ Players review games they own and file bug tickets from the [player server](./pl
 | `request_bug_screenshot` | `uid`, `bug_uid` | A one-hour `url` for the screenshot. The tool returns the link, not the image |
 | `get_bug_log` | `uid`, `bug_uid`, `offset` | One page of the log, at most 16 KiB. Call again with `next_offset` until it is absent |
 | `update_bug_ticket` | `uid`, `bug_uid`, `status` (`open`, `fixed`, `unidentified`, or `closed`) | Sets status. Covered by `mcp:bugs.write`. Fixed and unidentified can show an in-game notice. Closed stays silent in the game. |
-| `get_bug_reporter` | `uid` | Reads the in-game reporter: enabled, daily cap, webhooks, and that game's signing key. Covered by `mcp:bugs.read` |
+| `get_bug_reporter` | `uid` | Reads the in-game reporter: enabled, daily cap, webhooks, and last delivery status. The signing key is never returned (refresh it with `set_bug_reporter`). Covered by `mcp:bugs.read` |
 | `set_bug_reporter` | `uid`, optional `enabled`, `daily_cap`, `webhooks`, `refresh_signing_key` | Turns the reporter on, sets the cap (1–10000), replaces up to five webhook URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:bugs.write` |
 | `get_steam_auth` | `uid` | Reads whether Steam auth is on, the app id, and whether the Web API key and ticket secret are stored, plus who set each and when. Never returns those secrets. Covered by `mcp:steam.manage` |
 | `set_steam_auth` | `uid`, optional `enabled`, `confirm`, `app_id`, `web_api_key`, `ticket_secret` | Writes the app id and the two secrets, and turns auth on when all three are stored. `enabled: false` deletes both secrets only when `confirm` is true. Covered by `mcp:steam.manage` |
 | `unlink_steam` | `uid`, `confirm` | Unlinks the game from Steam. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
 | `rotate_steam_key` | `uid`, `confirm` | Replaces the Steam Web API key. The new key is returned once. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
 | `resync_steam` | `uid`, `confirm`, optional `groups`, `web_api_key` | Imports the chosen Steam groups again. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
-| `import_steam_game` | `app_id`, `web_api_key`, `confirm`, optional `groups`, `uid` | Imports a Steam store page into a new or existing listing. `confirm` only after the human agrees. Needs developer mode |
+| `import_steam` | `app_id`, `web_api_key`, optional `uid`, `groups`, `enable_auth`, `ticket_secret`, `auto_license` | Imports a Steam store page into a new draft or an existing listing. Price, press, and images are skipped unless named in `groups`. Needs developer mode |
 | `set_anonymous_downloads` | `uid`, `enabled`, `confirm_no_license` | Turns the switch on or off. When on, signed-out visitors can download the files and play the full web build and the web demo, with no license. Turning it on needs `confirm_no_license` after the human agrees. Needs `mcp:write`. A missing confirm is `4109`. A paid game or an edition is `4113`. A price while it is on is `4114` |
-| `set_adult_content` | `show`, `confirm_18` | Shows or hides adult listings for this account. Turning them on needs `confirm_18` after the human confirms they are 18 or older |
-
 Only the game's owner and admins can read bug tickets and download their attachments.
 
 ### Copyright notices
@@ -259,7 +256,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 | `mcp:money` | Pricing, editions, sales, sale and refund webhooks, game keys and gift links, wallet, purchases, library, downloads |
 | `mcp:anticheat` | Anticheat for one game. Not included in `mcp:read`, `mcp:write`, or **Full access**. See [Anticheat](#anticheat). |
 
-Every developer token can read the profile, account, and game pages. A write scope also reads its own group; the crash and analytics scopes also cover their actions. A call outside the token's scopes returns `4073`, or `4031` if the token has no write scope at all. The consent page offers presets: **Store page** (`mcp:read mcp:catalog.write`), **CI** (`mcp:read mcp:build.write`), **Crash triage** (`mcp:crash.read mcp:crash.write mcp:analytics.read`), **Bugs** (`mcp:bugs.read mcp:bugs.write`), **Steam** (`mcp:steam.manage`), **Keys** (`mcp:read mcp:keys.manage`), **Money** (`mcp:read mcp:money`), **Anticheat** (`mcp:anticheat`), **Read-only** (`mcp:read`), and **Full access**. `mcp:write` covers the bug and Steam scopes. It does not cover anticheat.
+Every developer token can read the profile, account, and game pages. A write scope also reads its own group; the crash and analytics scopes also cover their actions. A call outside the token's scopes returns `4073`, or `4031` if the token has no write scope at all. The consent page offers presets: **Store page** (`mcp:read mcp:catalog.write`), **CI** (`mcp:read mcp:build.write`), **Crash triage** (`mcp:crash.read mcp:analytics.read`), **Bugs** (`mcp:bugs.read mcp:bugs.write`), **Steam** (`mcp:steam.manage`), **Keys** (`mcp:read mcp:keys.manage`), **Money** (`mcp:read mcp:money`), **Anticheat** (`mcp:anticheat`), **Read-only** (`mcp:read`), and **Full access**. `mcp:write` covers the bug and Steam scopes. It does not cover anticheat.
 
 ### Anticheat
 
@@ -324,7 +321,7 @@ Buying, wallet, and library are only on the [player server](./player.md), where 
 | `skip_authenticator` | none | Records that the human chose not to set up an authenticator. Call it only when the human asked. Later sign-in uses `confirm_account` with the email code. Account only |
 | `set_game_price` | `uid`, `price_cents` (0 or 99-50000), `donations_enabled` | Owners and game admins. A new paid price, donations, a paid edition, or a paid patron tier is refused until the listing owner finishes payout setup. A price of 0 and turning donations off stay allowed. Write |
 | `list_game_sales` | `uid` | Sales, donations, refunds, and seller earnings |
-| `get_sale_reporter` | `uid` | Reads sale and refund webhooks: enabled, webhook URLs, and that game's signing key. The key is not the review, crash, or bug reporter key. Covered by `mcp:money` |
+| `get_sale_reporter` | `uid` | Reads sale and refund webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the review, crash, or bug reporter key. Covered by `mcp:money` |
 | `set_sale_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns sale and refund webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:money` |
 | `start_payout_setup` | none | Returns the Earnings page at blazium.games/dashboard/earnings. The human opens Stripe-hosted onboarding from Set up payouts with Stripe. Identity, tax, and bank details are entered on Stripe only after that. Needs a verified email. US accounts only. Account only, money write |
 | `get_payout_dashboard_link` | none | Returns the same Earnings page. The human opens the Express dashboard from there. Account only, money write |
@@ -523,6 +520,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 | `start_connection` | Start linking GitHub, Discord, X, or Steam. Give the returned URL to the human. The human finishes it in the browser. |
 | `unlink_connection` | Unlink a sign-in account. Keep a password or another link so the account can still sign in. |
 | `set_profile_visibility` | Who can see this account's profile: public, private, or hidden. |
+| `set_presence` | Set presence to online, playing, or offline. Playing requires a game you own. |
 | `set_presence_sharing` | Turn activity sharing on or off. Friends stop seeing live play when it is off. |
 | `get_game_display_name` | The display name this account uses inside one game. |
 | `set_game_display_name` | Set the display name this account uses inside one game. |

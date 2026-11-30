@@ -113,6 +113,7 @@ A game never sends the player's login session to the Scripted API. It sends a sc
 |---|---|
 | Godot addon, signed in | `BlaziumGames.request_scoped_token("sapi")` posts the login session to `POST /api/v1/private/games/{game id}/tokens` and keeps the answer until shortly before it expires. |
 | Unity and Unreal, native build | `BlaziumApi.RequestToken("sapi")` in the SDK asks the engine host, which asks the platform. The SDK hands game code the scoped token and never the login token. |
+| Blazium engine game (module) | `Blazium.request_token("sapi")` (or `"lobby"`) on the engine host. The host posts its own login session to the same route and returns only `ok`, `token`, `audience`, `game_uid`, `expires_at` and `expires_in`. An empty `game_uid` means the game the connection is bound to; another game fails with `game_mismatch`. See [Engines](./engines.md#scoped-tokens-from-the-engine-host). |
 | Browser (Godot web, Unity WebGL) | `POST /blazium/token` on the play origin, with `{"audience":"sapi"}`. See [Web player](./web-player.md#scripted-api-and-lobbies-in-the-browser). |
 
 The request body is `{"audience":"sapi"}` or `{"audience":"lobby"}`. A reply carries `token`, `audience`, `game_uid`, `expires_at` and `expires_in`, and is never cached. Only a plain login session can ask. These are refused:

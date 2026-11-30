@@ -74,7 +74,7 @@ On the consent screen you choose what the client may manage:
 
 - **Account**: every project you own or administer.
 - **A single project**: only that project. Account-level tools (profile, account, keys, setup, creating games, payments) return `403` with code `4030`.
-- **What it may do**: a preset such as **Store page**, **CI**, **Crash triage**, **Keys**, **Money**, **Read-only**, or **Full access**. See [Scopes](./reference.md#scopes). Read-only write calls return `403` with code `4031`.
+- **What it may do**: a preset such as **Store page**, **CI**, **Crash triage**, **Bugs**, **Steam**, **Keys**, **Money**, **Anticheat**, **Read-only**, or **Full access**. See [Scopes](./reference.md#scopes). Read-only write calls return `403` with code `4031`.
 
 Access renews automatically for 30 days from when you approved it, then the client asks you to sign in again. Each renewal replaces the refresh token; if an old one is ever used again, the whole chain is revoked and the client has to ask you again.
 

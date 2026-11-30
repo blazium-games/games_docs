@@ -208,6 +208,8 @@ See [Multiplayer](../multiplayer.md).
 
 | Command | What it does |
 |---------|--------------|
+| `chauffeur sapi init --dir <path> [--features hub,daily] [--force]` | Create a pack with the shared helpers and the starter scripts you pick: `hub`, `daily`, `wheel`, `chests`, `quests`, `leaderboards`, `competitions`, `economy`, `lives`, `meta` (default `hub`) |
+| `chauffeur sapi add <feature>... [--dir .] [--force]` | Copy a feature's starter script and tests into the pack. The owner still has to turn the feature on |
 | `chauffeur sapi validate --dir <path> [--plan free]` | Check a pack against a plan's limits with the local engine |
 | `chauffeur sapi test --dir <path>` | Run the pack's `*.test.luau` files |
 | `chauffeur sapi dev --dir <path> --channel <name> [--plan free]` | Publish the pack to the live game and activate it on that channel. Players on that channel get it, so name a beta or dev channel. Needs the game's deploy key |
@@ -245,6 +247,25 @@ chauffeur sapi data get best --scope user --user 5f1c2d3e-0000-4000-8000-0000000
 ## Progress
 
 `chauffeur progress apply --file progress.yml` replaces each section the file includes: `achievements`, `stats`, `funnels`, and `presence_writers`. A missing section is left as it is. The file starts with `spec: progress`. `chauffeur progress show` prints the current definitions. `--json` works on both. Server keys are not in this file. See [Progress](../progress.md).
+
+## Items and mint keys
+
+These use the game's deploy key. `--json` works on all of them.
+
+| Command | What it does |
+|---------|--------------|
+| `chauffeur items list [--cursor]` | Item definitions with minted and in-the-wild counts |
+| `chauffeur items create --itemdef <id> --name <name> [--platform-type material] [--steam-type item] [--stats '{}'] [--stackable] [--unique] [--socketable --sockets n --accepts '[]'] [--tradable]` | Create an item definition. `--unique` (minted once, ever) is set only here |
+| `chauffeur items edit --itemdef <id> [--name] [--platform-type] [--stats]` | Change an item definition |
+| `chauffeur items icon --itemdef <id> --file icon.png` | Upload a square PNG, JPEG, GIF or WebP icon |
+| `chauffeur items schema [--mode sync\|overwrite\|addon]` | Steam item schema: `sync` pulls then pushes, `overwrite` pushes, `addon` adds new definitions |
+| `chauffeur items give --itemdef <id> --to <handle or email> [--to ...] [--quantity 1] [--request <id>]` | Give copies to one or more players |
+| `chauffeur items set --name <name> --pieces '[1,2]' --bonus '{}' [--uid]` | Store a named set and its bonus. The game applies the bonus |
+| `chauffeur mint-key list [--cursor]` | Mint key names and prefixes |
+| `chauffeur mint-key create --name <name>` | Create a 128-character mint key that can mint, set stats, socket and unsocket. The secret is printed once |
+| `chauffeur mint-key rename --id <uid> --name <name>` and `chauffeur mint-key revoke --id <uid>` | Rename or revoke a mint key |
+
+See [Inventory](../inventory.md).
 
 ## Blog
 
@@ -285,7 +306,7 @@ Promoting builds between channels, rolling back builds, changing prices and edit
 
 ## Lobby data
 
-`chauffeur lobby data`, `config`, `secret` and `usage` manage the [lobby data](../multiplayer.md#lobby-data) of a scripted lobby. It is a separate store from `chauffeur sapi data`, and needs the Grow or Scale plan.
+`chauffeur lobby data`, `config`, `secret` and `usage` manage the [lobby data](../multiplayer.md#lobby-data) of a scripted lobby. It is a separate store from `chauffeur sapi data`. It works on every plan; Grow and Scale raise the quota (see [Lobby limits](../plans.md#lobby-limits)).
 
 | Command | Description |
 |---------|-------------|
