@@ -47,10 +47,12 @@ The agent can check the state with `get_approval`. Once approved, it calls `purc
 
 ## Paying
 
-Agents always pay from the balance. If it is too low (`4020`), the agent can:
+Agents can pay from your stored balance or from a client-controlled wallet over HTTP `402` (`MPP` / `x402 V2`, including Solana Payment Channels). If stored balance is too low (`4020`), the agent can:
 
 - give you a card top-up link from `create_top_up_link`; or
-- top up with USDC from its own wallet over x402. See [Adding balance](./top-up.md).
+- top up with USDC from its own wallet over `MPP` (`create_mpp_top_up` / `pay_with_mpp`) or `x402 V2` (`create_x402_top_up` / `pay_with_x402`). See [Adding balance](./top-up.md) and [HTTP 402 (MPP & x402)](./mpp-and-x402.md).
+
+`purchase_game`, `donate_to_game`, `pledge`, and `buy_post` also accept `method: "mpp" | "x402"` to request direct HTTP 402 quotes or pay directly without first topping up the balance.
 
 ## Codes agents may see
 

@@ -29,6 +29,11 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer and player servers 1.32:
+
+- New developer payout tools `set_solana_payouts` and `set_stripe_crypto_payouts` separate direct Solana USDC and Stripe Crypto (Global Payouts / Connect) from Stripe USD (`stripe`), PayPal, and legacy `crypto`. All crypto payout rails settle in up to **45 business days** with a 24-business-hour address lock.
+- New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, `buy_post`, and `pledge` accept direct HTTP `402` (`method: "mpp" | "x402"`).
+
 Developer server 1.31:
 
 - The live card lists 268 developer tools and 101 player tools.
@@ -57,7 +62,7 @@ Developer and player servers 1.28:
 
 - At 1.28 the cards listed 257 developer and 97 player-server tools.
 - Payouts and earnings are developer-only. The player server no longer lists `start_payout_setup`, `get_payout_dashboard_link`, `cash_out`, `cancel_cash_out` or `set_payout_currency`, and a player token that calls a payout route gets `4034`. The payout tools return the Earnings page (`/dashboard/earnings`).
-- New developer tools `get_payout_methods`, `set_paypal_payouts` (up to 14 business days) and `set_crypto_payouts` (off by default, up to 28 business days). A saved PayPal email or crypto address satisfies the payment requirement. `cash_out` takes an optional `method` and returns `method` and `due_by`.
+- New developer tools `get_payout_methods`, `set_paypal_payouts` (up to 14 business days) and `set_crypto_payouts` (off by default; crypto arrival SLA updated in 1.32 to up to 45 business days). A saved PayPal email or crypto address satisfies the payment requirement. `cash_out` takes an optional `method` and returns `method` and `due_by`.
 - Refunds are a human action. `request_refund` no longer only explains where to ask. It and the new `get_refund_request` are listed only for an account Blazium staff turned MCP refunds on for, and every other account gets `4084`. When on, the owner approves each request.
 
 Developer and player servers 1.27:

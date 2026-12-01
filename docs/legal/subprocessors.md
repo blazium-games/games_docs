@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/subprocessors
 
 # Subprocessors
 
-**Effective Date: November 30, 2026**
+**Effective Date: December 3, 2026**
 
 These are the third-party services that process data on behalf of Divine Games, Inc., which operates Blazium Games.
 We will update this page before adding a new subprocessor.
@@ -20,9 +20,10 @@ We will update this page before adding a new subprocessor.
 | GitHub | GitHub Actions for our CI, and GitHub Pages for our [documentation](https://blazium-games.github.io/games_docs/). Signing in with GitHub is covered below. | Source code and build logs. | United States |
 | Google Analytics | Site usage statistics. **Only runs if you accept analytics cookies.** | Pages visited, device and browser details, approximate location. | United States |
 | Google STUN server | Part of the browser fingerprint used for visit analytics. **Only contacted if you accept analytics cookies.** | Your IP address, as seen by Google's server. | United States |
-| Stripe | Card payments (Checkout), sales tax calculation (Stripe Tax), refunds, disputes, USDC payment records, and payouts to developers through Stripe Connect. | Email address, display name, an internal account ID, billing address, payment details (entered on Stripe's pages, never sent to us), purchase and top-up amounts, and for developers the identity, tax, and bank details Stripe Connect collects. For balance purchases with no billing address, your IP address is used to estimate tax. | United States |
+| Stripe | Card payments (Checkout), sales tax calculation (Stripe Tax), refunds, disputes, Machine Payments Protocol (`MPP`) and USDC payment records, and payouts to developers through Stripe Connect and Stripe Global Payouts (USD and Crypto). | Email address, display name, an internal account ID, billing address, payment details (entered on Stripe's pages, never sent to us), purchase and top-up amounts, crypto payout wallet addresses when Stripe Crypto payouts are enabled, and for developers the identity, tax, and bank details Stripe Connect collects. For balance purchases with no billing address, your IP address is used to estimate tax. | United States |
 | PayPal | Sends the PayPal cash-outs that developers choose. Our staff send each one from our PayPal account. | The developer's PayPal email address and the amount. | United States |
-| Coinbase (Developer Platform) | Checks and settles USDC top-ups made with x402. | The signed payment from your wallet, including your wallet address, the amount, and the network. | United States |
+| Coinbase (Developer Platform) | Checks and settles USDC payments made with `x402` (`x402 V2` on Base and Solana). | The signed payment from your wallet, including your public wallet address, the amount, transaction signature, and the network. | United States |
+| Solana / Tempo RPC Providers | Verifies on-chain HTTP 402 (`MPP` / `x402`) transactions, payment channel openings/settlements, and dispatches or confirms direct Solana USDC payouts. | Public wallet addresses, payment channel PDAs, transaction signatures, and token mints. | United States |
 | Valve (Steam Web API) | Checks Steam session tickets and game ownership for games that turn on Steam auth verification, confirms the Steam sign-in when you link Steam, and supplies the public store page when a developer imports a game. | The Steam session ticket a game sends, Steam IDs, the app ID, and the developer's Steamworks Web API key. | United States |
 | Discord | Internal team communication and operational notifications. | Limited details from support messages, crash reports, and account or payment events. | United States |
 

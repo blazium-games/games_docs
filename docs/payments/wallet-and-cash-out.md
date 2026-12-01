@@ -37,45 +37,46 @@ A project cannot charge money until its owner has a way to collect it. Any one o
 
 ## Payout methods
 
-On Earnings a developer chooses how to be paid:
+On [Earnings](https://blazium.games/dashboard/earnings), a developer chooses between four separate payout rails:
 
 | Method | Setup | How long it can take |
 | --- | --- | --- |
-| **Stripe** | Stripe-hosted onboarding on a United States account. Cash-outs go to the Express account | Processed on weekdays from 8:00am to 5:00pm Pacific |
-| **PayPal** | Turn on **PayPal payouts** and save the PayPal email the money is sent to | Up to **14 business days** |
-| **Crypto (USDC)** | Turn on **Crypto payments** (off by default) and save a Base or Solana address | Up to **28 business days** |
+| **Stripe USD** (`stripe`) | Stripe Connect Express onboarding (USD bank payouts, US accounts). | Processed on weekdays from 8:00am to 5:00pm Pacific |
+| **Stripe Crypto** (`stripe_crypto`) | Stripe Global Payouts / Connect USDC payouts on supported chains (`solana`, `base`, `tempo`, `ethereum`, `polygon`, `arbitrum`, `optimism`, `avalanche`, `stellar`). Requires Stripe onboarding and a verified wallet address. | Up to **45 business days** |
+| **Direct Solana USDC** (`solana`) | Direct SPL USDC payout sent from Blazium's Solana payout wallet to your verified Solana address. | Up to **45 business days** |
+| **PayPal** (`paypal`) | Turn on **PayPal payouts** and save the PayPal email the money is sent to. | Up to **14 business days** |
 
-A saved PayPal email with PayPal on, or a saved address with crypto on, satisfies the payment requirement the same way a ready Stripe account does. Turn a method off and it stops counting. A cash-out names a method, or uses the account's default. PayPal and crypto cash-outs show a due date. Staff send a PayPal cash-out by hand, and a crypto cash-out is sent as USDC.
+Legacy `crypto` (`usdc`) settings remain supported for accounts migrating to `stripe_crypto` or `solana` and also carry a **45-business-day** arrival SLA. Any one ready rail satisfies the payment requirement so your projects can charge money. Turn a rail off and it stops counting. A cash-out names `method` (`stripe`, `stripe_crypto`, `solana`, `paypal`, or `crypto`) or uses the account's default. PayPal and crypto cash-outs display a `due_by` date.
 
-Stripe cash-outs are paid through [Stripe Connect](https://stripe.com/connect) Express. Stripe is available for United States accounts. PayPal and crypto do not use Stripe.
+Stripe USD and Stripe Crypto cash-outs go through [Stripe Connect](https://stripe.com/connect) / Stripe Global Payouts. PayPal and Direct Solana USDC payouts do not use Stripe.
 
 ## Set up Stripe payouts
 
 1. The owner verifies their email.
-2. On Earnings, with USD or USDC selected, choose **Set up payouts with Stripe**. That creates the Express account if needed and opens Stripe-hosted onboarding in a new tab. Identity, tax, and bank details are entered there. Return and refresh land on Earnings.
-3. Until payouts are ready, Earnings says to finish setup, or that Stripe is still reviewing after it has accepted the details and transfers are not active yet. **Continue payout setup** opens the hosted form again.
-4. When transfers are active, Earnings shows **Open Stripe payout dashboard** and **Cash out**. The Express dashboard is where the creator sees the payout to their bank. Blazium pays Stripe's processing fees and is responsible for a negative balance.
+2. On Earnings, choose **Set up payouts with Stripe** (for Stripe USD Express) or **Start Stripe Crypto onboarding** (for Stripe Global Payouts crypto). That opens Stripe-hosted onboarding in a new tab where identity, tax, and destination details are entered.
+3. Until payouts are ready, Earnings shows `onboarding_state` (unfinished setup or Stripe review). **Continue payout setup** opens the hosted form again.
+4. When transfers are active, Earnings shows **Open Stripe payout dashboard** and **Cash out**. Blazium pays Stripe's USD transfer processing fees and covers negative Stripe Connect balances; Stripe does not reverse a transfer that was already sent.
 
 An agent can send you to Earnings. You open Stripe from that page. See [Agent payouts](#agent-payouts).
 
 ## Cash out
 
-A creator cashes out available earnings of $25 or more. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale. Playtime does not release them sooner. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the $0.25 + 8% kept on the sale. The transfer goes only to the Express account on that same account.
+A creator cashes out available earnings of $25 or more. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale. Playtime does not release them sooner. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the $0.25 + 8% kept on the sale.
 
 | You cash out | Free fee | Free transferred | Grow fee | Grow transferred | Scale fee | Scale transferred |
 | --- | --- | --- | --- | --- | --- | --- |
 | $25.00 | $2.25 | $22.75 | $2.00 | $23.00 | $1.75 | $23.25 |
 | $100.00 | $8.25 | $91.75 | $7.25 | $92.75 | $6.25 | $93.75 |
 
-Payouts are processed on weekdays from 8:00am to 5:00pm Pacific. Stripe verification, tax-form holds, or a Stripe review can add time after a payout is sent. A refund or dispute stays on Blazium's balance. Stripe does not reverse a transfer that was already sent.
+Every cash-out waits 64 business hours before dispatch (weekdays from 8:00am to 5:00pm Pacific; nights and weekends excluded). Stripe verification, tax-form holds, manual compliance review, or Stripe's own review can add time after dispatch. A refund or dispute stays on Blazium's balance.
 
-## USDC
+## Crypto payouts
 
-On Earnings you can choose USD or USDC. **Set up payouts with Stripe** stays on the page for both. USD is paid through the Express account and is limited to United States accounts. USDC does not use Stripe. It is only paid once **Crypto payments** is on (it is off by default) with an address saved, and a USDC cash-out can take up to 28 business days. It uses the same email check, the same $25 minimum, and the same plan cash-out fee. The net is converted to USDC one-for-one and capped at 10,000 USDC per cash-out. A larger request is refused.
+On Earnings (or via `chauffeur payouts` / developer MCP tools), **Stripe Crypto** and **Direct Solana USDC** are configured separately from Stripe USD:
 
-USDC needs a Base address (`0x` and 40 hex characters) or a Solana address. A new address is checked before anything is sent. Changing the address starts that check over. The address cannot change while a cash-out is pending or while the check is still open. Payouts are processed on weekdays from 8:00am to 5:00pm Pacific. Each cash-out can send at most 10,000 USDC.
-
-A USDC cash-out also pays an estimate of the network fee for the chain you chose (Base or Solana). The quote shows it as a separate line next to the platform fee, and it comes out of the amount sent: you receive the cash-out amount minus the platform fee (8%, 7%, or 6% plus $0.25 by plan) minus the network estimate. The estimate is set per chain and can be zero. If the send fails, the cash-out is held and retried after 3, 6, 12, 24, and 48 hours. If it still fails, the amount minus the platform fee returns to your balance.
+- **24-business-hour address lock:** Whenever you enable `stripe_crypto` or `solana` or change a destination wallet address, the new address goes through verification and cannot be used for cash-outs for **24 business hours**. Changing an address is blocked while a crypto cash-out is pending or a lock is still active.
+- **45-business-day SLA:** Both **Stripe Crypto** and **Direct Solana USDC** cash-outs can take up to **45 business days** to arrive after request. Each cash-out uses the same email check, the same $25.00 minimum, and the same plan cash-out fee, converted one-for-one to USDC up to 10,000 USDC per cash-out.
+- **Solana network fee deduction:** Direct Solana USDC cash-outs (`solana`) also deduct an estimate of the Solana network transaction fee (plus ATA rent if the destination wallet does not yet have a USDC Associated Token Account) as a separate line on the quote before confirmation. You receive `amount - platform_fee - network_fee`. If an on-chain send fails, the cash-out retries at 3, 6, 12, 24, and 48 hours; if retries still fail, the net amount returns to your available balance.
 
 If a transfer fails or is reversed, the cash-out amount and the fee return to your available balance.
 
@@ -84,9 +85,9 @@ If a transfer fails or is reversed, the cash-out amount and the fee return to yo
 Payouts belong to a developer account, so they are on the developer MCP server only. The player server has no payout tools, and a player token that calls a payout route gets `4034`.
 
 - Wallet access means a developer token with `mcp:write` or `mcp:money`. Read-only and single-project tokens can't.
-- `start_payout_setup` and `get_payout_dashboard_link` return the Earnings page. You open Stripe from **Set up payouts with Stripe**. Identity, tax, and bank details are entered on Stripe only after you open that page, never through the agent.
-- `get_payout_methods` reads the Stripe, PayPal and crypto state. `set_paypal_payouts` and `set_crypto_payouts` turn PayPal or crypto on and save the email or address. Each of those changes asks you first.
-- `cash_out` sends available earnings to the payout method you chose on that same account. The same $25 minimum and the account's plan fee apply. The fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Every agent cash-out waits for you. Money can't be sent anywhere else.
+- `start_payout_setup` and `get_payout_dashboard_link` return the Earnings page. You open Stripe from **Set up payouts with Stripe** (or **Stripe Crypto onboarding**). Identity, tax, and bank details are entered on Stripe only after you open that page, never through the agent.
+- `get_payout_methods` returns all payout rails (Stripe USD, Stripe Crypto, Direct Solana USDC, PayPal, and legacy USDC) with address-lock timestamps and `45 business days` notices. `set_solana_payouts`, `set_stripe_crypto_payouts`, `set_paypal_payouts`, and `set_crypto_payouts` configure those rails and always require owner approval.
+- `cash_out` sends available earnings to the payout method you chose (`stripe`, `stripe_crypto`, `solana`, `paypal`, or `crypto`) on that same account. The same $25 minimum and the account's plan fee apply. Every agent cash-out waits for your approval, and money can't be sent anywhere else.
 - We email you after every cash-out an agent makes, with the amount and the agent's name.
 - Your email must be verified first.
 

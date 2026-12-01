@@ -68,7 +68,7 @@ Purchases always come from your stored balance. Set a limit per agent at [blaziu
 
 ## Payouts and earnings
 
-A player has no earnings, payouts or cash-out. The player server lists no payout tools, and a player token that calls a payout route gets `4034`. A developer account collects money on the developer server with Stripe, PayPal (up to 14 business days) or crypto (up to 28 business days). See [Wallet and cash-out](../payments/wallet-and-cash-out.md).
+A player has no earnings, payouts or cash-out. The player server lists no payout tools, and a player token that calls a payout route gets `4034`. A developer account collects money on the developer server with Stripe USD, Stripe Crypto (up to 45 business days), Direct Solana USDC (up to 45 business days), or PayPal (up to 14 business days). See [Wallet and cash-out](../payments/wallet-and-cash-out.md).
 
 ## Refunds
 
@@ -95,13 +95,20 @@ A refund is a human action on the Library page of the website. `request_refund` 
 | `skip_authenticator` | none | write | Records that you chose not to set up an authenticator. An agent calls this only when you asked. Later sign-in uses `confirm_account` with the email code |
 | `get_wallet` | none | read | Credit and spendable balances and the fee and refund rules. A player has no pending balance, payouts or cash-outs |
 | `list_wallet_transactions` | `limit` (1-200), `before` | read | Ledger entries, newest first |
-| `get_payment_options` | none | read | Card top-up and x402 USDC networks with fees |
+| `get_payment_options` | none | read | Card top-up, MPP (`solana`, `tempo`, `stripe`), x402 V2 (`base`, `solana`), and Payment Channel options with fees |
 | `create_top_up_link` | `amount_cents` | buy | Card Checkout link for you to add balance |
-| `create_x402_top_up` | `amount_cents`, `network` | buy | x402 payment requirements for a USDC top-up |
+| `create_mpp_top_up` | `amount_cents`, optional `network` | buy | Opens an HTTP 402 MPP top-up challenge (`challenge_id`, recipient, mint, amount) |
+| `pay_with_mpp` | `top_up_id`, `challenge_id`, `credential` | buy | Submits an `Authorization: Payment` credential to settle an MPP top-up |
+| `create_x402_top_up` | `amount_cents`, `network` | buy | x402 V2 payment requirements for a USDC top-up (`base` or `solana`) |
 | `pay_with_x402` | `top_up_id`, `payment_payload` | buy | Submits the signed x402 payment |
+| `open_payment_channel` | `deposit_cents`, `tx_signature`, `scope` (`sapi` or `wallet`), optional `game_uid`, `channel_pda`, `ttl_hours` | buy | Registers a funded Solana Payment Channel (`session` / `upto`) after on-chain confirmation |
+| `list_payment_channels` | optional `status` | read | Lists your Solana Payment Channels (`open`, `settling`, `closed`) |
+| `get_payment_channel` | `channel_uid` | read | Details and submitted monotonic vouchers for one Solana Payment Channel |
+| `submit_channel_voucher` | `channel_uid`, `nonce`, `cumulative_atomic`, `signature`, optional `resource` | buy | Submits an Ed25519-signed incremental voucher for a Solana Payment Channel |
+| `close_payment_channel` | `channel_uid`, optional `final_voucher` | buy | Closes a Solana Payment Channel and settles remaining unspent USDC back to payer |
 | `quote_purchase` | `uid`, `kind`, `amount_cents`, `sku` | read | Price, tax, and total. The agent shows you the total first. `sku` is an edition uid or slug from `get_game_details`; empty quotes the cheapest edition, and owners of a cheaper edition are quoted the upgrade price |
-| `purchase_game` | `uid`, `confirm_total_cents`, `idempotency_key`, `sku` | buy | Buys a license (or an edition upgrade) from your balance, with the same `sku` as the quote. Beyond the limit it returns `approval_required` |
-| `donate_to_game` | `uid`, `amount_cents`, `confirm_total_cents`, `idempotency_key` | buy | Donates to a free game from your balance |
+| `purchase_game` | `uid`, `confirm_total_cents`, `idempotency_key`, `sku`, optional `method`, `payment_credential` | buy | Buys a license (or an edition upgrade) from your balance or via HTTP 402 (`method: "mpp" | "x402"`), with the same `sku` as the quote. Beyond the limit it returns `approval_required` |
+| `donate_to_game` | `uid`, `amount_cents`, `confirm_total_cents`, `idempotency_key`, optional `method`, `payment_credential` | buy | Donates to a free game from your balance or via HTTP 402 (`method: "mpp" | "x402"`) |
 | `get_approval` | `approval_id` | read | `pending`, `approved`, `denied`, `expired`, or `used` |
 | `confirm_approval` | `approval_id`, `code` | write | Approves with the 6-digit code you read to the agent. accepted and already_approved mean retry once. already_completed means it finished. Do not request another code. |
 | `get_library` | none | read | Games you own, with refund windows and play time |
@@ -242,8 +249,8 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 
 | Tool | What it does |
 |------|--------------|
-| `buy_post` | Buy one patron post. Requires confirm_total_cents from the post price and a unique idempotency_key. Past the spending limit it returns approval_required. |
-| `pledge` | Join a developer's patron tier from the wallet or by card. Past this agent's spending limit it returns approval_required. idempotency_key is required. |
+| `buy_post` | Buy one patron post from balance or via HTTP 402 (`method: "mpp" | "x402"`). Requires `confirm_total_cents` from the post price and a unique `idempotency_key`. Past the spending limit it returns `approval_required`. |
+| `pledge` | Join a developer's patron tier from the wallet, by card, or via HTTP 402 (`method: "mpp" | "x402"`). Past this agent's spending limit it returns `approval_required`. `idempotency_key` is required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `request_refund` | Ask for a refund of one purchase (`purchase_uid`). Listed only for an account staff turned MCP refunds on for; otherwise refused with `4084`. The account owner approves each request. |
 | `get_refund_request` | Where a refund stands. Same listing rule and `4084` as `request_refund`. |

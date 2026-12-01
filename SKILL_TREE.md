@@ -25,6 +25,7 @@ New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/bl
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Write, test, and publish Scripted API logic with stored data, leaderboards, and schedules | `chauffeur sapi publish`, `get_sapi`, `activate_sapi_pack` |
 | [blazium-games-player](skills/blazium-games-player/SKILL.md) | Connect the player server, get recommendations, review games, report bugs, check the library and spending limit | `recommend`, `search_catalog`, `write_review`, `get_library` |
 | [blazium-games-purchases](skills/blazium-games-purchases/SKILL.md) | Buy, donate, top up, and download with the human's approval | `quote_purchase`, `purchase_game`, `get_wallet` |
+| [blazium-games-payments-402](skills/blazium-games-payments-402/SKILL.md) | Pay over HTTP 402 (MPP/x402 V2), manage Solana Payment Channels, configure crypto payout rails (45 business days), and meter SAPI | `create_mpp_top_up`, `open_payment_channel`, `set_solana_payouts`, `set_stripe_crypto_payouts` |
 
 ## Typical paths
 

@@ -51,6 +51,7 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Writes, tests, and publishes Scripted API logic: stored data, leaderboards, and schedules |
 | [blazium-games-player](skills/blazium-games-player/SKILL.md) | Acts as a player: recommendations, catalog search, reviews, bug reports, friends |
 | [blazium-games-purchases](skills/blazium-games-purchases/SKILL.md) | Buys games and donates from the balance within spending limits |
+| [blazium-games-payments-402](skills/blazium-games-payments-402/SKILL.md) | Pays HTTP 402 (MPP / x402 V2), manages Solana Payment Channels, configures crypto payouts (45 business days), and meters SAPI |
 
 ### Authentication
 

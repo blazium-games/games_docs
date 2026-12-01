@@ -63,6 +63,7 @@ The path has no query string. A repeated nonce is refused.
 | `schedule` | table | `{ cron = "*/15 * * * *", channel = "stable" }`. Five-field cron in UTC. |
 | `http` | table | `{ allow = { "api.example.com", "*.example.com" } }`. Required by `uses` `http` or `webhook`. |
 | `signed` | table | `{ secret = "name" }`. Required by `auth = "signed"`. |
+| `payment` | table | `{ price_cents = 5, mode = "402" }`. Optional HTTP `402` (`"402"`, `1`–`50000` cents) or Payment Channel (`"channel"`) gating before `handler` runs. |
 | `description` | string | Shown in the pack list. |
 
 An unknown field, scope, use or method fails validation.
@@ -74,7 +75,7 @@ An unknown field, scope, use or method fails validation.
 | `req.method`, `req.logic`, `req.action`, `req.game`, `req.channel`, `req.request_id`, `req.ip` | The call. |
 | `req.caller` | `anonymous`, `user`, `service`, `signed`, `schedule`, `admin` or `test`. |
 | `req.plan` | The game's plan slug (`"free"` on Free, or the tier slug for Grow and Scale). |
-| `req.query`, `req.headers` | Strings. Header names are lowercase. |
+| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-protocol`, `x-payment-network`, `x-payment-amount-cents`, `x-payment-payer`, `x-payment-channel-id`, and `x-payment-tx` carry the verified settlement details. |
 | `req.body`, `req.raw` | Decoded JSON and the raw text. |
 | `req.user` | `{ id, username, avatar_url, owns_game }` for a signed-in player, or `nil`. |
 

@@ -37,6 +37,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |
 | [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |
+| [Payments, payouts, and 402](./payments.md) | `wallet`, `payouts`, `pay`, `channels`, `solana` |
 | [Completion and gendocs](./completion-and-gendocs.md) | `completion`, `gendocs` |
 
 ## Who each command talks to
@@ -45,8 +46,8 @@ This section documents every `chauffeur` command and every flag. There is one pa
 |-------|----------|
 | The game's [deploy key](../authentication.md) | everything except the rows below |
 | A game server key (`BLAZIUM_SAPI_KEY` or `--sapi-key-stdin`), plus the deploy key to find the game (or `--game`) | `sapi call` |
-| The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron` |
-| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
+| The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron`, `wallet`, `payouts`, `channels`, and `pay` on Blazium APIs |
+| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
 
 ## Global flags
 

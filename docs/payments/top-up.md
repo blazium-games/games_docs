@@ -16,17 +16,19 @@ On the [wallet page](https://blazium.games/settings/wallet), enter an amount and
 
 An agent can create the same link with `create_top_up_link` and hand it to you. Agents cannot pay by card themselves.
 
-## With USDC (x402)
+## With USDC (`MPP` and `x402 V2`)
 
-USDC top-ups use the [x402](https://x402.org) payment protocol, so an agent can pay from its own wallet without a browser.
+USDC top-ups support both the Machine Payments Protocol (`MPP`) and [x402 V2](https://x402.org), so browsers (via wallet/QR), `chauffeur wallet top-up`, and AI agents can add credit with a 1.5% network fee.
 
-1. `get_payment_options` lists the networks on offer (Base, and Solana when enabled) and the fee (1.5%).
-2. `create_x402_top_up` with `amount_cents` (and optionally `network`) returns x402 payment requirements. The amount and recipient are fixed by Blazium Games.
-3. The agent signs a payment for exactly those requirements with its wallet.
-4. `pay_with_x402` with the `top_up_id` and the signed `payment_payload` submits it. The payment is verified and settled on chain through the Coinbase facilitator.
-5. The credit is added once Stripe confirms the on-chain payment.
+- **Over MPP (`create_mpp_top_up` / `pay_with_mpp`):**
+  1. `get_payment_options` lists supported networks (Solana USDC, Tempo `USDC.e`, Stripe SPT, Base USDC) and the 1.5% fee.
+  2. `create_mpp_top_up` with `amount_cents` (and optional `network`) returns the HTTP `402` `Payment` challenge (`challenge_id`, recipient, mint, and amount).
+  3. Sign or settle the payment on-chain (`solana` or `tempo`) or create a Stripe Shared Payment Token, then call `pay_with_mpp` with `top_up_id`, `challenge_id`, and `credential` (or submit via `chauffeur wallet top-up --amount-cents ... --method mpp --pay`).
+- **Over x402 V2 (`create_x402_top_up` / `pay_with_x402`):**
+  1. `create_x402_top_up` with `amount_cents` (and optionally `network`: `base` or `solana`) returns x402 V2 payment requirements.
+  2. Sign a payment for those exact requirements with your wallet, then call `pay_with_x402` with `top_up_id` and `payment_payload`.
 
-Each top-up expires if it is not paid, and a signed payment can only be used once.
+Each top-up expires if it is not paid, and a signed credential or transaction signature can only be used once. See [HTTP 402 (MPP & x402)](./mpp-and-x402.md).
 
 ## Problems with a top-up
 

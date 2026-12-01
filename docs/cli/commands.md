@@ -65,6 +65,10 @@ Every command also takes the [global flags](./index.md#global-flags) (`--access`
 
 `chauffeur patron` manages patron tiers and posts with the signed-in account's token, not a deploy key. See [Patrons](./reference/patron.md).
 
+## Payments, payouts, and 402
+
+`chauffeur wallet`, `chauffeur payouts`, `chauffeur pay`, `chauffeur channels`, and `chauffeur solana` inspect balances, configure payout rails (Stripe, Stripe Crypto, Direct Solana USDC, PayPal), generate local Solana Ed25519 keys, pay HTTP `402` (`MPP` / `x402 V2`) endpoints, and manage Solana Payment Channels. See [Payments, payouts, and 402](./reference/payments.md) and the [payments CLI guide](./payments.md).
+
 ## Shell completion
 
 `chauffeur completion bash|zsh|fish|powershell` prints a completion script. See [Completion and gendocs](./reference/completion-and-gendocs.md).
