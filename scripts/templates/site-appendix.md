@@ -1,3 +1,13 @@
+## What Blazium Games is
+
+Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, and Blazium games. Developers publish and sell games, players buy them or play in the browser, and the same account gives crash reports, analytics, keys, and a Scripted API. Plans are Free, Grow ($29 per game per month), and Scale ($99 per game per month). The platform is separate from the Blazium game engine at https://blazium.app.
+
+## Guides and comparisons
+
+- [Guides](https://blazium.games/guides): Short how-to pages for selling an indie game, hosting a Godot or Unity web build, multiplayer without a server, Steam login, in-game purchases, crash reporting, and revenue share.
+- [Deploy and sell your game with an AI agent](https://blazium.games/guides/ai-agent-deploy-and-sell-your-game): Create the page, upload a build, and set a price with the developer MCP server and chauffeur.
+- [Compare with itch.io](https://blazium.games/compare/itch-io): Features, fees, and hosting side by side, with sources.
+- Alternatives: [itch.io](https://blazium.games/alternatives/itch-io), [Steam](https://blazium.games/alternatives/steam), [PlayFab](https://blazium.games/alternatives/playfab), [Game Jolt](https://blazium.games/alternatives/game-jolt).
 ## BlaziumLauncher
 
 - [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux (x86_64, Debian package). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
@@ -49,7 +59,7 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 
 - [Blog](https://blazium.games/blog): Published posts, newest first. Each post is at `/blog/{slug}`. A post's second-level headings have stable anchors, so `/blog/{slug}#section-name` links to one section. An anchor is the heading lowercased with everything except letters, digits, and spaces removed, and words joined by hyphens. A repeated heading gets `-2`, `-3`. Editing a heading changes its anchor.
 - [Articles list](https://api.blazium.online/api/v1/public/articles): Public JSON, newest first. `limit` is 1 to 50 (default 20). Optional `q` matches the title or description. Each post has `title` (the whole headline), `title_line2` (its second line, when it has one), and `author`.
-- [One post](https://api.blazium.online/api/v1/public/articles/pardon-our-dust): That post's title, date, cover, author, and markdown body. Comments are `GET /api/v1/public/articles/{slug}/comments`.
+- [One post](https://api.blazium.online/api/v1/public/articles/what-is-blazium-games): That post's title, date, cover, author, and markdown body. Comments are `GET /api/v1/public/articles/{slug}/comments`.
 - Player MCP: `list_articles` and `get_article` on `https://mcp.blazium.games/player`. Neither tool posts or deletes a comment.
 - CLI: `chauffeur blog` lists posts newest first, and `chauffeur blog show <slug>` prints the title and markdown. Neither needs a deploy key.
 - [RSS](https://cdn.blazium.online/articles/rss.xml): The same posts as a feed (`application/rss+xml`). Every page on blazium.games advertises it with a `<link rel="alternate" type="application/rss+xml">` tag.

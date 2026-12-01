@@ -55,17 +55,13 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           editUrl: undefined,
+          showLastUpdateTime: true,
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          editUrl: undefined,
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
+        blog: false,
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
         },
         theme: {
           customCss: './src/css/custom.css',
