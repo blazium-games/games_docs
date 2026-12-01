@@ -43,7 +43,7 @@ chauffeur blog show <slug> [flags]
 ```
 
 ```bash
-chauffeur blog show pardon-our-dust
+chauffeur blog show what-is-blazium-games
 ```
 
 **Output.** Prints the title and the markdown. With `--json`: `{"ok": true, "article": {...}}`.
