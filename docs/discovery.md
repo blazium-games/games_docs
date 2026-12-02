@@ -82,7 +82,7 @@ Indexable store pages publish `VideoGame` or `SoftwareApplication` JSON-LD. Prof
 ## Files this site does not publish
 
 - **AsyncAPI.** The website's live updates are not a public interface. The public HTTP API has an [OpenAPI description](./api-reference.md). Signed-in account routes are left out of it; agents use the MCP servers, which publish server cards.
-- **ads.txt.** Blazium Games does not sell ad inventory.
+- **ads.txt.** Blazium Games does not sell ad inventory today. [Blazium Ads](./ads/index.md) is planned; an `ads.txt` or `app-ads.txt` would only be published once it serves ads.
 - **Apple or Android association files.** The desktop program people can download today is BlaziumLauncher for Windows and Linux, not a mobile app.
 - **ai.txt, identity.json, an A2A agent card, or an empty agent card.** Agents call the MCP servers, and those servers already publish server cards. An empty card would claim a protocol this site does not serve.
 - **A training opt-out file.** See the guidance section above.
