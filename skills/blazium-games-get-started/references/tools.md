@@ -50,7 +50,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `delete_build` | `uid`, `build_id` | write | Deletes one build after the owner approves. A public game must keep a clean build |
 | `add_game_admin` | `uid`, `invite` | write | Invites an admin. Owner only, and the owner approves |
 | `remove_game_admin` | `uid`, `admin_id` | write | Removes an admin. Owner only |
-| `delete_game` | `uid` | write | Deletes a game the caller owns, after the owner approves |
+| `delete_game` | `uid` | write | Website only: refused with `4083` over MCP |
 | `get_game_build` | `uid`, `build_id` | | One build with its files and crash reporter headers |
 | `list_mcp_keys` | none | account | MCP API key prefixes. Secrets are never returned |
 | `request_mcp_key` | `idempotency_key` | account, write | Issue a new MCP API key and invalidate every previous one. Waits for the human's approval, then returns the secret once |
@@ -178,9 +178,9 @@ Amounts are integer US cents. Agents pay only from the stored balance, and only 
 | `cash_out` | `amount_cents` (at least 2500), optional `method` (`stripe`, `stripe_crypto`, `solana`, `paypal`, `crypto`) | account, money | Cashes out available earnings to the account's own payout method. PayPal can take up to 14 business days and crypto (`stripe_crypto`, `solana`, legacy `crypto`) up to 45 business days; Stripe USD is processed on weekdays from 8:00am to 5:00pm Pacific. Waits for the owner's approval and the owner is emailed. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale |
 | `get_payout_methods` | none | account, read | Stripe (`payouts_ready`), Stripe Crypto (`stripe_crypto`), Direct Solana (`solana`), PayPal (enabled, masked email), legacy crypto, default method, and `can_charge`. Any one ready method satisfies the payment requirement |
 | `set_paypal_payouts` | `enabled`, `email` | account, money | Turns PayPal payouts on or off and sets the PayPal email. Up to 14 business days. Asks the owner first |
-| `set_solana_payouts` | `enabled`, `address` | account, money | Turns direct Solana USDC payouts on (off by default) and sets the Solana address. 24-business-hour address lock, up to 45 business days. Asks the owner first |
-| `set_stripe_crypto_payouts` | `enabled`, optional `chain`, `address` | account, money | Turns Stripe Crypto USDC payouts on and sets target chain/address. 24-business-hour address lock, up to 45 business days. Asks the owner first |
-| `set_crypto_payouts` | `enabled`, `chain`, `address` | account, money | Legacy USDC payout setting (off by default). 24-business-hour address lock, up to 45 business days. Asks the owner first |
+| `set_solana_payouts` | `enabled`, `address` | account, money | Turns direct Solana USDC payouts on (off by default) and sets the Solana address. Saved once only (a change gets `4083`), 48-business-hour payout hold on any change, up to 45 business days. Asks the owner first |
+| `set_stripe_crypto_payouts` | `enabled`, optional `chain`, `address` | account, money | Turns Stripe Crypto USDC payouts on and sets target chain/address. Saved once only (a change gets `4083`), 48-business-hour payout hold on any change, up to 45 business days. Asks the owner first |
+| `set_crypto_payouts` | `enabled`, `chain`, `address` | account, money | Legacy USDC payout setting (off by default). Saved once only (a change gets `4083`), 48-business-hour payout hold on any change, up to 45 business days. Asks the owner first |
 | `get_patron_status` | `developer` (optional) | read | The caller's patron memberships. No card data |
 | `list_patrons` | `page` (optional) | read | Patrons of this developer |
 | `get_patron` | `username` | read | One patron of this developer |
@@ -365,7 +365,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 | `pledge` | Join a developer's patron tier from the wallet or by card. Past this agent's spending limit it returns approval_required. idempotency_key is required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `cancel_cash_out` | Cancel a cash-out that has not been sent and return it to the available balance. Waits for the account owner's approval. |
-| `set_payout_currency` | Choose usd or usdc for payouts. A new USDC address always asks the account owner. Waits for the account owner's approval. |
+| `set_payout_currency` | Website only: refused with `4083` over MCP. |
 | `request_refund` | Ask for a refund of one purchase (`purchase_uid`). Not listed on an account unless Blazium staff turned on MCP refunds for it. On every other account a refund is a human action on the Library page and the route answers `4084`. When it is on, the account owner approves each request. |
 | `get_refund_request` | Where a refund stands: the purchase, its refund window and the staff request. Same listing rule and `4084` as `request_refund`. |
 | `list_spare_copies` | Spare copies this account can send or redeem. |
