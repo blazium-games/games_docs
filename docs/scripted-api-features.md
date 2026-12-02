@@ -58,9 +58,9 @@ Turning a feature on also turns on the capabilities it uses, and `get_sapi_featu
 
 ## Turning a feature on
 
-Open the game in the editor, choose the **Scripted API** tab and use the **Features** panel. Only the owner can turn a feature on, and only from the website while signed in. The panel shows what a feature needs, and a feature that needs another one offers to turn both on. A sensitive feature shows what it can do and asks the owner to confirm first. A feature or capability that needs a paid plan says so and does not turn on until the game has that plan.
+Open the game in the editor, choose the **Scripted API** tab and use the **Features** panel. Only the owner can turn a feature on: from the website while signed in, or through the owner's agent with `enable_sapi_feature`. The panel shows what a feature needs, and a feature that needs another one offers to turn both on. A sensitive feature shows what it can do and asks the owner to confirm first. A feature or capability that needs a paid plan says so and does not turn on until the game has that plan.
 
-A deploy key (`chauffeur`) or an MCP key can see the state and turn a feature **off**, never on. `chauffeur sapi feature enable economy` and `enable_sapi_feature` only print what to ask the owner and the link to use.
+A deploy key (`chauffeur`) can see the state and turn a feature **off**, never on; `chauffeur sapi feature enable economy` only prints what to ask the owner. An MCP key of the owner (an agent acting for them) can turn a feature on with `enable_sapi_feature` (a sensitive one is approved with `approve_request`, and the owner is emailed) and off with `disable_sapi_feature`. An admin who is not the owner cannot.
 
 A feature that is turned off stops answering at once. Its stored data is kept and its schedules pause. A feature that another enabled feature needs cannot be turned off alone: turn the other one off first, or both in one step with `--cascade`. Staff can turn a feature off for a game that abuses it, and it stays off until staff allow it.
 
@@ -84,7 +84,7 @@ The HTTP status is `403`. See [error codes](./scripted-api-reference.md#error-co
 |---|---|---|
 | See what is on, and what each needs | `chauffeur sapi features` | `get_sapi_features` |
 | See who changed it | `chauffeur sapi feature history` | `get_sapi_feature_history` |
-| Ask the owner to turn one on | `chauffeur sapi feature enable <feature>` | `enable_sapi_feature` |
+| Turn one on | `chauffeur sapi feature enable <feature>` (asks the owner) | `enable_sapi_feature` (owner's agent) |
 | Turn one off | `chauffeur sapi feature disable <feature> [--cascade]` | `disable_sapi_feature` |
 | Download the live scripts | `chauffeur sapi pull [checksum\|active\|latest] --dir <path>` | `get_sapi_pack_files`, `get_sapi_file` |
 

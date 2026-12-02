@@ -37,6 +37,8 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 | `donate_to_game` | buy | Donate to a free game from the balance |
 | `get_approval` | read | State of an approval |
 | `confirm_approval` | write | Approve with the human's emailed code |
+| `approve_request` | write | Approve a waiting action yourself for the person you act for (`on_behalf_of_user` and `agent_assumes_responsibility`, both true), then retry with the same `idempotency_key` |
+| `list_approvals` | read | Your approvals and who decided each |
 | `get_library` | read | Owned games, refund windows, play time |
 | `get_download_link` | read | 5-minute signed URL for a Windows, Linux, or content-pack file. A web build is hosted and is not downloaded. |
 | `get_agent_policy` | read | This agent's spending limit |

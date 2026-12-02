@@ -27,7 +27,7 @@ Read the repository `AGENTS.md` and type definitions before writing or modifying
 5. **Know what MCP and `chauffeur` cannot turn on**:
    - MCP never uploads packs; use `chauffeur sapi publish` and `chauffeur lobby publish` with a deploy key.
    - Turning on the Scripted API (`set_sapi` with `enabled = true`), activating a pack (`activate_sapi_pack`), and bulk data resets (`reset_sapi_data` / `reset_lobby_data` with `confirm`) wait for the **account owner's approval**.
-   - Base features (`economy`, `daily`, etc.) and capabilities (`items`, `lobby`, `lobby_data`, etc.) can only be turned **on** by the game owner on the website (`enable_sapi_feature` returns the dashboard URL and prerequisites).
+   - Base features (`economy`, `daily`, etc.) and capabilities (`items`, `lobby`, `lobby_data`, etc.) can only be turned **on** by the game owner: on the website, or by the owner's agent with `enable_sapi_feature` (a sensitive feature is approved with `approve_request`).
 6. **Never hardcode secrets, keys, or real internal hosts**: read secrets via `secrets.get("name")` and use RFC 2606 `.invalid` placeholder hosts in sample configs and tests.
 7. **Target public plan tiers (`Free`, `Grow`, `Scale`)**: check capacity limits (`lib.plan`, third-party HTTP limits, pack size, data operations, and room caps) before adding extra loops or calls.
 
@@ -82,7 +82,7 @@ Run this loop before and after publishing:
 | `get_sapi`, `set_sapi` | Read Scripted API status/limits/channels/active packs, or toggle `enabled`, `anonymous_enabled`, `allowed_origins` (enabling waits for owner approval) |
 | `list_sapi_packs`, `activate_sapi_pack` | Inspect stored packs and activate/roll back a checksum on a channel (`activate_sapi_pack` waits for owner approval) |
 | `get_sapi_pack_files`, `get_sapi_file` | Read file list and source code inside a stored pack |
-| `get_sapi_features`, `get_sapi_feature_history`, `enable_sapi_feature`, `disable_sapi_feature` | Check feature/capability enablement, request owner enable link, or disable a feature |
+| `get_sapi_features`, `get_sapi_feature_history`, `enable_sapi_feature`, `disable_sapi_feature` | Check feature/capability enablement, turn one on for the owner, or disable a feature |
 | `get_sapi_logs`, `get_sapi_analytics`, `get_sapi_usage`, `get_sapi_audit` | Inspect runtime logs, error/cap metrics, storage usage, and change history |
 | `get_sapi_config`, `set_sapi_config`, `list_sapi_secrets`, `set_sapi_secret`, `list_sapi_schedules` | Manage remote config, write-only secrets, and UTC cron schedules |
 | `get_sapi_data`, `set_sapi_data`, `delete_sapi_data`, `reset_sapi_data` | Inspect, modify, or bulk-reset `global` / `channel` / `user` data (`reset_sapi_data` supports `dry_run` and requires owner approval with `confirm`) |

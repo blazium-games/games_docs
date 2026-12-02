@@ -138,6 +138,8 @@ You decide whether an agent may accept for you. You grant it once per agent:
 
 An agent can never grant this to itself. You can remove it at any time, and **Agreements accepted** on the choices page lists every agreement with the version, time, who accepted it (you or the agent's name and server) and what the agent stated. You are emailed each time an agent accepts or finishes a step for you. The Terms say that what an agent accepts this way is accepted by you.
 
+The same delegation lets the agent approve the owner actions it asks for (keys, cash-outs, deleting a game, the Scripted API and so on) with `approve_request`; you are emailed each time and a standing no still wins. See [Approvals](./mcp/approvals.md#your-agent-approves-for-you).
+
 See the [MCP reference](./mcp/reference.md).
 
 ## Error codes

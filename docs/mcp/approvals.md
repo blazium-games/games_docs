@@ -41,17 +41,28 @@ The agent repeats the call with your answer. The answer is tied to the exact too
 
 ## Answer on the website
 
-Some approvals only the account owner can give, such as rotating a key, deleting a game, or a spend over the agent's limit. When your client supports URL elicitation (`elicitation.url`), it opens the Blazium Games approval page for you instead of showing choices. Payout setup, the account finish page and password settings open the same way. Only `https://blazium.games/` pages are opened. The agent never sees what you type there.
+Some approvals are given by the account owner or the agent acting for them, such as rotating a key, deleting a game, or a spend over the agent's limit. When your client supports URL elicitation (`elicitation.url`), it opens the Blazium Games approval page for you instead of showing choices. Payout setup, the account finish page and password settings open the same way. Only `https://blazium.games/` pages are opened. The agent never sees what you type there.
 
 ## Answer by email
 
 A client that does not support prompts gets `approval_required` with an approval id and a confirm link, and we email you. You approve or decline from that email or from the website. The agent checks with `get_approval` and tries the call again, with the same `idempotency_key`, once you approve.
 
-Each approval is decided once. After it is approved, denied or expired, the link and `confirm_approval` no longer change it. On its own an agent can only deny its pending request; approving needs your answer to the prompt, the website, or the emailed code. An agent connected to the [Events](./events.md) feed can wait for `approval.decided` instead of polling `get_approval`.
+Each approval is decided once. After it is approved, denied or expired, the link and `confirm_approval` no longer change it. An agent you let act for you can also approve it itself (see [Your agent approves for you](#your-agent-approves-for-you)); otherwise approving needs your answer to the prompt, the website, or the emailed code. An agent connected to the [Events](./events.md) feed can wait for `approval.decided` instead of polling `get_approval`.
+
+## Your agent approves for you
+
+An agent acts for you, so it can complete what would otherwise wait for you on the website. When a call answers `approval_required` (code `4214`) with `agent_can_approve`, the agent calls `approve_request` with the approval `uid`, `on_behalf_of_user: true` and `agent_assumes_responsibility: true`, then repeats the original call with the same `idempotency_key`. Without both flags the call is refused with `4115`.
+
+- **What it covers.** Every action in [Which actions ask](#which-actions-ask) and the always-ask actions below: cash-outs and payout details, keys, admins, deleting a game or build, enabling the Scripted API and its sensitive features, anonymous downloads, destructive Scripted API and lobby data resets, adult listings, Steam import and sign-in settings, and a player's spend over the agent's limit.
+- **You are told.** We email you after each approval the agent gives, and the approval records that the agent decided, its name, the server it used and its two statements. **Settings > MCP** lists them under **Approved by your agents**, and `list_approvals` shows who decided each one.
+- **What still stops it.** A standing no (`4213`), each approval working once, expiry, and your revoking the key. An agent can't approve for an account it doesn't act for, and an admin who isn't the owner can't approve the owner's actions. `get_agent_policy` stays read-only: only you change the spending policy.
+- **Stays with you.** Stripe-hosted onboarding, authenticator codes, typing your password, linking GitHub, Discord, X or Steam, and file uploads (the chauffeur CLI).
+
+The emailed link and code still work, and an agent that doesn't act for you can still hand the link to you. Only give an agent this access if you trust it; see the Terms of Service, section 3.
 
 ## Always ask
 
-Some actions always ask, with no Always yes: cash-out, payout address changes, key changes (rotating or deleting deploy and MCP keys), adding an admin, deleting a game, and creating or changing a project sign-in application. These stay one-time decisions. Your client doesn't show the prompt for them; you answer by the email link or on the website.
+Some actions always ask, with no Always yes: cash-out, payout address changes, key changes (rotating or deleting deploy and MCP keys), adding an admin, deleting a game, and creating or changing a project sign-in application. These stay one-time decisions. Your client doesn't show an Always yes for them; you answer the prompt, the email link or the website, or your agent approves them with `approve_request`.
 
 ## Agreements and account steps
 

@@ -26,7 +26,7 @@ API keys and website sessions have every scope.
 
 ## Approvals
 
-Over MCP, rotating an account or deploy key, deleting a deploy key, creating more than 100 game keys at once, adding a project admin, promoting to `stable`, and deleting a game or build wait for the account owner, even with full access. The call returns an `approval` whose `confirm_url` the owner opens (they also get an email with the link and a 6-digit code). Once approved, the agent repeats the call with the same `idempotency_key`. See [Approvals for risky actions](./reference.md#approvals-for-risky-actions).
+Over MCP, rotating an account or deploy key, deleting a deploy key, creating more than 100 game keys at once, adding a project admin, promoting to `stable`, and deleting a game or build wait for the account owner, even with full access. The call returns an `approval` whose `confirm_url` the owner opens (they also get an email with the link and a 6-digit code). Once approved, by the owner or by the agent acting for them with `approve_request`, the agent repeats the call with the same `idempotency_key`. See [Approvals for risky actions](./reference.md#approvals-for-risky-actions).
 
 ## Project keys and admins
 

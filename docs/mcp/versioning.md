@@ -31,6 +31,8 @@ Write clients that ignore fields they don't know.
 
 Developer and player servers 1.32:
 
+- The live cards list 274 developer tools and 110 player tools.
+- An agent that acts for the account holder can approve owner actions in band: `approve_request` (with `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or `4115`) and `list_approvals` on both servers. The owner is emailed afterwards, a standing no (`4213`) still refuses, and an approval works once. New developer tools `manage_sapi_features` and `disable_developer_mode`. `enable_sapi_feature` and the other dashboard-only owner steps (anonymous downloads, destructive data resets, adult listings, Steam import, key rotation, cash-outs and a player's spend over the limit) no longer need the website. Stripe-hosted onboarding, authenticator codes, passwords, linked sign-in accounts and file uploads stay with the person. See [Your agent approves for you](./approvals.md#your-agent-approves-for-you).
 - New developer payout tools `set_solana_payouts` and `set_stripe_crypto_payouts` separate direct Solana USDC and Stripe Crypto (Global Payouts / Connect) from Stripe USD (`stripe`), PayPal, and legacy `crypto`. All crypto payout rails settle in up to **45 business days** with a 24-business-hour address lock.
 - New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, `buy_post`, and `pledge` accept direct HTTP `402` (`method: "mpp" | "x402"`).
 
