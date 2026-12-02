@@ -47,7 +47,7 @@ The owner or an accepted admin turns it on from the website, or an agent does it
 
 **Turn off anonymous downloads** on the same tab switches it off after a confirmation. Turning it off needs no extra confirm.
 
-An agent reads `anonymous_downloads` from `get_game`, tells the human that signed-out visitors can download the files and play the web build and the demo with no license, and calls `set_anonymous_downloads` only after the human agrees. The call is `PUT /api/v1/private/games/{game_id}/anonymous-downloads` with `{"enabled": true, "confirm_no_license": true}`. Turning it on without `confirm_no_license` returns `400`, code `4109`. The tool needs `mcp:write`. A paid game or a game with an edition returns `4113`. Setting a price while it is on returns `4114`. After a successful call, `get_game` shows `anonymous_downloads: true`.
+An agent reads `anonymous_downloads` from `get_game`, tells the human that signed-out visitors can download the files and play the web build and the demo with no license, and calls `set_anonymous_downloads` only after the human agrees (or asked it to), with `on_behalf_of_user` and `agent_assumes_responsibility`, both true. The owner is emailed. The call is `PUT /api/v1/private/games/{game_id}/anonymous-downloads` with `{"enabled": true, "confirm_no_license": true}`. Turning it on without `confirm_no_license` returns `400`, code `4109`. The tool needs `mcp:write`. A paid game or a game with an edition returns `4113`. Setting a price while it is on returns `4114`. After a successful call, `get_game` shows `anonymous_downloads: true`.
 
 ## Signed-out download routes
 
