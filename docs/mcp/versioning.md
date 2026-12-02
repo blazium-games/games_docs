@@ -38,7 +38,7 @@ Developer and player servers 1.32:
 
 Developer server 1.31:
 
-- The live card lists 270 developer tools and 108 player tools.
+- At 1.31 the cards listed 270 developer and 108 player-server tools.
 - New developer tools `get_crash_stack`, `request_symbol_download` and `request_build_file_download`. `list_game_crashes` takes `group`, `build_id`, `since`, `limit` and `next`. See [Crash reporting](../crash-reporting.md#reading-crashes).
 - A game's deploy key can read the `crash.created` event, and download crashes, symbols and build files with `chauffeur crashes`, `chauffeur builds symbols pull` and `chauffeur builds files pull`. See [Pulling crashes with chauffeur](../crash-reporting.md#pulling-crashes-with-chauffeur).
 - `chauffeur sapi logic add`, `sapi logics` and `sapi call` for custom Scripted API endpoints. See [Custom endpoints and features in one pack](../scripted-api.md#custom-endpoints-and-features-in-one-pack).
