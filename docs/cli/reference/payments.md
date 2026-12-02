@@ -155,7 +155,7 @@ chauffeur payouts set-solana --address <solana-pubkey> --enabled=true
 chauffeur payouts set-solana --key ~/.blazium/solana.json --enabled=true
 ```
 
-**Output.** Saves the Solana payout wallet and records the 24-business-hour address verification lock.
+**Output.** Saves the Solana payout wallet and starts the 48-business-hour payout hold. A key can save this only the first time; a later change gets `4083`.
 
 ### `chauffeur payouts set-stripe-crypto`
 
@@ -176,7 +176,7 @@ chauffeur payouts set-stripe-crypto --chain solana --address <pubkey> --enabled=
 chauffeur payouts set-stripe-crypto --chain base --address 0x1111111111111111111111111111111111111111
 ```
 
-**Output.** Configures Stripe Global Payouts / Connect stablecoin rail, enforcing the 24-business-hour address lock.
+**Output.** Configures Stripe Global Payouts / Connect stablecoin rail, starting the 48-business-hour payout hold. A key can set it only the first time; a later change gets `4083`.
 
 ### `chauffeur payouts set-crypto`
 
@@ -230,7 +230,7 @@ chauffeur payouts cash-out --amount-cents 2500 --method solana
 chauffeur payouts cash-out --amount-cents 5000 --method stripe_crypto --idempotency-key payout-001
 ```
 
-**Output.** Creates the cash-out request (waiting 64 business hours before dispatch; up to 45 business days for crypto rails, 14 for PayPal) and returns `due_by`.
+**Output.** Creates the cash-out request (refused with `4096` during a payout hold; otherwise waiting 64 business hours before dispatch; up to 45 business days for crypto rails, 14 for PayPal) and returns `due_by`.
 
 ## `chauffeur pay`
 

@@ -65,4 +65,4 @@ chauffeur payouts set-paypal --email dev@example.com --enabled=true
 chauffeur payouts cash-out --amount-cents 2500 --method solana
 ```
 
-New or updated crypto payout addresses (`stripe_crypto`, `solana`, legacy `crypto`) carry a **24-business-hour** verification lock before cash-out, and crypto payouts have a settlement window of up to **45 business days** (PayPal up to **14 business days**; Stripe USD processed weekdays 8:00am–5:00pm Pacific).
+Any set or change of payout information holds every cash-out for **48 business hours** ([Payout hold](../payments/wallet-and-cash-out.md#payout-hold)). With a deploy key or other key, a payout destination can be saved only once per method; changing it, the default method, the payout currency or deleting a game gets `4083` and is done on the website. Crypto payouts and crypto payouts have a settlement window of up to **45 business days** (PayPal up to **14 business days**; Stripe USD processed weekdays 8:00am–5:00pm Pacific).
