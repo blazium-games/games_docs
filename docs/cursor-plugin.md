@@ -42,6 +42,9 @@ If you only want the MCP server without skills, use [Add to Cursor](cursor://any
 | `blazium-games-unity` | The Unity package `com.blazium.games` ([Unity](./unity.md)) |
 | `blazium-games-unreal` | The Unreal plugin `BlaziumGames`: login, lobby, bugs, progress, and the dedicated server |
 | `blazium-games-phaser` | A Phaser 3 or 4 game that plays in the web player and is not downloaded ([Phaser](./phaser.md)) |
+| `blazium-games-launcher` | Download BlaziumLauncher for Windows and Linux ([Desktop app](./storefront/desktop-app.md)) |
+| `blazium-games-sdk` | The native library a launcher game uses ([Native SDK](./sdk.md)) |
+| `blazium-games-web-sdk` | `window.Blazium` on the play origin ([Web SDK](./web-sdk.md)) |
 
 You only need to sign in to the server you use. The player server asks for its own consent the first time a player skill calls it.
 

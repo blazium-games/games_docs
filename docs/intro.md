@@ -31,6 +31,9 @@ The files crawlers and agents read — robots.txt, sitemaps, security.txt, the A
 - **[Anonymous downloads](./anonymous-downloads.md)**: let anyone download a free project without an account, and what that gives up.
 - **[Download analytics](./download-analytics.md)**: where downloads come from, how players had access, and refused attempts.
 - **[Public API reference](./api-reference.md)**: the OpenAPI description, authentication, error codes, and rate limits of the public API.
+- **[Desktop app](./storefront/desktop-app.md)**: download BlaziumLauncher from [blazium.games/app](https://blazium.games/app). The page shows the version from the launcher catalog.
+- **[Native SDK](./sdk.md)**: the Windows and Linux library a launcher game uses.
+- **[Web SDK](./web-sdk.md)**: `window.Blazium` for a browser game. The play origin injects it.
 
 ## Help
 

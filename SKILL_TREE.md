@@ -22,6 +22,9 @@ New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/bl
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` | `games_unity` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` | `games_unreal` |
 | [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 web player plugin | `games_phaser` |
+| [blazium-games-launcher](skills/blazium-games-launcher/SKILL.md) | Download BlaziumLauncher and hand over `blazium://` links | `https://blazium.games/app` |
+| [blazium-games-sdk](skills/blazium-games-sdk/SKILL.md) | Native library, launcher mode or standalone | `games_sdk` |
+| [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | Browser bridge `window.Blazium` | `blazium-sdk.js` |
 | [blazium-games-lobby-pack](skills/blazium-games-lobby-pack/SKILL.md) | Publish a Luau lobby pack | `chauffeur lobby publish` |
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Write, test, and publish Scripted API logic with stored data, leaderboards, and schedules | `chauffeur sapi publish`, `get_sapi`, `activate_sapi_pack` |
 | [blazium-games-player](skills/blazium-games-player/SKILL.md) | Connect the player server, get recommendations, review games, report bugs, check the library and spending limit | `recommend`, `search_catalog`, `write_review`, `get_library` |

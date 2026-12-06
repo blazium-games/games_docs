@@ -182,6 +182,8 @@ const sidebars = {
         'crash-reporting',
         'bug-reporter',
         'anticheat',
+        'sdk',
+        'web-sdk',
         'engines',
         'unity',
         'phaser',
