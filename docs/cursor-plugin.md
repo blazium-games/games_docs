@@ -41,6 +41,7 @@ If you only want the MCP server without skills, use [Add to Cursor](cursor://any
 | `blazium-games-plugin` | The Godot addon: login, lobby, ICE, bugs, ownership, progress, and item transfer |
 | `blazium-games-unity` | The Unity package `com.blazium.games` ([Unity](./unity.md)) |
 | `blazium-games-unreal` | The Unreal plugin `BlaziumGames`: login, lobby, bugs, progress, and the dedicated server |
+| `blazium-games-phaser` | A Phaser 3 or 4 game that plays in the web player and is not downloaded ([Phaser](./phaser.md)) |
 
 You only need to sign in to the server you use. The player server asks for its own consent the first time a player skill calls it.
 
