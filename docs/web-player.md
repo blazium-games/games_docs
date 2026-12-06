@@ -6,6 +6,8 @@ sidebar_position: 12
 
 A game or application can play in the browser. Upload a web build, then open **Edit project → Web player**. The player hosts Godot and Blazium single-pack shells, Godot and Blazium HTML5, Unreal 4.23, Unreal 5.8 and 5.9 WebGPU, Unity WebGL, and a browser pack for BabylonJS, Cocos, Construct, Defold, Flutter, melonJS, Phaser, PixiJS, PlayCanvas, React, three.js, Kaplay, p5, GDevelop, GameMaker, or a custom page.
 
+The play origin injects `/blazium-sdk.js` before the game. That script is `window.Blazium`. Read the file and the call list in the public SDK: [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js) and [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). Leave that file out of the game zip. The play page already loads it, and a local preview has no host until the game runs inside the player. [games_phaser](https://github.com/blazium-games/games_phaser) wraps the same object.
+
 Pick one web build as the full game. You can pick a different web build as the demo. The player uses the same page rules as the store page: who can see the page, adult content, and whether anonymous play is allowed. Status (released, in development, and the rest) is a badge. It does not hide the player. Hiding the page hides the player.
 
 ## Who can play
