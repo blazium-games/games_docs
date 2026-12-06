@@ -118,6 +118,28 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 - [Payments](https://docs.blazium.games/docs/payments): Selling, buying, the balance, cash-outs across 4 rails (Stripe USD on weekdays 8:00am–5:00pm Pacific, Stripe Crypto up to 45 business days, Direct Solana USDC up to 45 business days, PayPal up to 14 business days) at 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A buyer asks for a purchase refund from the library inside the 7-day, under-2-hours window; staff decide, and the refund goes to the account balance as credit that cannot be cashed out. Donations are not refundable. The sale fee is $0.25 + 8%. Buyers pay card processing.
 - [HTTP 402 (MPP, x402 V2, and Payment Channels)](https://docs.blazium.games/docs/payments/mpp-and-x402): Machine Payments Protocol (`MPP`), `x402 V2`, direct store checkout, Solana Payment Channels (`session` / `upto`), metered Scripted API endpoints, and `chauffeur` payment commands ([CLI payments](https://docs.blazium.games/docs/cli/payments)).
 
+## Desktop launcher
+
+- Download BlaziumLauncher at https://blazium.games/app. The page shows the version, filenames, sizes, and checksums from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 and Linux x86_64. macOS is not supported. There is no arm64 launcher package.
+- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. An installed app updates itself from the catalog. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
+
+## chauffeur
+
+- Install with `npm install -g @blazium-games/cli`. The command is `chauffeur`. It is the upload tool, not BlaziumLauncher.
+- CDN zips: `https://cdn.blazium.online/tools/chauffeur/<platform>/latest/archive/default` for `windows-amd64`, `linux-amd64`, `linux-arm64`, `darwin-arm64`, and `darwin-amd64`. Each zip contains the `chauffeur` binary and a `VERSION` file. macOS and Linux arm64 exist for chauffeur and not for the launcher.
+- [chauffeur CLI](https://docs.blazium.games/docs/cli). Browser packs are `os=web` with `web_engine`, `web_version`, and `web_variant`.
+
+## Web player and blazium-sdk.js
+
+- The play origin `https://GAME_UID.play.blazium.online` injects `/blazium-sdk.js` as `window.Blazium`, version `1.0.0`. Leave that file out of the game zip. A local preview has no host.
+- Public file: https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js
+- [Web SDK](https://docs.blazium.games/docs/web-sdk), [Browser player](https://docs.blazium.games/docs/web-player), and [Phaser](https://docs.blazium.games/docs/phaser). A Phaser pack is play-only. The launcher does not install a browser pack. `ads`, `commerce`, and `ugc` return `NOT_SUPPORTED`.
+
+## Native SDK
+
+- [Native SDK](https://docs.blazium.games/docs/sdk): public games_sdk release for Windows and Linux. Default `mode` is `launcher`. Standalone is the path with no launcher. Headers are MIT. Binaries are under `SDK_AGREEMENT.txt`.
+- [Engines](https://docs.blazium.games/docs/engines), [Unity and the native library](https://docs.blazium.games/docs/unity), [Phaser](https://docs.blazium.games/docs/phaser). The Unity package stays at 2.2.0. That is the minimum library for standalone calls, not the only published library version.
+
 ## Public API and the editor asset library
 
 - [Public API reference](https://docs.blazium.games/docs/api-reference): Authentication, the envelope, error codes, and rate limits. OpenAPI 3.1 at https://api.blazium.online/api/v1/public/openapi.json.

@@ -10,12 +10,12 @@ BlaziumLauncher installs, updates and launches the games in your library. It is 
 
 ## Download it
 
-Both downloads are on the [launcher releases](https://github.com/blazium-games/games_launcher/releases) page.
+Download it at [https://blazium.games/app](https://blazium.games/app). That page shows the version, file names, sizes, and checksums from the launcher catalog at `https://cdn.blazium.online/launcher/launcher.json`.
 
-- **Windows**: the setup (`BlaziumLauncher-Setup-<version>.exe`). Windows 10 or 11, 64-bit. The program is `BlaziumLauncher.exe` under `{autopf}\Blazium\Games`. Shared tools live in `{autopf}\Blazium`.
-- **Linux**: the Debian package (`blazium-games_<version>_amd64.deb`), x86_64. Install it with `sudo apt install ./blazium-games_<version>_amd64.deb`. The program is `/opt/blazium/games/BlaziumLauncher`, with a menu entry.
+- **Windows**: the signed setup (`BlaziumLauncher-Setup-<version>.exe`). Windows 10 or 11, 64-bit. Run the setup. The program is `BlaziumLauncher.exe` under `{autopf}\Blazium\Games`. Shared tools live in `{autopf}\Blazium`.
+- **Linux**: the Debian package (`blazium-games_<version>_amd64.deb`), x86_64 only. Install it with `sudo apt install ./blazium-games_<version>_amd64.deb`. The program is `/opt/blazium/games/BlaziumLauncher`, with a menu entry. There is no arm64 package.
 
-macOS is not supported.
+macOS is not supported. No account is required to download. Sign in inside the app. An installed app updates itself from the catalog.
 
 If `blazium-cli` or BlaziumHub is already installed, either installer leaves BlaziumHub's `blazium://` handler and `hub_remote.json` alone and writes `launcher_remote.json` instead. Otherwise BlaziumLauncher registers `blazium://` itself. The Windows setup can also download BlaziumHub into the same folder.
 

@@ -20,7 +20,7 @@ The first time the agent uses a Blazium Games tool, Cursor opens a browser for t
 - Skills: `npm install @blazium-games/skills`, or Cursor Settings > Plugins > `blazium-games/games_skill`. Index: [SKILL_TREE.md](https://github.com/blazium-games/games_skill/blob/master/SKILL_TREE.md)
 - MCP: [developer server](https://docs.blazium.games/docs/mcp) at `https://mcp.blazium.games/developer` (`/mcp` still reaches it), and [player server](https://docs.blazium.games/docs/mcp/player) at `https://mcp.blazium.games/player`
 - CLI: `npm install -g @blazium-games/cli` (`chauffeur`), guide at [docs.blazium.games/docs/cli](https://docs.blazium.games/docs/cli)
-- Launcher: BlaziumLauncher at `{autopf}\Blazium\Games` on Windows. Shared tools are in `{autopf}\Blazium`. Setup from [Releases](https://github.com/blazium-games/games_launcher/releases), guide at [desktop app](https://docs.blazium.games/docs/storefront/desktop-app)
+- Launcher: download BlaziumLauncher for Windows and Linux at [blazium.games/app](https://blazium.games/app). The page shows the version from the launcher catalog. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app)
 - Support: [blazium-games/support](https://github.com/blazium-games/support/issues). Status: [status.blazium.games](https://status.blazium.games)
 - Plans: each game is [Free, Grow, or Scale](https://docs.blazium.games/docs/plans). Free reads 45 days of analytics, stats, crash reports, and bug reports. Grow is $29 per game per month and 360 days, and adds lobby settings and achievement and stats settings. Scale is $99 per game per month and 5 years, includes Grow, and adds anticheat settings. Until January 31, 2027, Grow is $10 per game per month for 3 months, or $278.40 per game per year. The sale fee is $0.25 + 8% on every plan. A cash-out costs another 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. Buyers pay card processing.
 
@@ -48,6 +48,9 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` |
 | [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 game that plays in the web player |
+| [blazium-games-launcher](skills/blazium-games-launcher/SKILL.md) | Download BlaziumLauncher for Windows and Linux |
+| [blazium-games-sdk](skills/blazium-games-sdk/SKILL.md) | Native library for a launcher or standalone game |
+| [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | `window.Blazium` for a browser game |
 | [blazium-games-lobby-pack](skills/blazium-games-lobby-pack/SKILL.md) | Publishes a Luau lobby pack |
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Writes, tests, and publishes Scripted API logic: stored data, leaderboards, and schedules |
 | [blazium-games-player](skills/blazium-games-player/SKILL.md) | Acts as a player: recommendations, catalog search, reviews, bug reports, friends |
