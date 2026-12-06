@@ -3,7 +3,7 @@ slug: /engines
 title: Engines
 sidebar_label: Engines
 sidebar_position: 8.1
-description: Godot, Unity, and Unreal bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
+description: Godot, Unity, Unreal, and Phaser bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
 ---
 
 # Engines
@@ -127,4 +127,4 @@ Inside a Discord activity, only the Blazium module and the Godot addon open the 
 
 ## Browser exports
 
-The player catalog accepts Godot and Blazium HTML5, Unreal 4.23, Unreal 5.8 and 5.9 WebGPU, Unity WebGL, and the named browser frameworks. Unreal 5.8 is the community WebGPU pack. Unreal 5.9 WebGPU is experimental and needs cross-origin isolation. Godot 4.6.1, 4.6.3, and 4.7.2 mini-game exports, plus Unity, Cocos, and Laya mini-game packs, are stored for TikTok, Douyin, or WeChat. They are not booted in the browser. See [Browser player](./web-player.md).
+The player catalog accepts Godot and Blazium HTML5, Unreal 4.23, Unreal 5.8 and 5.9 WebGPU, Unity WebGL, Phaser (`phaser`, any version, variant `browser`), and the named browser frameworks. A Phaser game plays in the web player and is not downloaded. See [Phaser](./phaser.md). Unreal 5.8 is the community WebGPU pack. Unreal 5.9 WebGPU is experimental and needs cross-origin isolation. Godot 4.6.1, 4.6.3, and 4.7.2 mini-game exports, plus Unity, Cocos, and Laya mini-game packs, are stored for TikTok, Douyin, or WeChat. They are not booted in the browser. See [Browser player](./web-player.md).

@@ -100,9 +100,9 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any |
 | `--price-cents` | number |  | Price of this build in cents |
 | `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip |
-| `--web-engine` | text |  | Web player engine for an os=web upload, such as godot or blazium. Required for an `os=web` build that the store runs in the browser, together with `--web-version` and `--web-variant`. |
-| `--web-variant` | text |  | Web export variant, such as web_nothreads_release. Pair with `--web-engine` and `--web-version`. |
-| `--web-version` | text |  | Published version of that web engine. Pair with `--web-engine` and `--web-variant`. |
+| `--web-engine` | text |  | Web player engine for an os=web upload: godot, blazium, unreal, unity, web, or phaser. Required for an `os=web` build that the store runs in the browser, together with `--web-version` and `--web-variant`. |
+| `--web-variant` | text |  | Web export variant, such as web_nothreads_release. Phaser uses browser. Pair with `--web-engine` and `--web-version`. |
+| `--web-version` | text |  | Published version of that web engine. Phaser uses the version you ship. Pair with `--web-engine` and `--web-variant`. |
 
 ```bash
 chauffeur addfiles --asset addfiles.yml

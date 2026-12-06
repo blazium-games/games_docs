@@ -184,6 +184,7 @@ const sidebars = {
         'anticheat',
         'engines',
         'unity',
+        'phaser',
         'steam-auth',
         'project-oauth',
         'steam-import',
