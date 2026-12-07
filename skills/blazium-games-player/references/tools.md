@@ -54,9 +54,9 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 | `suggest_tag` | write | Suggest a tag for a game the human owns and played for an hour (`4237` before that), or `remove` it; up to 5 per game. Without `tag`, returns their suggestions. Only suggest tags the human chose |
 | `get_shelf` | read | A home page shelf for the human's `os` (`limit` 1-24): `tonight` (short sessions with a healthy build), `unheard_of` (recent listings few people have found), `featured`, `new`, `recently_updated`, `made_with_blazium`, `in_development`, `browser_playable`, `community`, or `tools_and_assets`. `has_browser_build` and `has_downloads` say how each one plays |
 | `get_game_details` | read | One listing: taxonomy, price, files with scan state and checksum, similar titles, links to its pages on other stores (`store_links`), ownership |
-| `install_build` | read | License and scan check, checksum, 5-minute download URL, and a `blazium://install/<uid>` hand-off. Uses the channel the human follows unless `channel` is given. Fails unless the file is clean |
+| `install_build` | read | License and scan check, checksum, 5-minute download URL, and a `blazium://install/<uid>` hand-off. Uses the channel the human follows (`stable`, `alpha`, or `beta`) unless `channel` is given. Fails unless the file is clean |
 | `launch_game` | read | `blazium://game/<uid>` hand-off. The launcher remote is port 39220. `blazium://buy/<uid>` does not install. Chat is IRC on `irc.blazium.online:6697` |
-| `set_channel` | write | Follow newer builds (`beta`) or go back to regular releases (`stable`). This is not an alpha or beta listing |
+| `set_channel` | write | Follow exactly one of `stable`, `alpha`, or `beta`. One call replaces the other. This is not an alpha or beta listing |
 | `apply_preview` | write | Join or apply for an alpha or beta listing. A preview seat lets you play. It is not ownership, a review waits until you own the game, and you can still buy |
 | `leave_preview` | write | Leave an alpha or beta listing and drop a preview seat. It does not remove a game you own |
 | `why_should_i_trust_this` | read | Developer, upload provenance, scan history, checksums, and cautions for the current files. Never claims a file is safe |

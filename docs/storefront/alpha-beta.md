@@ -8,7 +8,7 @@ description: Apply or join an alpha or beta listing, what a preview seat allows,
 
 Alpha and beta are listing stages. While a game is in one, play and download are closed except for the owner, an accepted admin, someone who already owns the game, or someone accepted into that stage.
 
-This is not the release-channel beta. That channel points at newer builds. **Join the beta** on a store page you can already play switches which builds you see. A paid edition can include that channel. Neither one decides who may play the game.
+This is not the release channel. Alpha and beta are also real release channels. A player follows exactly one of stable, alpha, or beta. **Get alpha builds**, **Get beta builds**, **Switch to alpha builds**, **Switch to beta builds**, and **Use stable builds** change which builds they download. Those controls stay hidden until the visitor has a seat, when the listing is in a stage. A seat is not a follow: saving the listing from alpha to beta moves a seat that has not chosen a channel, and an explicit follow stays where it was. An explicit stable follow stays on stable.
 
 ## Join or apply
 
@@ -18,6 +18,7 @@ On the store page, an alpha or beta game shows **Alpha** or **Beta**.
 - When the developer lets people join without approval, the button is **Join the alpha** or **Join the beta**. Joining grants a seat immediately.
 - Otherwise the button is **Apply for the alpha** or **Apply for the beta**. The page then says the application is pending. A declined person can apply again.
 - Once you are in, the page says **You're in the alpha** or **You're in the beta**. Play and download work, and you can leave. Leaving drops the seat.
+- When applications are off and the channel is not for sale, the page says the channel is invite only. You cannot apply.
 - The owner, an accepted admin, and anyone who already owns the game do not see Apply.
 
 Applying needs a verified email, the same bar as a download. A draft page stays with the owner, so there is nothing to apply for. A page that is reachable by link can take applications.
@@ -32,7 +33,13 @@ You cannot post a store review from a preview seat. A review waits until you own
 
 ## For the developer
 
-On the project's Settings tab, set the status to **Alpha** or **Beta**. **Let people join without approval** grants a seat as soon as someone joins. Turning that on does not accept people who are already waiting.
+On the project's Settings tab, set the status to **Alpha** or **Beta**. Each channel has the same three controls:
+
+- **Sell access** puts an `alpha_access` or `beta_access` edition on sale. Set a price when you turn it on. Turning it off takes that edition off sale. A seat in alpha does not unlock a sold beta, and the reverse.
+- **Allow people to apply** is on for a new game. Off, together with sell off, makes that channel invite only. Apply then returns `4272`.
+- **Join without approval** grants a seat as soon as someone joins, and only while applications are on. Turning it on does not accept people who are already waiting.
+
+The **Alpha / Beta** section has **Invite by username**. An invite writes an accepted application and a preview seat. It is not ownership, and it does not unlock the other channel.
 
 The **Alpha / Beta** section lists applications: username and when they applied, and whether they hold a preview seat or now own the game. It does not show an email. The owner or an accepted admin can **Accept**, **Decline**, **Remove**, or **Give ownership** for one person. Accept grants the seat. Decline and Remove take it away.
 

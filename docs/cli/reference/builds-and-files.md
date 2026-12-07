@@ -44,7 +44,7 @@ chauffeur build --asset build.yml [flags]
 | `--app-name` | text |  | Display name for the app, shown on the downloads page (needs an app id) |
 | `--arch` | text | `x86_64` | Arch: x86_64, x86, arm64, arm32, arm, universal, wasm32, wasm |
 | `--asset` | text |  | Required. Path to build.yml |
-| `--channel` | text |  | Channel: 1-32 lowercase letters, digits, - or _ (stable, beta, ...) |
+| `--channel` | text |  | Channel: 1-32 lowercase letters, digits, - or _ (stable, alpha, beta, or dev; a custom name is for managers) |
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any. Replaces the file's platforms |
 | `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip (needs a single platform) |
@@ -90,7 +90,7 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--app-name` | text |  | Display name for the app, shown on the downloads page (needs an app id) |
 | `--arch` | text |  | Arch: x86_64, x86, arm64, arm32, arm, universal, wasm32, wasm |
 | `--asset` | text |  | Required. Path to addfiles.yml |
-| `--channel` | text |  | Channel: 1-32 lowercase letters, digits, - or _ (stable, beta, ...) |
+| `--channel` | text |  | Channel: 1-32 lowercase letters, digits, - or _ (stable, alpha, beta, or dev; a custom name is for managers) |
 | `--demo` | yes/no |  | Mark this os=web build as the browser demo (shown as a Demo on the store and played by visitors who have not bought the game) |
 | `--designations` | text |  | Comma-separated store shelves and launch hosts this build is for, such as steam,discord |
 | `--embed-supported` | yes/no |  | Allow this web build to be embedded on other sites |
@@ -194,7 +194,7 @@ chauffeur setfiles [flags]
 | `--app` | text |  | App id within the project: 1-32 lowercase letters, digits or dashes (default: the main app) |
 | `--app-name` | text |  | Display name for the app, shown on the downloads page (needs an app id) |
 | `--arch` | text | `x86_64` | Arch: x86_64, x86, arm64, arm32, arm, universal, wasm32, wasm |
-| `--channel` | text | `stable` | Channel: 1-32 lowercase letters, digits, - or _ (stable, beta, ...) |
+| `--channel` | text | `stable` | Channel: 1-32 lowercase letters, digits, - or _ (stable, alpha, beta, or dev; a custom name is for managers) |
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
 | `--files` | text |  | Directory of files to add |
 | `--follow-symlinks` | yes/no |  | Record symlink targets. chauffeur addfiles also needs --follow-symlinks. Record the target of a symlink. `addfiles` also needs `--follow-symlinks` before it uploads one. |
