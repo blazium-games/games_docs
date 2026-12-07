@@ -55,17 +55,17 @@ Games marked **Play in browser** have a browser pack. A web demo is marked **Dem
 
 The control at the top of the store page follows whether this visitor can start that build. **Play in browser** opens the full game. **Demo** opens the demo. A priced game's store demo needs an account, so a signed-out visitor sees **Sign in to play**. **Sign in to play**, **Verify your email to play**, and **Buy to play** go to those steps and do not start a session. The player beside the page uses the same address. From the library, **Play** opens that control. **Download** still opens the download list. A mini-game pack is not **Play in browser**.
 
-## Join a beta
+## Alpha and beta builds
 
-This switch follows newer builds. It is not an [alpha or beta listing](./alpha-beta.md).
+These controls follow newer builds. They are not an [alpha or beta listing](./alpha-beta.md). You follow one channel. Switching replaces the other. You see stable files plus that channel, never both.
 
-If a game has a beta, the panel says "This game has a beta with newer, less tested builds."
+- On stable, the buttons are **Get alpha builds** and **Get beta builds**.
+- On alpha, they are **Use stable builds** and **Switch to beta builds**.
+- On beta, they are **Use stable builds** and **Switch to alpha builds**.
 
-1. Click **Join the beta**.
-2. Beta builds now appear in your download list, marked **(beta)**.
-3. To go back to stable builds only, click **Leave the beta**.
+While the listing is in a stage and you still need a seat, these buttons stay hidden. A channel that is for sale says so and does not switch you. An invite-only channel says so and does not switch you. A seat in one stage does not unlock the other sold channel.
 
-Some editions include the beta channel. If you own one, beta builds are already in your list.
+Alpha or beta builds then appear in your download list, marked with that channel. The public web build stays stable. If you follow alpha or beta and that channel has a web build, playback uses it.
 
 ## What can go wrong
 

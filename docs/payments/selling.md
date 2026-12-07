@@ -23,10 +23,13 @@ A paid listing can sell up to 8 editions, added under **Editions** on the Pricin
 |---|---|
 | `standard` | The game |
 | `deluxe` | The game, as a higher tier you describe (soundtrack, art book, extra content you ship in the files) |
-| `beta_access` | The game plus the `beta` channel. Once a listing has an active `beta_access` edition, the beta channel is only for buyers of that edition |
+| `alpha_access` | The game plus the `alpha` channel. It does not include beta. Once that channel is for sale, following it needs this edition, a matching preview seat, or a manager |
+| `beta_access` | The game plus the `beta` channel. It does not include alpha. Once that channel is for sale, following it needs this edition, a matching preview seat, or a manager |
 | `bundle` | The game plus 1 to 10 of your other listings, each granted as its own license |
 
 Each edition has a name (up to 80 characters), a slug (lowercase letters, digits and dashes, up to 40), a price from $0.99 to $500.00, an optional description, and a sort order.
+
+An edition includes a channel when its kind is that channel's access edition, its `channel_access` names that channel, or its price is at least the cheapest active access edition of that kind. A higher price can include the channel. The kind never includes the other channel. `4165` means the channel is sold and this account does not have it. The message names Alpha or Beta.
 
 - **The listing price follows the editions.** It is always the cheapest active edition, donations are turned off, and `set_game_price` returns `4164` while editions exist.
 - **Upgrades.** A buyer who owns a cheaper edition pays the difference, at least $0.50. Editions can only be upgraded: a cheaper edition than the one owned returns `4157`, and the same edition is refused as already owned.

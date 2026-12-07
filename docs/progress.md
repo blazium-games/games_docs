@@ -32,7 +32,7 @@ The same copy runs when **Achievements and integer stats** is ticked on a Steam 
 
 `GET /api/v1/private/games/{id}/ownership` answers the signed-in session.
 
-- `owned` and `beta_access` match the license.
+- `owned`, `alpha_access`, and `beta_access` match the license. Each access flag is that channel only.
 - `owns_edition` is true when `?edition=` is a SKU slug or kind the player owns, or a lower edition in the existing upgrade order.
 - `?listing=` answers a second listing used as DLC. There is no separate DLC relation.
 

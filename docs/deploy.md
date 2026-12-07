@@ -155,7 +155,7 @@ Sessions survive restarts of the upload service, so a chunk that fails while the
 
 ## Channels
 
-Each channel (`stable`, `beta`, `dev`, or your own lowercase name) points at one build, separately for each [app](./cli/configuration.md#apps) of the project. When an upload passes the virus scan, its channel moves to that build if it's newer. Players see the build each channel points at; `beta` only for players who joined the beta on the store page, and `dev` only for you and your game admins.
+Each channel (`stable`, `alpha`, `beta`, `dev`, or your own lowercase name) points at one build, separately for each [app](./cli/configuration.md#apps) of the project. When an upload passes the virus scan, every channel except `stable` moves to that build if it's newer. `stable` waits until you promote a version onto it. A player follows exactly one of `stable`, `alpha`, or `beta`. They see stable files plus that one channel, never both alpha and beta. `dev` and a name you chose stay with you and your admins and are not on the public page.
 
 On the **Builds** tab of your game you can promote a build to a channel, set an expiry, roll a channel back to its previous build, and see the history. Over MCP use `list_channels`, `promote_build`, and `rollback_channel`. Promoting to `stable` over MCP waits for your approval by email.
 

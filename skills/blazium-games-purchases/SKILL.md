@@ -65,7 +65,7 @@ Call `purchase_game` (or `donate_to_game` with the same `amount_cents`) with:
 | `4093` | The game doesn't accept donations |
 | `4155` | Unknown edition. Check `skus` in `get_game_details` |
 | `4157` | The human already owns this edition or a higher one |
-| `4165` | Beta access is sold as an edition. Offer the `beta_access` edition from `data.skus` |
+| `4165` | Alpha or beta access is sold as an edition. The message names Alpha or Beta. Offer that `alpha_access` or `beta_access` edition from `data.skus`. One edition does not include the other channel |
 | `4030` | A project-bound developer token. Use the player server instead |
 | `4034` | Buying moved to the player server; the developer copies no longer work. Use `blazium-games-player` |
 

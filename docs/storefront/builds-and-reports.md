@@ -14,11 +14,11 @@ Every upload is scanned for viruses. The **Builds** tab lists each build with it
 
 ### Release channels
 
-A clean upload moves beta, dev, and custom channels forward. Stable waits until you promote a build onto it:
+A clean upload moves alpha, beta, dev, and custom channels forward. Stable waits until you promote a build onto it:
 
 - **stable** is what every player gets.
-- **beta** is shown to players who join the beta.
-- **dev** is only for you and your admins.
+- **alpha** and **beta** are the two channels a player can follow, one at a time. Switching replaces the other.
+- **dev** is only for you and your admins. A custom name stays off the public page.
 
 To change what a channel offers:
 
