@@ -114,6 +114,7 @@ const sidebars = {
       items: [
         'storefront/find-a-game',
         'storefront/library',
+        'storefront/alpha-beta',
         'storefront/buy-and-download',
         'storefront/redeem-a-key',
         'storefront/reviews-and-tags',

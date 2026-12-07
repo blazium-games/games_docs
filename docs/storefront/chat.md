@@ -6,7 +6,7 @@ description: Friend messages and each game's chat run on IRC at irc.blazium.onli
 
 # Game chat
 
-Friend messages and each game's chat are IRC on `irc.blazium.online`. Chat follows the [Chat Rules](../legal/chat-rules.md) and is not logged.
+Friend messages and each game's chat are IRC on `irc.blazium.online`. Chat follows the [Chat Rules](../legal/chat-rules.md) and is not logged. During an [alpha or beta](./alpha-beta.md), a voice follows the seat.
 
 The full guide is in the [Chat](../chat/index.md) section:
 

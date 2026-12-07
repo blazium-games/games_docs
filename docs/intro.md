@@ -28,6 +28,7 @@ The files crawlers and agents read — robots.txt, sitemaps, security.txt, the A
 - **[Anticheat](./anticheat.md)**: ask for anticheat on a game, what stays closed until an NDA and a contract are signed, and how a server and a client report.
 - **[Graphical assets guidelines](./graphical_assets_guidelines.md)**: image sizes for your store page.
 - **[Editor asset library](./editor-asset-library.md)**: paste one repository URL into Godot or Blazium so the AssetLib can list and install packages from Blazium Games.
+- **[Alpha and beta](./storefront/alpha-beta.md)**: apply or join a listing stage, play with a preview seat, and how that differs from buying and from the release-channel beta.
 - **[Anonymous downloads](./anonymous-downloads.md)**: let anyone download a free project without an account, and what that gives up.
 - **[Download analytics](./download-analytics.md)**: where downloads come from, how players had access, and refused attempts.
 - **[Public API reference](./api-reference.md)**: the OpenAPI description, authentication, error codes, and rate limits of the public API.
