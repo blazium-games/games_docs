@@ -12,7 +12,7 @@ description: Review a game you own, read what other players say, and suggest tag
 
 ## Write a review
 
-The review form appears on the store page once you can review the game, usually after you own it.
+The review form appears on the store page once you can review the game, usually after you own it. A [preview seat](./alpha-beta.md) in an alpha or beta is not enough.
 
 1. Under **Did you enjoy it?**, choose **Yes** or **No**.
 2. Under **Quality, separate from whether you enjoyed it**, pick a score from 1 to 5.

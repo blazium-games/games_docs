@@ -201,7 +201,7 @@ The home page is built from shelves. Every shelf only takes public listings with
 | `new` (New releases) | Games, applications, and ROMs published in the last 30 days | Newest first |
 | `recently_updated` (Recently updated) | Games, applications, and ROMs | Newest clean stable upload first |
 | `made_with_blazium` (Made with Blazium) | Games, applications, and ROMs that list the Blazium engine in [Made with](#made-with) | Daily |
-| `in_development` (In development) | Games and ROMs with the status `development` or `prototype` | Daily |
+| `in_development` (In development) | Games and ROMs with the status `development`, `prototype`, `alpha`, or `beta`. Alpha and beta are a [listing stage](./storefront/alpha-beta.md) | Daily |
 | `browser_playable` (Play in your browser) | Games and ROMs with a clean stable `web` build | Daily |
 | `community` (From the community) | Games, applications, and ROMs with reviews in the last 90 days or [community tags](#community-tags) | Most reviews and tags first |
 | `tools_and_assets` (Tools, mods & assets) | Tools, mods, plugins, game assets and dev assets | Daily |

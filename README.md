@@ -37,7 +37,7 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | Skill | What it does |
 |-------|--------------|
 | [blazium-games-get-started](skills/blazium-games-get-started/SKILL.md) | Connects the server, verifies the account, and routes to the right skill |
-| [blazium-games-store-page](skills/blazium-games-store-page/SKILL.md) | Creates and edits store pages for games, tools, mods, and plugins |
+| [blazium-games-store-page](skills/blazium-games-store-page/SKILL.md) | Creates and edits store pages for games, tools, mods, and plugins, including an alpha or beta |
 | [blazium-games-deploy](skills/blazium-games-deploy/SKILL.md) | Ships builds and symbols from CI or the chauffeur CLI |
 | [blazium-games-crash-reporting](skills/blazium-games-crash-reporting/SKILL.md) | Sends crashes and events from a game |
 | [blazium-games-debug-crash](skills/blazium-games-debug-crash/SKILL.md) | Triages crashes and maps them to your code |
@@ -53,7 +53,7 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | `window.Blazium` for a browser game |
 | [blazium-games-lobby-pack](skills/blazium-games-lobby-pack/SKILL.md) | Publishes a Luau lobby pack |
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Writes, tests, and publishes Scripted API logic: stored data, leaderboards, and schedules |
-| [blazium-games-player](skills/blazium-games-player/SKILL.md) | Acts as a player: recommendations, catalog search, reviews, bug reports, friends |
+| [blazium-games-player](skills/blazium-games-player/SKILL.md) | Acts as a player: recommendations, catalog search, reviews, bug reports, friends, and alpha or beta seats |
 | [blazium-games-purchases](skills/blazium-games-purchases/SKILL.md) | Buys games and donates from the balance within spending limits |
 | [blazium-games-payments-402](skills/blazium-games-payments-402/SKILL.md) | Pays HTTP 402 (MPP / x402 V2), manages Solana Payment Channels, configures crypto payouts (45 business days), and meters SAPI |
 

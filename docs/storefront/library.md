@@ -12,7 +12,7 @@ Open your library from the account menu: **Library**, under the player items. It
 
 - The developer.
 - Your play time, or "Not played yet".
-- **Bought** or **Granted** and the date (UTC).
+- **Bought**, **Granted**, **Alpha access**, or **Beta access**, and the date (UTC). Alpha access and Beta access are a [preview seat](./alpha-beta.md), not a purchase.
 - "Refundable until ... UTC. Contact support" while a refund is still possible. See [Refunds](../payments/refunds.md).
 
 ## Filter the list
@@ -25,7 +25,7 @@ The chips above the cards narrow the list:
 | **Ready to play** | Games with a web build or a download. |
 | **Browser** | Games with a web build. |
 | **Download** | Games with a download. |
-| **In development** | Games still in development or at the prototype stage. |
+| **In development** | Games still in development, at the prototype stage, or in [alpha or beta](./alpha-beta.md). |
 
 If nothing matches, click **Show all**.
 

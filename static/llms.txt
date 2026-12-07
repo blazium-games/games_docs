@@ -97,6 +97,7 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 ## Listings
 
 - [Listings](https://docs.blazium.games/docs/listings): Taxonomy, the listing check, image sizes, search, and shelves.
+- [Alpha and beta](https://docs.blazium.games/docs/storefront/alpha-beta): A listing stage. Visitors apply or auto-join on the store page. A preview seat is not ownership, and buying still works. This is not the release-channel beta.
 - [Import from Steam](https://docs.blazium.games/docs/steam-import): Copy a Steam store page into a new or existing listing with a Steamworks Web API key.
 
 ## Game chat

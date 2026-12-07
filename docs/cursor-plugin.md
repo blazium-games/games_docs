@@ -27,13 +27,13 @@ If you only want the MCP server without skills, use [Add to Cursor](cursor://any
 | Skill | What it does |
 |-------|--------------|
 | `blazium-games-get-started` | Connects the server, verifies the account, and routes to the right skill |
-| `blazium-games-store-page` | Creates and edits store pages |
+| `blazium-games-store-page` | Creates and edits store pages, including an alpha or beta |
 | `blazium-games-deploy` | Ships builds from CI or the CLI ([Deploy builds](./deploy.md)) |
 | `blazium-games-crash-reporting` | Wires crash reports and events into a game ([Crash reporting](./crash-reporting.md)) |
 | `blazium-games-debug-crash` | Triages crashes and maps them to your code |
 | `blazium-games-analytics` | Summarizes store page traffic |
 | `blazium-games-keys` | Inspects and rotates MCP and deploy keys ([Access and keys](./mcp/access-and-keys.md)) |
-| `blazium-games-player` | Acts for you as a player: recommendations, catalog search, reviews, bug reports, and friends ([Player MCP](./mcp/player.md)) |
+| `blazium-games-player` | Acts for you as a player: recommendations, catalog search, reviews, bug reports, friends, and alpha or beta seats ([Player MCP](./mcp/player.md)) |
 | `blazium-games-purchases` | Buys games and donates from your balance within your spending limits ([Agent purchases](./payments/agent-purchases.md)) |
 | `blazium-games-sapi` | Writes, tests, publishes, and runs [Scripted API](./scripted-api.md) Luau logic, with stored data, schedules, secrets, and remote config |
 | `blazium-games-lobby-pack` | Publishes a Luau lobby pack with chauffeur and checks it on the Scripted lobby tab ([Multiplayer](./multiplayer.md)) |

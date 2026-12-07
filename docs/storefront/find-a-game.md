@@ -18,7 +18,7 @@ The [home page](https://blazium.games) is a set of shelves. Each shelf only list
 | **New releases** | Games published in the last 30 days, newest first. |
 | **Recently updated** | Games and apps with the newest builds. |
 | **Made with Blazium** | Projects built with the Blazium engine. |
-| **In development** | Games still in development or at the prototype stage. |
+| **In development** | Games still in development, at the prototype stage, or in [alpha or beta](./alpha-beta.md). |
 | **Play in your browser** | Games with a web build. |
 | **From the community** | Games players have reviewed and tagged recently. |
 | **Tools, mods & assets** | Tools, mods, plugins and assets for developers. |
@@ -37,7 +37,7 @@ Each card shows the title, the developer, a short tagline and the price (or **Fr
 
 - **Play in browser** for a browser pack, **Browser demo** when the browser build is the demo, or **Download** for Windows, Linux, and content packs. Web files are not downloaded.
 - **Sign in to play** next to **Play in browser** when a visitor who is not signed in has to sign in before the game starts. A free game with anonymous downloads on has no such tag, because anyone can play it. The game page and the embed show the same tag.
-- **In development** or **Prototype**.
+- **In development**, **Prototype**, **Alpha**, or **Beta**. Alpha and beta are [listing stages](./alpha-beta.md).
 - How long a session usually lasts and how many players it supports.
 - How it was made: **Made by people**, **People with AI agents** or **Mostly AI agents**, as the developer states it.
 - **18+** for adult listings. These only appear after you [turn on adult content](./profile-and-settings.md#adult-content).

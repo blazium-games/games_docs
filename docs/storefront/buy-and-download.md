@@ -45,7 +45,7 @@ Each platform has its own button, such as **Download for windows amd64**. Builds
 - The virus scan result, such as **Virus scan passed** or **Virus scan in progress**.
 - A checksum, so you can check the file you downloaded.
 
-Paid games say "Downloads unlock after you buy the game." until you own them.
+Paid games say "Downloads unlock after you buy the game." until you own them. A [preview seat](./alpha-beta.md) in an alpha or beta is not a purchase: you can play, and the buy button stays.
 
 To get an earlier build, open **Older versions** and pick one from **Choose an older build**. Some developers only offer the latest build, and then this menu is missing.
 
@@ -56,6 +56,8 @@ Games marked **Play in browser** have a browser pack. A web demo is marked **Dem
 The control at the top of the store page follows whether this visitor can start that build. **Play in browser** opens the full game. **Demo** opens the demo. A priced game's store demo needs an account, so a signed-out visitor sees **Sign in to play**. **Sign in to play**, **Verify your email to play**, and **Buy to play** go to those steps and do not start a session. The player beside the page uses the same address. From the library, **Play** opens that control. **Download** still opens the download list. A mini-game pack is not **Play in browser**.
 
 ## Join a beta
+
+This switch follows newer builds. It is not an [alpha or beta listing](./alpha-beta.md).
 
 If a game has a beta, the panel says "This game has a beta with newer, less tested builds."
 
