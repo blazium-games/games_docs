@@ -39,3 +39,5 @@ The **Alpha / Beta** section lists applications: username and when they applied,
 **Give ownership to everyone in the alpha** or **beta** covers people who hold a seat now. Pending, declined, and withdrawn applications are left alone. Someone who already owns the game is skipped. The button asks you to confirm and names the count. On a priced game, those people own it without paying. Do this before you change the status away: leaving both stages drops every preview seat and does not create ownership. Giving ownership does not undo itself when you leave the stage. Running it again gives ownership to nobody new.
 
 Anonymous downloads stay off during alpha and beta, and they cannot be turned on while the stage is on.
+
+A public alpha or beta does not wait on a passed virus scan. Download still waits until a file is clean, and a priced game still needs a clean stable build before someone can pay.
