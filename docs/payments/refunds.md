@@ -29,9 +29,9 @@ We may refund outside the window at our discretion, for example for a broken bui
 
 ## What you get back
 
-A refund is always credited to your account balance, never to a card: the price plus tax, minus the platform fee. The card processing fee and the platform fee are not returned. Nothing is sent to a card, a bank, or a USDC address. The credit can be spent on the platform but cannot be cashed out.
+A refund is always credited to your account balance, never to a card: the price plus tax, minus the platform fee. The card processing fee and the platform fee are not returned. Nothing is sent to a card, a bank, or a crypto address. The credit can be spent on the platform but cannot be cashed out.
 
-- **Paid by card or USDC:** credited to your account balance as credit.
+- **Paid by card or crypto:** credited to your account balance as credit.
 - **Paid from balance:** credited to your account balance as credit, which cannot be cashed out.
 
 The license is revoked when the refund goes through, and the game can no longer be downloaded.

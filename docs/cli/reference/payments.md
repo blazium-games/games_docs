@@ -6,7 +6,7 @@ description: "Reference for chauffeur wallet, payouts, pay, channels, and solana
 
 # Payments, payouts, and 402
 
-These commands manage account wallet balances, HTTP `402` (`MPP` / `x402 V2`) calls, Solana Payment Channels, local Solana Ed25519 keys, and developer payout rails.
+These commands manage account wallet balances, HTTP `402` (`MPP` / `crypto checkout`) calls, Solana Payment Channels, local Solana Ed25519 keys, and developer payout rails.
 
 - `chauffeur wallet`, `chauffeur payouts`, `chauffeur channels`, and `chauffeur pay` (when hitting Blazium APIs) use `BLAZIUM_USER_TOKEN` or `--user-token`.
 - `chauffeur solana` needs no token.
@@ -47,7 +47,7 @@ chauffeur wallet options
 chauffeur wallet options --json
 ```
 
-**Output.** Prints enabled card, `MPP`, `x402 V2`, and Payment Channel rails with fee rates.
+**Output.** Prints enabled card, `MPP`, `crypto checkout`, and Payment Channel rails with fee rates.
 
 ### `chauffeur wallet transactions`
 
@@ -70,7 +70,7 @@ chauffeur wallet transactions --limit 10 --offset 0 --json
 
 ### `chauffeur wallet top-up`
 
-Create or settle a wallet top-up via card, MPP, or x402 V2.
+Create or settle a wallet top-up via card, MPP, or crypto checkout.
 
 ```bash
 chauffeur wallet top-up [flags]
@@ -82,7 +82,7 @@ chauffeur wallet top-up [flags]
 | `--dry-run` | flag | `false` | Fetch and display the HTTP 402 payment quote without signing or submitting |
 | `--key` | text | `~/.blazium/solana.json` | Path to local Solana keypair JSON |
 | `--max-cents` | number | `0` | Refuse paying more than this many cents (`0` disables cap) |
-| `--method` | text | `mpp` | Payment rail: `mpp`, `x402`, or `card` |
+| `--method` | text | `mpp` | Payment rail: `mpp`, `crypto checkout`, or `card` |
 | `--pay` | flag | `false` | Sign and submit payment immediately when HTTP 402 is returned |
 | `--rpc` | text | | Solana JSON-RPC URL |
 
@@ -115,7 +115,7 @@ chauffeur payouts show
 chauffeur payouts show --json
 ```
 
-**Output.** Lists readiness, destination, and address-lock status across Stripe USD, Stripe Crypto, Direct Solana USDC, PayPal, and legacy crypto.
+**Output.** Lists readiness, destination, and address-lock status across Stripe USD, Stripe Crypto, Direct Solana, PayPal, and legacy crypto.
 
 ### `chauffeur payouts set-paypal`
 
@@ -138,7 +138,7 @@ chauffeur payouts set-paypal --email dev@example.com --enabled=true
 
 ### `chauffeur payouts set-solana`
 
-Configure direct Solana USDC payouts (45-business-day settlement SLA).
+Configure direct Solana payouts (45-business-day settlement SLA).
 
 ```bash
 chauffeur payouts set-solana [flags]
@@ -147,7 +147,7 @@ chauffeur payouts set-solana [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--address` | text | | Solana wallet public address (defaults to `--key`) |
-| `--enabled` | flag | `true` | Enable direct Solana USDC payouts (45 business days SLA) |
+| `--enabled` | flag | `true` | Enable direct Solana payouts (45 business days SLA) |
 | `--key` | text | | Local Solana keypair path to read address from |
 
 ```bash
@@ -159,7 +159,7 @@ chauffeur payouts set-solana --key ~/.blazium/solana.json --enabled=true
 
 ### `chauffeur payouts set-stripe-crypto`
 
-Configure Stripe Crypto USDC payouts (45-business-day settlement SLA).
+Configure Stripe Crypto crypto payouts (45-business-day settlement SLA).
 
 ```bash
 chauffeur payouts set-stripe-crypto [flags]
@@ -188,8 +188,8 @@ chauffeur payouts set-crypto [flags]
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
-| `--address` | text | | Destination USDC wallet address |
-| `--enabled` | flag | `true` | Enable legacy USDC payouts (45 business days SLA) |
+| `--address` | text | | Destination crypto wallet address |
+| `--enabled` | flag | `true` | Enable legacy crypto payouts (45 business days SLA) |
 
 ```bash
 chauffeur payouts set-crypto --address <wallet-address> --enabled=true
@@ -234,7 +234,7 @@ chauffeur payouts cash-out --amount-cents 5000 --method stripe_crypto --idempote
 
 ## `chauffeur pay`
 
-Call an HTTP 402 MPP or x402 V2 endpoint and pay with Solana USDC or a channel voucher.
+Call an HTTP 402 MPP or crypto checkout endpoint and pay with Solana or a channel voucher.
 
 ```bash
 chauffeur pay <url> [flags]
@@ -249,7 +249,7 @@ chauffeur pay <url> [flags]
 | `--header` / `-H` | text list | | Extra request header as `Name: Value` |
 | `--key` | text | `~/.blazium/solana.json` | Local Solana keypair JSON path |
 | `--max-cents` | number | `0` | Refuse automatic payments above this cap in cents (`0` disables) |
-| `--method` | text | `auto` | Preferred 402 protocol: `auto`, `mpp`, or `x402` |
+| `--method` | text | `auto` | Preferred 402 protocol: `auto`, `mpp`, or `crypto checkout` |
 | `--nonce` | number | `1` | Voucher nonce when using `--channel-id` |
 | `--request` / `-X` | text | `GET` | HTTP method (`GET`, `POST`, `PUT`) |
 | `--rpc` | text | | Solana JSON-RPC URL |
@@ -265,7 +265,7 @@ chauffeur pay https://sapi.blazium.online/v1/<game_uid>/shop --channel-id ch_123
 
 ## `chauffeur channels`
 
-Open, fund, update, and close Solana Payment Channels (MPP session / x402 upto).
+Open, fund, update, and close Solana Payment Channels (MPP session / crypto checkout upto).
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
@@ -338,7 +338,7 @@ chauffeur channels voucher <channel-uid> [flags]
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
-| `--cumulative-atomic` | number | | New cumulative atomic USDC units spent (`1 USDC = 1,000,000`) |
+| `--cumulative-atomic` | number | | New cumulative atomic crypto units spent (`1 token = 1,000,000 atomic units`) |
 | `--key` | text | `~/.blazium/solana.json` | Local Solana keypair path |
 | `--nonce` | number | `1` | Monotonically increasing voucher nonce |
 | `--resource` | text | | Optional resource label bound to this voucher |
@@ -353,7 +353,7 @@ chauffeur channels voucher ch_1234 --cumulative-atomic 1000000 --nonce 2 --submi
 
 ### `chauffeur channels close`
 
-Close and settle a payment channel and trigger any unspent USDC refund.
+Close and settle a payment channel and trigger any unspent crypto refund.
 
 ```bash
 chauffeur channels close <channel-uid> [flags]
@@ -371,7 +371,7 @@ chauffeur channels close ch_1234 --json
 
 ## `chauffeur solana`
 
-Create local Solana Ed25519 keys and check SOL/USDC balances.
+Create local Solana Ed25519 keys and check SOL/crypto balances.
 
 ### `chauffeur solana keygen`
 
@@ -414,7 +414,7 @@ chauffeur solana pubkey --key ~/.blazium/solana.json --json
 
 ### `chauffeur solana balance`
 
-Check native SOL and SPL USDC balances on Solana RPC.
+Check native SOL and SPL crypto balances on Solana RPC.
 
 ```bash
 chauffeur solana balance [flags]
@@ -424,7 +424,7 @@ chauffeur solana balance [flags]
 |------|-------|---------|---------|
 | `--address` | text | | Solana public address (defaults to `--key`) |
 | `--key` | text | | Path to keypair JSON or `BLAZIUM_SOLANA_KEYPAIR` override |
-| `--mint` | text | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` | SPL USDC mint address |
+| `--mint` | text | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` | SPL crypto mint address |
 | `--rpc` | text | `mainnet-beta` | Solana JSON-RPC URL (`BLAZIUM_SOLANA_RPC_URL` override) |
 
 ```bash
@@ -432,4 +432,4 @@ chauffeur solana balance
 chauffeur solana balance --address <pubkey> --json
 ```
 
-**Output.** Prints SOL lamports/SOL and SPL USDC balance for the target address.
+**Output.** Prints SOL lamports/SOL and SPL crypto balance for the target address.
