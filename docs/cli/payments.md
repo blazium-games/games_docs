@@ -1,7 +1,7 @@
 ---
 title: Payments, payouts, and Solana 402
 sidebar_position: 10
-description: Use chauffeur to inspect your wallet, configure payouts, generate local Solana keys, pay HTTP 402 MPP/crypto checkout endpoints, and manage Solana Payment Channels.
+description: Use chauffeur to inspect your wallet, configure payouts, generate local Solana keys, pay HTTP 402 MPP/x402 endpoints, and manage Solana Payment Channels.
 ---
 
 # Payments, payouts, and Solana 402
@@ -19,7 +19,7 @@ chauffeur solana pubkey
 chauffeur solana balance
 ```
 
-This creates a standard 64-byte Solana Ed25519 keypair JSON file (`0600` permissions) compatible with Solana CLI wallets and prints its public address and SOL / SPL crypto balances.
+This creates a standard 64-byte Solana Ed25519 keypair JSON file (`0600` permissions) compatible with Solana CLI wallets and prints its public address and SOL / SPL USDC balances.
 
 ## 2. Check wallet balance and top up over HTTP 402
 
@@ -33,14 +33,14 @@ chauffeur wallet transactions --limit 10
 
 `--dry-run` inspects the HTTP `402` quote without signing or submitting any transaction. `--max-cents` caps the maximum amount `chauffeur` may pay automatically.
 
-## 3. Pay any HTTP 402 MPP or crypto checkout endpoint
+## 3. Pay any HTTP 402 MPP or x402 endpoint
 
 ```bash
 chauffeur pay https://sapi.blazium.online/v1/<game_uid>/shop --method auto --max-cents 100
 chauffeur pay https://sapi.blazium.online/v1/<game_uid>/shop --channel-id ch_1234 --nonce 2
 ```
 
-`chauffeur pay` detects both `MPP` (`WWW-Authenticate: Payment`) and `crypto checkout` (`PAYMENT-REQUIRED`) challenges, checks `--max-cents`, pays via local Solana or an open Payment Channel voucher, and retries the request with the settlement header.
+`chauffeur pay` detects both `MPP` (`WWW-Authenticate: Payment`) and `x402 V2` (`PAYMENT-REQUIRED`) challenges, checks `--max-cents`, pays via local Solana USDC or an open Payment Channel voucher, and retries the request with the settlement header.
 
 ## 4. Open and settle Solana Payment Channels
 
@@ -52,7 +52,7 @@ chauffeur channels show ch_1234
 chauffeur channels close ch_1234
 ```
 
-See [Command reference: Payments and 402](./reference/payments.md) and [HTTP 402 (MPP, crypto checkout, and Payment Channels)](../payments/mpp-and-x402.md).
+See [Command reference: Payments and 402](./reference/payments.md) and [HTTP 402 (MPP, x402 V2, and Payment Channels)](../payments/mpp-and-x402.md).
 
 ## 5. Configure developer payout rails and cash out
 

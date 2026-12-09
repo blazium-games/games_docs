@@ -12,7 +12,7 @@ On a paid game's store page, choose **Buy**:
 
 - **Pay by card:** you are sent to Stripe Checkout. The price, tax for your location, and a card processing fee are shown before you pay. After paying you come back to a page that confirms the purchase.
 - **Pay from balance:** the page shows a quote with the price, tax, and total. Confirm it and the total is taken from your balance at once, with no card fee. If the total changes before you confirm (for example, the price changed), you are asked to confirm again.
-- **Pay with crypto (`MPP` / `crypto checkout`):** pay directly via HTTP `402` from a browser wallet/QR flow, an AI agent on `/player`, or `chauffeur pay`. See [HTTP 402 (MPP & crypto checkout)](./mpp-and-x402.md).
+- **Pay with USDC (`MPP` / `x402 V2`):** pay directly via HTTP `402` from a browser wallet/QR flow, an AI agent on `/player`, or `chauffeur pay`. See [HTTP 402 (MPP & x402)](./mpp-and-x402.md).
 
 Either way you get a license for the game, listed in your [Library](https://blazium.games/library).
 

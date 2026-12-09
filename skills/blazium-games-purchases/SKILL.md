@@ -1,6 +1,6 @@
 ---
 name: blazium-games-purchases
-description: Buy games and donate on Blazium Games from the account's stored balance. Quotes the price and tax, confirms with the human, buys with an idempotency key, handles per-agent spending limits and emailed approvals, low balance, tops up by card link or crypto, and fetches download links. Use when the user wants to buy, purchase, donate to, or download a game on Blazium Games, check their balance or library, or add balance.
+description: Buy games and donate on Blazium Games from the account's stored balance. Quotes the price and tax, confirms with the human, buys with an idempotency key, handles per-agent spending limits and emailed approvals, low balance, tops up by card link or x402 USDC, and fetches download links. Use when the user wants to buy, purchase, donate to, or download a game on Blazium Games, check their balance or library, or add balance.
 license: MIT
 ---
 
@@ -91,7 +91,7 @@ Free games can be downloaded the same way without buying. If the error is `4099`
 Call `get_wallet` and `get_payment_options`, then either:
 
 - **Card:** `create_top_up_link` with `amount_cents` (500 to 50000). Give the URL to the human; you cannot pay by card. Check `get_wallet` after they say it is done.
-- **Crypto over MPP or crypto checkout:** only if you have your own wallet and the human agreed. Over MPP, call `create_mpp_top_up` (`amount_cents`, optional `network`), settle or sign the returned `Payment` challenge, then call `pay_with_mpp` (`top_up_id`, `challenge_id`, `credential`). Over crypto checkout, call `create_x402_top_up` (`amount_cents`, optional `network`), sign a payment for the returned requirements, then call `pay_with_x402` (`top_up_id`, `payment_payload`). You can also pass `method: "mpp" | "x402"` to `purchase_game` or `donate_to_game` for direct HTTP 402 purchases, or manage Solana Payment Channels (`open_payment_channel`, `submit_channel_voucher`, `close_payment_channel`). Credit appears after settlement.
+- **USDC over MPP or x402 V2:** only if you have your own wallet and the human agreed. Over MPP, call `create_mpp_top_up` (`amount_cents`, optional `network`), settle or sign the returned `Payment` challenge, then call `pay_with_mpp` (`top_up_id`, `challenge_id`, `credential`). Over x402 V2, call `create_x402_top_up` (`amount_cents`, optional `network`), sign a payment for the returned requirements, then call `pay_with_x402` (`top_up_id`, `payment_payload`). You can also pass `method: "mpp" | "x402"` to `purchase_game` or `donate_to_game` for direct HTTP 402 purchases, or manage Solana Payment Channels (`open_payment_channel`, `submit_channel_voucher`, `close_payment_channel`). Credit appears after settlement.
 
 Top-ups add a processing fee (shown by `get_payment_options`). Credit from a top-up can be spent and can be cashed out at the account's cash-out rate, which is the rate for the best plan the account owns.
 

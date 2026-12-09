@@ -30,8 +30,8 @@ Verify at [blazium.games/settings/verify](https://blazium.games/settings/verify)
 | A buyer pays from the balance | Buyer | Nothing extra |
 | Sales tax | Buyer | Calculated by Stripe Tax where Blazium Games is registered |
 | Adding balance by card | Buyer | The card processing fee; no tax |
-| Adding balance with crypto (`crypto checkout` / `MPP`) | Buyer | A 1.5% network fee |
-| Cashing out earnings | Developer | 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the sale fee. A $25 cash-out on Free costs $2.25 and transfers $22.75. Direct Solana payouts also deduct estimated Solana network fees. Payouts are processed on weekdays from 8:00am to 5:00pm Pacific |
+| Adding balance with USDC (`x402 V2` / `MPP`) | Buyer | A 1.5% network fee |
+| Cashing out earnings | Developer | 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the sale fee. A $25 cash-out on Free costs $2.25 and transfers $22.75. Direct Solana USDC payouts also deduct estimated Solana network fees. Payouts are processed on weekdays from 8:00am to 5:00pm Pacific |
 
 A $10 game sold by card or HTTP 402: the buyer pays $10, any tax, and any applicable processing fee. Blazium Games keeps $1.05 ($0.25 + $0.80), and the developer's pending earnings grow by $8.95.
 
@@ -39,9 +39,9 @@ A $10 game sold by card or HTTP 402: the buyer pays $10, any tax, and any applic
 
 - [Selling games](./selling.md): prices, donations, the sale fee, and the sales view.
 - [Buying games](./buying.md): the Buy button, paying from the balance or HTTP 402, your library, and downloads.
-- [Adding balance](./top-up.md): card top-ups and crypto over `MPP` and `crypto checkout`.
-- [Wallet and cash-out](./wallet-and-cash-out.md): credit, pending and available earnings, the four payout rails (Stripe USD, Stripe Crypto, Direct Solana, PayPal), the 45-business-day crypto arrival window, and agent payouts.
-- [HTTP 402 (MPP & crypto checkout)](./mpp-and-x402.md): Machine Payments Protocol (`MPP`), `crypto checkout`, Solana Payment Channels, and metered Scripted API endpoints.
+- [Adding balance](./top-up.md): card top-ups and USDC over `MPP` and `x402 V2`.
+- [Wallet and cash-out](./wallet-and-cash-out.md): credit, pending and available earnings, the four payout rails (Stripe USD, Stripe Crypto, Direct Solana USDC, PayPal), the 45-business-day crypto arrival window, and agent payouts.
+- [HTTP 402 (MPP & x402)](./mpp-and-x402.md): Machine Payments Protocol (`MPP`), `x402 V2`, Solana Payment Channels, and metered Scripted API endpoints.
 - [Patron memberships](./patrons.md): tiers, posts, the 12 hour check, and why a membership cannot be refunded.
 - [Refunds](./refunds.md): the 7-day and 2-hour rule, non-refundable donations, and how to ask.
 - [Agent purchases](./agent-purchases.md): letting AI agents buy from your balance, with per-agent limits.

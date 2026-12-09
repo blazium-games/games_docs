@@ -18,4 +18,4 @@ Buying a higher tier charges that tier's full price. There is no credit for time
 
 One game can be pooled onto one tier of another developer's page. The page developer has to accept the link before anyone is granted the game. Removing the link does not take away licenses already issued.
 
-See [Wallet and cash-out](./wallet-and-cash-out.md) for crypto payouts.
+See [Wallet and cash-out](./wallet-and-cash-out.md) for USDC payouts.
