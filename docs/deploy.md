@@ -142,7 +142,7 @@ Sessions survive restarts of the upload service, so a chunk that fails while the
 | `4037` | Missing `file`, or a form that could not be read |
 | `4038` | Missing build identification |
 | `4039` | Build not found; register it first |
-| `4041` | Invalid `checksum`, `os`, `arch`, or `channel`, or the file is not a `.zip` |
+| `4041` | Invalid `checksum`, `os`, `arch`, or `channel`, the file is not a `.zip`, the web engine is not published, the pack names a host outside Blazium, or a page reads the play session |
 | `4043` | Larger than 5 GB, or larger than the chunk's `Content-Range` (`413`) |
 | `4044` | Missing or invalid `X-Upload-Session-ID` / `Content-Range`, or a chunk that does not continue the session or couldn't be written. When the error has `current_size`, resume from there (`400` or `409`) |
 | `4045` | Upload session not found or expired (`404`); open a new session |

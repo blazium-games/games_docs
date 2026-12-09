@@ -12,7 +12,7 @@ New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/bl
 |-------|-----------|-----------|
 | [blazium-games-get-started](skills/blazium-games-get-started/SKILL.md) | Connect, verify, and pick a workflow | `get_profile`, `get_setup` |
 | [blazium-games-store-page](skills/blazium-games-store-page/SKILL.md) | Create or edit a store page (games, tools, mods, plugins), set a price or donations, fill the press kit, and run an alpha or beta | `create_game`, `update_game`, `set_game_price`, `set_press_kit`, `list_preview_applications` |
-| [blazium-games-deploy](skills/blazium-games-deploy/SKILL.md) | Ship builds from CI or `npm install -g @blazium-games/cli` | `get_deploy_info`, `request_deploy_key`, `list_game_builds` |
+| [blazium-games-deploy](skills/blazium-games-deploy/SKILL.md) | Ship builds from CI or `npm install -g @blazium-games/cli`. A web or phaser pack may call only Blazium hosts, and the play session stays in the HttpOnly cookie | `get_deploy_info`, `request_deploy_key`, `list_game_builds` |
 | [blazium-games-crash-reporting](skills/blazium-games-crash-reporting/SKILL.md) | Send crashes and events from a game | `get_deploy_info`, `list_game_builds`, `get_game_build` |
 | [blazium-games-debug-crash](skills/blazium-games-debug-crash/SKILL.md) | Triage and fix crashes, close bug tickets | `list_crash_groups`, `get_crash`, `request_crash_download`, `update_bug_ticket` |
 | [blazium-games-analytics](skills/blazium-games-analytics/SKILL.md) | Summarize page traffic | `get_game_analytics` |
@@ -21,10 +21,10 @@ New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/bl
 | [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon for other engines | `games_plugin` |
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` | `games_unity` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` | `games_unreal` |
-| [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 web player plugin | `games_phaser` |
+| [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 web player plugin. Blazium hosts only. The play session stays in the HttpOnly cookie | `games_phaser` |
 | [blazium-games-launcher](skills/blazium-games-launcher/SKILL.md) | Download BlaziumLauncher and hand over `blazium://` links | `https://blazium.games/app` |
 | [blazium-games-sdk](skills/blazium-games-sdk/SKILL.md) | Native library, launcher mode or standalone | `games_sdk` |
-| [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | Browser bridge `window.Blazium` | `blazium-sdk.js` |
+| [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | Browser bridge `window.Blazium`. A plain page is `web` / `"1"` / `custom`. Blazium hosts only. The play session stays in the HttpOnly cookie | `blazium-sdk.js` |
 | [blazium-games-lobby-pack](skills/blazium-games-lobby-pack/SKILL.md) | Publish a Luau lobby pack | `chauffeur lobby publish` |
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Write, test, and publish Scripted API logic with stored data, leaderboards, and schedules | `chauffeur sapi publish`, `get_sapi`, `activate_sapi_pack` |
 | [blazium-games-player](skills/blazium-games-player/SKILL.md) | Connect the player server, get recommendations, review games, report bugs, join an alpha or beta, check the library and spending limit | `recommend`, `search_catalog`, `write_review`, `get_library`, `apply_preview` |
