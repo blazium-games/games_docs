@@ -128,11 +128,11 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 - Install with `npm install -g @blazium-games/cli`. The command is `chauffeur`. It is the upload tool, not BlaziumLauncher.
 - CDN zips: `https://cdn.blazium.online/tools/chauffeur/<platform>/latest/archive/default` for `windows-amd64`, `linux-amd64`, `linux-arm64`, `darwin-arm64`, and `darwin-amd64`. Each zip contains the `chauffeur` binary and a `VERSION` file. macOS and Linux arm64 exist for chauffeur and not for the launcher.
-- [chauffeur CLI](https://docs.blazium.games/docs/cli). Browser packs are `os=web` with `web_engine`, `web_version`, and `web_variant`.
+- [chauffeur CLI](https://docs.blazium.games/docs/cli). Browser packs are `os=web` and `arch=wasm32` with `web_engine`, `web_version`, and `web_variant`. A plain page is `web`, `"1"`, and `custom`. A `web` or `phaser` pack may name only Blazium hosts. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it uploads. The play session stays in the HttpOnly cookie.
 
 ## Web player and blazium-sdk.js
 
-- The play origin `https://GAME_UID.play.blazium.online` injects `/blazium-sdk.js` as `window.Blazium`, version `1.0.0`. Leave that file out of the game zip. A local preview has no host.
+- The play origin `https://GAME_UID.play.blazium.online` injects `/blazium-sdk.js` as `window.Blazium`, version `1.0.0`. Leave that file out of the game zip. A local preview has no host. A plain page is `web` / `"1"` / `custom`, with `os=web` and `arch=wasm32`. three.js is `three` and PixiJS is `pixi`. A `web` or `phaser` pack may name only `https` and `wss` Blazium hosts. The play session stays in the HttpOnly cookie. The page cannot read it, and the document does not contain it. Connect hosts do not apply to those packs. `/blazium/token` returns a lobby or Scripted API token, which is not the play session.
 - Public file: https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js
 - [Web SDK](https://docs.blazium.games/docs/web-sdk), [Browser player](https://docs.blazium.games/docs/web-player), and [Phaser](https://docs.blazium.games/docs/phaser). A Phaser pack is play-only. The launcher does not install a browser pack. `ads`, `commerce`, and `ugc` return `NOT_SUPPORTED`.
 

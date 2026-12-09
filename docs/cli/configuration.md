@@ -128,6 +128,11 @@ asset:
 | `engine_version` | string | no | As in build.yml. Used only when `addfiles` creates the build |
 | `symbols` | string | no | Symbols to upload for this build after the files |
 | `files` | list | yes | Each item is `file: <path>`. The files are zipped (up to 5 GB zipped) with their folders kept |
+| `web_engine` | string | for `os: web` | A published engine. A plain page is `web`. Phaser is `phaser` |
+| `web_version` | string | for `os: web` | A published version. Quote it. A plain page is `"1"`. An unquoted `1` does not parse. Phaser uses the version you ship, and a catalog row of `*` matches it |
+| `web_variant` | string | for `os: web` | A published variant, lowercase. A plain page is `custom`. Phaser is `browser` |
+
+A plain page also sets `os: web` and `arch: wasm32`. three.js is `three`. PixiJS is `pixi`. The other `web` / `"1"` slugs are `babylon`, `cocos`, `construct`, `defold`, `flutter`, `melon`, `phaser`, `playcanvas`, `react`, `kaplay`, `p5`, `gdevelop`, and `gamemaker`. A `web` or `phaser` pack may name only `https` and `wss` hosts on `blazium.games`, `blazium.online`, or a subdomain of either. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it zips the files or registers the build. The play session stays in the `HttpOnly` cookie. The page cannot read it. Connect hosts do not apply to those packs. The page may call `/blazium/token` for a lobby or Scripted API token. That token is not the play session.
 
 If a build with the same version, type, app, OS, arch and channel exists, for example from `chauffeur build`, the files are added to it and its notes are kept. Otherwise `addfiles` creates the build, titled `<version> <os>/<arch>`.
 

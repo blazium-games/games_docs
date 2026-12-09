@@ -28,7 +28,7 @@ If you only want the MCP server without skills, use [Add to Cursor](cursor://any
 |-------|--------------|
 | `blazium-games-get-started` | Connects the server, verifies the account, and routes to the right skill |
 | `blazium-games-store-page` | Creates and edits store pages, including an alpha or beta |
-| `blazium-games-deploy` | Ships builds from CI or the CLI ([Deploy builds](./deploy.md)) |
+| `blazium-games-deploy` | Ships builds from CI or the CLI. A web or phaser pack may call only Blazium hosts, and the play session stays in the HttpOnly cookie ([Deploy builds](./deploy.md)) |
 | `blazium-games-crash-reporting` | Wires crash reports and events into a game ([Crash reporting](./crash-reporting.md)) |
 | `blazium-games-debug-crash` | Triages crashes and maps them to your code |
 | `blazium-games-analytics` | Summarizes store page traffic |
@@ -41,10 +41,10 @@ If you only want the MCP server without skills, use [Add to Cursor](cursor://any
 | `blazium-games-plugin` | The Godot addon: login, lobby, ICE, bugs, ownership, progress, and item transfer |
 | `blazium-games-unity` | The Unity package `com.blazium.games` ([Unity](./unity.md)) |
 | `blazium-games-unreal` | The Unreal plugin `BlaziumGames`: login, lobby, bugs, progress, and the dedicated server |
-| `blazium-games-phaser` | A Phaser 3 or 4 game that plays in the web player and is not downloaded ([Phaser](./phaser.md)) |
+| `blazium-games-phaser` | A Phaser 3 or 4 game that plays in the web player and is not downloaded. Blazium hosts only. The play session stays in the HttpOnly cookie ([Phaser](./phaser.md)) |
 | `blazium-games-launcher` | Download BlaziumLauncher for Windows and Linux ([Desktop app](./storefront/desktop-app.md)) |
 | `blazium-games-sdk` | The native library a launcher game uses ([Native SDK](./sdk.md)) |
-| `blazium-games-web-sdk` | `window.Blazium` on the play origin ([Web SDK](./web-sdk.md)) |
+| `blazium-games-web-sdk` | `window.Blazium` on the play origin. A plain page is `web` / `"1"` / `custom`. Blazium hosts only. The play session stays in the HttpOnly cookie ([Web SDK](./web-sdk.md)) |
 
 You only need to sign in to the server you use. The player server asks for its own consent the first time a player skill calls it.
 

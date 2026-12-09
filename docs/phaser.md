@@ -16,13 +16,15 @@ Phaser is an official web player engine. A Phaser game plays in the browser. Pla
 chauffeur addfiles --asset addfiles.yml
 ```
 
-`addfiles.yml` sets `os: web`, `web_engine: phaser`, `web_version` to the Phaser version you ship (3.60 or newer, including 4.x), and `web_variant: browser`. The zip has exactly one `index.html` at its root, plus the scripts and assets the page loads. The older triple `web` / `1` / `phaser` still uploads.
+`addfiles.yml` sets `os: web`, `arch: wasm32`, `web_engine: phaser`, `web_version` to the Phaser version you ship (3.60 or newer, including 4.x), and `web_variant: browser`. Quote a numeric `web_version`. The zip has exactly one `index.html` at its root, plus the scripts and assets the page loads. The older triple `web` / `1` / `phaser` still uploads. A plain page that is not Phaser is `web` / `"1"` / `custom`.
+
+A Phaser pack may name only `https` and `wss` hosts on `blazium.games`, `blazium.online`, or a subdomain of either. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it zips the files or registers the build. The play session stays in the `HttpOnly` cookie. The page cannot read it, and the document does not contain it. Connect hosts do not apply to this pack. The page may call `/blazium/token` for a lobby or Scripted API token. That token is not the play session.
 
 `declare_engine_compat` takes the slug `phaser`.
 
 ## What the pack may contain
 
-HTML, JavaScript, CSS, JSON, text, images, audio (`mp3`, `ogg`, `wav`, `m4a`, `aac`, `flac`), video (`mp4`, `webm`), fonts (`woff`, `woff2`, `ttf`, `otf`), and the usual Phaser extras (`xml`, `fnt`, `atlas`, `plist`, `csv`, `glsl`). Anything else is refused as an unexpected file.
+HTML, JavaScript, CSS, JSON, text, images, audio (`mp3`, `ogg`, `wav`, `m4a`, `aac`, `flac`), video (`mp4`, `webm`), fonts (`woff`, `woff2`, `ttf`, `otf`), and the usual Phaser extras (`xml`, `fnt`, `atlas`, `plist`, `csv`, `glsl`). Those media types are also accepted on a plain `web` / `"1"` / `custom` pack. Anything else is refused as an unexpected file. A `.txt` license may name a project URL. HTML, JavaScript, CSS, JSON, and SVG may not.
 
 ## Plugin
 
