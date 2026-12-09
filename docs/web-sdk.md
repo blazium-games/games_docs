@@ -31,7 +31,7 @@ A result is `{ ok: true, data }` or `{ ok: false, error: { code, message, retrya
 | `time.now` | `{ server_now_ms }`. `getServerNowMs()` returns the same clock. |
 | `sapi.call` | Call one Scripted API logic. |
 | `lobby.config` | The lobby settings from the play session. |
-| `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. |
+| `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. It authorizes `POST /api/v1/private/lobbies`, `POST /api/v1/private/lobbies/{game_uid}/join`, and `GET /api/v1/private/lobbies/{game_uid}`. The `ticket` in that response is what `auth` sends on `wss://lobby.blazium.online/`. |
 | `lobby.iceServers` | Relay servers. Discord and Telegram return `NOT_SUPPORTED`. |
 | `lobby.forget` | Drop the cached lobby token and relay list. |
 
