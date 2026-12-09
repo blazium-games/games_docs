@@ -1,6 +1,6 @@
 ## What Blazium Games is
 
-Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, and Blazium games. Developers publish and sell games, players buy them or play in the browser, and the same account gives crash reports, analytics, keys, and a Scripted API. Plans are Free, Grow ($29 per game per month), and Scale ($99 per game per month). The platform is separate from the Blazium game engine at https://blazium.app.
+Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. Developers publish and sell games, players buy them or play in the browser, and the same account gives crash reports, analytics, keys, and a Scripted API. Plans are Free, Grow ($29 per game per month), and Scale ($99 per game per month). The platform is separate from the Blazium game engine at https://blazium.app.
 
 ## Guides and comparisons
 
