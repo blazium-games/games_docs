@@ -31,7 +31,7 @@ A result is `{ ok: true, data }` or `{ ok: false, error: { code, message, retrya
 | `time.now` | `{ server_now_ms }`. `getServerNowMs()` returns the same clock. |
 | `sapi.call` | Call one Scripted API logic. |
 | `lobby.config` | The lobby settings from the play session. |
-| `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. |
+| `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. It authorizes `POST /api/v1/private/lobbies`, `POST /api/v1/private/lobbies/{game_uid}/join`, and `GET /api/v1/private/lobbies/{game_uid}`. The `ticket` in that response is what `auth` sends on `wss://lobby.blazium.online/`. |
 | `lobby.iceServers` | Relay servers. Discord and Telegram return `NOT_SUPPORTED`. |
 | `lobby.forget` | Drop the cached lobby token and relay list. |
 
@@ -43,6 +43,8 @@ The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invali
 
 ## Ship a browser pack
 
-Upload with [chauffeur](./cli/index.md) as `os=web` plus `web_engine`, `web_version`, and `web_variant`. Promote that build to stable. A deploy-key upload does not create the stable pointer by itself. Turn the [web player](./web-player.md) on with that build, then open the play origin. The file flags are in [builds and files](./cli/reference/builds-and-files.md).
+Upload with [chauffeur](./cli/index.md) as `os=web` plus `web_engine`, `web_version`, and `web_variant`. A plain page is `web_engine: web`, `web_version: "1"`, `web_variant: custom`, `os: web`, and `arch: wasm32`. three.js is `three` and PixiJS is `pixi`. Promote that build to stable. A deploy-key upload does not create the stable pointer by itself. Turn the [web player](./web-player.md) on with that build, then open the play origin. The file flags are in [builds and files](./cli/reference/builds-and-files.md).
+
+Leave `blazium-sdk.js` out of the zip. A `web` or `phaser` pack may name only `https` and `wss` Blazium hosts. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it zips the files or registers the build. The play session stays in the `HttpOnly` cookie. The page cannot read it, and the document does not contain it. Connect hosts do not apply to those packs. The page may call `/blazium/token` for a lobby or Scripted API token. That token is not the play session.
 
 Phaser is `web_engine=phaser` and `web_variant=browser`. It is play-only: visitors and the launcher do not download it, and a host that takes a zip is refused. Discord and Telegram still play it. [games_phaser](https://github.com/blazium-games/games_phaser) wraps `window.Blazium`. See [Phaser](./phaser.md).

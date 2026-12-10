@@ -33,7 +33,7 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | `4026` | A build field is missing or too long | `version` up to 32 characters, `title` 255, `description` 10,000, `changelog` 100 items, `demo_url` an http(s) URL up to 255, `engine_version` like `4.3` |
 | `4037` | The upload form couldn't be read | Update chauffeur; the file must come after the form fields |
 | `4038` / `4039` | The build is missing or belongs to another game | Pass the `build_id` printed by `chauffeur build` for this game |
-| `4041` | Invalid `os`, `arch`, `channel`, checksum or file name | See [platform values](./configuration.md#platform-values); build files must be `.zip` |
+| `4041` | Invalid `os`, `arch`, `channel`, checksum or file name, an unpublished web engine, a host outside Blazium, or a page that reads the play session | See [platform values](./configuration.md#platform-values); build files must be `.zip`. A plain page is `web` / `"1"` / `custom` |
 | `4043` | Too large | 5 GB per build file, 512 MB per symbol file, 1 GB per symbol upload |
 | `4044` | A chunk doesn't continue the upload, or the server couldn't write it | chauffeur resumes from the server's position on its own; if it keeps failing, run the command again |
 | `4045` | The upload session expired (6 hours) or wasn't found | chauffeur opens a new session and uploads the file again, up to 3 times; if it still fails, run the command again |

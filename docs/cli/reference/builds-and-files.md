@@ -100,9 +100,9 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any |
 | `--price-cents` | number |  | Price of this build in cents |
 | `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip |
-| `--web-engine` | text |  | Web player engine for an os=web upload: godot, blazium, unreal, unity, web, or phaser. Required for an `os=web` build that the store runs in the browser, together with `--web-version` and `--web-variant`. |
-| `--web-variant` | text |  | Web export variant, such as web_nothreads_release. Phaser uses browser. Pair with `--web-engine` and `--web-version`. |
-| `--web-version` | text |  | Published version of that web engine. Phaser uses the version you ship. Pair with `--web-engine` and `--web-variant`. |
+| `--web-engine` | text |  | Web player engine for an os=web upload. Published engines: blazium, godot, phaser, unreal, web. |
+| `--web-variant` | text |  | Published variant of that web engine. A plain HTML page uses custom. Phaser uses browser. |
+| `--web-version` | text |  | Published version of that web engine. A catalog version of * matches the version you ship. A plain HTML page uses "1". |
 
 ```bash
 chauffeur addfiles --asset addfiles.yml
@@ -117,7 +117,7 @@ chauffeur addfiles --asset web.yml --os web --demo
 
 **Fails when.** A listed file is missing, a listed symlink is given without `--follow-symlinks`, a file is over 5 GB, or the API rejects the upload (exit 2). A dropped connection, a rate limit or a server error is retried; after the retries the command exits 3. See [Uploads](../uploads.md).
 
-The same choices can be written in `addfiles.yml` (`demo`, `for_sale`, `price_cents`, `designations`, `embed_supported`, `web_engine`, `web_version`, `web_variant`). See [Configuration](../configuration.md). A demo, an embeddable build, and a launch-host build cannot be priced. Only one build is the demo, so `--demo` replaces the earlier one.
+The same choices can be written in `addfiles.yml` (`demo`, `for_sale`, `price_cents`, `designations`, `embed_supported`, `web_engine`, `web_version`, `web_variant`). See [Configuration](../configuration.md). For `web` and `phaser`, chauffeur checks that triple against the published catalog and scans `.html`, `.js`, `.css`, `.json`, and `.svg` before it zips the files or registers the build. An outside URL or a page that reads the play session is a usage error and nothing is uploaded. A `.txt` license may name a project URL. Godot, the Blazium engine shells, Unity, and Unreal are not part of that scan. A demo, an embeddable build, and a launch-host build cannot be priced. Only one build is the demo, so `--demo` replaces the earlier one.
 
 ## `chauffeur genbuild`
 
