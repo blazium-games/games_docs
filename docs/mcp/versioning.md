@@ -143,6 +143,7 @@ Developer and player servers 1.15:
 - New tools on both servers: `start_payout_setup` and `get_payout_dashboard_link` (Stripe links for the human) and `cash_out` (`amount_cents`). Agents with `player:buy`, `mcp:write`, or `mcp:money` can set up payouts and cash out to the account's own Stripe payout account without approval; the owner is emailed after each agent cash-out. `4083` no longer applies to payouts
 - `get_wallet` now returns `payouts` (`connected`, `payouts_ready`), `cash_outs`, and `rules.payout_arrival` to agents (it was worded as up to 72 business hours then; payouts are now processed on weekdays from 8:00am to 5:00pm Pacific)
 - Donations are no longer refundable, and purchase results show `refundable_until` as null for donations
+- This 1.15 note is history. It was superseded: payout tools left the player server in 1.28.0, every agent cash-out waits for the owner's approval, and the 1.32.1 rules refuse a payout change an agent is not allowed to make (`4083`).
 
 Developer and player servers 1.14:
 
