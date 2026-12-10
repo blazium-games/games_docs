@@ -99,7 +99,7 @@ Set `"mode": "standalone"` in `game.blaze`. `persist` keeps the session between 
 
 ## The HTTP calls
 
-Everything above is plain HTTPS, so any engine can do it.
+Everything above is plain HTTPS, so the game can call it from its own HTTPS client.
 
 | Call | Meaning |
 | --- | --- |
