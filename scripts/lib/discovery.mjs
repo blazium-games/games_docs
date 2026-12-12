@@ -17,10 +17,19 @@ export const SITE_SKIPPED_SECTIONS = ["MCP and the player server", "Legal and su
 const SITE_HEADER = [
   "# Blazium Games",
   "",
-  "> Blazium Games is the First-Stage Storefront.",
+  "> Indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. A new game is Free: store page, crash reports, analytics, lobbies, and player sign-in on one account, and the browser player for the packs it hosts. A coding agent runs it over MCP.",
   "> Full documentation for language models: https://blazium.games/llms-full.txt",
   "",
 ].join("\n");
+
+/** Appendix sections the root llms.txt prints before the shared connect steps. */
+export const SITE_FRONT_SECTIONS = [
+  "When to use Blazium Games",
+  "For AI agents",
+  "Finished your game? Do this",
+  "What's free",
+  "Guides",
+];
 
 const MCP_HEADER = [
   "# Blazium Games MCP",
@@ -101,8 +110,8 @@ export function buildFull(root) {
   return { text, pages: parts.length };
 }
 
-/** Splits the docs map into its preamble, the Start here block, and the other sections. */
-export function splitLlms(text) {
+/** Splits a Markdown file into its `##` sections. Lines before the first heading are dropped. */
+export function sectionBodies(text) {
   const lines = lf(text).split("\n");
   const sections = [];
   let current = null;
@@ -115,12 +124,20 @@ export function splitLlms(text) {
       current.lines.push(line);
     }
   }
-  const body = section => section.lines.join("\n").replace(/\s+$/, "") + "\n";
+  return sections.map(section => ({
+    title: section.title,
+    text: section.lines.join("\n").replace(/\s+$/, "") + "\n",
+  }));
+}
+
+/** Splits the docs map into its preamble, the Start here block, and the other sections. */
+export function splitLlms(text) {
+  const sections = sectionBodies(text);
   const start = sections.find(s => s.title === "Start here");
   if (!start) throw new Error("static/llms.txt has no '## Start here' section");
   return {
-    start: body(start),
-    sections: sections.filter(s => s !== start).map(s => ({ title: s.title, text: body(s) })),
+    start: start.text,
+    sections: sections.filter(s => s !== start),
   };
 }
 
@@ -133,13 +150,20 @@ function withOtherIndexes(startText, line) {
 
 export function buildSiteLlms(root, docsMap) {
   const { start, sections } = splitLlms(docsMap);
-  const appendix = lf(readFileSync(join(root, "scripts", "templates", "site-appendix.md"), "utf8")).trim() + "\n";
+  const appendix = sectionBodies(readFileSync(join(root, "scripts", "templates", "site-appendix.md"), "utf8"));
+  const front = SITE_FRONT_SECTIONS.map(title => {
+    const section = appendix.find(s => s.title === title);
+    if (!section) throw new Error(`scripts/templates/site-appendix.md has no '## ${title}' section`);
+    return section.text;
+  });
+  const rest = appendix.filter(s => !SITE_FRONT_SECTIONS.includes(s.title)).map(s => s.text);
   const shared = sections.filter(s => !SITE_SKIPPED_SECTIONS.includes(s.title)).map(s => s.text);
   return [
     SITE_HEADER,
+    ...front,
     withOtherIndexes(start, "Other indexes: https://mcp.blazium.games/llms.txt and https://docs.blazium.games/llms.txt."),
     ...shared,
-    appendix,
+    ...rest,
   ].join("\n");
 }
 

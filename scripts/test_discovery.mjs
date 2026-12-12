@@ -23,16 +23,44 @@ test("generation is deterministic", () => {
 
 test("the root llms.txt keeps its identity and drops stale wording", () => {
   const txt = get("site/llms.txt");
-  assert.ok(txt.startsWith("# Blazium Games\n\n> Blazium Games is the First-Stage Storefront.\n"));
+  assert.ok(txt.startsWith("# Blazium Games\n\n> Indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games."));
   assert.ok(txt.includes("Prefer the structured MCP servers over scraping HTML: [developer](https://mcp.blazium.games/developer) and [player](https://mcp.blazium.games/player)."));
   assert.ok(txt.includes("Other indexes: https://mcp.blazium.games/llms.txt and https://docs.blazium.games/llms.txt."));
-  const stripped = txt.toLowerCase().replaceAll("first-stage storefront", "").replaceAll("https://docs.blazium.games/docs/storefront/", "");
-  assert.ok(!stripped.includes("storefront"), "the word storefront appears outside the brand line and doc links");
+  const stripped = txt.toLowerCase().replaceAll("https://docs.blazium.games/docs/storefront/", "");
+  assert.ok(!stripped.includes("storefront"), "the word storefront appears outside doc links");
+  assert.ok(!txt.includes("First-Stage Storefront"));
   assert.ok(!txt.includes("native desktop app"), "the launcher is BlaziumLauncher");
   assert.ok(txt.includes("BlaziumLauncher"));
   for (const word of ["Pricing", "Publishing", "Education", "skill.md", "agent-skills/index.json", "title_line2", "chauffeur blog", "rss.xml"]) {
     assert.ok(txt.includes(word), `missing ${word}`);
   }
+});
+
+test("the root llms.txt leads with when to use, then the connect steps", () => {
+  const txt = get("site/llms.txt");
+  const at = title => txt.indexOf(`## ${title}\n`);
+  const order = ["When to use Blazium Games", "For AI agents", "Finished your game? Do this", "What's free", "Guides", "Start here"];
+  const positions = order.map(at);
+  for (let i = 0; i < positions.length; i++) {
+    assert.ok(positions[i] > -1, `missing ## ${order[i]}`);
+    if (i > 0) assert.ok(positions[i] > positions[i - 1], `${order[i]} should follow ${order[i - 1]}`);
+  }
+  assert.equal([...txt.matchAll(/^## Guides$/gm)].length, 1);
+  assert.ok(!txt.includes("itch.io"));
+  assert.ok(!txt.includes("PlayFab"));
+  assert.ok(txt.includes("docs/plans.md` as of 2026-11-30"));
+  assert.ok(!txt.includes("SITE_FRONT_SECTIONS"));
+  const wedges = txt.slice(0, txt.indexOf("## For AI agents"));
+  for (const phrase of [
+    "Godot HTML5, Unity WebGL, or Phaser web build",
+    "Copy a Steam store page into a new Blazium draft",
+    "roll that channel back to its previous build",
+    "the patch note on the store page",
+    "a purchase past the agent's spending limit waits for approval",
+  ]) {
+    assert.ok(wedges.includes(phrase), `when-to-use wedge missing: ${phrase}`);
+  }
+  assert.ok(!/\bonly\b/i.test(wedges.slice(wedges.indexOf("A Godot HTML5"))), "new wedge lines must not say only");
 });
 
 test("section headings are unique in every llms.txt", () => {

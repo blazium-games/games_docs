@@ -1,13 +1,56 @@
+<!--
+The five sections below are printed at the top of https://blazium.games/llms.txt,
+before the shared connect steps from static/llms.txt. scripts/lib/discovery.mjs
+lists them in SITE_FRONT_SECTIONS. A note before the first heading is not copied
+into the generated file. Do not put the opening summary here: it is SITE_HEADER.
+-->
+
+## When to use Blazium Games
+
+- The user finished a Godot, Unity, Unreal, Phaser, or Blazium Engine game and wants a store page, a download, or to sell it. Play in the browser only for a pack the browser player hosts: Godot and Blazium single-pack shells and HTML5, Unreal 4.23, Unreal 5.8 and 5.9 WebGPU, Unity WebGL, or a browser pack for BabylonJS, Cocos, Construct, Defold, Flutter, melonJS, Phaser, PixiJS, PlayCanvas, React, three.js, Kaplay, p5, GDevelop, GameMaker, or a custom page. [Engines](https://docs.blazium.games/docs/engines). [Browser player](https://docs.blazium.games/docs/web-player).
+- The game needs player sign-in, lobbies, leaderboards, or stored player data, and the developer is not running that server. Lobbies are relay, or scripted with Luau. Leaderboards and stored data are the Scripted API at `sapi.blazium.online`. [Multiplayer](https://docs.blazium.games/docs/multiplayer). [Scripted API](https://docs.blazium.games/docs/scripted-api).
+- The game needs crash reports tied to each build. `X-Build-Id` is that build's `build_id`, not a version string. A stack trace that names functions and source lines exists when Breakpad symbols for that build are uploaded. [Crash reporting](https://docs.blazium.games/docs/crash-reporting). [Symbols](https://docs.blazium.games/docs/cli/symbols).
+- The user wants a Discord Activity. Discord hosting is a launch of the browser player, and it can be turned on only while that player is already on. The Godot addon proxies calls inside an activity. The Unity package and the Unreal plugin do not. [Browser player](https://docs.blazium.games/docs/web-player). [Engines](https://docs.blazium.games/docs/engines). [Plans](https://docs.blazium.games/docs/plans).
+- The plan for a new game needs a store page, player sign-in, stored data, leaderboards, lobbies, or crash reports. A new game starts on the Free plan. [Plans](https://docs.blazium.games/docs/plans).
+- A Godot HTML5, Unity WebGL, or Phaser web build can be the build a Discord Activity launches, after the browser player is on. The activity URL mappings send sign-in to `login.blazium.online` and, when the lobby is Relay or Scripted, lobbies to `lobby.blazium.online`. Leave the TURN switch off. [Browser player](https://docs.blazium.games/docs/web-player).
+- Copy a Steam store page into a new Blazium draft. The import brings the name, description, images, price, and a link back to that Steam page. Steam auth verification then checks a Steam session ticket and confirms the player owns the game. [Import from Steam](https://docs.blazium.games/docs/steam-import). [Steam auth verification](https://docs.blazium.games/docs/steam-auth).
+- Roll a bad update back from the Builds tab. Each channel (`stable`, `alpha`, `beta`, `dev`, or a name you choose) points at one build. Promote a build onto a channel, or roll that channel back to its previous build. Promoting to `stable` over MCP waits for approval by email. [Deploy builds](https://docs.blazium.games/docs/deploy).
+- A changelog on a stable build is the patch note on the store page. Godot, Unity, and Unreal pull the newest stable note the player has not acknowledged. [Deploy builds](https://docs.blazium.games/docs/deploy). [Engines](https://docs.blazium.games/docs/engines).
+- Cursor, VS Code, or Claude Code can create the page and promote builds on the developer MCP server. The Cursor plugin bundles that server with the skills. Risky actions wait for the owner, and a purchase past the agent's spending limit waits for approval. Builds, images, and symbols still upload with chauffeur. [MCP](https://docs.blazium.games/docs/mcp). [Cursor plugin](https://docs.blazium.games/docs/cursor-plugin). [Approvals](https://docs.blazium.games/docs/mcp/approvals). [Agent purchases](https://docs.blazium.games/docs/payments/agent-purchases).
+
+## For AI agents
+
+- Connect https://mcp.blazium.games/developer. No token is needed to connect. Call `initialize`, then `prompts/get` for `setup_account` (a new person) or `sign_in` (a person who already has an account). Leave Authorization out of the connect config. [MCP](https://docs.blazium.games/docs/mcp).
+- Ask before spending money, changing a price, or setting a page to `public`. The default spending mode asks every time. A purchase or donation past the agent's limit waits for approval, and a cash-out always asks. Confirm the price before `set_game_price`, and confirm before visibility `public`. [Agent purchases](https://docs.blazium.games/docs/payments/agent-purchases). [Approvals](https://docs.blazium.games/docs/mcp/approvals).
+- Check npm for the latest `@blazium-games/cli` (the command is `chauffeur`) and `@blazium-games/skills`. Do not pin a version from memory. [CLI](https://docs.blazium.games/docs/cli). [Cursor plugin](https://docs.blazium.games/docs/cursor-plugin).
+- Never print a deploy key. Store `BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY` as CI secrets. Do not pass the secret with `--secret`. [CI](https://docs.blazium.games/docs/cli/ci).
+
+## Finished your game? Do this
+
+1. Create the store page with the `blazium-games-store-page` skill. `create_game` starts at visibility `draft`.
+2. Upload the build with `chauffeur` or the `blazium-games-deploy` skill. MCP never uploads files. For play in the browser, upload a web build the player hosts (`os=web`, `arch=wasm32`, with `web_engine`, `web_version`, and `web_variant`) and pick one web build as the full game.
+3. Turn on crash reports. Send `X-App-Id` (the game uid) and `X-Build-Id` (that build's `build_id`). Upload Breakpad symbols with `chauffeur symbols` so the stackwalk shows function names and lines.
+4. Optional, after the page and the build: player sign-in and lobbies, leaderboards and stored data on the Scripted API, a Discord Activity once the browser player is on, and a price.
+
+## What's free
+
+Quoted from [Plans](https://docs.blazium.games/docs/plans) (`docs/plans.md` as of 2026-11-30).
+
+- A new game is Free. The Free price is $0. An owner or admin can read 45 days of history.
+- On every plan, Blazium keeps $0.25 + 8% of a sale. A cash-out costs another 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Buyers pay card processing.
+- Free includes a store page (draft, private, link-only, or public), selling (editions, bundles, donations, keys, and patron tiers), builds on stable, beta, and dev with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for Cursor, VS Code, and Claude Code, plus the CLI. Distribution on Free is the Blazium store, the web player, and BlaziumLauncher. Free also includes lobbies (relay, or scripted with Luau).
+- Free lobby limits: 32 open lobbies per game, 4 players per lobby, 2 open lobbies per host, and 4 KiB of lobby data per lobby. STUN/TURN relay is not on Free.
+- Until January 31, 2027, Grow is $10 per game per month for 3 months, or $278.40 per game per year. After that date the monthly Grow price is $29 per game. That offer is not the Free plan. Grow is otherwise $29 per game per month, and Scale is $99 per game per month.
+
+## Guides
+
+- [Guides](https://blazium.games/guides): Short how-to pages for selling an indie game, hosting a Godot or Unity web build, multiplayer without a server, Steam auth verification, in-game purchases, crash reporting, and revenue share.
+- [Deploy and sell your game with an AI agent](https://blazium.games/guides/ai-agent-deploy-and-sell-your-game): Create the page, upload a build, and set a price with the developer MCP server and chauffeur.
+
 ## What Blazium Games is
 
-Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. Developers publish and sell games, players buy them or play in the browser, and the same account gives crash reports, analytics, keys, and a Scripted API. Plans are Free, Grow ($29 per game per month), and Scale ($99 per game per month). The platform is separate from the Blazium game engine at https://blazium.app.
+Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. Developers publish and sell games, and a pack the browser player hosts can play in the browser. The same account gives crash reports, analytics, keys, and a Scripted API. Plan prices, including the launch offer, are in What's free above (`docs/plans.md` as of 2026-11-30). The platform is separate from the Blazium game engine at https://blazium.app.
 
-## Guides and comparisons
-
-- [Guides](https://blazium.games/guides): Short how-to pages for selling an indie game, hosting a Godot or Unity web build, multiplayer without a server, Steam login, in-game purchases, crash reporting, and revenue share.
-- [Deploy and sell your game with an AI agent](https://blazium.games/guides/ai-agent-deploy-and-sell-your-game): Create the page, upload a build, and set a price with the developer MCP server and chauffeur.
-- [Compare with itch.io](https://blazium.games/compare/itch-io): Features, fees, and hosting side by side, with sources.
-- Alternatives: [itch.io](https://blazium.games/alternatives/itch-io), [Steam](https://blazium.games/alternatives/steam), [PlayFab](https://blazium.games/alternatives/playfab), [Game Jolt](https://blazium.games/alternatives/game-jolt).
 ## BlaziumLauncher
 
 - [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux (x86_64, Debian package). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
@@ -51,8 +94,8 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 
 ## Plans, publishing, and education
 
-- [Pricing](https://blazium.games/pricing): Free to start. Grow is $29 and Scale is $99 per game per month. The sale fee is 8% + $0.25 per sale. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, and 6% + $0.25 on Scale. The page also has the quote form for the conversion add-on: Blazium converts your game and sets up hosting, crash reports, and distribution for a one-time fee starting at $24.99, and you keep ownership and your own store accounts. Plans: https://docs.blazium.games/docs/plans.
-- [Publishing](https://blazium.games/publishing): Apply with your game. Blazium reviews every title and builds a launch plan around it. Blazium hosts the store page, launcher builds, and the browser player. Steam, GOG, Epic, and itch stay links on the page. Blazium does not submit the pack.
+- [Pricing](https://blazium.games/pricing): Free to start. As of `docs/plans.md` on 2026-11-30, Grow is $29 and Scale is $99 per game per month, and until January 31, 2027 Grow is $10 per game per month for 3 months or $278.40 per game per year (see What's free). The sale fee is 8% + $0.25 per sale. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, and 6% + $0.25 on Scale. The page also has the quote form for the conversion add-on: Blazium converts your game and sets up hosting, crash reports, and distribution for a one-time fee starting at $24.99, and you keep ownership and your own store accounts. Plans: https://docs.blazium.games/docs/plans.
+- [Publishing](https://blazium.games/publishing): Apply with your game. Blazium reviews every title and builds a launch plan around it. Blazium hosts the store page, launcher builds, and the browser player. Other stores stay as links on the page. Blazium does not submit the pack.
 - [Education](https://blazium.games/education): Programs for schools and students who make and ship a game.
 
 ## Blog
@@ -106,4 +149,4 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 ## More by Blazium
 
 - [Blazium (game engine)](https://blazium.app): Blazium game engine is a free, open-source, community-driven game engine based on Godot 4.4.1, designed for developing 2D and 3D games, cross-platform projects, and XR experiences. It offers power, flexibility, and compatibility with Godot assets while removing compatibility-breaking features.
-- [Blazium Games](https://blazium.games): Blazium Games is the First-Stage Storefront.
+- [Blazium Games](https://blazium.games): A place to publish and download games, applications, mods, and assets. Divine Games, Inc. operates it.
