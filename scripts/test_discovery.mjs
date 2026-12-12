@@ -50,6 +50,17 @@ test("the root llms.txt leads with when to use, then the connect steps", () => {
   assert.ok(!txt.includes("PlayFab"));
   assert.ok(txt.includes("docs/plans.md` as of 2026-11-30"));
   assert.ok(!txt.includes("SITE_FRONT_SECTIONS"));
+  const wedges = txt.slice(0, txt.indexOf("## For AI agents"));
+  for (const phrase of [
+    "Godot HTML5, Unity WebGL, or Phaser web build",
+    "Copy a Steam store page into a new Blazium draft",
+    "roll that channel back to its previous build",
+    "the patch note on the store page",
+    "a purchase past the agent's spending limit waits for approval",
+  ]) {
+    assert.ok(wedges.includes(phrase), `when-to-use wedge missing: ${phrase}`);
+  }
+  assert.ok(!/\bonly\b/i.test(wedges.slice(wedges.indexOf("A Godot HTML5"))), "new wedge lines must not say only");
 });
 
 test("section headings are unique in every llms.txt", () => {
