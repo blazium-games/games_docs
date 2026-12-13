@@ -10,7 +10,7 @@ The reporter is off until you turn it on for that game. A licensed Blazium playe
 
 ## Turn it on
 
-On the listing's **Bug reporter** tab, or with `set_bug_reporter`:
+On the listing's **Edit -> Webhooks** tab (under **In-game bug reporter**), or with `set_bug_reporter`:
 
 - `enabled`
 - `daily_cap`, from 1 to 10000, default 10. The store route and the in-game route share this cap, per game and per reporter.

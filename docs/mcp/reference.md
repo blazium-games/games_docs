@@ -120,7 +120,7 @@ See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the 
 
 ### Releases and trust
 
-Every build file belongs to a channel: `stable` (the default), `beta`, `dev`, or your own lowercase name. Each channel points at one build. A clean upload moves beta, dev, and custom channels forward on its own. Stable waits until you call `promote_build`. `rollback_channel` moves a channel by hand. Players see the build each channel points at, plus anything uploaded after the last move. `dev` is only visible to the game's owner and admins, and `beta` only to players who joined the beta.
+Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, `dev`, or your own lowercase name. Each channel points at one build. A clean upload (one whose files passed the virus scan) moves `alpha`, `beta`, `dev`, and custom channels forward on its own. `stable` waits until you call `promote_build`. `rollback_channel` moves a channel by hand. Players see the clean build each channel points at, plus anything uploaded after the last move. `dev` is only visible to the game's owner and admins, and `alpha`/`beta` channels are only visible to players who joined that channel.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|

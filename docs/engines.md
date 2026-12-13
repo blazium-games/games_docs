@@ -3,7 +3,7 @@ slug: /engines
 title: Engines
 sidebar_label: Engines
 sidebar_position: 8.1
-description: Godot, Unity, Unreal, and Phaser bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
+description: Blazium Engine, Godot, Unity, Unreal, and Phaser bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
 ---
 
 # Engines
