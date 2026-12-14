@@ -27,6 +27,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
 | [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
+| [Connect hosts](./hosts.md) | `hosts list`, `add`, `verify`, `remove`, `saas` |
 | [Lobby data](./lobby-data.md) | `lobby data`, `lobby config`, `lobby secret`, `lobby usage` |
 | [Scripted API](./scripted-api.md) | `sapi init`, `feature add`, `logic add`, `logics`, `validate`, `test`, `dev`, `publish`, `pull`, `status`, `packs`, `activate`, `logs`, `usage`, `analytics`, `audit`, `schedules`, `call` |
 | [Scripted API data](./scripted-api-data.md) | `sapi data` |

@@ -39,7 +39,7 @@ chauffeur lobby publish --dir lobby --type scripted
 
 **Fails when.** The folder holds a script written for another language (`.js`, `.ts`, `.py`, `.gd` and similar) or no `.lua` or `.luau` file (exit 1).
 
-Every `.lua` and `.luau` file under `--dir` is zipped and uploaded. Hidden files and folders and symlinks are skipped. `lobby status` shows the pack the next lobby will load.
+Every `.lua` and `.luau` file under `--dir` is zipped and uploaded. Hidden files and folders and symlinks are skipped. A publish fills `active_checksum` only when it is empty. A later pack stays stored until the owner sets `active_checksum`. `lobby status` shows the checksum and whether it matches the latest pack.
 
 ### `chauffeur lobby list`
 
