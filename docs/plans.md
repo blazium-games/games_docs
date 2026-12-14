@@ -36,6 +36,8 @@ Scale adds anticheat settings for that game. Anticheat is by request. Free and G
 
 One sign-in application is included on Free. Another one needs Grow ($29/mo per game); Scale includes it.
 
+A game may name outbound connect hosts the browser player may call: 1 on Free, 5 on Grow, and 10 on Scale. A staff-published service does not use one of those slots. Web and Phaser packs use the same verified hosts.
+
 ## Lobby limits
 
 Every plan has lobbies. The limits grow with the plan so a game that is succeeding has room to keep growing:
