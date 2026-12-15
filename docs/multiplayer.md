@@ -8,7 +8,7 @@ sidebar_position: 8
 For a full scripting reference covering `blazium.json`, lobby callbacks, `sapi.*`, `lobby.rpc.register`, `system.http_request`, and examples, see [Scriptable Functionality](./scriptable/index.md) and [Scripted Lobby Scripting](./scriptable/scripted-lobby-scripting.md).
 :::
 
-A Blazium game uses the engine module. A game built on another Godot engine vendors the public `games_plugin` addon and sets `blazium/game/game_uid` to the project id from the editor. Unity and Unreal games use the packages on [Engines](./engines.md). They call the native library instead of opening these sockets themselves.
+A Blazium Engine game uses the public `BlaziumGames` singleton. A game built on another Godot engine vendors the public `games_plugin` addon and sets `blazium/game/game_uid` to the project id from the editor. The addon node is not the engine singleton. Unity and Unreal games use the packages on [Engines](./engines.md). They call the native library instead of opening these sockets themselves.
 
 ## Sign-in
 

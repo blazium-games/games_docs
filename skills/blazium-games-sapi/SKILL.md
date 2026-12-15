@@ -6,7 +6,7 @@ license: MIT
 
 # Scripted API
 
-The Scripted API runs a game's own Luau logic at `https://sapi.blazium.online/v1/{game_uid}/{logic}`, so a game needs no server of its own for scores, rewards, inventory rules, season resets, or webhooks. Guide: https://docs.blazium.games/docs/scripted-api. Every function, header, error code, and limit: https://docs.blazium.games/docs/scripted-api-reference. Every `chauffeur sapi` command and flag: https://docs.blazium.games/docs/cli/reference/scripted-api.
+The Scripted API runs a game's own Luau logic at `https://sapi.blazium.online/v1/{game_uid}/{logic}`, so a game needs no server of its own for scores, rewards, inventory rules, season resets, or webhooks. The Blazium Engine dock can preview the pack in a local sandbox, then publish with `chauffeur` and a deploy key. Preview does not run the pack for players. Guide: https://docs.blazium.games/docs/scripted-api. Every function, header, error code, and limit: https://docs.blazium.games/docs/scripted-api-reference. Every `chauffeur sapi` command and flag: https://docs.blazium.games/docs/cli/reference/scripted-api.
 
 ## Before you start
 

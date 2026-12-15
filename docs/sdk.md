@@ -33,6 +33,7 @@ Windows and Linux only. There is no macOS library. Headers, the `game.blaze` sch
 | A desktop game with no launcher on the machine | This library, `"mode": "standalone"` |
 | A browser game | [Web SDK](./web-sdk.md). The launcher does not install that pack |
 | Godot | [games_plugin](https://github.com/blazium-games/games_plugin). It does not load this library |
+| Blazium Engine | The public `BlaziumGames` singleton. Launcher mode still talks to the launcher. Standalone mode talks to the services. This module is not a second host |
 | Unity | [Unity and the native library](./unity.md) |
 | Unreal | [Engines](./engines.md) |
 | Phaser | [Phaser](./phaser.md) and [games_phaser](https://github.com/blazium-games/games_phaser) |

@@ -17,13 +17,13 @@ New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/bl
 | [blazium-games-debug-crash](skills/blazium-games-debug-crash/SKILL.md) | Triage and fix crashes, close bug tickets | `list_crash_groups`, `get_crash`, `request_crash_download`, `update_bug_ticket` |
 | [blazium-games-analytics](skills/blazium-games-analytics/SKILL.md) | Summarize page traffic | `get_game_analytics` |
 | [blazium-games-keys](skills/blazium-games-keys/SKILL.md) | Inspect and rotate credentials, create redeemable game keys | `list_mcp_keys`, `request_mcp_key`, `request_deploy_key`, `grant_keys` |
-| [blazium-games-module](skills/blazium-games-module/SKILL.md) | Blazium engine login, lobby, and ICE | engine module |
+| [blazium-games-module](skills/blazium-games-module/SKILL.md) | Private launcher host. Public engine games use `BlaziumGames` | engine module |
 | [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon for other engines | `games_plugin` |
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` | `games_unity` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` | `games_unreal` |
 | [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 web player plugin. Verified connect hosts and turned-on staff services are allowed too. The play session stays in the HttpOnly cookie | `games_phaser` |
 | [blazium-games-launcher](skills/blazium-games-launcher/SKILL.md) | Download BlaziumLauncher and hand over `blazium://` links | `https://blazium.games/app` |
-| [blazium-games-sdk](skills/blazium-games-sdk/SKILL.md) | Native library, launcher mode or standalone | `games_sdk` |
+| [blazium-games-sdk](skills/blazium-games-sdk/SKILL.md) | Native library, launcher mode or standalone. Blazium Engine loads it through `BlaziumGames` | `games_sdk` |
 | [blazium-games-web-sdk](skills/blazium-games-web-sdk/SKILL.md) | Browser bridge `window.Blazium`. A plain page is `web` / `"1"` / `custom`. Verified connect hosts and turned-on staff services are allowed too. The play session stays in the HttpOnly cookie | `blazium-sdk.js` |
 | [blazium-games-lobby-pack](skills/blazium-games-lobby-pack/SKILL.md) | Publish a Luau lobby pack | `chauffeur lobby publish` |
 | [blazium-games-sapi](skills/blazium-games-sapi/SKILL.md) | Write, test, and publish Scripted API logic with stored data, leaderboards, and schedules | `chauffeur sapi publish`, `get_sapi`, `activate_sapi_pack` |

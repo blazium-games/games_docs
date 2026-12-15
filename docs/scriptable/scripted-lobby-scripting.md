@@ -10,6 +10,8 @@ A **Scripted Lobby pack** runs sandboxed **Luau** inside `wss://lobby.blazium.on
 
 For general multiplayer setup, TURN/STUN, and client socket connection details, see [Multiplayer](../multiplayer.md).
 
+In the Blazium Engine editor, the Blazium Games dock previews these globals in a sandbox. The names match this page. The bodies are in-memory. Publish still uses `chauffeur lobby publish --type scripted` and a deploy key.
+
 ## `blazium.json` manifest
 
 Place an optional `blazium.json` (up to `16 KiB`) at the root of your lobby pack to declare persistent data scopes, leaderboards, optional capabilities, and allowed outbound HTTPS hosts:

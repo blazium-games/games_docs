@@ -10,6 +10,8 @@ A **Scripted API pack** is a folder of Luau files zipped without compression and
 
 For setup, client SDKs, and scoped token acquisition, see [Scripted API](../scripted-api.md) and [Scripted API reference](../scripted-api-reference.md).
 
+In the Blazium Engine editor, the Blazium Games dock previews these globals in a sandbox. The names match this page. The bodies are in-memory, so a preview does not call the live service. Publish still uses `chauffeur` and a deploy key, and it uploads source `.luau` files. Enabling a feature stays with the owner.
+
 ## Pack layout
 
 ```text
