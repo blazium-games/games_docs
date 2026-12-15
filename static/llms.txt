@@ -9,6 +9,8 @@ Other indexes: https://blazium.games/llms.txt and https://mcp.blazium.games/llms
 
 Prefer the structured MCP servers over scraping HTML: [developer](https://mcp.blazium.games/developer) and [player](https://mcp.blazium.games/player).
 
+Search the docs at https://docs.blazium.games/.well-known/search?q={query} and the store at https://blazium.games/.well-known/search?q={query}. Results are Markdown.
+
 ### 1. Which server
 
 The developer server is https://mcp.blazium.games/developer. https://mcp.blazium.games/mcp is the same server. Use it for pages, builds, analytics, crashes, keys, and payouts. The player server is https://mcp.blazium.games/player. Use it for search, the library, purchases, and installs. A token belongs to one server. A developer key starts with `bgames_mcp_`. A player key starts with `bgames_play_`.

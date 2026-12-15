@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import {docsHomeGraph, jsonLdText} from '@site/src/docsJsonLd';
 
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
@@ -39,6 +41,9 @@ export default function Home() {
     <Layout
       title={siteConfig.title}
       description={siteConfig.tagline}>
+      <Head>
+        <script type="application/ld+json">{jsonLdText(docsHomeGraph())}</script>
+      </Head>
       <HomepageHeader />
       <main>
         <HomepageFeatures />

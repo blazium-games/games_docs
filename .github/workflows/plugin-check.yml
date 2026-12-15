@@ -18,4 +18,4 @@ jobs:
       - name: Check manifests, skills, links, and server card coverage
         run: node scripts/check-plugin.mjs
       - name: Check the generated discovery files
-        run: node --test scripts/test_discovery.mjs
+        run: node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs
