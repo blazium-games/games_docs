@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { buildDocsIndex, chunksFromMarkdown, rankSections, writeDocsArtifacts } from "./lib/docs-corpus.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+test("a known heading ranks above an unrelated page, and llms-full is not indexed", () => {
+  const sections = [
+    ...chunksFromMarkdown("# Plans\n\nFree, Grow, and Scale.\n", "https://docs.blazium.games/docs/plans"),
+    ...chunksFromMarkdown("# Chauffeur\n\nDeploy with the chauffeur CLI.\n", "https://docs.blazium.games/docs/cli"),
+  ];
+  const ranked = rankSections(sections, "chauffeur");
+  assert.equal(ranked[0].url, "https://docs.blazium.games/docs/cli");
+  assert.ok(ranked[0].score > (ranked[1]?.score ?? 0));
+
+  const index = buildDocsIndex(root);
+  assert.ok(index.some(section => section.url.startsWith("https://docs.blazium.games/docs/")));
+  assert.ok(index.some(section => section.url.includes("/.well-known/agent-skills/") && section.url.endsWith("/SKILL.md")));
+  assert.ok(index.every(section => !section.url.includes("llms-full")));
+});
+
+test("markdown twins start with the agent block", () => {
+  const dir = mkdtempSync(join(tmpdir(), "docs-search-"));
+  try {
+    writeDocsArtifacts(root, dir);
+    const twin = readFileSync(join(dir, "docs", "discovery.md"), "utf8");
+    assert.ok(twin.startsWith("---\nagent:\n"));
+    assert.ok(twin.includes("https://docs.blazium.games/.well-known/search?q={query}"));
+    assert.ok(twin.includes("# Discovery files"));
+    const index = JSON.parse(readFileSync(join(dir, ".well-known", "search-index.json"), "utf8"));
+    assert.ok(Array.isArray(index.sections));
+    assert.ok(index.sections.every(section => !String(section.url).includes("llms-full")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

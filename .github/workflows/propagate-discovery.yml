@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-plugin.mjs --offline
-      - run: node --test scripts/test_discovery.mjs
+      - run: node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs
 
   refresh:
     needs: test

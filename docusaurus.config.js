@@ -6,6 +6,19 @@
 import fs from 'fs';
 import path from 'path';
 import {themes as prismThemes} from 'prism-react-renderer';
+import {writeDocsArtifacts} from './scripts/lib/docs-corpus.mjs';
+
+const AGENT_INSTRUCTIONS = 'Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.';
+const DOCS_SEARCH = 'https://docs.blazium.games/.well-known/search?q={query}';
+
+function agentDocs() {
+  return {
+    name: 'agent-docs',
+    async postBuild({outDir, siteDir}) {
+      writeDocsArtifacts(siteDir, outDir);
+    },
+  };
+}
 
 function engineRedirects() {
   return {
@@ -40,6 +53,18 @@ const config = {
   projectName: 'games_docs',
   trailingSlash: false,
 
+  headTags: [
+    {tagName: 'meta', attributes: {name: 'agent:instructions', content: AGENT_INSTRUCTIONS}},
+    {tagName: 'meta', attributes: {name: 'agent:endpoint', content: DOCS_SEARCH}},
+    {tagName: 'meta', attributes: {name: 'agent:method', content: 'GET'}},
+    {tagName: 'meta', attributes: {name: 'agent:documentation', content: 'https://docs.blazium.games/docs/discovery'}},
+    {tagName: 'link', attributes: {rel: 'search', type: 'text/markdown', href: DOCS_SEARCH}},
+    {tagName: 'link', attributes: {rel: 'mcp', href: 'https://mcp.blazium.games/developer/server-card'}},
+    {tagName: 'link', attributes: {rel: 'ai-catalog', type: 'application/ai-catalog+json', href: 'https://blazium.games/.well-known/ai-catalog.json'}},
+    {tagName: 'link', attributes: {rel: 'alternate', type: 'application/mcp-server-card+json', href: 'https://mcp.blazium.games/developer/server-card', title: 'Blazium Games MCP server'}},
+    {tagName: 'link', attributes: {rel: 'alternate', type: 'application/mcp-server-card+json', href: 'https://mcp.blazium.games/player/server-card', title: 'Blazium Games player MCP server'}},
+  ],
+
   onBrokenLinks: 'throw',
 
   i18n: {
@@ -70,7 +95,7 @@ const config = {
     ],
   ],
 
-  plugins: [engineRedirects],
+  plugins: [engineRedirects, agentDocs],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */

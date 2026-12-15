@@ -1,0 +1,130 @@
+/**
+ * Docs search index and Markdown twins. Ranking matches games_nginx/server/agentSearch.mjs:
+ * a title hit weighs three times a body hit, and the score is that total over terms.length * 3.
+ */
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+
+export const DOCS_ORIGIN = "https://docs.blazium.games";
+export const STORE_ORIGIN = "https://blazium.games";
+export const AGENT_INSTRUCTIONS = "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name === "build") continue;
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path, out);
+    else out.push(path);
+  }
+  return out;
+}
+
+function stripFrontMatter(text) {
+  if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) return text;
+  const end = text.indexOf("\n---", 3);
+  if (end < 0) return text;
+  return text.slice(end + 4).replace(/^\r?\n/, "");
+}
+
+export function docUrl(file, docsDir) {
+  const rel = relative(docsDir, file).split(sep).join("/").replace(/\.md$/, "");
+  return `${DOCS_ORIGIN}/docs/${rel}`;
+}
+
+export function chunksFromMarkdown(markdown, pageUrl) {
+  const body = stripFrontMatter(String(markdown || ""));
+  const lines = body.split(/\r?\n/);
+  const sections = [];
+  let title = "";
+  let buf = [];
+  const flush = () => {
+    const text = buf.join("\n").trim();
+    if (title) sections.push({ url: pageUrl, title, text: text.slice(0, 4000) });
+    buf = [];
+  };
+  for (const line of lines) {
+    const heading = /^(#{1,3})\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      if (title || buf.some(item => item.trim())) flush();
+      title = heading[2].replace(/\[(.*?)\]\([^)]*\)/g, "$1").trim();
+      continue;
+    }
+    buf.push(line);
+  }
+  flush();
+  if (!sections.length && body.trim()) {
+    sections.push({ url: pageUrl, title: pageUrl, text: body.trim().slice(0, 4000) });
+  }
+  return sections;
+}
+
+function termsOf(query) {
+  return [...new Set(String(query || "").toLowerCase().split(/[^a-z0-9]+/).filter(term => term.length >= 2))];
+}
+
+export function rankSections(sections, query) {
+  const terms = termsOf(query);
+  if (!terms.length) return [];
+  return sections
+    .map(section => {
+      const title = String(section.title || "").toLowerCase();
+      const text = String(section.text || "").toLowerCase();
+      let got = 0;
+      for (const term of terms) {
+        if (title.includes(term)) got += 3;
+        else if (text.includes(term)) got += 1;
+      }
+      return { ...section, score: Math.round((got / (terms.length * 3)) * 100) / 100 };
+    })
+    .filter(section => section.score > 0)
+    .sort((a, b) => b.score - a.score || String(a.title).localeCompare(String(b.title)));
+}
+
+export function buildDocsIndex(root) {
+  const docsDir = join(root, "docs");
+  const sections = [];
+  for (const file of walk(docsDir)) {
+    if (!file.endsWith(".md")) continue;
+    if (file.includes("llms-full")) continue;
+    sections.push(...chunksFromMarkdown(readFileSync(file, "utf8"), docUrl(file, docsDir)));
+  }
+  const skills = join(root, "skills");
+  for (const name of readdirSync(skills)) {
+    const skill = join(skills, name, "SKILL.md");
+    try {
+      if (!statSync(skill).isFile()) continue;
+    } catch {
+      continue;
+    }
+    sections.push(...chunksFromMarkdown(readFileSync(skill, "utf8"), `${STORE_ORIGIN}/.well-known/agent-skills/${name}/SKILL.md`));
+  }
+  return sections;
+}
+
+export function agentFrontMatter() {
+  return [
+    "---",
+    "agent:",
+    `  instructions: ${JSON.stringify(AGENT_INSTRUCTIONS)}`,
+    `  endpoint: ${JSON.stringify(`${DOCS_ORIGIN}/.well-known/search?q={query}`)}`,
+    '  method: "GET"',
+    `  documentation: ${JSON.stringify(`${DOCS_ORIGIN}/docs/discovery`)}`,
+    "---",
+    "",
+  ].join("\n");
+}
+
+export function writeDocsArtifacts(root, outDir) {
+  const docsDir = join(root, "docs");
+  const matter = agentFrontMatter();
+  for (const file of walk(docsDir)) {
+    if (!file.endsWith(".md") || file.includes("llms-full")) continue;
+    const rel = relative(docsDir, file).split(sep).join("/").replace(/\.md$/, "");
+    const dest = join(outDir, "docs", `${rel}.md`);
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, matter + readFileSync(file, "utf8"));
+  }
+  const indexDir = join(outDir, ".well-known");
+  mkdirSync(indexDir, { recursive: true });
+  writeFileSync(join(indexDir, "search-index.json"), JSON.stringify({ sections: buildDocsIndex(root) }));
+}

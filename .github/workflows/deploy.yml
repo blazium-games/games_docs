@@ -25,7 +25,7 @@ jobs:
       - name: Check manifests, skills, links, server card coverage and doc counts
         run: node scripts/check-plugin.mjs
       - name: Check the generated discovery files
-        run: node --test scripts/test_discovery.mjs
+        run: node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs
 
   build:
     name: Build Docusaurus
@@ -45,6 +45,8 @@ jobs:
         run: node scripts/audit-prod.mjs
       - name: Build website
         run: npm run build
+      - name: Check built docs structured data
+        run: node --test scripts/test_docs_built.mjs
 
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v3

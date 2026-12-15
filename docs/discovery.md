@@ -53,7 +53,22 @@ These files are maps. They do not replace `robots.txt` or the sitemaps.
 
 There is no training opt-out file. Public pages stay allowed for every user-agent. Naming training crawlers, or publishing a Content-Signal or a text-and-data-mining reservation, would be a separate decision.
 
-The public site does not serve a Markdown twin of every page. The docs map above is the Markdown entry point.
+Guides, blog posts, and docs pages have a Markdown URL. The store does not convert every other HTML page to Markdown. The docs map above is the Markdown entry point for the rest of the site.
+
+## Search for agents
+
+Public HTML on `blazium.games`, on a developer site, and on `docs.blazium.games` advertises the same four tags:
+
+- `agent:instructions` says to search with keywords or a question instead of crawling pages. Results are Markdown.
+- `agent:endpoint` is `https://{host}/.well-known/search?q={query}` for that host.
+- `agent:method` is `GET`.
+- `agent:documentation` is this page.
+
+The same URL is also `<link rel="search" type="text/markdown">`. `GET` and `HEAD` read `q`. `QUERY` accepts a `text/plain` body or JSON `{"q":"..."}`. An empty query, or one longer than 500 characters, is 400. The response is `text/markdown`, at most 10 sections, each with a heading, a score from 0 to 1, a canonical URL, and a short excerpt. A query with no hits is 200 and says that nothing matched. `OPTIONS` answers 204.
+
+`https://blazium.games/.well-known/search` searches the guides, the public articles, and public games. A developer host searches that developer's indexable listings and the same guides. `https://docs.blazium.games/.well-known/search` searches doc sections and the skill pages. The docs index is built from `docs/**/*.md` and the skills, and it does not include `llms-full.txt`. Each doc page also has a Markdown twin (`/docs/cli` and `/docs/cli.md`) that starts with the same `agent:` block. A guide's `.md` URL starts with that block too. A blog post links its CDN Markdown file when the article has one.
+
+The human search box stays `https://blazium.games/browse?search={search_term_string}`. Catalog search for people stays `GET /api/v1/public/search`. The search URL is not in the sitemaps.
 
 ## Where these files come from
 
@@ -74,10 +89,11 @@ The root site's `llms.txt`, `llms-full.txt`, `skill.md`, and agent skills index,
 - OAuth protected-resource metadata (RFC 9728) for [the developer server](https://mcp.blazium.games/.well-known/oauth-protected-resource/mcp) and [the player server](https://mcp.blazium.games/.well-known/oauth-protected-resource/player)
 - The public API's OpenAPI 3.1 description, as the `service-desc` of `https://api.blazium.online/api/v1/public/`: [JSON](https://api.blazium.online/api/v1/public/openapi.json) and [YAML](https://api.blazium.online/api/v1/public/openapi.yaml). Its `service-doc` is the [public API reference](./api-reference.md).
 - The [editor asset library](./editor-asset-library.md) repository URL: `https://api.blazium.online/api/v1/public/asset-library`
+- Agent search (`text/markdown`): [https://blazium.games/.well-known/search](https://blazium.games/.well-known/search) with `?q=`
 - Public JSON: [search](https://api.blazium.online/api/v1/public/search), [articles](https://api.blazium.online/api/v1/public/articles), and [sitemap](https://api.blazium.online/api/v1/public/sitemap)
 - Blog RSS: [https://cdn.blazium.online/articles/rss.xml](https://cdn.blazium.online/articles/rss.xml)
 
-Indexable store pages publish `VideoGame` or `SoftwareApplication` JSON-LD. Profiles publish `ProfilePage` and `Person`.
+Indexable store pages publish `VideoGame` or `SoftwareApplication` JSON-LD, including the https store links, the developer as `offers.seller`, one `Offer` per public edition when the page lists more than one, the visible authorship credit, content warnings, play mode, engine lines, and related listings. A parent game stays `isBasedOn`. Profiles publish `ProfilePage` and `Person`, and the profile description matches the share card. Docs pages publish `TechArticle`, `BreadcrumbList`, `WebSite`, and `Organization` (`https://blazium.games/#org`). The docs `WebSite` has no `SearchAction`. The store `WebSite` keeps its `SearchAction` on `/browse?search={search_term_string}`.
 
 ## Files this site does not publish
 

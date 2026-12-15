@@ -39,11 +39,17 @@ Sitemaps list listings whose owner has a verified email and a finished account. 
 - `https://<you>.blazium.games/llms.txt` lists your indexable listings with a link to each one's summary.
 - `https://<you>.blazium.games/<game>/llms.txt` summarizes one indexable listing: type, price, platforms, genres, tags and community tags, generative AI use, content warnings, parent game, and links to the store page, press kit, tools and mods pages, and the listing JSON. It returns 404 for a listing that can't be indexed.
 
+## Search
+
+Agents search a host at `https://{host}/.well-known/search?q={query}` (`GET`, Markdown). The store and a developer site answer that URL. The docs host answers `https://docs.blazium.games/.well-known/search?q={query}`. Guides link `/guides/{slug}.md`. A blog post links its Markdown file when the article has one. Each docs page links a `.md` twin. The human search box stays `https://blazium.games/browse?search={search_term_string}`. Details are on [Discovery files](./discovery.md).
+
 ## Structured data
 
-Indexable store pages include [JSON-LD](https://json-ld.org): a `VideoGame` for games, mods and plugins, or a `SoftwareApplication` for everything else, with the tagline, cover image, developer, genres, price, operating systems, player count (games, mods and plugins), tags and community tags as keywords, the review rating when there are reviews, and `isBasedOn` when the parent game is on Blazium Games. `/blog` is a `Blog`. Each post is a `BlogPosting` and links to its markdown file.
+Indexable store pages include [JSON-LD](https://json-ld.org): a `VideoGame` for games, mods and plugins, or a `SoftwareApplication` for everything else, with the tagline, cover image, developer, genres, price, operating systems, player count (games, mods and plugins), tags and community tags as keywords, the review rating when there are reviews, and `isBasedOn` when the parent game is on Blazium Games. The same graph adds the https URLs from the "Also on" list as `sameAs`, the developer as `offers.seller`, one `Offer` per public edition when the page shows more than one, `creditText` for the visible authorship credit and a generative-AI line when the page shows one, `contentRating` for the content warnings already shown, `playMode` when the player count is 1 or more, `softwareRequirements` for the "Works with" lines, and `isRelatedTo` for related listings that have a URL. `/blog` is a `Blog`. Each post is a `BlogPosting` and links to its markdown file.
 
-Profiles also publish `ProfilePage` / `Person` structured data. Embed pages describe the project and stay out of the index.
+Profiles also publish `ProfilePage` / `Person` structured data. The profile description is the same line as the share card. Embed pages describe the project and stay out of the index. A listing that is not indexable has no graph.
+
+Docs pages publish one `@graph` with `TechArticle`, `BreadcrumbList`, `WebSite`, and `Organization`. The organization `@id` is `https://blazium.games/#org`. The docs home is a `CollectionPage` whose main entity is the intro. The docs `WebSite` has no `SearchAction`. The store `WebSite` keeps its `SearchAction` aimed at `/browse?search={search_term_string}`.
 
 ## Share titles
 
