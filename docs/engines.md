@@ -8,7 +8,7 @@ description: Blazium Engine, Godot, Unity, Unreal, and Phaser bindings for login
 
 # Engines
 
-A Blazium game uses the engine module. A game on Godot, Unity, or Unreal uses the binding for that engine. All three are MIT licensed.
+A Blazium Engine game uses the public `BlaziumGames` singleton. A game on Godot, Unity, or Unreal uses the binding for that engine. The Godot addon is a different object and does not load the native library. The private launcher host is the class `Blazium`, and it is not part of the public engine.
 
 macOS has no player build of the native library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag. A `templates-*` tag publishes the engine host, not the player library.
 
@@ -18,6 +18,16 @@ macOS has no player build of the native library. An `sdk-*` tag publishes the fu
 | `redistributable-linux64.zip` | `libblazium_api.so` |
 
 The public drop, `game.blaze`, and launcher mode versus standalone are on [Native SDK](./sdk.md). A browser game uses [Web SDK](./web-sdk.md). Unity and Unreal copy the library out of those zips. The Godot addon does not load it. The native library's default host is BlaziumLauncher.
+
+## Blazium Engine
+
+`BlaziumGames` loads `blazium_api64.dll` or `libblazium_api.so` from an `sdk-*` redistributable. Put that library and `game.blaze` beside the exported game. Set `blazium_games/redistributable` to the file you downloaded and the export plugin copies it next to the executable. Call `init` or `init_server` once. The engine calls `RunCallbacks` from the frame hook. Do not call it again from a script. Do not call client init and dedicated-server init in the same process.
+
+Scoped tokens come from `BlaziumGames.request_token`. The audience is `sapi`, `lobby`, or `server`. That is a different call from the private launcher host's `Blazium.request_token`, and from the Godot addon's `request_scoped_token`.
+
+The editor dock Blazium Games previews Scripted API and scripted lobby packs in a sandbox. The function names match the servers. The bodies stay in memory. Publish sends source `.luau` files through `chauffeur` and a deploy key. The dock does not run a pack for players. A deploy key cannot enable a feature.
+
+`BlaziumGames` is also the name of the Unreal plugin. They are different bindings of the same library.
 
 ## Godot
 
@@ -121,7 +131,7 @@ An SDK connection is bound to one game. An empty `game_uid` means that game, and
 | `no_service` | The platform could not be reached |
 | `refused` | Any other refusal |
 
-It needs a Blazium engine build that includes games_module #67. With an older host the native library returns `host_too_old`. With a native library older than SDK 2.1 the Unity package returns `sdk_too_old`.
+A public engine build includes `BlaziumGames`. Launcher templates keep the private host and do not also load `BlaziumGames`. With an older launcher host the native library returns `host_too_old`. With a native library older than SDK 2.1 the Unity package returns `sdk_too_old`.
 
 Inside a Discord activity, only the Blazium module and the Godot addon open the proxied login, lobby, and API addresses. Unity and Unreal do not. A Telegram Mini App uses the public hosts instead. See [Multiplayer](./multiplayer.md).
 

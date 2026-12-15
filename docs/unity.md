@@ -11,7 +11,7 @@ The Unity package is [blazium-games/games_unity](https://github.com/blazium-game
 
 This page is the launcher path. A game that ships outside the launcher (web, mobile, console, or its own store build) signs the player in with `BlaziumPlayerSession` or the SDK's standalone mode instead; see [Sign-in without the launcher](./standalone-sign-in.md). On the launcher path the DLL does not call `api.blazium.online`. `BlaziumAPI_Init` and `BlaziumGameServer_Init` read `game.blaze`, then connect to a running Blazium host over `\\.\pipe\blazium` on Windows, or `$XDG_RUNTIME_DIR/blazium.sock` on Linux (otherwise `/tmp/blazium.sock`). That host is `games_module`, compiled into the Windows and Linux export templates. macOS has no player build of the library. This package does not proxy a Discord activity.
 
-Godot uses [games_plugin](https://github.com/blazium-games/games_plugin) and does not load this library. Unreal uses [games_unreal](https://github.com/blazium-games/games_unreal) and loads the same library from beside the game executable. The short comparison is on [Engines](./engines.md).
+Godot uses [games_plugin](https://github.com/blazium-games/games_plugin) and does not load this library. That addon's node is not the engine singleton. A Blazium Engine game loads this same library through the public `BlaziumGames` singleton. Unreal uses [games_unreal](https://github.com/blazium-games/games_unreal). The Unreal plugin is also named BlaziumGames, and it is a different binding. The short comparison is on [Engines](./engines.md).
 
 ## Install the package
 

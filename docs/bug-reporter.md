@@ -6,7 +6,7 @@ description: Let a game file a bug with a Blazium login or a Steam session, and 
 
 # In-game bug reporter
 
-The reporter is off until you turn it on for that game. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on.
+The reporter is off until you turn it on for that game. A Blazium Engine game files an in-game report with `BlaziumGames.report_bug`. That singleton is not the Godot addon node. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on.
 
 ## Turn it on
 

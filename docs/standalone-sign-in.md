@@ -7,7 +7,7 @@ description: Sign a player in from a web, mobile, console, or desktop game that 
 
 # Player sign-in without the launcher
 
-A game does not need the Blazium launcher to know who its player is. A web game, a phone game, a console game, or a desktop build you ship yourself can sign the player in to a Blazium account, create the account if there is none, and get one session that works for the Scripted API, lobbies, ICE, chat, and your own servers.
+A game does not need the Blazium launcher to know who its player is. A Blazium Engine game uses `BlaziumGames` `start_login`, `login_state`, and `restore_session` when `game.blaze` says `"mode": "standalone"`. That singleton is not the Godot addon. A web game, a phone game, a console game, or a desktop build you ship yourself can sign the player in to a Blazium account, create the account if there is none, and get one session that works for the Scripted API, lobbies, ICE, chat, and your own servers.
 
 The player never types a password into your game. The game shows a link (or a QR code, or a short code for a console). The player opens it on blazium.games, signs in or signs up there, and the game is told it is done.
 
