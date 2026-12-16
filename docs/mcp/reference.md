@@ -36,6 +36,7 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 | `get_funnels` | `uid` | Registered analytics events and their writers |
 | `set_funnels` | `uid`, `funnels` | Replaces the funnel list. Covered by `mcp:catalog.write` |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
+| `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
 | `list_server_keys` | `uid` | Game server key prefixes and roles. No secrets |
 | `request_server_key` | `uid`, `role` (`game_server` or `private_server`) | Returns the secret once |
@@ -162,7 +163,7 @@ Players review games they own and file bug tickets from the [player server](./pl
 | Tool | Inputs | Notes |
 |------|--------|-------|
 | `list_reviews` | `uid`, `unreplied`, `page` | Reviews, newest first, with the summary: `count`, `enjoyed`, `quality_avg`, `quality_counts` (1 to 5), and `would_play_with_friends`. `unreplied` lists only reviews without a reply |
-| `get_review_reporter` | `uid` | Reads new-review webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the sale, crash, or bug reporter key. Covered by `mcp:read` |
+| `get_review_reporter` | `uid` | Reads new-review webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the sale, crash, or bug reporter key. Covered by `mcp:write` or `mcp:catalog.write` |
 | `set_review_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns new-review webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:catalog.write` |
 | `reply_to_review` | `uid`, `review_uid`, `text` | Public reply shown under the review on the store page (up to 2000 characters). Empty text removes it. Write |
 | `list_bug_tickets` | `uid`, `status` (`open`, `fixed`, `unidentified`, `closed`), `page` | 50 tickets a page, newest first, with counts by status. Follow `next_page` until it is absent. `has_screenshot` and `has_log` say which files exist. A dump or log also has a `crash_id` for `get_crash` and `request_crash_download` |
@@ -177,7 +178,7 @@ Players review games they own and file bug tickets from the [player server](./pl
 | `unlink_steam` | `uid`, `confirm` | Unlinks the game from Steam. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
 | `rotate_steam_key` | `uid`, `confirm` | Replaces the Steam Web API key. The new key is returned once. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
 | `resync_steam` | `uid`, `confirm`, optional `groups`, `web_api_key` | Imports the chosen Steam groups again. `confirm` only after the human agrees. Covered by `mcp:steam.manage` |
-| `import_steam` | `app_id`, `web_api_key`, optional `uid`, `groups`, `enable_auth`, `ticket_secret`, `auto_license` | Imports a Steam store page into a new draft or an existing listing. Price, press, and images are skipped unless named in `groups`. Needs developer mode |
+| `import_steam` | `app_id`, `web_api_key`, optional `uid`, `groups`, `enable_auth`, `ticket_secret`, `auto_license`, `on_behalf_of_user`, `agent_assumes_responsibility` | Imports a Steam store page into a new draft or an existing listing. Price, press, and images are skipped unless named in `groups`. Both delegation flags must be true. Needs developer mode |
 | `set_anonymous_downloads` | `uid`, `enabled`, `confirm_no_license` | Turns the switch on or off. When on, signed-out visitors can download the files and play the full web build and the web demo, with no license. Turning it on needs `confirm_no_license` after the human agrees. Needs `mcp:write`. A missing confirm is `4109`. A paid game or an edition is `4113`. A price while it is on is `4114` |
 Only the game's owner and admins can read bug tickets and download their attachments.
 
@@ -256,7 +257,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 
 ### Scopes
 
-`mcp:read` and `mcp:write` cover every developer tool except anticheat. OAuth consent can grant narrower scopes instead:
+`mcp:write` covers every developer tool except anticheat. `mcp:read` covers the reads, except `get_review_reporter` and anticheat. `list_items` is an `mcp:read` catalog GET. OAuth consent can grant narrower scopes instead:
 
 | Scope | Covers |
 |-------|--------|
@@ -316,7 +317,7 @@ See [Listings and search](../listings.md) for the allowed values and the listing
 
 Amounts are integer US cents. See [Payments](../payments/index.md) for the rules behind these tools.
 
-Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 268 tools. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here.
+Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 277 tools. The player server lists 112. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here. `pledge` is on this server too: `developer`, `tier_uid`, `method` (`wallet` or `card`), and `idempotency_key`.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
@@ -334,7 +335,7 @@ Buying, wallet, and library are only on the [player server](./player.md), where 
 | `verify_email` | `code` | Verifies the email with the code the human received. Account only, write |
 | `set_timezone` | `timezone` | Replaces the saved timezone with the human's IANA name. Call it when `get_account` timezone is empty or the human asks to change it. Do not send the machine's timezone. Unknown names return `4085`. Account only, write |
 | `get_security_status` | none | Whether an authenticator app protects the account: `state` (`on`, `skipped`, or `not_chosen`), `enabled_at`, `skipped_at`, `recovery_codes_left`, and `email_code_alternative`. Enroll, replace, and turn-off stay on the website. Account only, read |
-| `skip_authenticator` | none | Records that the human chose not to set up an authenticator. Call it only when the human asked. Later sign-in uses `confirm_account` with the email code. Account only |
+| `skip_authenticator` | `on_behalf_of_user`, `agent_assumes_responsibility`, optional `idempotency_key` | Records that the human chose not to set up an authenticator. Both delegation flags must be true, and only when the human asked. Later sign-in uses `confirm_account` with the email code. Account only |
 | `set_game_price` | `uid`, `price_cents` (0 or 99-50000), `donations_enabled` | Owners and game admins. A new paid price, donations, a paid edition, or a paid patron tier is refused until the listing owner finishes payout setup. A price of 0 and turning donations off stay allowed. Write |
 | `list_game_sales` | `uid` | Sales, donations, refunds, and seller earnings |
 | `get_sale_reporter` | `uid` | Reads sale and refund webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the review, crash, or bug reporter key. Covered by `mcp:money` |
@@ -348,6 +349,7 @@ Buying, wallet, and library are only on the [player server](./player.md), where 
 | `set_stripe_crypto_payouts` | `enabled`, optional `chain`, `address` | Turns Stripe Crypto (Global Payouts / Connect USDC) payouts on and saves the target chain (`solana`, `base`, `tempo`, `ethereum`, `polygon`, `arbitrum`, `optimism`, `avalanche`, `stellar`) and destination address, or returns the onboarding state/link. Settlement is up to 45 business days. Over MCP an agent can save this method once, when nothing is saved for it yet, and the owner approves it; changing or clearing a saved value is refused with `4083` (website only). Any set or change of payout information holds every cash-out for 48 business hours (`4096`) and emails the account owner. Account only, money write |
 | `set_crypto_payouts` | `enabled`, `chain` (`base` or `solana`), `address` | Legacy USDC preference toggle (off by default). Settlement is up to 45 business days. Over MCP an agent can save this method once, when nothing is saved for it yet, and the owner approves it; changing or clearing a saved value is refused with `4083` (website only). Any set or change of payout information holds every cash-out for 48 business hours (`4096`) and emails the account owner. Account only, money write |
 | `get_patron_status` | `developer` (optional) | Read-only memberships for the caller: tier, billing, status, period end, whether the 12 hour check is open, and license ids. No card data |
+| `pledge` | `developer`, `tier_uid`, `method` (`wallet` or `card`), `idempotency_key` | Join a patron tier from the wallet or by card. Not MPP or x402 |
 | `list_patrons` | `page` (optional) | Developer only. Usernames, tiers, status, and since |
 | `get_patron` | `username` | Developer only. One patron's tier, status, and since |
 | `list_tiers` | none | Developer only. Tiers and proposed game links |
@@ -365,11 +367,11 @@ Buying, wallet, and library are only on the [player server](./player.md), where 
 | `manage_sapi_features` | `uid`, `dry_run` | Turns on Scripted API feature management for a game that still runs every feature. What it already uses stays on; `dry_run` lists it. Needs `mcp:catalog.write`. Owner only |
 | `disable_developer_mode` | `on_behalf_of_user`, `agent_assumes_responsibility` | Turns developer mode off for the account holder. Refused while the account owns or helps run a project, or has active memberships |
 
-Payout setup and cash-out need `mcp:write` or `mcp:money` and an account-level token; project tokens can't use them. They stay on both servers. See [Agent payouts](../payments/wallet-and-cash-out.md#agent-payouts).
+Payout setup and cash-out need `mcp:write` or `mcp:money` and an account-level token; project tokens can't use them. They are developer tools. The player server does not list them. See [Agent payouts](../payments/wallet-and-cash-out.md#agent-payouts).
 
 ### Sales and review webhooks
 
-`get_sale_reporter` and `set_sale_reporter` use `mcp:money`. `get_review_reporter` is a catalog read, so `mcp:read` can read it, and `set_review_reporter` needs `mcp:catalog.write`. Each list stores up to five URLs and its own signing key. Refreshing one key does not change the others. A Discord webhook URL receives an embed and no file. Any other https URL receives JSON. `http` is allowed only for localhost. The `signature` is base64 HMAC-SHA1 of the JSON body before that field is added, using that list's key. Each URL is posted up to three times with the same signed body. A 2xx stops the retries. One URL failing does not skip the others, and a failed delivery does not fail the sale, refund, or review. The settings response includes `last_delivery` for each URL.
+`get_sale_reporter` and `set_sale_reporter` use `mcp:money`. `get_review_reporter` and `set_review_reporter` need `mcp:write` or `mcp:catalog.write`, because the webhook URLs are credentials. Each list stores up to five URLs and its own signing key. Refreshing one key does not change the others. A Discord webhook URL receives an embed and no file. Any other https URL receives JSON. `http` is allowed only for localhost. The `signature` is base64 HMAC-SHA1 of the JSON body before that field is added, using that list's key. Each URL is posted up to three times with the same signed body. A 2xx stops the retries. One URL failing does not skip the others, and a failed delivery does not fail the sale, refund, or review. The settings response includes `last_delivery` for each URL.
 
 These game webhooks are set by the developer and send the full notice. An agent that only needs to know something happened can watch `sale.completed`, `refund.created` or `review.created` on the [Events](./events.md) feed instead: those events carry ids and amounts, never the review text, and their subscriptions use Standard Webhooks signatures and their own per-subscription secret, not these keys.
 
@@ -461,8 +463,8 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4010` | Not authenticated |
 | `4030` | Not allowed: the game isn't yours, or a project token called an account-level tool or another game |
 | `4031` | Token is read-only |
-| `4032` | Token mixes developer (`mcp:*`) and player (`player:*`) scopes |
-| `4033` | This route isn't available to this server's tokens (for example a player token on a developer route) |
+| `4032` | Token mixes developer (`mcp:*`) and player (`player:*`) scopes, or linking accounts, which needs a website session |
+| `4033` | Two different sentences use this code. "Player routes need a player token" means a developer token called a player-only route. "You do not have permission to access this game" means the game is not this account's. Read the message |
 | `4006` | Build not found |
 | `4096` | The account email is not verified, or a payout hold (48 business hours after any payout change) or a pending cash-out blocks the call |
 | `4085` | `set_timezone` got a name that isn't an IANA timezone |

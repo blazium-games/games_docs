@@ -31,7 +31,7 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 | `list_payment_channels` | read | List your Solana Payment Channels |
 | `get_payment_channel` | read | Inspect one Solana Payment Channel and submitted vouchers |
 | `submit_channel_voucher` | buy | Submit a monotonic Ed25519 voucher on an open Solana Payment Channel |
-| `close_payment_channel` | buy | Close and settle a Solana Payment Channel and refund unspent USDC |
+| `close_payment_channel` | write | Close and settle a Solana Payment Channel and refund unspent USDC |
 | `quote_purchase` | read | Price, tax, and total |
 | `purchase_game` | buy | Buy a license from the balance |
 | `donate_to_game` | buy | Donate to a free game from the balance |

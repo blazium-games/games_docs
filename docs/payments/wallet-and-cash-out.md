@@ -6,7 +6,7 @@ description: How the player balance works, and how developers collect money with
 
 # Wallet and cash-out
 
-Blazium is the marketplace. The buyer pays Blazium. Blazium keeps $0.25 + 8% of the price. The rest is the creator's earnings. A game sale, a donation, and a patron charge credit the creator's balance and can be cashed out. A Grow or Scale subscription is charged to the subscriber and is not transferred to an Express account. A top-up becomes credit and can be cashed out at the account's cash-out rate, which is the rate for the best plan the account owns.
+Blazium is the marketplace. The buyer pays Blazium. Blazium keeps $0.25 + 8% of the price. The rest is the creator's earnings. A game sale, a donation, and a patron charge credit the creator's balance and can be cashed out. A Grow or Scale subscription is charged to the subscriber and is not transferred to an Express account. A player top-up becomes spendable balance and cannot be cashed out. Creator sale earnings use the cash-out rate for the best plan the account owns.
 
 ## Player balance and developer earnings
 
@@ -25,7 +25,7 @@ Together the two pages show these balances:
 
 When you buy from your balance, credit is used first, then available earnings.
 
-Pending earnings become available 7 days after the sale, when the refund window closes. Playtime can end the buyer's right to a refund sooner, but it never releases earnings early. Sale earnings can be cashed out once that refund window ends. A top-up can be cashed out at the account's cash-out rate, which is the rate for the best plan the account owns.
+Pending earnings become available 7 days after the sale, when the refund window closes. Playtime can end the buyer's right to a refund sooner, but it never releases earnings early. Sale earnings can be cashed out once that refund window ends. A player top-up cannot be cashed out. The cash-out rate for sale earnings is the rate for the best plan the account owns.
 
 If a balance goes negative, for example because a top-up was refunded or disputed, the debt is repaid from your other balance first. Until then it is subtracted from what you can spend and cash out.
 

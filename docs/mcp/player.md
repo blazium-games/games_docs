@@ -1,12 +1,12 @@
 ---
 title: Player MCP
 sidebar_position: 5
-description: Connect an agent to your Blazium Games account as a player to get recommendations with reasons, search the catalog, review games and report bugs, check your wallet and library, top up, buy games within your spending limit, cash out earnings, and install or launch them through BlaziumLauncher.
+description: Connect an agent to your Blazium Games account as a player to get recommendations with reasons, search the catalog, review games and report bugs, check your wallet and library, top up, buy games within your spending limit, and install or launch them through BlaziumLauncher. A player has no cash-out.
 ---
 
 # Player MCP
 
-The player server acts for you as a player. It can recommend games and say why, search the catalog, review games you own and report bugs, see your account, wallet, and library, top up your balance, buy games and donate within the spending limit you set, set up payouts and cash out your earnings, fetch download links, and hand installs and launches to the Blazium launcher. It cannot touch game pages, builds, crash reports, analytics, or keys; those are on the [developer server](./index.md).
+The player server acts for you as a player. It can recommend games and say why, search the catalog, review games you own and report bugs, see your account, wallet, and library, top up your balance, buy games and donate within the spending limit you set, fetch download links, and hand installs and launches to the Blazium launcher. A player has no pending balance, payouts, or cash-out. It cannot touch game pages, builds, crash reports, analytics, or keys; those are on the [developer server](./index.md).
 
 No token is required to connect. Call `initialize`, then `prompts/get` for `setup_account` or `sign_in`. The prompt list, tool list, and resource list are readable with no token. A call that needs an account names that prompt, or `elevate_session` when a key already exists. Do not set Authorization and do not call the server with Python. `accept_legal` is sent only when the person agrees or told the agent to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true. The account stays a player. Developer mode is turned on only when the account is created on the developer server, or later with `enable_developer_mode` there. Builds, images, and symbol files are uploaded with the chauffeur CLI, not from either MCP server.
 
@@ -58,9 +58,9 @@ Create a player key at [blazium.games/settings/mcp](https://blazium.games/settin
 |---|---|
 | `player:read` | Account, wallet, ledger, payment options, top-up status, quotes, purchase status, library, download links, approvals, agent policy, the files you can see for a game, recommendations, your review, friends and what they're playing, chat token status |
 | `player:write` | Email verification, play time, confirming an approval with the emailed code, joining or leaving a beta, reviews, tag suggestions, taste feedback, bug reports, friend requests, presence and activity sharing, chat sign-in and chat tokens |
-| `player:buy` | Card and x402 top-ups, `purchase_game`, `donate_to_game` |
+| `player:buy` | Card, x402, and MPP top-ups, `open_payment_channel`, `submit_channel_voucher`, `purchase_game`, `donate_to_game`, and `buy_post` |
 
-A route outside this list returns `4033`. A missing `player:buy` returns `4212`; any other missing scope returns `4031`.
+A route outside this list returns `4033` ("Player tokens cannot use this route"). `4033` is also "You do not have permission to access this game" when the game is not yours. A missing `player:buy` returns `4212`; any other missing scope returns `4031`.
 
 ## Spending limits and approval
 
@@ -92,23 +92,23 @@ A refund is a human action on the Library page of the website. `request_refund` 
 | `verify_email` | `code` | write | Verifies your email with the code |
 | `set_timezone` | `timezone` | write | Sets your IANA timezone, replacing the saved one. The agent uses your zone, not the machine it is running on |
 | `get_security_status` | none | read | Whether an authenticator app protects your account, and how many recovery codes are left |
-| `skip_authenticator` | none | write | Records that you chose not to set up an authenticator. An agent calls this only when you asked. Later sign-in uses `confirm_account` with the email code |
+| `skip_authenticator` | `on_behalf_of_user`, `agent_assumes_responsibility`, optional `idempotency_key` | write | Records that you chose not to set up an authenticator. Both flags must be true, and only when you asked. Later sign-in uses `confirm_account` with the email code |
 | `get_wallet` | none | read | Credit and spendable balances and the fee and refund rules. A player has no pending balance, payouts or cash-outs |
 | `list_wallet_transactions` | `limit` (1-200), `before` | read | Ledger entries, newest first |
 | `get_payment_options` | none | read | Card top-up, MPP (`solana`, `tempo`, `stripe`), x402 V2 (`base`, `solana`), and Payment Channel options with fees |
-| `create_top_up_link` | `amount_cents` | buy | Card Checkout link for you to add balance |
-| `create_mpp_top_up` | `amount_cents`, optional `network` | buy | Opens an HTTP 402 MPP top-up challenge (`challenge_id`, recipient, mint, amount) |
-| `pay_with_mpp` | `top_up_id`, `challenge_id`, `credential` | buy | Submits an `Authorization: Payment` credential to settle an MPP top-up |
+| `create_top_up_link` | `amount_cents`, `idempotency_key` | buy | Card Checkout link for you to add balance |
+| `create_mpp_top_up` | `amount_cents`, `idempotency_key` | buy | Opens an HTTP 402 MPP top-up challenge (`challenge_id`, recipient, mint, amount) |
+| `pay_with_mpp` | `amount_cents`, `authorization`, `payment_signature`, `idempotency_key` | buy | Submits a signed MPP `authorization` or x402 `payment_signature` to settle a top-up |
 | `create_x402_top_up` | `amount_cents`, `network` | buy | x402 V2 payment requirements for a USDC top-up (`base` or `solana`) |
 | `pay_with_x402` | `top_up_id`, `payment_payload` | buy | Submits the signed x402 payment |
-| `open_payment_channel` | `deposit_cents`, `tx_signature`, `scope` (`sapi` or `wallet`), optional `game_uid`, `channel_pda`, `ttl_hours` | buy | Registers a funded Solana Payment Channel (`session` / `upto`) after on-chain confirmation |
+| `open_payment_channel` | `channel_pda`, `mint`, `escrow_ata`, `deposit_atomic`, `open_tx_sig`, `salt`, optional `close_after_hours`, `asset_uid` | buy | Registers a funded Solana Payment Channel after on-chain confirmation |
 | `list_payment_channels` | optional `status` | read | Lists your Solana Payment Channels (`open`, `settling`, `closed`) |
 | `get_payment_channel` | `channel_uid` | read | Details and submitted monotonic vouchers for one Solana Payment Channel |
 | `submit_channel_voucher` | `channel_uid`, `nonce`, `cumulative_atomic`, `signature`, optional `resource` | buy | Submits an Ed25519-signed incremental voucher for a Solana Payment Channel |
-| `close_payment_channel` | `channel_uid`, optional `final_voucher` | buy | Closes a Solana Payment Channel and settles remaining unspent USDC back to payer |
+| `close_payment_channel` | `channel_uid` | write | Closes a Solana Payment Channel and settles remaining unspent USDC back to the payer |
 | `quote_purchase` | `uid`, `kind`, `amount_cents`, `sku` | read | Price, tax, and total. The agent shows you the total first. `sku` is an edition uid or slug from `get_game_details`; empty quotes the cheapest edition, and owners of a cheaper edition are quoted the upgrade price |
-| `purchase_game` | `uid`, `confirm_total_cents`, `idempotency_key`, `sku`, optional `method`, `payment_credential` | buy | Buys a license (or an edition upgrade) from your balance or via HTTP 402 (`method: "mpp" | "x402"`), with the same `sku` as the quote. Beyond the limit it returns `approval_required` |
-| `donate_to_game` | `uid`, `amount_cents`, `confirm_total_cents`, `idempotency_key`, optional `method`, `payment_credential` | buy | Donates to a free game from your balance or via HTTP 402 (`method: "mpp" | "x402"`) |
+| `purchase_game` | `uid`, `confirm_total_cents`, `idempotency_key`, `sku`, optional `method`, `payment_header` | buy | Buys a license (or an edition upgrade) from your balance or via HTTP 402 (`method: "mpp" | "x402"`), with the same `sku` as the quote. Pass `payment_header` to settle. Beyond the limit it returns `approval_required` |
+| `donate_to_game` | `uid`, `amount_cents`, `confirm_total_cents`, `idempotency_key`, optional `method`, `payment_header` | buy | Donates to a free game from your balance or via HTTP 402 (`method: "mpp" | "x402"`). Pass `payment_header` to settle |
 | `get_approval` | `approval_id` | read | `pending`, `approved`, `denied`, `expired`, or `used` |
 | `approve_request` | `approval_id`, `on_behalf_of_user`, `agent_assumes_responsibility` | write | Approves a waiting action for the person you act for, then retry with the same `idempotency_key`. Both flags true or `4115`. A spend past the agent's limit and the other owner actions can be approved this way; the owner is emailed |
 | `list_approvals` | `status` | read | Your approvals, newest first, with who decided each |
@@ -187,7 +187,7 @@ Game chat is IRC on `irc.blazium.online` and follows the [Chat Rules](https://bl
 
 ## Interactive views
 
-A host that supports MCP Apps shows an interactive view beside the tool result. You confirm a purchase, donation, key redeem, or friend request in that view. A card top-up opens a Checkout link for you to pay. Payout setup and cash-out stay text-only tools. A host without MCP Apps keeps the text result. Each view is a `ui://` resource served as `text/html;profile=mcp-app`.
+A host that supports MCP Apps shows an interactive view beside the tool result. You confirm a purchase, donation, key redeem, or friend request in that view. A card top-up opens a Checkout link for you to pay. Payout setup and cash-out are developer tools and stay text-only. A host without MCP Apps keeps the text result. Each view is a `ui://` resource served as `text/html;profile=mcp-app`.
 
 ## Resources
 
@@ -212,7 +212,7 @@ A host that supports MCP Apps shows an interactive view beside the tool result. 
 - [Events](./events.md): `purchase.completed`, `approval.decided`, `friend.request` and `library.game_updated`, by poll, stream, or signed webhook, with `player:read`.
 - [Skills over MCP](./skills.md): `blazium-games-get-started`, `blazium-games-player` and `blazium-games-purchases`, read through the `skill://{+path}` template with no sign-in.
 - `completion/complete` suggests games in your library for `uid` and `game_uid`. Every tool has a title, annotations and an icon, and `get_wallet` and `get_library` declare an `outputSchema`. A spend over your limit opens the approval page as a URL prompt when your client supports URL elicitation. See [Protocol details](./reference.md#protocol-details).
-- The player server card is at [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card). The legacy `/.well-known/mcp/player-server-card.json` is removed in 1.31.0.
+- The player server card is at [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card). The legacy `/.well-known/mcp/player-server-card.json` is still served at 1.32.1.
 
 ## Moving from the developer server
 
@@ -254,7 +254,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 | Tool | What it does |
 |------|--------------|
 | `buy_post` | Buy one patron post from balance or via HTTP 402 (`method: "mpp" | "x402"`). Requires `confirm_total_cents` from the post price and a unique `idempotency_key`. Past the spending limit it returns `approval_required`. |
-| `pledge` | Join a developer's patron tier from the wallet, by card, or via HTTP 402 (`method: "mpp" | "x402"`). Past this agent's spending limit it returns `approval_required`. `idempotency_key` is required. |
+| `pledge` | Join a developer's patron tier from the wallet or by card (`method` is `wallet` or `card`, not MPP or x402). Past this agent's spending limit it returns `approval_required`. `idempotency_key` is required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `request_refund` | Ask for a refund of one purchase (`purchase_uid`). Listed only for an account staff turned MCP refunds on for; otherwise refused with `4084`. The account owner approves each request. |
 | `get_refund_request` | Where a refund stands. Same listing rule and `4084` as `request_refund`. |
