@@ -44,8 +44,8 @@ const MCP_DISCOVERY = `## Discovery
 - [AI Catalog](https://mcp.blazium.games/.well-known/ai-catalog.json): Lists both server cards. The same catalog is at https://blazium.games/.well-known/ai-catalog.json.
 - [Developer server card](https://mcp.blazium.games/developer/server-card): Name, version, endpoint, and protocol versions (SEP-2127). Tools, prompts, and resources come from the live server.
 - [Player server card](https://mcp.blazium.games/player/server-card): The same for the player server.
-- [Legacy developer card](https://mcp.blazium.games/.well-known/mcp/server-card.json): Authentication, tools, prompts, resources, and deprecations. Kept until 1.31.0; use the server card above.
-- [Legacy player card](https://mcp.blazium.games/.well-known/mcp/player-server-card.json): The player server's tools and authentication. Kept until 1.31.0.
+- [Legacy developer card](https://mcp.blazium.games/.well-known/mcp/server-card.json): Authentication, tools, prompts, resources, and deprecations. Still served at 1.32.1; the server card above is the one to read.
+- [Legacy player card](https://mcp.blazium.games/.well-known/mcp/player-server-card.json): The player server's tools and authentication. Still served at 1.32.1.
 - Skills over MCP: \`skills/list\`, \`skills/get\`, and \`resources/read\` on \`skill://<name>/SKILL.md\` (extension \`io.modelcontextprotocol/skills\`). Each server serves its own skills with a sha256 digest per file.
 - Events over MCP: \`events/list\`, \`events/poll\`, \`events/stream\`, \`events/subscribe\` (extension \`io.modelcontextprotocol/events\`). New bugs, crashes, sales, refunds, reviews, scans, approvals, purchases, friend requests, and game updates. See https://docs.blazium.games/docs/mcp/events.
 - [Developer protected resource](https://mcp.blazium.games/.well-known/oauth-protected-resource/developer): RFC 9728 discovery for the developer endpoint. \`https://mcp.blazium.games/mcp\` is the same server.

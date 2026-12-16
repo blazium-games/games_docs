@@ -20,7 +20,7 @@ This page is for MCP client authors. If you use Cursor, VS Code, or Claude Code,
 - Dynamic Client Registration (RFC 7591) at `https://mcp.blazium.games/oauth/register` accepts https redirects, loopback `http://127.0.0.1` and `http://localhost` on any port, and app schemes such as `cursor://` and `vscode://` (RFC 8252). Public clients use `none`; confidential clients may use `client_secret_post` or `client_secret_basic`.
 - Client ID Metadata Documents (an https `client_id`) are supported; only the document's `redirect_uris` are accepted.
 - Loopback redirect URIs also work without registering a client.
-- Unauthenticated `/mcp` calls return `401` with `WWW-Authenticate` naming the resource metadata and scopes; a rejected token adds `error="invalid_token"`.
+- An empty body, or a call that is not a JSON-RPC request, is HTTP `401` with `WWW-Authenticate`. A real `tools/call` that needs an account is HTTP `200` with JSON-RPC error `-32001`. A rejected token adds `error="invalid_token"`.
 
 ## Discovery
 
@@ -39,6 +39,6 @@ Clients and agents can find the server without any configuration:
 | [`https://mcp.blazium.games/developer/server-card`](https://mcp.blazium.games/developer/server-card) | Server card v1 for the developer server (`application/mcp-server-card+json`): name, version, endpoint, supported protocol versions, extensions and authorization. Tools, prompts and resources come from the live server |
 | [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card) | The same for the player server |
 | [`https://mcp.blazium.games/.well-known/ai-catalog.json`](https://mcp.blazium.games/.well-known/ai-catalog.json) | AI Catalog listing both cards. The same catalog is at `https://blazium.games/.well-known/ai-catalog.json` |
-| `https://mcp.blazium.games/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` | Legacy cards that also list every tool, prompt and resource. They carry `_meta["games.blazium/legacy"]` and are removed in 1.31.0 (see [Versioning](./versioning.md)). `https://mcp.blazium.games/.well-known/mcp.json` and `https://blazium.games/.well-known/mcp.json` lead to the legacy developer card until then |
+| `https://mcp.blazium.games/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` | Legacy cards that still list every tool, prompt and resource at 1.32.1. They carry `_meta["games.blazium/legacy"]`. `https://mcp.blazium.games/.well-known/mcp.json` and `https://blazium.games/.well-known/mcp.json` lead to the legacy developer card |
 
 The v1 cards and the catalog carry an `ETag` and answer `304` to `If-None-Match`. All cards are generated from the running server, so they always match the [reference](./reference.md).

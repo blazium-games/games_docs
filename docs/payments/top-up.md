@@ -8,7 +8,7 @@ description: Top up your Blazium Games balance by card or with USDC over x402.
 
 Your balance lets you buy games and donate without a card fee each time, and it is how AI agents pay. Top-ups are between $5 and $500 and go into your **credit**.
 
-Credit from a top-up can be spent on Blazium Games and can be cashed out at the account's cash-out rate, which is the rate for the best plan the account owns. It earns no interest and is not a bank deposit. See [Wallet and cash-out](./wallet-and-cash-out.md).
+Credit from a player top-up can be spent on Blazium Games and cannot be cashed out. It earns no interest and is not a bank deposit. See [Wallet and cash-out](./wallet-and-cash-out.md).
 
 ## By card
 
@@ -22,8 +22,8 @@ USDC top-ups support both the Machine Payments Protocol (`MPP`) and [x402 V2](ht
 
 - **Over MPP (`create_mpp_top_up` / `pay_with_mpp`):**
   1. `get_payment_options` lists supported networks (Solana USDC, Tempo `USDC.e`, Stripe SPT, Base USDC) and the 1.5% fee.
-  2. `create_mpp_top_up` with `amount_cents` (and optional `network`) returns the HTTP `402` `Payment` challenge (`challenge_id`, recipient, mint, and amount).
-  3. Sign or settle the payment on-chain (`solana` or `tempo`) or create a Stripe Shared Payment Token, then call `pay_with_mpp` with `top_up_id`, `challenge_id`, and `credential` (or submit via `chauffeur wallet top-up --amount-cents ... --method mpp --pay`).
+  2. `create_mpp_top_up` with `amount_cents` and `idempotency_key` (no `network`) returns the HTTP `402` `Payment` challenge (`challenge_id`, recipient, mint, and amount).
+  3. Sign or settle the payment on-chain (`solana` or `tempo`) or create a Stripe Shared Payment Token, then call `pay_with_mpp` with `amount_cents`, `authorization`, `payment_signature`, and `idempotency_key` (or submit via `chauffeur wallet top-up --amount-cents ... --method mpp --pay`).
 - **Over x402 V2 (`create_x402_top_up` / `pay_with_x402`):**
   1. `create_x402_top_up` with `amount_cents` (and optionally `network`: `base` or `solana`) returns x402 V2 payment requirements.
   2. Sign a payment for those exact requirements with your wallet, then call `pay_with_x402` with `top_up_id` and `payment_payload`.

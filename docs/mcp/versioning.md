@@ -25,14 +25,14 @@ Write clients that ignore fields they don't know.
 
 ## Scheduled removals
 
-- **1.31.0:** the legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` stop listing tools, prompts and resources, then go away. Read the [server cards](./oauth.md#server-cards-and-the-ai-catalog) at `/developer/server-card` and `/player/server-card`, or the AI Catalog, instead. Until then the legacy cards carry `_meta["games.blazium/legacy"]` with `removeAfter: "1.31.0"`.
+- **1.31.0:** the current cards at `/developer/server-card` and `/player/server-card` are the ones to read. The legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` are still served at 1.32.1 and still list tools, prompts and resources. They carry `_meta["games.blazium/legacy"]`.
 
 ## Recent additions
 
 Developer server 1.32.1:
 
 - Security tightening, applied immediately: over MCP (API keys, OAuth tokens and deploy keys) an agent can save a payout destination only the first time for each method (set_paypal_payouts, set_solana_payouts, set_stripe_crypto_payouts, set_crypto_payouts). Changing or clearing a saved destination, the default cash-out method and the payout currency are website only and answer 4083. cash_out always uses the account's default method, and cancel_cash_out still works. delete_game is website only and answers 4083.
-- Any set or change of payout information, from the website, an agent, staff, or a Stripe event, holds every cash-out for 48 business hours (4096) and emails the account owner. get_payout_methods and get_wallet return payout_hold_until, payout_changed_at and the saving agent's name, and get_payout_methods returns gent_can_set and set_by_agent per method. The old 24-business-hour address lock is replaced by this hold.
+- Any set or change of payout information, from the website, an agent, staff, or a Stripe event, holds every cash-out for 48 business hours (4096) and emails the account owner. get_payout_methods returns payout_hold_until, payout_changed_at, the saving agent's name, agent_can_set, and set_by_agent per method. get_wallet is the player balance and does not return payout fields. The old 24-business-hour address lock is replaced by this hold.
 - delete_game and set_payout_currency stay registered. The cards list 277 developer tools and 112 player tools, including the alpha and beta preview tools. See [Payout hold](../payments/wallet-and-cash-out.md#payout-hold).
 
 Developer and player servers 1.32:
@@ -40,7 +40,7 @@ Developer and player servers 1.32:
 - The live cards listed 274 developer and 110 player-server tools.
 - An agent that acts for the account holder can approve owner actions in band: `approve_request` (with `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or `4115`) and `list_approvals` on both servers. The owner is emailed afterwards, a standing no (`4213`) still refuses, and an approval works once. New developer tools `manage_sapi_features` and `disable_developer_mode`. `enable_sapi_feature` and the other dashboard-only owner steps (anonymous downloads, destructive data resets, adult listings, Steam import, key rotation, cash-outs and a player's spend over the limit) no longer need the website. Stripe-hosted onboarding, authenticator codes, passwords, linked sign-in accounts and file uploads stay with the person. See [Your agent approves for you](./approvals.md#your-agent-approves-for-you).
 - New developer payout tools `set_solana_payouts` and `set_stripe_crypto_payouts` separate direct Solana USDC and Stripe Crypto (Global Payouts / Connect) from Stripe USD (`stripe`), PayPal, and legacy `crypto`. All crypto payout rails settle in up to **45 business days** with a 24-business-hour address lock (replaced by the 48-business-hour payout hold in 1.32.1).
-- New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, `buy_post`, and `pledge` accept direct HTTP `402` (`method: "mpp" | "x402"`).
+- New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, and `buy_post` accept direct HTTP `402` (`method: "mpp" | "x402"`). `pledge` is `wallet` or `card`, not MPP or x402. `pay_with_mpp` takes `amount_cents`, `authorization`, `payment_signature`, and `idempotency_key`. `open_payment_channel` takes `channel_pda`, `mint`, `escrow_ata`, `deposit_atomic`, `open_tx_sig`, `salt`, `close_after_hours`, and `asset_uid`. `close_payment_channel` takes `channel_uid` only. `skip_authenticator` requires `on_behalf_of_user` and `agent_assumes_responsibility`. `set_channel` is `stable`, `alpha`, or `beta`.
 
 Developer server 1.31:
 

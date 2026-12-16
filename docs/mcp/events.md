@@ -6,7 +6,7 @@ description: Watch bug tickets, crashes, sales, refunds, reviews, build scans an
 
 # Events
 
-Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. If `initialize` does not list it, use the tools instead.
+Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, and `build.scanned`.
 
 Events carry ids and a few triage fields, never text a player wrote. Read the details with the tool named in each event's description, for example `get_bug_ticket` for `bug.created`.
 
@@ -70,7 +70,7 @@ A game's deploy key can read `bug.created`, `build.scanned` and `crash.created` 
 
 | Code | Meaning |
 |------|---------|
-| `-32601` | Events are not turned on |
+| `-32601` | The method is not registered ("Method not found"). `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` say events are not turned on |
 | `-32602` | A missing or invalid argument, a callback URL that is not `https`, or a secret that is not `whsec_` |
 | `-32023` | Unknown event name, game or subscription |
 | `-32024` | The token lacks the scope or the game |
