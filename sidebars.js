@@ -54,6 +54,17 @@ const sidebars = {
             'payments/mpp-and-x402',
           ],
         },
+        {
+          type: 'category',
+          label: 'Blazium Ads (planned)',
+          link: { type: 'doc', id: 'ads/index' },
+          items: [
+            'ads/game-settings',
+            'ads/sdk-integration',
+            'ads/advertisers',
+            'ads/policy',
+          ],
+        },
         'storefront/team-and-keys',
         'storefront/embed',
         'storefront/builds-and-reports',

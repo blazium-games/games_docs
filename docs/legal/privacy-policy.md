@@ -106,6 +106,8 @@ We do not collect sensitive personal information such as racial or ethnic origin
 
 We do not sell personal information, use it for advertising, or use it to train AI models.
 
+**[PLACEHOLDER, pending legal review]** This covers the Blazium Games platform: the store, the website, accounts and the Blazium Games app. We plan to run a separate, contextual ad service for games, Blazium Ads. It does not use your Blazium Games account or activity to choose or target ads. See [Blazium Ads](#12-blazium-ads-planned-placeholder-pending-legal-review).
+
 ## 3. Cookies
 
 Sign-in cookies are always on because the Service needs them. Analytics cookies are only set if you accept them in the cookie banner, and you can change your choice with **Cookie settings** in the footer.
@@ -119,6 +121,7 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **Web addresses your AI agent chooses:** if your agent subscribes to events, we send those events, signed, to the address it gave. That address is chosen by you or your agent, not by us, and what happens there is up to whoever runs it. We send them only to public https addresses that first confirm they asked for them. You can see and end every subscription in [MCP settings](https://blazium.games/settings/mcp), and revoking the agent's key ends them.
 - **Legal requirements:** only when a federal or state court of the United States has ordered us to disclose it and the order was properly served, or when a United States statute requires a report, such as a report of child sexual abuse material or a tax information return for payouts. We do not answer subpoenas without a court order, informal requests, or requests from authorities outside the United States. See section 5 of the [Terms of Service](./terms-of-service.md#5-governing-law-venue-and-legal-process).
 - **Business transfers:** in connection with a merger, acquisition, or asset sale.
+- **[PLACEHOLDER, pending legal review]** **Advertisers (Blazium Ads, planned):** receive only totals for their own campaigns, never information about who saw an ad. See [Blazium Ads](#12-blazium-ads-planned-placeholder-pending-legal-review).
 
 ## 5. Retention
 
@@ -161,6 +164,8 @@ Before you ask for deletion, cash out any available earnings. A top-up can be ca
 
 We do not knowingly collect data from children under 13. If we find out we have, we will delete it.
 
+**[PLACEHOLDER, pending legal review]** Blazium Ads will not show ads in games or placements declared as directed to children, or in Blazium education programs. See [Blazium Ads](#12-blazium-ads-planned-placeholder-pending-legal-review).
+
 ## 8. Data Storage and Security
 
 - Data is stored primarily in the United States. International users' data may be transferred to and processed in the US, where privacy laws may differ.
@@ -170,6 +175,8 @@ We do not knowingly collect data from children under 13. If we find out we have,
 
 The Service links to third-party sites and games. We are not responsible for their privacy practices.
 
+**[PLACEHOLDER, pending legal review]** This includes games that use Blazium Ads, on Blazium Games or elsewhere. Each game has its own privacy practices and may use other services we do not know about.
+
 ## 10. Changes to This Policy
 
 We may update this Policy. The effective date at the top shows the current version. When it changes, we show you what changed the next time you sign in and ask you to accept it before you continue; until then you can still view your account, sign out, or ask us to delete it. Significant changes will also be announced on the Service or by email.
@@ -178,3 +185,44 @@ We may update this Policy. The effective date at the top shows the current versi
 
 - Privacy questions and deletion requests: [privacy@blazium.games](mailto:privacy@blazium.games)
 - Everything else: [support@blazium.games](mailto:support@blazium.games), or see [Support](https://blazium.games/support)
+
+## 12. Blazium Ads (planned) [PLACEHOLDER, pending legal review]
+
+> **PLACEHOLDER, pending legal review.** Blazium Ads is planned and not live. This section describes how it is intended to work. It does not take effect until it is reviewed by counsel and the Effective Date above is updated.
+
+Divine Games, Inc. plans to run an advertising service called **Blazium Ads**. It has two sides: advertisers who buy ads at `advertise.blazium.online`, and game developers ("publishers") who show those ads in their games through the Blazium Ads API, the Blazium SDK or the Blazium engine module. Publishers can use Blazium Ads in games on Blazium Games and in games released elsewhere.
+
+### Ads are contextual, not personal
+- Blazium Ads chooses an ad from the context of the request: the game, the placement, the ad format, the platform, the language and a coarse country.
+- We do not build advertising profiles of players. We do not use your Blazium Games account, library, purchases, play history, friends, chat, reviews or analytics to choose or target ads.
+- We do not use an advertising ID or device ID, and we do not track you across games, apps or websites for advertising.
+
+### What the Blazium Ads API and SDK collect
+When a game asks for an ad, and when an ad is shown, heard or clicked, the game sends:
+- the app ID, the placement, the ad formats it can show, the SDK or engine version, the platform and the language;
+- a random session ID created for that play session, not linked to your Blazium Games account;
+- what happened to the ad (requested, shown, how much of it was visible or heard, completed, clicked, skipped, closed) and when;
+- the request's IP address, used only to find a coarse country and to detect fraud, then discarded **[PLACEHOLDER: confirm the exact retention, e.g. not stored beyond the request]**;
+- the game's declaration of whether it is directed to children, and its "ads allowed" setting.
+
+The SDK does not collect your name, email, contacts, precise location, advertising ID or device ID.
+
+### Advertiser account data
+If you create an advertiser account, we keep your account and business details (business name, contact, billing country, tax details where required), your campaigns, creatives and budgets, top-ups, spend, refunds and credits, and the review history of your ads. Payments are handled by our payment subprocessors listed on [Subprocessors](./subprocessors.md). Advertisers see only totals for their campaigns, such as impressions and clicks per game or country, with small groups hidden. They never see who saw an ad.
+
+### Publishers are responsible for their own games
+This Privacy Policy covers Blazium Games and Blazium Ads as run by us. It does not cover each game. A game that uses Blazium Ads, on Blazium Games or anywhere else, may also use other ad networks, analytics or services that we do not control and do not know about. Each publisher is responsible for its own privacy policy, for getting consent where the law requires it, for its store disclosures (such as Google Play Data safety and Apple privacy labels), and for answering requests about data it holds.
+
+### Children and education
+- Blazium Ads does not show ads in games or placements that the publisher declares as directed to children, or to requests marked as coming from a child.
+- Games and accounts in Blazium's education programs are flagged so that ads are never shown there.
+- We do not knowingly collect personal information from children under 13 through Blazium Ads.
+
+### Retention [PLACEHOLDER: numbers to be confirmed]
+- Raw ad events (keyed by random session IDs): kept for **[PLACEHOLDER: 90 days]**, then reduced to totals.
+- Totals by campaign, game, day and country: kept while needed for reporting and billing.
+- Advertiser and publisher account records, invoices, spend, refunds, credits and developer earnings: kept as long as tax, accounting and anti-fraud laws require, as described in [Retention](#5-retention).
+
+### Your rights for Blazium Ads
+- Advertisers and publishers can access, export, correct or delete their Blazium account data as described in [Deleting Your Account](#6-deleting-your-account) and [Your Rights](#7-your-rights). Records we must keep for tax or fraud reasons are kept as described above.
+- Players: ad events are tied to a random session ID, not to you, so we usually cannot find them by your name or email. You can still email [privacy@blazium.games](mailto:privacy@blazium.games). For data a game itself holds, contact that game's publisher.
