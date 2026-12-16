@@ -94,7 +94,7 @@ A build you host yourself (your own domain, itch.io, or another site) is not in 
 
 ## Shells and sessions
 
-The player serves official Godot web shells for every release it lists, including 4.3, and Blazium 0.6.927 alongside the earlier Blazium releases. A pack for a Godot or Blazium version the player does not host is refused at upload. A request for an engine file the player does not have is `404`.
+The player serves official Godot web shells for every release it lists, including 4.3, and Blazium 0.9.36 and 0.6.927 alongside the earlier Blazium releases. A pack for a Godot or Blazium version the player does not host is refused at upload. A request for an engine file the player does not have is `404`.
 
 A single-thread web build (`web_nothreads`) is no longer served with cross-origin isolation. Only threaded and WebGPU builds are, and not inside Discord, Telegram or a Playables preview. The play cookie is `SameSite=None`, `Secure`, `HttpOnly` and `Partitioned` for every launch, so it works inside an embedding page. An embed on another site starts its own play session from the address of the page that embeds it, and that site is added to the frame's allowed ancestors.
 
