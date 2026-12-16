@@ -17,7 +17,7 @@ macOS has no player build of the native library. An `sdk-*` tag publishes the fu
 | `redistributable-win64.zip` | `blazium_api64.dll` and `blazium_api64.lib` |
 | `redistributable-linux64.zip` | `libblazium_api.so` |
 
-The public drop, `game.blaze`, and launcher mode versus standalone are on [Native SDK](./sdk.md). A browser game uses [Web SDK](./web-sdk.md). Unity and Unreal copy the library out of those zips. The Godot addon does not load it. The native library's default host is BlaziumLauncher.
+The public drop, `game.blaze`, and launcher mode versus standalone are on [Native SDK](./sdk.md). A browser game uses [Web SDK](./web-sdk.md). Unity and Unreal copy the library out of those zips. The Godot addon does not load it. The native library's default host is BlaziumLauncher. When that library is missing and the process is not a play page, sign-in starts the connect session (`wss://login.blazium.online/api/v1/connect`, or the HTTPS poll when the process cannot open a socket) instead of failing closed. A play page keeps using the host and does not put a login JWT in the game.
 
 ## Blazium Engine
 

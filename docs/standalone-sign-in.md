@@ -95,6 +95,8 @@ Set `"mode": "standalone"` in `game.blaze`. `persist` keeps the session between 
 }
 ```
 
+When `blazium_api64.dll` or `libblazium_api.so` is not loaded, `StartLogin` starts this connect session instead of returning a missing-library error. A phone or console that cannot open the login socket uses the HTTPS poll below. The same JWT then calls the private player API. A play page does not take this path.
+
 `BlaziumAPI_InitFlat` succeeds with nobody signed in. Call `BlaziumAPI_StartLogin`, then poll `BlaziumAPI_LoginState` once a frame or twice a second. The states are `idle`, `starting`, `waiting` (show `login_url` and `user_code`), `pending` (the website has a step left, named by `gate`), `complete`, `failed`, and `cancelled`. `BlaziumAPI_RunCallbacks` keeps the session fresh. `BlaziumAPI_ExportSession` and `BlaziumAPI_RestoreSession` let your game keep the session in the platform's secure store. A launcher game (`"mode": "launcher"`, the default) behaves as it always did.
 
 ## The HTTP calls
