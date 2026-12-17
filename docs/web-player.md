@@ -114,6 +114,14 @@ The form asks what went wrong and offers an optional contact email. It says what
 
 Anyone can file a report: a signed-in player, or an anonymous player of a free game with anonymous downloads on. Anonymous reports are limited to 3 per network address per game per day, and any one play session can send one report every 5 minutes. The play session has to be live, or have ended in the last 10 minutes.
 
+## Artwork and Click to Play button
+
+When the browser player waits for a click before starting (for example in a direct embed or an unlisted share link), it fills the frame with the game's artwork and centers a **Click to Play** button on top:
+
+- **Artwork fallback**: If you upload a dedicated web-player poster in **Edit → Browser Player**, the player uses that poster. Otherwise it falls back automatically to the game's cover image, and then its thumbnail.
+- **Custom Click to Play texture**: When browser player support is enabled, you can upload an optional custom Click to Play button texture (`64×32` to `1024×512`, up to `1 MB`, PNG/WebP with transparency supported) and preview how the artwork and button look together directly in **Edit → Browser Player**. Removing the custom texture restores the default **Click to Play** button.
+- **Single-click launch**: Launches from your Blazium store page (**Play in browser** / **Play demo**) and from X player cards (**Click to Play**) start the game immediately after that first click rather than showing a second click-to-play screen inside the frame.
+
 ## Plays
 
 Plays are counted beside downloads, not inside them. A play is recorded when someone is offered a session. Later requests for the same session are not new plays. Time is how long the tab was visible. Project Analytics and account Analytics show plays for the last 30 days: total, unique players, anonymous plays, seconds, median session, and full versus demo.
