@@ -25,7 +25,7 @@ chauffeur hosts add --host studio.example --subdomains
 
 `--host` is the hostname. `--subdomains` includes one extra label under that name.
 
-Prints a TXT name, `_blazium.` plus the hostname, and a token. Put that token on the name. It is shown once and expires in 15 minutes.
+Prints a TXT name, `_blazium.` plus the hostname, and a value. Put that value on the name. It is a stable hash of the account and the domain. `hosts list` prints it again, and verify can wait for DNS.
 
 ### `chauffeur hosts verify`
 
@@ -35,7 +35,7 @@ chauffeur hosts verify --id 1
 
 `--id` is the host id from `hosts list`.
 
-Looks up the TXT record. It does not accept the token from the command.
+Looks up the TXT record. It does not accept the value from the command. A missing or wrong record leaves the host in place.
 
 ### `chauffeur hosts remove`
 
