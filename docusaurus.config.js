@@ -100,6 +100,14 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'https://blazium.games/og/default.png',
+      metadata: [
+        {name: 'twitter:card', content: 'summary_large_image'},
+        {property: 'og:image:width', content: '1200'},
+        {property: 'og:image:height', content: '630'},
+        {property: 'og:image:type', content: 'image/png'},
+        {name: 'robots', content: 'max-image-preview:large'},
+      ],
       colorMode: {
         respectPrefersColorScheme: true,
       },
