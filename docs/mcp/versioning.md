@@ -33,7 +33,7 @@ Developer server 1.32.1:
 
 - Security tightening, applied immediately: over MCP (API keys, OAuth tokens and deploy keys) an agent can save a payout destination only the first time for each method (set_paypal_payouts, set_solana_payouts, set_stripe_crypto_payouts, set_crypto_payouts). Changing or clearing a saved destination, the default cash-out method and the payout currency are website only and answer 4083. cash_out always uses the account's default method, and cancel_cash_out still works. delete_game is website only and answers 4083.
 - Any set or change of payout information, from the website, an agent, staff, or a Stripe event, holds every cash-out for 48 business hours (4096) and emails the account owner. get_payout_methods returns payout_hold_until, payout_changed_at, the saving agent's name, agent_can_set, and set_by_agent per method. get_wallet is the player balance and does not return payout fields. The old 24-business-hour address lock is replaced by this hold.
-- delete_game and set_payout_currency stay registered. The cards list 277 developer tools and 112 player tools, including the alpha and beta preview tools. See [Payout hold](../payments/wallet-and-cash-out.md#payout-hold).
+- delete_game and set_payout_currency stay registered. The cards list 280 developer tools and 112 player tools, including the alpha and beta preview tools. See [Payout hold](../payments/wallet-and-cash-out.md#payout-hold).
 
 Developer and player servers 1.32:
 

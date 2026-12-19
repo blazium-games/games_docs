@@ -12,6 +12,8 @@ The play origin injects `/blazium-sdk.js` before the game. That script is `windo
 
 Pick one web build as the full game. You can pick a different web build as the demo. The player uses the same page rules as the store page: who can see the page, adult content, and whether anonymous play is allowed. Status (released, in development, and the rest) is a badge. It does not hide the player. Hiding the page hides the player.
 
+A web build must be live on the `stable` channel before you can select it as `full_build_id` or `demo_build_id` (or share it). When a game already has builds on `stable`, a newly uploaded web build stays hidden until you promote it to `stable` (with `promote_build` or **Edit project → Builds → Channels**).
+
 ## Who can play
 
 | Page | Who is offered a player |
