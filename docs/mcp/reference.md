@@ -320,7 +320,7 @@ See [Listings and search](../listings.md) for the allowed values and the listing
 
 Amounts are integer US cents. See [Payments](../payments/index.md) for the rules behind these tools.
 
-Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 277 tools. The player server lists 112. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here. `pledge` is on this server too: `developer`, `tier_uid`, `method` (`wallet` or `card`), and `idempotency_key`.
+Buying, wallet, and library are only on the [player server](./player.md), where the library tool is `get_library`. The developer server lists 280 tools. The player server lists 112. A developer token that purchases or tops up gets `4034`. Seller, payout, and patron tools stay here. `pledge` is on this server too: `developer`, `tier_uid`, `method` (`wallet` or `card`), and `idempotency_key`.
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
