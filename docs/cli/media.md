@@ -23,6 +23,17 @@ description: Upload and arrange a game's cover, thumbnail and gallery with chauf
 
 chauffeur checks the format and size locally before uploading.
 
+## Scaling large images with `--fit`
+
+A 4K capture is over the cover and screenshot limits. `--fit` scales it down to the largest size that fits, keeping the aspect ratio, and uploads the scaled copy. The original file is not changed.
+
+```bash
+chauffeur media cover art/cover-4k.png --fit
+chauffeur media add shots/*.png --fit
+```
+
+`--fit` works on `media cover`, `media thumbnail` and `media add`. Without it, chauffeur stops and suggests the flag. PNG and JPEG are scaled. Animated GIFs can't be scaled, so export a still frame or a smaller file.
+
 A public listing needs a cover, a thumbnail and at least 4 gallery images to pass the [listing check](../listings.md#listing-check).
 
 ## Commands

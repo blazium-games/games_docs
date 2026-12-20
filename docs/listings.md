@@ -8,7 +8,7 @@ description: Listing types, who can see draft and owner pages, parent games for 
 
 A public listing has to describe the game well enough for players and agents to find it and to know what they are installing. You fill in the taxonomy on the **Listing** tab of the edit page (or with the `update_game_taxonomy` MCP tool), and the listing check tells you what is still missing.
 
-Creating listings needs [developer mode](./developer-mode.md). Adult content and the generative AI disclosure follow the [content rules](./content-rules.md), and [SEO and indexing](./seo-and-indexing.md) covers what search engines see.
+Creating listings needs [developer mode](./developer-mode.md). Adult content and the generative AI disclosure follow the [content rules](./content-rules.md), and [SEO and indexing](./seo-and-indexing.md) covers what search engines see. A new listing starts as a `draft` with `indexable` on, unless it is created with `indexable: false`. It can't become public until the checks below pass.
 
 ## Listing types
 
@@ -106,7 +106,7 @@ Changing a page to `public` runs the listing check. If anything in the errors co
 | A parent game. On a public page the parent is public, and is a game, an application or a ROM | tools, mods, plugins | error |
 | A sexual or nudity content warning | adult pages | error |
 | At least 4 gallery images | all | error |
-| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9) | all | error |
+| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9). An image over the limit can be scaled with `chauffeur media ... --fit` | all | error |
 | At least one build that passed the virus scan | all | error |
 | A tagline of at least 50 characters | all | error |
 | A description of at least 50 characters | all | error |

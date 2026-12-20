@@ -10,7 +10,7 @@ Search engines and AI crawlers may index a store page when all of these are true
 
 - The listing is `public`.
 - It isn't marked [adult](./content-rules.md#adult-content).
-- **Let search engines and AI crawlers index this page** is ticked on the **Settings** tab (on by default), or `indexable` is `true` over the API or MCP.
+- **Let search engines and AI crawlers index this page** is ticked on the **Settings** tab (on by default), or `indexable` is `true` over the API or MCP. A new page starts indexable. Send `indexable: false` when you create it to keep it out of search from the start. A new page also stays a draft until the listing checks pass and the owner makes it public.
 
 The Settings tab says whether the page can be indexed right now. Other pages still reach the listing through links; turning indexing off only asks crawlers to stay away. To hide a listing from people too, make it `invisible`, `draft` or `owner` (see [visibility](./listings.md#visibility)).
 
