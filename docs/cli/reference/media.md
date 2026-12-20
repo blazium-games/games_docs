@@ -81,11 +81,11 @@ chauffeur media cover art/cover.png
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
-**Fails when.** The image is not PNG, JPEG, GIF or WebP, or is outside 1024x576 to 2048x1152, 16:9, 8 MB (exit 2, code 4151).
+**Fails when.** The image is not PNG, JPEG, GIF or WebP, or is outside 1024x576 to 2048x1152, 16:9, 8 MB (exit 2, code 4151). Pass `--fit` to scale a larger image down to the limit first. Animated GIFs can't be scaled.
 
 ### `chauffeur media thumbnail`
 
-Replace the thumbnail image.
+Replace the thumbnail image. Pass `--fit` to scale a larger image down first.
 
 Upload one image as the thumbnail, replacing the current one.
 
@@ -103,7 +103,7 @@ chauffeur media thumbnail art/thumbnail.png
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
-**Fails when.** The image is outside 960x540 to 1920x1080, 16:9, 5 MB (exit 2, code 4151).
+**Fails when.** The image is outside 960x540 to 1920x1080, 16:9, 5 MB (exit 2, code 4151). Pass `--fit` to scale a larger image down to the limit first. Animated GIFs can't be scaled.
 
 ### `chauffeur media add`
 
@@ -120,6 +120,7 @@ chauffeur media add <image>... [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--position` | number | `-1` | Insert at this gallery index (0-19); default appends |
+| `--fit` | flag | off | Scale any image over the limit down to fit before the upload. PNG, JPEG and single-frame GIF. Animated GIFs are refused |
 
 ```bash
 chauffeur media add shot1.png shot2.png
@@ -130,7 +131,7 @@ chauffeur media add hero.png --position 0
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
-**Fails when.** More than 10 images are passed, the gallery would pass 20 images (code 4152), or an image is outside 1280x720 to 2048x1152, 16:9, 10 MB (code 4151).
+**Fails when.** More than 10 images are passed, the gallery would pass 20 images (code 4152), or an image is outside 1280x720 to 2048x1152, 16:9, 10 MB (code 4151). Pass `--fit` to scale a larger image down to the limit first. Animated GIFs can't be scaled.
 
 ### `chauffeur media delete`
 

@@ -28,7 +28,7 @@ Accounts that already owned a project, helped run one as an admin, or held a dev
 | [Importing from Steam](./steam-import.md) | `4105` |
 | Creating or rotating developer MCP keys, project MCP keys, and signing in to the [developer MCP server](./mcp/index.md) | `4105` |
 
-`4105` is HTTP 403 with `data.error` set to `developer_mode_required` and `data.developer_terms_version` set to the current terms version.
+`4105` is HTTP 403 with `data.error` set to `developer_mode_required` and `data.developer_terms_version` set to the current terms version. The error also lists `mcp_next_steps` and `settings_url`. An agent you delegated your account to can accept the developer terms and turn developer mode on in one run, without a trip to the website.
 
 ## Accepting an admin invite
 

@@ -39,7 +39,7 @@ Upload a thumbnail, cover and screenshots on the game's edit page, or with [`cha
 ![Example cover: the game logo on a dark background](/img/graphical_assets_examples/cover.png)
 
 ## Screenshots Images
-- **Size:** 1920x1080 recommended, inside 1280x720 to 2048x1152, 16:9, up to 10 MB. Scale 4K captures down to fit.
+- **Size:** 1920x1080 recommended, inside 1280x720 to 2048x1152, 16:9, up to 10 MB. Scale 4K captures down to fit, or pass `--fit` to `chauffeur media` and it scales them for you.
 - **Usage:** The store page viewer, up to 900 px wide, and the press gallery. A public listing needs at least 4.
 - **Design:** Screenshots should exclusively show the usage of the product (gameplay, tool or asset being used).
 

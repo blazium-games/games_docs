@@ -19,6 +19,10 @@ chauffeur uses the game's **deploy key**. A deploy key is two values for one pro
 
 An MCP key can't upload, and a deploy key can't change the store page's text, price or channels. A deploy key also can't change or delete a bug ticket or a crash, and can't read another game's data. Its crash downloads are limited to 300 a minute per game, and every download is logged.
 
+### Keeping keys safe
+
+Keep each secret in a CI secret store, a password manager, your shell environment, or a gitignored `.env` file. Don't write it to a temp file, a log, or a file that gets committed. A secret is shown once, so if you lose it, rotate the key and update every place that uses it.
+
 ## Where chauffeur reads the key
 
 Flags win over environment variables, and environment variables win over the defaults.
