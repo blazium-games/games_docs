@@ -379,10 +379,10 @@ Payout setup and cash-out need `mcp:write` or `mcp:money` and an account-level t
 
 These game webhooks are set by the developer and send the full notice. An agent that only needs to know something happened can watch `sale.completed`, `refund.created` or `review.created` on the [Events](./events.md) feed instead: those events carry ids and amounts, never the review text, and their subscriptions use Standard Webhooks signatures and their own per-subscription secret, not these keys.
 
-A paid purchase or donation, after it commits. `purchase_uid` is the idempotency key. `kind` is `purchase` or `donation`. `buyer` is the username only.
+A paid purchase or donation, after it commits. `purchase_uid` is the idempotency key. `kind` is `purchase` or `donation`. `service_fee_cents` is what the buyer paid on top of the price. `sale_fee_cents` is what came out of the price, which is 0 for new sales. `buyer` is the username only.
 
 ```json
-{"event":"sale","game_uid":"gme_1","game_name":"Example","purchase_uid":"pur_1","kind":"purchase","price_cents":1000,"sale_fee_cents":105,"seller_net_cents":895,"currency":"usd","buyer":"ada","signature":""}
+{"event":"sale","game_uid":"gme_1","game_name":"Example","purchase_uid":"pur_1","kind":"purchase","price_cents":1000,"sale_fee_cents":0,"service_fee_cents":105,"seller_net_cents":1000,"currency":"usd","buyer":"ada","signature":""}
 ```
 
 A full refund uses the same event name with `partial` false. A partial Stripe refund sets `partial` true and `refunded_cents` to the amount refunded so far. Top-up refunds are not sent. The staff name is not included. `reason` is omitted when empty.
@@ -598,7 +598,7 @@ Read it with `list_mcp_activity`, on **Settings, AI tools** (with a download), o
 
 | Tool | What it does |
 |------|--------------|
-| `buy_post` | Buy one patron post. Requires confirm_total_cents from the post price and a unique idempotency_key. Past the spending limit it returns approval_required. |
+| `buy_post` | Buy one patron post. Requires confirm_total_cents (the post price plus the 8% + $0.25 service fee and tax) and a unique idempotency_key. Past the spending limit it returns approval_required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `cancel_cash_out` | Cancel a cash-out that has not been sent and return it to the available balance. Waits for the account owner's approval. |
 | `set_payout_currency` | Website only: refused with `4083` over MCP (the tool stays registered). The owner chooses usd or usdc on the Earnings page. |

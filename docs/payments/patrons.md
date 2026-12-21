@@ -8,7 +8,7 @@ description: How developer tiers, locked posts, and membership payments work.
 
 A developer can sell tiers on their public page. A higher tier includes every lower tier's games, locked posts, and patron-only sales. A page can have at most 12 tiers.
 
-Monthly tiers renew by card. One-time tiers are paid by card or from the wallet balance. The sale fee is the same as a game sale: $0.25 plus 8%. Tax and the card fee are added at checkout. The price you pay is copied onto the membership. A later price change applies only to new pledges.
+Monthly tiers renew by card. One-time tiers are paid by card or from the wallet balance. The service fee is the same as on a game: 8% plus $0.25 on top of the tier price, on every payment, and the developer gets the full tier price. Tax and the card fee are added at checkout. The price you pay is copied onto the membership. A membership that started before the service fee was added keeps its old total, and the fee still comes out of the tier price. A later price change applies only to new pledges.
 
 A membership payment is not refundable, including by staff. Cancel does not return the money. It stops the next renewal. Access that lasts only while you belong continues until the paid period ends.
 

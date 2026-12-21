@@ -29,7 +29,7 @@ We may refund outside the window at our discretion, for example for a broken bui
 
 ## What you get back
 
-A refund is always credited to your account balance, never to a card: the price plus tax, minus the platform fee. The card processing fee and the platform fee are not returned. Nothing is sent to a card, a bank, or a USDC address. The credit can be spent on the platform but cannot be cashed out.
+A refund is always credited to your account balance, never to a card: the price plus tax. The service fee and the card processing fee are not returned. For a purchase made while the fee was still taken out of the price, that fee is not returned either. Nothing is sent to a card, a bank, or a USDC address. The credit can be spent on the platform but cannot be cashed out.
 
 - **Paid by card or USDC:** credited to your account balance as credit.
 - **Paid from balance:** credited to your account balance as credit, which cannot be cashed out.
@@ -40,7 +40,7 @@ A paid copyright-notice fee is not a purchase refund. Filing starts the review, 
 
 ## What happens for the developer
 
-The sale's earnings are taken back from the developer's balance. The platform fee is not returned.
+The sale's earnings, which are the full price, are taken back from the developer's balance. The service fee the buyer paid is not returned.
 
 ## Chargebacks
 

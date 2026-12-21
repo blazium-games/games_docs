@@ -32,7 +32,7 @@ Call `quote_purchase` with the game `uid` (or vanity name). For a donation to a 
 
 If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition is bought. Owners of a cheaper edition pay only the difference.
 
-The quote returns price, tax, and `total_cents`. Tax depends on the human's saved address.
+The quote returns price, `service_fee_cents` (8% + $0.25), tax, and `total_cents`. Tax depends on the human's saved address.
 
 ## 3. Confirm with the human
 

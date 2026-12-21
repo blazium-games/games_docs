@@ -135,7 +135,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 
 | Tool | What it does |
 |------|--------------|
-| `buy_post` | Buy one patron post. Requires confirm_total_cents from the post price and a unique idempotency_key. Past the spending limit it returns approval_required. |
+| `buy_post` | Buy one patron post. Requires confirm_total_cents (the post price plus the 8% + $0.25 service fee and tax) and a unique idempotency_key. Past the spending limit it returns approval_required. |
 | `pledge` | Join a developer's patron tier from the wallet or by card. Past this agent's spending limit it returns approval_required. idempotency_key is required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `request_refund` | Ask for a refund of one purchase (`purchase_uid`). Not listed on an account unless Blazium staff turned on MCP refunds for it. On every other account a refund is a human action on the Library page and the route answers `4084`. When it is on, the account owner approves each request. |

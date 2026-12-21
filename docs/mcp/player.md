@@ -253,7 +253,7 @@ These tools are listed with the descriptions the live server publishes. Inputs a
 
 | Tool | What it does |
 |------|--------------|
-| `buy_post` | Buy one patron post from balance or via HTTP 402 (`method: "mpp" | "x402"`). Requires `confirm_total_cents` from the post price and a unique `idempotency_key`. Past the spending limit it returns `approval_required`. |
+| `buy_post` | Buy one patron post from balance or via HTTP 402 (`method: "mpp" | "x402"`). Requires `confirm_total_cents` (the post price plus the 8% + $0.25 service fee and tax) and a unique `idempotency_key`. Past the spending limit it returns `approval_required`. |
 | `pledge` | Join a developer's patron tier from the wallet or by card (`method` is `wallet` or `card`, not MPP or x402). Past this agent's spending limit it returns `approval_required`. `idempotency_key` is required. |
 | `cancel_membership` | Stop renewing a patron membership. Access lasts until the period already paid for ends. |
 | `request_refund` | Ask for a refund of one purchase (`purchase_uid`). Listed only for an account staff turned MCP refunds on for; otherwise refused with `4084`. The account owner approves each request. |

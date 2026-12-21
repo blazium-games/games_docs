@@ -29,6 +29,11 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer and player servers 1.33.0, buyer service fee:
+
+- `quote_purchase` returns `service_fee_cents`, the 8% + $0.25 the buyer pays on top of the price, and `total_cents` includes it. `buy_post` expects the same total in `confirm_total_cents`.
+- `list_game_sales` returns `service_fee_cents`. `sale_fee_cents` is what came out of the price, which is 0 for new sales, so `seller_net_cents` equals the price.
+
 Developer server 1.33.0:
 
 - New tool `schedule_release` sets the date and time a listing goes public by itself, cancels it, or reads it. See [Schedule a release](../listings.md#schedule-a-release).

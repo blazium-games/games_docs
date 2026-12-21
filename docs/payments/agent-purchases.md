@@ -22,7 +22,7 @@ AI agents connected through the [MCP server](../mcp/index.md) can buy games and 
 | **Yearly limit** | Spend up to the amount per calendar year (UTC). |
 | **One-time limit** | Spend up to the amount in total. Tick **Start over** to give it a fresh budget. |
 
-Limits go up to $1,000. They count each purchase's total, including tax; refunded purchases do not count. Each MCP API key and each OAuth client is a separate agent with its own mode. Only you can change these settings, on the website; agents can read them with `get_agent_policy`.
+Limits go up to $1,000. They count each purchase's total, including the service fee and tax; refunded purchases do not count. Each MCP API key and each OAuth client is a separate agent with its own mode. Only you can change these settings, on the website; agents can read them with `get_agent_policy`.
 
 Agents buy through the [player server](../mcp/player.md) at `https://mcp.blazium.games/player`, with a token that has `player:buy` (tick **Allow purchases** on the consent page or when creating a player key). Without it, purchase calls return `4212`.
 
@@ -30,7 +30,7 @@ A developer token that purchases or tops up gets `4034`. Buying is only on the p
 
 ## How an agent buys
 
-1. `quote_purchase` returns the price, tax, and total in cents.
+1. `quote_purchase` returns the price, service fee, tax, and total in cents.
 2. The agent tells you the total.
 3. `purchase_game` (or `donate_to_game`) with `confirm_total_cents` set to that total and a unique `idempotency_key`.
 

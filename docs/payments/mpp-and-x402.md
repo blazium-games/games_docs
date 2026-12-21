@@ -25,7 +25,7 @@ Both protocols are exposed simultaneously on Blazium HTTP 402 endpoints so a cli
 ## Wallet top-ups and direct purchases
 
 1. **Wallet top-ups ($5.00 – $500.00):** adds spendable credit (plus the 1.5% network fee) via browser wallet/QR on [Balance](https://blazium.games/settings/wallet), MCP (`create_mpp_top_up` / `pay_with_mpp` or `create_x402_top_up` / `pay_with_x402`), or CLI (`chauffeur wallet top-up`).
-2. **Direct store checkout:** store purchases, donations, marketplace listings, and paid posts accept `MPP` or `x402 V2` directly without an intermediate wallet top-up. Patron pledges do not accept `MPP` or `x402`. Direct HTTP 402 sales apply the same marketplace sale fee ($0.25 + 8%), Stripe Tax where required, 7-day pending creator hold, and non-withdrawable store-credit refund rules as card purchases.
+2. **Direct store checkout:** store purchases, donations, marketplace listings, and paid posts accept `MPP` or `x402 V2` directly without an intermediate wallet top-up. Patron pledges do not accept `MPP` or `x402`. Direct HTTP 402 sales apply the same buyer service fee (8% + $0.25 on top of the price), Stripe Tax where required, 7-day pending creator hold, and non-withdrawable store-credit refund rules as card purchases.
 3. **CLI shortcut:** `chauffeur pay <url>` negotiates HTTP `402` automatically (both MPP and x402 V2), enforces `--max-cents`, supports `--dry-run`, signs Solana USDC transfers or payment channel vouchers from your local Ed25519 key (`chauffeur solana keygen`), and retries with the payment proof.
 
 ## Solana Payment Channels (`session` / `upto`)
