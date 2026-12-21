@@ -49,6 +49,8 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | `4220` | The virus scan rejected a build file | It is not downloadable. Upload a clean build |
 | `4290` | Rate limited | Wait, then run it again. See [limits](./uploads.md#limits) |
 | `4291` | Too many open upload sessions (8) | Wait for one to finish or expire |
+| `4292` | Too many of this account's files are already waiting for the virus scan | chauffeur waits up to 45 minutes for a place and carries on. Windows, macOS and Linux builds of one version can upload at the same time |
+| `5032` | The virus scan queue is full | chauffeur waits for a place and carries on |
 | `5xx` | Server error | chauffeur retries chunks with backoff; if it still fails, try again later |
 
 ## Common problems
@@ -70,6 +72,10 @@ With `--json` the same information is in `code`, `error` and `hint`.
 **A download stopped part-way.** chauffeur keeps `<file>.part` and resumes it from the same byte with the next run, then checks the size or sha256 before renaming it into place. A link that expired mid-download is replaced by a new one automatically. `--max-size` (default 2GiB) refuses larger files; raise it for a big build.
 
 **`sapi call` says the server key is missing.** Set `BLAZIUM_SAPI_KEY`, or pipe it with `--sapi-key-stdin`. It is a game server key from `request_server_key`, not the deploy key, and is never accepted as a flag.
+
+**The Mac download was a set of loose folders instead of an app.** Older versions of chauffeur removed the folder every file shared, which for a Mac build is the `.app` itself. Update chauffeur; it keeps the whole `.app`. A `README.txt` next to the app, added as a workaround, does no harm.
+
+**A Linux or Mac game downloads but will not start.** chauffeur marks Linux and macOS programs, and scripts that start with `#!`, as executable in the zip, also when you upload from Windows. Update chauffeur and upload the build again.
 
 **macOS says the binary can't be opened.** Run `xattr -d com.apple.quarantine chauffeur`.
 

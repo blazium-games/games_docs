@@ -127,7 +127,7 @@ asset:
 | `app` | map | no | As in build.yml |
 | `engine_version` | string | no | As in build.yml. Used only when `addfiles` creates the build |
 | `symbols` | string | no | Symbols to upload for this build after the files |
-| `files` | list | yes | Each item is `file: <path>`. The files are zipped (up to 5 GB zipped) with their folders kept |
+| `files` | list | yes | Each item is `file: <path>`. The files are zipped (up to 5 GB zipped) with their folders kept, except one folder that every file shares (a macOS `.app` always stays) |
 | `web_engine` | string | for `os: web` | A published engine. A plain page is `web`. Phaser is `phaser` |
 | `web_version` | string | for `os: web` | A published version. Quote it. A plain page is `"1"`. An unquoted `1` does not parse. Phaser uses the version you ship, and a catalog row of `*` matches it |
 | `web_variant` | string | for `os: web` | A published variant, lowercase. A plain page is `custom`. Phaser is `browser` |

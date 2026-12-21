@@ -212,7 +212,7 @@ A host that supports MCP Apps shows an interactive view beside the tool result. 
 - [Events](./events.md): `purchase.completed`, `approval.decided`, `friend.request` and `library.game_updated`, by poll, stream, or signed webhook, with `player:read`.
 - [Skills over MCP](./skills.md): `blazium-games-get-started`, `blazium-games-player` and `blazium-games-purchases`, read through the `skill://{+path}` template with no sign-in.
 - `completion/complete` suggests games in your library for `uid` and `game_uid`. Every tool has a title, annotations and an icon, and `get_wallet` and `get_library` declare an `outputSchema`. A spend over your limit opens the approval page as a URL prompt when your client supports URL elicitation. See [Protocol details](./reference.md#protocol-details).
-- The player server card is at [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card). The legacy `/.well-known/mcp/player-server-card.json` is still served at 1.32.1.
+- The player server card is at [`https://mcp.blazium.games/player/server-card`](https://mcp.blazium.games/player/server-card). The legacy `/.well-known/mcp/player-server-card.json` is still served at 1.33.0.
 
 ## Moving from the developer server
 

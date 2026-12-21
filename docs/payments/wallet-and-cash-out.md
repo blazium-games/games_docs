@@ -61,7 +61,7 @@ An agent can send you to Earnings. You open Stripe from that page. See [Agent pa
 
 ## Cash out
 
-A creator cashes out available earnings of $25 or more. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale. Playtime does not release them sooner. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the $0.25 + 8% kept on the sale.
+A creator cashes out available earnings of $25 or more. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale. Playtime does not release them sooner. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns, in addition to the $0.25 + 8% kept on the sale. The $0.25 is one flat charge per cash-out, however many sales it covers.
 
 | You cash out | Free fee | Free transferred | Grow fee | Grow transferred | Scale fee | Scale transferred |
 | --- | --- | --- | --- | --- | --- | --- |

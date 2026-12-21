@@ -25,15 +25,22 @@ Write clients that ignore fields they don't know.
 
 ## Scheduled removals
 
-- **1.31.0:** the current cards at `/developer/server-card` and `/player/server-card` are the ones to read. The legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` are still served at 1.32.1 and still list tools, prompts and resources. They carry `_meta["games.blazium/legacy"]`.
+- **1.31.0:** the current cards at `/developer/server-card` and `/player/server-card` are the ones to read. The legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` are still served at 1.33.0 and still list tools, prompts and resources. They carry `_meta["games.blazium/legacy"]`.
 
 ## Recent additions
+
+Developer server 1.33.0:
+
+- New tool `schedule_release` sets the date and time a listing goes public by itself, cancels it, or reads it. See [Schedule a release](../listings.md#schedule-a-release).
+- `update_game_taxonomy` accepts `ai_use_note`, up to 500 characters on what AI was used for.
+- `set_press_kit` accepts `wiki_url`. Its description now says what it already did: fields you leave out stay as they are.
+- The cards list 281 developer tools and 112 player tools.
 
 Developer server 1.32.1:
 
 - Security tightening, applied immediately: over MCP (API keys, OAuth tokens and deploy keys) an agent can save a payout destination only the first time for each method (set_paypal_payouts, set_solana_payouts, set_stripe_crypto_payouts, set_crypto_payouts). Changing or clearing a saved destination, the default cash-out method and the payout currency are website only and answer 4083. cash_out always uses the account's default method, and cancel_cash_out still works. delete_game is website only and answers 4083.
 - Any set or change of payout information, from the website, an agent, staff, or a Stripe event, holds every cash-out for 48 business hours (4096) and emails the account owner. get_payout_methods returns payout_hold_until, payout_changed_at, the saving agent's name, agent_can_set, and set_by_agent per method. get_wallet is the player balance and does not return payout fields. The old 24-business-hour address lock is replaced by this hold.
-- delete_game and set_payout_currency stay registered. The cards list 280 developer tools and 112 player tools, including the alpha and beta preview tools. See [Payout hold](../payments/wallet-and-cash-out.md#payout-hold).
+- delete_game and set_payout_currency stay registered. The cards include the alpha and beta preview tools. See [Payout hold](../payments/wallet-and-cash-out.md#payout-hold).
 
 Developer and player servers 1.32:
 
