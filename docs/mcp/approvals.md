@@ -24,6 +24,8 @@ Actions that need your approval include:
 
 See the [MCP reference](./reference.md) for each tool.
 
+The owner also gets an approval email when a project admin does some of these on the website. See [When the owner has to approve](../storefront/team-and-keys.md#when-the-owner-has-to-approve).
+
 Your agent spending limit (ask every time, unlimited, or a budget up to $1,000) is set on the website only. An agent can't change it, and neither can an agent turn developer mode on or off.
 
 ## Answer in your AI client

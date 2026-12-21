@@ -19,7 +19,7 @@ A web build must be live on the `stable` channel before you can select it as `fu
 | Page | Who is offered a player |
 | --- | --- |
 | Draft | You and accepted admins |
-| Owner only | You |
+| Team only | You and accepted admins |
 | Link only | Anyone with the link, once the page can be bought or played |
 | Public | Anyone, once the page can be bought or played |
 

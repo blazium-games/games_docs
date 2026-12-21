@@ -8,7 +8,13 @@ description: Invite admins to help run a project, create deploy keys for uploads
 
 ## Admins
 
-Admins can edit the project, upload builds and manage keys. Only the owner can delete the project or change who may use MCP.
+Admins can edit the project, upload builds and manage keys. They can open the store page before it is public, at the owner's address (`owner.blazium.games/game`). Only the owner can delete the project or change who may use MCP.
+
+### When the owner has to approve
+
+Some things an admin does on the website wait for the owner, such as creating or deleting a deploy key, deleting a build or promoting a build to stable. The page tells the admin, and we email the owner a link to approve or deny. The request expires after 30 minutes.
+
+After the owner approves, the admin does the same thing again and it goes through. For a deploy key, that second click shows the token and the secret. One approval works once, and only for the admin who asked.
 
 ### Invite an admin
 
@@ -31,7 +37,7 @@ On the **Admins** tab, click **Remove** next to their name and confirm. This als
 A deploy key is two values for one project: an access token and a secret. chauffeur and CI need both.
 
 1. Open the **Deploy keys** tab.
-2. Click **New deploy key** and confirm. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working.
+2. Click **New deploy key** and confirm. If you are an admin and not the owner, [the owner has to approve](#when-the-owner-has-to-approve) first. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working.
 3. Copy the secret before you leave the page. It is shown once. It cannot be shown again. The access token is `BLAZIUM_ACCESS_TOKEN`, sent as `X-Access-Token`. It stays on the Deploy keys tab. The secret is `BLAZIUM_SECRET_KEY`, sent as `X-Secret-Key`. The short code in the table is the start of the access token and is not enough to upload.
 
 To remove a key, click **Delete** next to it. Uploads that used it stop working. How to upload is covered in [Deploy](../deploy.md).

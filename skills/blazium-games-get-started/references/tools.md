@@ -254,7 +254,7 @@ The store of games_slobby, separate from the Scripted API's data and with the sa
 
 ## Field values
 
-- `visibility`: `draft` (owner and admins), `owner` (owner only), `invisible` (link only), or `public`
+- `visibility`: `draft` (owner and admins), `owner` (also owner and admins), `invisible` (link only), or `public`
 - `asset_type`: `game`, `application`, `tool`, `mod`, `plugin`, `game_asset`, `dev_asset`, or `rom`
 - `adult`: marks 18+ content (sexual content or nudity); hidden from search, recommendations and search engines
 - `indexable`: `false` keeps the store page out of search engines and AI crawlers

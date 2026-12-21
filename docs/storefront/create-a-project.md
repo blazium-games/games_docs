@@ -33,11 +33,11 @@ Mods, plugins and tools pick their parent game on the edit page after you create
 | Option | Who can see the page |
 |---|---|
 | **Draft (you and admins)** | You and the project's admins. |
-| **Owner only** | Only you. |
+| **Team only (you and admins)** | You and the project's admins. |
 | **Invisible (link only)** | Anyone with the link. It isn't listed anywhere. |
 | **Public** | Everyone. Listed in Browse and on the home page. |
 
-Draft and owner-only pages show a notice at the top, so you can preview the store page before going public.
+Draft and team-only pages show a notice at the top, so you can preview the store page before going public.
 
 ## The edit page
 
