@@ -24,6 +24,10 @@ Pick the type on the **Settings** tab of the edit page, or pass `asset_type` to 
 | `game_asset` | Art, audio or other content for making games | None |
 | `dev_asset` | Code, shaders, plugins for engines and other development assets | None |
 | `rom` | A standalone title, published and shown with games | None |
+| `screensaver` | A Windows screensaver (`.scr`). The launcher runs it full screen, opens its settings, and can set it as your screensaver | None |
+| `live_wallpaper` | A Windows live wallpaper (`.exe`) that runs behind your desktop icons. The launcher runs it and can stop it | None |
+
+A screensaver or live wallpaper is a zip with its `.scr` or `.exe` file at the top level. The launcher picks that file as the launch file. Unsigned programs can trigger a virus-scan false positive. When that happens, the rejected upload shows the file name, the signature name, and the file's SHA256. Blazium staff can approve that exact file by its SHA256, and the same file then passes the scan. A change to the file means a new SHA256, so it is scanned again.
 
 ## Visibility
 
@@ -250,7 +254,7 @@ On [Browse](https://blazium.games/browse) each filter is a group of checkboxes: 
 | Parameter | Notes |
 |---|---|
 | `q` (or `search`) | Free text across name, tagline, and description |
-| `asset_type` (or `type`) | List of `game`, `application`, `tool`, `mod`, `plugin`, `game_asset`, `dev_asset`, `rom` |
+| `asset_type` (or `type`) | List of `game`, `application`, `tool`, `mod`, `plugin`, `game_asset`, `dev_asset`, `rom`, `screensaver`, `live_wallpaper` |
 | `genres`, `tags`, `tone` | Lists. `tags` also matches community tags |
 | `ai_uses` | List. Only listings that disclose generative AI for any of them |
 | `session_bucket`, `net`, `authorship` | Lists. `authorship` is `human`, `human_agent`, or `agent_heavy`; it filters only and never changes ranking |
