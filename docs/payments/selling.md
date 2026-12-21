@@ -1,7 +1,7 @@
 ---
 title: Selling games
 sidebar_position: 2
-description: Set a price or accept donations, understand the $0.25 + 8% sale fee, and track sales.
+description: Set a price or accept donations, receive the full price, and track sales.
 ---
 
 # Selling games
@@ -36,30 +36,32 @@ An edition includes a channel when its kind is that channel's access edition, it
 - **Buying without naming an edition** buys the cheapest one. Agents pass `sku` (slug or uid) to `quote_purchase` and `purchase_game`.
 - **Retiring an edition** (delete, or untick **On sale**) removes it from the store. Buyers keep what they bought, and existing game keys for it still work.
 
-Editions share the same sale fee, refund rules, and earnings schedule as any other sale. `4155` means an edition field is invalid, and `4156` means the listing already has 8.
+Editions share the same service fee, refund rules, and earnings schedule as any other sale. `4155` means an edition field is invalid, and `4156` means the listing already has 8.
 
 ## What you receive
 
-Each sale or donation pays you the price minus the sale fee of **$0.25 + 8%**. The percentage is rounded up to the cent, and the fee never exceeds the price.
+Each sale or donation pays you the full price. You pay a fee only when you [cash out](./wallet-and-cash-out.md).
 
-| Price | Sale fee | You receive |
-| --- | --- | --- |
-| $0.99 | $0.33 | $0.66 |
-| $4.99 | $0.65 | $4.34 |
-| $10.00 | $1.05 | $8.95 |
-| $20.00 | $1.85 | $18.15 |
+The buyer pays a service fee of **8% + $0.25** on top of the price. The percentage is rounded up to the cent.
 
-Buyers pay tax and any card fee on top of the price, so those never come out of your share.
+| Price | Service fee | Buyer pays, before tax and card fee | You receive |
+| --- | --- | --- | --- |
+| $0.99 | $0.33 | $1.32 | $0.99 |
+| $4.99 | $0.65 | $5.64 | $4.99 |
+| $10.00 | $1.05 | $11.05 | $10.00 |
+| $20.00 | $1.85 | $21.85 | $20.00 |
+
+Buyers also pay tax and any card fee on top. None of these come out of your share. Sales made while the fee still came out of the price keep the amounts they were booked with.
 
 ## When earnings become available
 
 New earnings are **pending**. They become **available** 7 days after the sale, when the refund window closes, and can be cashed out then. The buyer's playtime does not release them sooner. See [Wallet and cash-out](./wallet-and-cash-out.md).
 
-If a purchase is refunded or charged back, its earnings are taken back from your balance. The platform fee is not returned.
+If a purchase is refunded or charged back, its earnings are taken back from your balance. The service fee the buyer paid is not returned to them.
 
 ## Taxes
 
-Blazium Games collects and remits sales tax on game purchases through Stripe Tax, in the places where it is registered. You receive the price minus the sale fee; tax is never part of your earnings.
+Blazium Games collects and remits sales tax on game purchases through Stripe Tax, in the places where it is registered. You receive the full price; the service fee and tax are never part of your earnings.
 
 ## Track sales
 

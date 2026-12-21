@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: December 3, 2026**
+**Effective Date: December 21, 2026**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -23,7 +23,7 @@ you agree to these Terms. If you do not agree, do not use the Service.
 
 ## 1. The Service in Plain Language
 
-- **A publishing platform.** Creators list and sell Content, and players buy, download, and donate. A sale is between the buyer and the Creator. We are not the seller of a Creator's Content; we take the payment, deliver the files, and keep a disclosed fee.
+- **A publishing platform.** Creators list and sell Content, and players buy, download, and donate. A sale is between the buyer and the Creator. We are not the seller of a Creator's Content; we take the payment, deliver the files, and charge the buyer a disclosed service fee.
 - **A balance.** Money you add, and money Creators earn, is recorded in a balance on your account. You can spend it on the Service, and Creators can cash out their earnings, subject to the holds, fees, and checks in sections 9 and 10. We are not a bank.
 - **United States law.** These Terms are governed only by the law of the United States and the State of Arizona (section 5). Courts, regulators, and other authorities outside the United States have no role in this contract.
 
@@ -102,8 +102,8 @@ license to use the Content as permitted by the Creator's settings (e.g., for per
 ## 8. Payments and Fees
 
 - **Prices.** Creators set the price of paid Content, from $0.99 to $500 USD. Creators of free Content can accept donations from $1 to $500 USD. All prices are in US dollars.
-- **What buyers pay.** The price, plus any sales tax, plus a card processing fee shown at checkout when paying by card. Paying from your account balance adds no processing fee.
-- **What Creators receive.** For each sale or donation we keep a sale fee of $0.25 plus 8% of the price on every plan. The rest is credited to the Creator's balance.
+- **What buyers pay.** The price, plus a service fee of 8% of the price plus $0.25, plus any sales tax, plus a card processing fee shown at checkout when paying by card. The service fee also applies to donations and patron memberships. You see the total before you pay. Paying from your account balance adds no processing fee.
+- **What Creators receive.** The full price of each sale, donation, or membership is credited to the Creator's balance, on every plan. Creators pay a fee only when they cash out (section 10).
 - **Donations.** A donation is a voluntary gift to a Creator, not a purchase, and it is not refundable (section 11). If a "donation" is really payment for something, it is a sale and must be treated as one.
 - **Player item sales.** When a player sells an in-game item to another player in a game's Items section, the buyer pays from their balance. We keep 5% of the price and the game's owner receives 10%, each at least one cent; at the lowest price of $0.03 the split is one cent each. The rest is credited to the seller's balance. Games cannot change this split.
 - **Payment processing.** Card payments, tax calculation, and Stripe payouts (including Stripe USD and Stripe Crypto payouts) are handled by Stripe. HTTP 402 `x402 V2` payments and USDC top-ups on Base and Solana are settled through Coinbase's x402 facilitator and Stripe. Machine Payments Protocol (`MPP`) payments, direct HTTP 402 purchases, Solana payment channels, and metered Scripted API calls are verified on Solana, Tempo, or Stripe and settled through Stripe or our treasury accounts. PayPal cash-outs are sent through PayPal, and direct Solana USDC cash-outs are sent from our own Solana payout wallet. Your use of these payment methods is also subject to their terms.
@@ -125,7 +125,7 @@ Your account can hold money in three parts:
 
 ## 10. Cash-Outs
 
-- Blazium is the marketplace. The buyer pays Blazium. Blazium keeps $0.25 + 8% of the price on every plan. The rest is the creator's earnings. A game sale, a donation, and a patron charge credit the creator's balance and can be cashed out. A sale's earnings become available to cash out once that sale's refund window ends, 7 days after the sale. The buyer's refund right of 7 days or 2 hours of play, whichever comes first (section 11), is separate and does not release those earnings early. A refund is refused while a cash-out on the same account is open (section 11). A Grow ($29/month per game) or Scale ($99/month per game) subscription is charged to the subscriber and is not transferred to an Express account. A top-up becomes credit and can be cashed out, subject to the cash-out fee for the best plan that account owns (8% + $0.25 on Free, 7% + $0.25 on Grow ($29/month per game), or 6% + $0.25 on Scale ($99/month per game)). USDC cash-out does not use Stripe.
+- Blazium is the marketplace. The buyer pays Blazium. On top of the price, the buyer pays a service fee of 8% + $0.25, on every plan. The whole price is the creator's earnings, and the creator pays a fee only when cashing out. A game sale, a donation, and a patron charge credit the creator's balance and can be cashed out. A sale's earnings become available to cash out once that sale's refund window ends, 7 days after the sale. The buyer's refund right of 7 days or 2 hours of play, whichever comes first (section 11), is separate and does not release those earnings early. A refund is refused while a cash-out on the same account is open (section 11). A Grow ($29/month per game) or Scale ($99/month per game) subscription is charged to the subscriber and is not transferred to an Express account. A top-up becomes credit and can be cashed out, subject to the cash-out fee for the best plan that account owns (8% + $0.25 on Free, 7% + $0.25 on Grow ($29/month per game), or 6% + $0.25 on Scale ($99/month per game)). USDC cash-out does not use Stripe.
 - Creators can cash out available earnings of $25 USD or more. A sale's earnings become available to cash out once that sale's refund window ends, 7 days after the sale. The buyer's refund right of 7 days or 2 hours of play, whichever comes first (section 11), is separate and does not release those earnings early. A refund is refused while a cash-out on the same account is open (section 11). A Stripe transfer goes only to the Express account on that same account. Stripe is available for United States accounts.
 - **Cash-out methods.** You can cash out by **Stripe USD** (Express bank payout for eligible accounts), by **Stripe Crypto** (USDC/stablecoin payouts on supported chains via Stripe Global Payouts or Connect), by **Direct Solana USDC** (sent directly from Blazium's Solana payout wallet), or by **PayPal** (once you turn PayPal payouts on and add your PayPal email). Legacy USDC preferences remain off by default unless migrated. Any one ready method lets your projects charge money. Once you turn on a crypto rail (`stripe_crypto` or `solana`) and save an address, a new crypto payout address can be used after **24 business hours**. The platform cash-out fee is the same for every method; for direct Solana USDC payouts you also pay the estimated Solana network transaction fee (and ATA creation fee if needed), which comes out of the amount sent.
 - To cash out by Stripe USD or Stripe Crypto you must complete Stripe's identity verification and tax information checks where required. You are responsible for supplying accurate information, such as your legal name, address, and tax forms. Stripe may refuse or delay payouts under its own rules, and we may hold cash-outs until verification is complete.
@@ -144,9 +144,9 @@ Your account can hold money in three parts:
 - A refund is refused when the window has passed, the purchase is unpaid or a request on it was already decided, a cash-out on your account is open, or the game was replaced by an upgrade or another edition.
 - An AI agent cannot request a refund or check on one unless Blazium staff turn MCP refunds on for your account. Each request an agent makes then still waits for your approval.
 - We may also refund outside this window at our discretion, for example for a broken build.
-- A refund credits your Blazium account with the price plus tax, minus the platform fee. The card processing fee and the platform fee are not returned. Nothing is sent to a card, a bank, or a USDC address.
+- A refund credits your Blazium account with the price plus tax. The service fee and the card processing fee are not returned. For a purchase made while our fee was still taken out of the price, that fee is not returned either. Nothing is sent to a card, a bank, or a USDC address.
 - A refund of a purchase is credited to your account balance as store credit. You can spend it on the Service, but it cannot be cashed out.
-- When a purchase is refunded, the license is revoked and the Creator's earnings from that sale are taken back. The platform fee is not returned.
+- When a purchase is refunded, the license is revoked and the Creator's earnings from that sale are taken back. The service fee is not returned.
 - If you dispute a card payment with your bank (a chargeback), the license is revoked while the dispute is open and the Creator's earnings from that sale are held. We may suspend accounts that file chargebacks in bad faith.
 - Nothing in these Terms limits refund rights you have under the law where you live.
 

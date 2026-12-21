@@ -8,7 +8,7 @@ description: Cost, tax, ownership, files, keys, embeds, adult content, and what 
 
 ## What does it cost?
 
-An account is free. A sale or a donation pays a fixed fee of $0.25 plus 8%, taken from the developer. Prices, donations, editions, and patron tiers are on [Pricing](./pricing.md). The fee table is on [Payments](../payments/index.md).
+An account is free. On a sale or a donation, the buyer pays a service fee of 8% plus $0.25 on top, and the developer gets the full amount. Developers pay a fee only when they cash out. Prices, donations, editions, and patron tiers are on [Pricing](./pricing.md). The fee table is on [Payments](../payments/index.md).
 
 ## Who handles tax?
 

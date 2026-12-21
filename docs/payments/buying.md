@@ -10,15 +10,15 @@ description: Buy a game with a card or from your balance, donate, and download f
 
 On a paid game's store page, choose **Buy**:
 
-- **Pay by card:** you are sent to Stripe Checkout. The price, tax for your location, and a card processing fee are shown before you pay. After paying you come back to a page that confirms the purchase.
-- **Pay from balance:** the page shows a quote with the price, tax, and total. Confirm it and the total is taken from your balance at once, with no card fee. If the total changes before you confirm (for example, the price changed), you are asked to confirm again.
+- **Pay by card:** you are sent to Stripe Checkout. The price, the service fee (8% + $0.25), tax for your location, and a card processing fee are shown before you pay. After paying you come back to a page that confirms the purchase.
+- **Pay from balance:** the page shows a quote with the price, service fee, tax, and total. Confirm it and the total is taken from your balance at once, with no card fee. If the total changes before you confirm (for example, the price changed), you are asked to confirm again.
 - **Pay with USDC (`MPP` / `x402 V2`):** pay directly via HTTP `402` from a browser wallet/QR flow, an AI agent on `/player`, or `chauffeur pay`. See [HTTP 402 (MPP & x402)](./mpp-and-x402.md).
 
 Either way you get a license for the game, listed in your [Library](https://blazium.games/library).
 
 ## Donate
 
-Free games that accept donations show a **Donate** box. Pick an amount from $1.00 to $500.00 and pay by card or from your balance. Donations do not change your access to the game and are not refundable.
+Free games that accept donations show a **Donate** box. Pick an amount from $1.00 to $500.00 and pay by card or from your balance. The service fee of 8% + $0.25 is added on top, and the developer gets the full amount you picked. Donations do not change your access to the game and are not refundable.
 
 ## Download
 
