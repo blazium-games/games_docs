@@ -32,7 +32,7 @@ Every new project starts as a draft. Launch it on the **Launch** tab of the edit
 | Visibility | Who can open the store page |
 |---|---|
 | `draft` | You and the project's admins who accepted their invite |
-| `owner` | Only you. Admins still see the project in their dashboard and can edit it |
+| `owner` | You and the project's admins who accepted their invite. The site calls it **Team only** |
 | `invisible` | Anyone with the link. It stays out of search, browse and the sitemap |
 | `public` | Everyone. It needs the [listing check](#listing-check) to pass |
 
