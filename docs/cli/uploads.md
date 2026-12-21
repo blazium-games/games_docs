@@ -13,6 +13,8 @@ description: How chauffeur sends build files, resumes interrupted uploads, and w
 - **Up to 64 MB**: one streamed request.
 - **Over 64 MB**: an upload session, sent in 16 MB chunks.
 
+When every file is under one shared folder, that folder is left out of the zip, so the game sits at the top. A macOS `.app` is never removed this way. Linux and macOS programs, and scripts that start with `#!`, are marked executable.
+
 Either way chauffeur streams from disk, so memory use stays flat even for a 5 GB file.
 
 In a session, each chunk that fails because of a dropped connection, a rate limit (`429`) or a server error (`5xx`) is retried with exponential backoff, up to 5 tries. If the server says the chunk doesn't continue the upload (`409`), chauffeur resumes from the position the server reports. A session stays open for 6 hours; after that, run the command again.
@@ -25,6 +27,7 @@ In a session, each chunk that fails because of a dropped connection, a rate limi
 | Uploads per game | 60 per hour |
 | Chunks per game | 5,000 per hour |
 | Open upload sessions per game | 8 |
+| Files of one account waiting for the virus scan | 3, so three systems of one version can upload together. chauffeur waits for a place, up to 45 minutes |
 | Symbol uploads per game | 30 per hour; see [Symbols](./symbols.md) for sizes |
 | Store images | See [Store images](./media.md) |
 

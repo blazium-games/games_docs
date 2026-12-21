@@ -25,9 +25,16 @@ Write clients that ignore fields they don't know.
 
 ## Scheduled removals
 
-- **1.31.0:** the current cards at `/developer/server-card` and `/player/server-card` are the ones to read. The legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` are still served at 1.32.1 and still list tools, prompts and resources. They carry `_meta["games.blazium/legacy"]`.
+- **1.31.0:** the current cards at `/developer/server-card` and `/player/server-card` are the ones to read. The legacy cards `/.well-known/mcp/server-card.json`, `/.well-known/mcp/player-server-card.json` and `/.well-known/mcp.json` are still served at 1.33.0 and still list tools, prompts and resources. They carry `_meta["games.blazium/legacy"]`.
 
 ## Recent additions
+
+Developer server 1.33.0:
+
+- New tool `schedule_release` sets the date and time a listing goes public by itself, cancels it, or reads it. See [Schedule a release](../listings.md#schedule-a-release).
+- `update_game_taxonomy` accepts `ai_use_note`, up to 500 characters on what AI was used for.
+- `set_press_kit` accepts `wiki_url`. Its description now says what it already did: fields you leave out stay as they are.
+- The cards list 281 developer tools and 112 player tools.
 
 Developer server 1.32.1:
 

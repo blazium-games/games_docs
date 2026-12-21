@@ -27,7 +27,7 @@ Pick the type on the **Settings** tab of the edit page, or pass `asset_type` to 
 
 ## Visibility
 
-Every new project starts as a draft. Change it on the **Settings** tab, or pass `visibility` to `create_game` or `update_game`.
+Every new project starts as a draft. Launch it on the **Launch** tab of the edit page, which also has the listing check, the release date and who can open the page before launch. Agents pass `visibility` to `create_game` or `update_game`.
 
 | Visibility | Who can open the store page |
 |---|---|
@@ -37,6 +37,19 @@ Every new project starts as a draft. Change it on the **Settings** tab, or pass 
 | `public` | Everyone. It needs the [listing check](#listing-check) to pass |
 
 Draft and owner pages show a notice saying who can see them, ask search engines not to index them, and can't be bought. Everyone else gets "not found", the same answer as for a page that doesn't exist.
+
+### Schedule a release
+
+To go public at a set date and time, open the **Launch** tab, choose the date and time in your own time zone, and click **Schedule launch**. Agents use the `schedule_release` MCP tool. The page goes public by itself within about a minute of that time.
+
+- The time can be up to one year ahead. You can move or cancel it until then, and launching by hand ends the schedule.
+- You can schedule an unfinished page. The [listing check](#listing-check) runs again at the release time, together with the owner's verified email and the daily limit on new public pages.
+- If something is missing at that time, the page stays as it is, the Launch tab says what stopped it, and the owner gets one email. The release is tried again every minute for 24 hours, so a virus scan that finishes late still releases. After that the schedule is removed.
+- The owner gets an email when the page goes public.
+- The release date in the [press kit](./press-kit.md) is only text. It does not release anything.
+- A scheduled release makes the page public. It does not move a build to stable: [promote the version](./storefront/builds-and-reports.md) you want players to get first.
+
+`GET /api/v1/private/games/{uid}/release` returns `visibility`, `release_at`, `release_error` and the listing check. `PUT` to the same path takes `{"release_at": "2027-01-15T17:00:00Z"}`, or `null` to cancel. The time needs an offset. A time that is missing its offset, in the past or more than a year ahead, or a page that is already public, returns `4276`.
 
 ## Parent games, tools, mods and plugins
 
@@ -69,6 +82,7 @@ Mods and plugins can add install details, shown on their store page under **Inst
 | `authorship` | `human`, `human_agent`, or `agent_heavy`. See [Made with](#made-with) |
 | `authorship_credit` | Optional credit line, up to 120 characters |
 | `ai_uses` | Parts made with generative AI: art, audio, code, text, voice, runtime. See [Generative AI disclosure](./content-rules.md#generative-ai-disclosure) |
+| `ai_use_note` | Optional. What AI was used for, in your words, up to 500 characters |
 
 A value outside these lists returns `4071`.
 
@@ -76,7 +90,7 @@ The tags field on the Listing tab suggests popular tags as you type. `GET https:
 
 ## Community tags
 
-Players who own a game and have played it for at least an hour can suggest up to 5 tags for it, from the store page or with the player MCP `suggest_tag` tool. A tag appears under **Players say** on the store page once 3 players suggest it, up to 10 tags, most suggested first. With no public tags, the page says "You can add tags to this." Tags you already set yourself aren't repeated. The item market is omitted until inventory is on and the game has an item definition.
+Players who own a game and have played it for at least an hour can suggest up to 5 tags for it, from the store page or with the player MCP `suggest_tag` tool. A tag appears under **Players say** on the store page once 3 players suggest it, up to 10 tags, most suggested first. With no public tags, the page says how to add one. Tags you already set yourself aren't repeated. The item market is omitted until inventory is on and the game has an item definition.
 
 You can hide any suggested tag on the **Player tags** tab of the edit page or with the `hide_community_tag` MCP tool, and show it again later. Hiding keeps the votes. Search matches community tags along with your own.
 
@@ -258,4 +272,4 @@ Adult listings are left out unless the signed-in player turned on adult content 
 
 Each result has the listing fields, `engines`, `license_kind`, `authorship`, `adult`, `content_warnings`, `ai_uses`, `health` (the launch health band), `scan` (the best scan state across the game's files), `platforms` (clean builds only), `score`, and `matched_tags`.
 
-`GET /api/v1/public/games/{uid}` returns one listing with its taxonomy, made-with fields, `ai_uses`, `community_tags`, `adult`, `indexable`, `parent`, `has_mods` and `has_tools`, launch health, editions (`skus`), license kind, engine compatibility, dependencies (`relations.uses` and `relations.used_by`), `mod_compat` for mods, `mod_settings` for mods and plugins, `store_links` (see [Other stores](#other-stores)), files, scan states, checksums, similar titles, and newest changelog. `GET /api/v1/public/games/{uid}/relations` returns just the dependencies, license kind, and compatibility.
+`GET /api/v1/public/games/{uid}` returns one listing with its taxonomy, made-with fields, `ai_uses`, `ai_use_note`, `website_url`, `wiki_url`, `trailer_url`, `latest_changelog` (the newest build notes), `community_tags`, `adult`, `indexable`, `parent`, `has_mods` and `has_tools`, launch health, editions (`skus`), license kind, engine compatibility, dependencies (`relations.uses` and `relations.used_by`), `mod_compat` for mods, `mod_settings` for mods and plugins, `store_links` (see [Other stores](#other-stores)), files, scan states, checksums, similar titles, and newest changelog. `GET /api/v1/public/games/{uid}/relations` returns just the dependencies, license kind, and compatibility.

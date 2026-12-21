@@ -45,4 +45,6 @@ Disclose every part of a listing made with generative AI on the **Listing** tab 
 | `voice` | Voices |
 | `runtime` | Generates content while you play |
 
+Use **How you used AI** on the same tab, or `ai_use_note`, to say in up to 500 characters what AI was used for and what it was not, for example "AI made the looping beach sound. All the music is by people." The store page shows it next to the parts you checked.
+
 The store page lists them under **Generative AI**, and players filter by them with `ai_uses` in [search](./listings.md#search). Leaving the disclosure empty says you used no generative AI for those parts, so it must be honest and complete. It is separate from the [made-with label](./listings.md#made-with), which says who made the game.
