@@ -10,6 +10,10 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 
 `uid` accepts a game uid or its vanity name. "Account only" means a project-bound token is refused with `4030`. "Write" means the token needs `mcp:write` or the narrower write scope for that tool's group (see [Scopes](#scopes)). Buying, wallet, and library are only on the [player server](./player.md). A developer token that purchases or tops up gets `4034`.
 
+## Publishing approval
+
+When `update_game` changes an existing listing to `public`, or a call sets or moves a scheduled release, expect `approval_required` with action `make_public`. This applies to the owner's agent too. When `agent_can_approve` is false, wait for the project owner. After approval, repeat the original call with the same target, exact release time and idempotency key. A pending request does not publish the page. See [publishing a page](./approvals.md#publishing-a-page).
+
 ## Tools
 
 | Tool | Inputs | Notes |

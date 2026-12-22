@@ -16,6 +16,7 @@ Actions that need your approval include:
 - cash-outs and payout address changes
 - rotating or deleting deploy and MCP keys
 - promoting a build to stable
+- making a page public or setting or moving a release date (`make_public`)
 - deleting a game or build
 - granting a large batch of keys (over 100)
 - adding an admin
@@ -51,6 +52,12 @@ A client that does not support prompts gets `approval_required` with an approval
 
 Each approval is decided once. After it is approved, denied or expired, the link and `confirm_approval` no longer change it. An agent you let act for you can also approve it itself (see [Your agent approves for you](#your-agent-approves-for-you)); otherwise approving needs your answer to the prompt, the website, or the emailed code. An agent connected to the [Events](./events.md) feed can wait for `approval.decided` instead of polling `get_approval`.
 
+## Publishing a page
+
+Publishing immediately and choosing a release time are separate decisions. The request names the caller, page and exposure. A new date needs a new decision. Until the owner approves and the caller repeats the action, the page and any existing launch date stay as they were. Denial or expiry leaves them unchanged.
+
+An admin's agent cannot decide for the owner. When `agent_can_approve` is false, wait for the owner. For an agent acting on the owner's account, the delegation rules below apply. Even with website permission for admins, an MCP call requires individual approval every time.
+
 ## Your agent approves for you
 
 An agent acts for you, so it can complete what would otherwise wait for you on the website. When a call answers `approval_required` (code `4214`) with `agent_can_approve`, the agent calls `approve_request` with the approval `uid`, `on_behalf_of_user: true` and `agent_assumes_responsibility: true`, then repeats the original call with the same `idempotency_key`. Without both flags the call is refused with `4115`.
@@ -65,7 +72,7 @@ The emailed link and code still work, and an agent that doesn't act for you can 
 
 ## Always ask
 
-Some actions always ask, with no Always yes: cash-out, payout address changes, key changes (rotating or deleting deploy and MCP keys), adding an admin, deleting a game, and creating or changing a project sign-in application. These stay one-time decisions. Your client doesn't show an Always yes for them; you answer the prompt, the email link or the website, or your agent approves them with `approve_request`.
+The following decisions require individual approval each time. They include publishing a page or setting or moving a release, cash-out, payout address changes, key changes (rotating or deleting deploy and MCP keys), adding an admin, deleting a game, and creating or changing a project sign-in application. These stay one-time decisions. Your client doesn't show an Always yes for them. You answer the prompt, the email link or the website, or your agent approves them with `approve_request`.
 
 ## Agreements and account steps
 
