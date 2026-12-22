@@ -8,14 +8,29 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
 
-Crash ingest needs no secret. It identifies the game with two headers:
+## Official apps
+
+For a crash in the [Blazium Editor](https://blazium.app/download), Blazium Hub or Blazium Games Launcher, open the standalone crash reporter. The reporter lists pending reports on this computer.
+
+1. Select a report and review the app and build. Leave attachments off unless you want to include the memory dump and any matching log. They may contain personal information.
+2. Choose **Get report code**. On `blazium.games`, sign in with a verified account, check the app and build match, and select **Authorize one report**. You can still cancel by closing the page.
+3. Select **Copy report code**. Paste the code only into the crash reporter. Never share it in a ticket or screenshot.
+4. Add an optional description and select **Send Report**. Authorization leaves your account ID out of the report. It does not remove personal information you include yourself.
+
+A code works for one accepted report and expires after ten minutes. If it expires, get a new one. If the connection fails, the report remains available. **Discard** deletes the local report and its attachments.
+
+## Game developers
+
+Your backend must authenticate crash submissions with the game's `X-Ingest-Secret`. Keep that secret on your server. Never place it in the game, a downloadable reporter, a URL, or a public repository. Ask the player for consent and validate the submission before forwarding it. One-time codes are reserved for the three official apps.
+
+Identify the release with two additional headers.
 
 | Header | Value |
 |--------|-------|
 | `X-App-Id` | The game uid |
-| `X-Build-Id` | The `build_id` of the exact build that crashed (not a version string) |
+| `X-Build-Id` | The exact `build_id` or the registered `external_id` for that target |
 
-Get both from `get_deploy_info` (`auth.crash_headers`) or `list_game_builds`. Each version, OS, arch, and channel combination is its own build, so write the matching `build_id` into each exported binary.
+Get the build UUID from the upload response or `list_game_builds`. If you registered a commit or version using `external_id`, include the original `os`, `arch` and `channel` with each report. The service resolves the target and stores its build UUID. Unknown builds are rejected for third-party games. Only official apps retain unmatched reports marked `unregistered`.
 
 ## Blazium Engine
 
@@ -25,9 +40,9 @@ Set these in Project Settings under `application/crash_reporter/`:
 |---------|-------|
 | `enabled` | `true` |
 | `upload_mode` | `InEngine`, `Sidecar`, or `Both` |
-| `endpoint` | `https://api.blazium.online/api/v1/public/crashes` |
+| `endpoint` | Your backend’s HTTPS endpoint for accepting reports |
 | `app_id` | The game uid |
-| `build_id` | The build UID |
+| `build_id` | The build UUID or registered external ID |
 | `app_version` | The build version |
 | `build_channel` | `stable`, `beta`, and so on |
 | `require_user_consent` | `true` (recommended) |
@@ -37,12 +52,13 @@ For the sidecar consent UI, place the [crash reporter](https://github.com/blaziu
 
 ## Custom reporter
 
-Create the report:
+Create the report from your server.
 
 ```http
 POST https://api.blazium.online/api/v1/public/crashes
 X-App-Id: <game uid>
 X-Build-Id: <build_id>
+X-Ingest-Secret: <server-side ingest secret>
 Content-Type: application/json
 
 { "has_dump": true, "has_log": true, "app_name": "My Game", "app_version": "1.0.0",
@@ -65,7 +81,9 @@ Upload each file with `PUT` to its `url`, as the raw body or a multipart `file` 
 | Code | Meaning |
 |------|---------|
 | `4001` | Invalid JSON body |
-| `4010` | Missing `X-App-Id` or `X-Build-Id` |
+| `4000` | Missing or oversized `X-App-Id` or `X-Build-Id` |
+| `4010` | Missing or incorrect ingest secret, or expired or invalid report code |
+| `4090` | The report code has already been used |
 | `4030` | Unknown app id, or a `build_id` that does not belong to that app |
 | `4130` | `metadata` has more than 64 keys (`413`) |
 | `4290` | The game reached its daily crash report limit (`429`); try again tomorrow |
