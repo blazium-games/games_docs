@@ -39,6 +39,7 @@ const sidebars = {
         'content-rules',
         'press-kit',
         'developer-mode',
+        'schools',
         {
           type: 'category',
           label: 'Payments',

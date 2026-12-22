@@ -8,6 +8,8 @@ description: Turn on developer mode to create projects, join project teams, and 
 
 Every Blazium Games account can play, buy, review, and use the [player MCP](./mcp/player.md). Publishing needs **developer mode**, which you turn on once in your account settings by accepting the developer terms.
 
+Teachers joining a school can accept the developer terms while reviewing their [teaching invitation](./schools.md). A teaching role alone does not give access to another person's projects.
+
 ## Turn it on
 
 1. Open [Settings](https://blazium.games/settings#developer) and find **Developer mode**.
