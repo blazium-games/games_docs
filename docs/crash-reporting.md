@@ -21,7 +21,37 @@ A code works for one accepted report and expires after ten minutes. If it expire
 
 ## Game developers
 
-Your backend must authenticate crash submissions with the game's `X-Ingest-Secret`. Keep that secret on your server. Never place it in the game, a downloadable reporter, a URL, or a public repository. Ask the player for consent and validate the submission before forwarding it. One-time codes are reserved for the three official apps.
+### Connect a game in the Hub
+
+Use these steps with versions of the Hub, Editor and templates that include project reporting. A new project starts with reporting off. Windows and Linux support the standalone crash reporter. Web supports analytics only.
+
+1. Close the project in the Editor. In the Hub, choose **Connect Project to Blazium Games**, select the game and turn on **Set up reporting for this project**.
+2. Select **Offer crash reports on desktop**, **Allow anonymous analytics after player consent**, or both. Enter the game's HTTPS privacy policy URL. Review the information and select **Connect Project**. Analytics needs a separate in-game choice before you call `Analytics.set_consent(true)`. Connecting does not enable installation tracking.
+3. Reopen the project. Check the project version. If it was blank, the Hub uses `0.1.0`. Use a new version for each release, up to 32 characters. Leave the build ID blank so the export uses the current version.
+4. In **Project > Export**, check the warnings about the linked game, templates and reporter. For desktop crashes, place `crash_reporter.exe` on Windows or `crash_reporter` on Linux beside the game. Export the project. The Editor writes a `.blazium-build.yml` file next to the executable. For a ZIP export, look inside the archive.
+5. Register the generated manifest with [chauffeur build](./cli/reference/builds-and-files.md#chauffeur-build) using the deploy credentials for this game. For an export named `NightShift.exe`, run the following command from its directory.
+
+```bash
+chauffeur build --asset NightShift.exe.blazium-build.yml
+```
+
+The file uses the project version as the external ID. Registration returns a build UUID for the platform, architecture and channel. Keep deployment credentials out of the game and the exported files.
+
+### Check the connection
+
+In the Editor, open **Project > Tools > Send test report**. Select the desktop export preset and choose **Approve once on Blazium Games**. Sign in as the project owner with a verified email address. Confirm the game and the registered version, copy the single-use code, paste it into the Editor and select **Send test report**.
+
+An HTTP 201 reply shows the receipt ID. Look for that ID in **Recent reports**. The entry says “Editor connectivity check.” This sends a test marker with the selected target. It does not crash the game, attach files, send notifications or enable player reports. For a rejected request, check that project intake is active and the platform, architecture, channel and release version match the registration. Request a fresh code after ten minutes or after a successful send.
+
+### Let players report crashes
+
+The project owner can turn on **Player crash reports** in the game's webhook settings. This switch is independent of webhook deliveries. If class project intake is paused, the owner first needs to resume it. Leave the switch off to test the connection without accepting player submissions.
+
+A player with access to the game can review the proposed report, choose any attachments, and open the approval page from the reporter. Sign in with the verified account that owns the game. Check the recipient and build before authorizing one report. Copy the code back into the reporter, review the contents and choose **Send**. The reporter cannot use a game approval for another version, platform or project. The code expires after ten minutes and is consumed by one accepted report. Don't share it in a ticket or screenshot.
+
+### From your own backend
+
+If you run your own upload service, authenticate crash submissions with the game's `X-Ingest-Secret`. Keep that secret on your server. Never place it in the game, a downloadable reporter, a URL, or a public repository. Ask the player for consent and validate the submission before forwarding it.
 
 Identify the release with two additional headers.
 
@@ -34,7 +64,7 @@ Get the build UUID from the upload response or `list_game_builds`. If you regist
 
 ## Blazium Engine
 
-Set these in Project Settings under `application/crash_reporter/`:
+For a custom server integration, set these in Project Settings under `application/crash_reporter/`:
 
 | Setting | Value |
 |---------|-------|
@@ -84,7 +114,8 @@ Upload each file with `PUT` to its `url`, as the raw body or a multipart `file` 
 | `4000` | Missing or oversized `X-App-Id` or `X-Build-Id` |
 | `4010` | Missing or incorrect ingest secret, or expired or invalid report code |
 | `4090` | The report code has already been used |
-| `4030` | Unknown app id, or a `build_id` that does not belong to that app |
+| `4030` | Unknown app, build or target. Check the release registration for this platform and channel |
+| `4033` | Check account access, verified email, project intake and the player reporting switch |
 | `4130` | `metadata` has more than 64 keys (`413`) |
 | `4290` | The game reached its daily crash report limit (`429`); try again tomorrow |
 
