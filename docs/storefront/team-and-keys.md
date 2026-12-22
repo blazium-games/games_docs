@@ -12,11 +12,18 @@ Admins can edit the project, upload builds and manage keys. They can open the st
 
 ### When the owner has to approve
 
-An admin needs the owner's approval to create or delete a deploy key, delete a build, promote a build to stable, make the page public or set or move a public launch. The website shows the request and emails the owner a link to approve or deny it. A deploy key request lasts six hours. A publication request lasts 30 minutes.
+An admin needs the owner's approval to create or delete a deploy key, delete a build, promote a build to stable, make the page public or set or move a public launch. The website shows the request and emails the owner a link to approve or deny it.
 
 On **Launch**, the owner can select **Admins can publish without asking** and save the permission. It starts off and applies to website admins only. The owner can always publish directly on the website. An [MCP publication request](../mcp/approvals.md) still needs a separate decision, including when the agent acts for the owner.
 
-After the owner approves, the admin does the same thing again and it goes through. For a deploy key, that second click shows the token and the secret. One approval works once, and only for the admin who asked.
+| Request | The owner has | The admin then has |
+| --- | --- | --- |
+| Create or delete a deploy key | 6 hours to answer | 6 hours to do it again |
+| Anything else | 30 minutes to answer | 30 minutes to do it again |
+
+After the owner approves, the admin does the same thing again and it goes through. For a deploy key, that second click shows the token and the secret. One approval works once, and only for the admin who asked. If the time for a deploy key runs out, the next click sends the owner a new request.
+
+If the owner can't be reached, the admin can ask [Blazium support](mailto:support@blazium.games). Staff can approve a new deploy key for an accepted admin, and we email the owner when they do. Staff never see the key, and can't approve it if the owner denied that admin's last request.
 
 ### Invite an admin
 
@@ -32,7 +39,7 @@ Invites appear at the top of your Dashboard under **Admin invites**, as "Name in
 
 ### Remove an admin
 
-On the **Admins** tab, click **Remove** next to their name and confirm. This also revokes their MCP key for the project.
+On the **Admins** tab, click **Remove** next to their name and confirm. This also revokes their MCP key for the project and any deploy key they created, and cancels their open deploy key requests.
 
 ## Deploy keys
 
@@ -41,6 +48,8 @@ A deploy key is two values for one project: an access token and a secret. chauff
 1. Open the **Deploy keys** tab.
 2. Click **New deploy key** and confirm. If you are an admin and not the owner, [the owner has to approve](#when-the-owner-has-to-approve) first. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working.
 3. Copy the secret before you leave the page. It is shown once. It cannot be shown again. The access token is `BLAZIUM_ACCESS_TOKEN`, sent as `X-Access-Token`. It stays on the Deploy keys tab. The secret is `BLAZIUM_SECRET_KEY`, sent as `X-Secret-Key`. The short code in the table is the start of the access token and is not enough to upload.
+
+A deploy key has no expiry date. It works until it is replaced or deleted, or the admin who created it leaves the project.
 
 To remove a key, click **Delete** next to it. Uploads that used it stop working. How to upload is covered in [Deploy](../deploy.md).
 

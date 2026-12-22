@@ -70,6 +70,7 @@ A tool that is its own product, such as a mod manager sold separately, is better
 | `description` | string | yes | Up to 10,000 characters |
 | `version` | string | yes | Up to 32 characters, for example `1.2.0` |
 | `engine_version` | string | no | Blazium or Godot version the build was made with: `4.3`, `4.3.1` or `4.3.0-beta.2`. Used by [mod compatibility](../listings.md#works-with) |
+| `external_id` | string | no | The commit or release version your app reports in its telemetry, 1 to 64 characters. Quote it: `"0123abc"`. See [External ID](./reference/builds-and-files.md#chauffeur-build) |
 | `platforms` | list | no | Each item has `os` (required), `arch` (default `x86_64`) and `channel`. Each platform becomes its own build with its own `build_id` |
 | `os`, `arch`, `channel` | string | no | A single platform, instead of `platforms` |
 | `app` | map | no | `id` and `name` of the [app](#apps) the build belongs to. Default: the main app |
@@ -126,6 +127,7 @@ asset:
 | `channel` | string | yes | See [platform values](#platform-values) |
 | `app` | map | no | As in build.yml |
 | `engine_version` | string | no | As in build.yml. Used only when `addfiles` creates the build |
+| `external_id` | string | no | As in build.yml. Used only when `addfiles` creates the build |
 | `symbols` | string | no | Symbols to upload for this build after the files |
 | `files` | list | yes | Each item is `file: <path>`. The files are zipped (up to 5 GB zipped) with their folders kept, except one folder that every file shares (a macOS `.app` always stays) |
 | `web_engine` | string | for `os: web` | A published engine. A plain page is `web`. Phaser is `phaser` |

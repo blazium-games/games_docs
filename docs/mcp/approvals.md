@@ -50,6 +50,8 @@ Some approvals are given by the account owner or the agent acting for them, such
 
 A client that does not support prompts gets `approval_required` with an approval id and a confirm link, and we email you. You approve or decline from that email or from the website. The agent checks with `get_approval` and tries the call again, with the same `idempotency_key`, once you approve.
 
+You have 30 minutes to answer, and the agent then has 30 minutes to repeat the call. For creating, rotating or deleting a deploy key, each of those is 6 hours. The email shows the deadline in UTC.
+
 Each approval is decided once. After it is approved, denied or expired, the link and `confirm_approval` no longer change it. An agent you let act for you can also approve it itself (see [Your agent approves for you](#your-agent-approves-for-you)); otherwise approving needs your answer to the prompt, the website, or the emailed code. An agent connected to the [Events](./events.md) feed can wait for `approval.decided` instead of polling `get_approval`.
 
 ## Publishing a page
@@ -69,6 +71,10 @@ An agent acts for you, so it can complete what would otherwise wait for you on t
 - **Stays with you.** Stripe-hosted onboarding, authenticator codes, typing your password, linking GitHub, Discord, X or Steam, and file uploads (the chauffeur CLI).
 
 The emailed link and code still work, and an agent that doesn't act for you can still hand the link to you. Only give an agent this access if you trust it; see the Terms of Service, section 3.
+
+## Blazium staff
+
+If you can't be reached, Blazium staff can approve a new deploy key for an accepted admin of your project. Staff never see the key, can't do this after you denied that admin's last request, and can cancel the approval until it is used. We email you when staff approve one. **Settings > MCP** lists it under **Decided by Blazium staff**, and `list_approvals` returns `decided_by` as `staff`. To stop it, remove the admin from the project, which also cancels their open deploy key approvals.
 
 ## Always ask
 
