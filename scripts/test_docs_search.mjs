@@ -27,6 +27,10 @@ test("markdown twins start with the agent block", () => {
   const dir = mkdtempSync(join(tmpdir(), "docs-search-"));
   try {
     writeDocsArtifacts(root, dir);
+    const legacy = readFileSync(join(dir, "docs", "mcp.md"), "utf8");
+    assert.ok(legacy.includes("(https://docs.blazium.games/docs/connectors.md)"));
+    assert.ok(legacy.includes("(https://docs.blazium.games/docs/mcp/reference.md#scopes)"));
+    assert.ok(!legacy.includes("](../"));
     const twin = readFileSync(join(dir, "docs", "discovery.md"), "utf8");
     assert.ok(twin.startsWith("---\nagent:\n"));
     assert.ok(twin.includes("https://docs.blazium.games/.well-known/search?q={query}"));

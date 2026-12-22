@@ -42,6 +42,9 @@ export async function checkPublished(read) {
   for (const file of ["/llms.txt", "/llms-full.txt"]) {
     assert.match(await read(file), /^# /, file);
   }
+  const legacy = await read("/docs/mcp.md");
+  assert.match(legacy, /^---\r?\nagent:\r?\n/);
+  assert.ok(legacy.includes("https://docs.blazium.games/docs/connectors.md"));
   const sitemap = await read("/sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
   assert.ok(urls.includes(DOCS_ORIGIN + "/") && urls.includes(DOCS_ORIGIN + "/docs/mcp"));

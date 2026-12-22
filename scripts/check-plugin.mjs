@@ -3,14 +3,16 @@
 // that every capability on the live MCP server card is documented, and that the
 // version and tool counts in docs/mcp match the live cards. --offline skips the
 // live-card checks.
-// Usage: node scripts/check-plugin.mjs [--offline]
+// Usage: node scripts/check-plugin.mjs [--offline | --write-counts]
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { serverCounts, refreshCounts } from './lib/server-counts.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const offline = process.argv.includes('--offline');
+if (offline && process.argv.includes('--write-counts')) throw new Error('A server card refresh requires network access.');
 const serverCardURL =
   process.env.SERVER_CARD_URL || 'https://mcp.blazium.games/.well-known/mcp/server-card.json';
 const playerServerCardURL =
@@ -149,27 +151,20 @@ async function fetchCard(url) {
 // checkDocCounts fails when the version or tool counts written in docs/mcp
 // differ from the live server cards.
 function checkDocCounts(dev, player) {
-  const version = dev.serverInfo?.version;
-  const devTools = (dev.tools || []).length;
-  const deprecated = new Set([dev.deprecations || []].flat().flatMap((d) => d.tools || [])).size;
-  const playerTools = (player.tools || []).length;
-  const checks = [
-    [/Version (\d+\.\d+\.\d+)/g, version, 'version'],
-    [/(\d+) developer tools/g, String(devTools), 'developer tool count'],
-    [/\((\d+) after \d{4}-\d{2}-\d{2}\)/g, String(devTools - deprecated), 'developer tool count after removal'],
-    [/(\d+) player tools/g, String(playerTools), 'player tool count'],
-    [/lists (\d+) tools instead of/g, String(devTools - deprecated), 'developer tool count after removal'],
-    [/tools instead of (\d+)/g, String(devTools), 'developer tool count'],
-  ];
+  const counts = serverCounts(dev, player);
+  const write = process.argv.includes('--write-counts');
+  if (write && errors.length) {
+    fail('Resolve server card errors before refreshing published counts.');
+    return;
+  }
   for (const file of walk(join(root, 'docs', 'mcp'), '.md')) {
     const text = readFileSync(file, 'utf8');
-    for (const [re, want, label] of checks) {
-      for (const [, got] of text.matchAll(re)) {
-        if (want && got !== want) fail(`${rel(file)}: ${label} is ${got}, live server card says ${want}`);
-      }
-    }
+    const next = refreshCounts(text, counts);
+    if (text === next) continue;
+    if (write) writeFileSync(file, next);
+    else fail(rel(file) + ': server counts are stale. Run npm run refresh:counts.');
   }
-  console.log(`Doc counts checked against version ${version}: ${devTools} developer (${devTools - deprecated} after removal), ${playerTools} player tools.`);
+  console.log('Verified MCP ' + counts.version + ' with ' + counts.developer + ' developer and ' + counts.player + ' player tools.');
 }
 
 async function checkServerCard(url, skill, docsPage) {
