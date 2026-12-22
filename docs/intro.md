@@ -14,9 +14,9 @@ The files crawlers and agents read — robots.txt, sitemaps, security.txt, the A
 
 ## Start here
 
-- **[MCP](./mcp/index.md)**: connect Cursor, VS Code, Claude Code, or any MCP client so an AI agent can manage your store pages, builds, channels, analytics, crash reports, bug tickets, reviews, and game keys.
+- **[MCP](./mcp/index.md)**: connect a compatible AI client so an AI agent can manage your store pages, builds, channels, analytics, crash reports, bug tickets, reviews, and game keys.
 - **[Player MCP](./mcp/player.md)**: let an agent act for you as a player: recommendations, catalog search, reviews, bug reports, friends, and purchases within your spending limits.
-- **[Cursor plugin](./cursor-plugin.md)**: the official plugin bundles the MCP server with skills for common workflows.
+- [Connectors](./connectors.md) explains client setup, hosted services and available skills.
 - **[Deploy builds](./deploy.md)**: upload builds, symbols, and store images with the [chauffeur CLI](./cli/index.md), the API, or GitHub Actions.
 - **[Crash reporting](./crash-reporting.md)**: send crashes and events from your game.
 - **[In-game bug reporter](./bug-reporter.md)**: let players file a bug from the game, with a screenshot and a webhook.
@@ -43,7 +43,7 @@ The files crawlers and agents read — robots.txt, sitemaps, security.txt, the A
 - Service status: [status.blazium.games](https://status.blazium.games)
 - Privacy: [privacy@blazium.games](mailto:privacy@blazium.games)
 - Community: [Discord](https://blazium.app/chat)
-- Docs and the Cursor plugin: [blazium-games/games_docs](https://github.com/blazium-games/games_docs)
+- Documentation and connector profiles: [blazium-games/games_docs](https://github.com/blazium-games/games_docs)
 - Skills: [blazium-games/games_skill](https://github.com/blazium-games/games_skill) (`npm install @blazium-games/skills`)
 - Launcher: [blazium-games/games_launcher](https://github.com/blazium-games/games_launcher)
 - CLI: [blazium-games/games_cli](https://github.com/blazium-games/games_cli) (`npm install -g @blazium-games/cli`)

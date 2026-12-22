@@ -71,3 +71,15 @@
     font-size: min(1rem, 7vw);
   }
 }
+
+/* A full connector URL or install command must stay readable and copy intact. */
+.docs-doc-id-connectors article :is(li, p, code) {
+  overflow-wrap: anywhere;
+}
+
+.docs-doc-id-connectors article pre.prism-code,
+.docs-doc-id-connectors article pre.prism-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

@@ -4,7 +4,7 @@ Blazium Games is a game publishing platform, with an infrastructure focus. A tok
 
 ## Start Here
 
-New to Blazium Games in Cursor? Start with [blazium-games-get-started](skills/blazium-games-get-started/SKILL.md). It connects the right server, verifies the account, and routes to the skill that matches the goal.
+[Choose your AI client](https://docs.blazium.games/docs/connectors). Start with [blazium-games-get-started](skills/blazium-games-get-started/SKILL.md). It connects the right server, verifies the account, and routes to the skill that matches the goal.
 
 ## Skills
 

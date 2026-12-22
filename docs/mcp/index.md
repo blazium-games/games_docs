@@ -3,7 +3,7 @@ slug: /mcp
 title: MCP for Blazium Games
 sidebar_label: Connect
 sidebar_position: 1
-description: Connect Cursor, VS Code, Claude Code, or any MCP client to the hosted Blazium Games MCP server.
+description: Choose developer or player access for your AI client and understand Blazium Games permissions.
 ---
 
 # MCP for Blazium Games
@@ -26,11 +26,9 @@ Manage access at [blazium.games/settings/mcp](https://blazium.games/settings/mcp
 
 Want an agent to buy, top up, or download games for you as a player? Use the separate [player server](./player.md) at `https://mcp.blazium.games/player`.
 
-:::tip Using Cursor?
+## Set up your agent
 
-Install the [Blazium Games Cursor plugin](../cursor-plugin.md). It adds this server plus skills that walk the agent through store pages, deploys, and crash debugging.
-
-:::
+Use [Connectors](../connectors.md) for client-specific steps, install links, and ways to check the connection without changing your data. The local editor belongs to Blazium Engine and has a separate connection.
 
 ## Sign up and sign in
 
@@ -49,27 +47,6 @@ Website signup at [blazium.games/signup](https://blazium.games/signup) still wor
 
 Add the server URL only. Your client discovers the authorization server, opens a Blazium Games sign-in and consent page, and completes PKCE on its own.
 
-- [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blazium-games&config=eyJ1cmwiOiJodHRwczovL21jcC5ibGF6aXVtLmdhbWVzL2RldmVsb3BlciJ9)
-- [Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22blazium-games%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.blazium.games%2Fdeveloper%22%7D)
-
-Cursor `mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "blazium-games": {
-      "url": "https://mcp.blazium.games/developer"
-    }
-  }
-}
-```
-
-Claude Code:
-
-```bash
-claude mcp add --transport http blazium-games https://mcp.blazium.games/developer
-```
-
 On the consent screen you choose what the client may manage:
 
 - **Account**: every project you own or administer.
@@ -83,24 +60,7 @@ Access renews automatically for 30 days from when you approved it, then the clie
 - **Account key**: create one at [blazium.games/settings/mcp](https://blazium.games/settings/mcp). It covers every project you own or administer.
 - **Your key for one project**: create one from the project's edit page, MCP tab. It only controls that project.
 
-Cursor `mcp.json` with a key:
-
-```json
-{
-  "mcpServers": {
-    "blazium-games": {
-      "url": "https://mcp.blazium.games/developer",
-      "headers": {
-        "Authorization": "Bearer bgames_mcp_YOUR_KEY"
-      }
-    }
-  }
-}
-```
-
-A pasted client config may contain `Authorization: Bearer bgames_mcp_...`. The agent does not set that header. It calls `elevate_session` with the saved key. Do not call the server with Python.
-
-Never commit a key. Keep it in your client's config or a secret store.
+Keep keys in the client's secret store. Never paste a key into a prompt or a shared configuration. Review [access and keys](./access-and-keys.md) before using this option.
 
 ## Next
 

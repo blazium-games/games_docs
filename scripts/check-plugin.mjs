@@ -64,7 +64,11 @@ function checkManifests() {
 
   if (mcp) {
     const servers = Object.values(mcp.mcpServers || {});
-    if (servers.length === 0) fail('mcp.json: no mcpServers');
+    const profiles = readJSON(join(root, 'connectors.json'));
+    const expected = [profiles?.servers.developer, profiles?.servers.player];
+    if (servers.length !== 2 || !expected.every(url => servers.some(server => server.url === url && server.type === 'http'))) {
+      fail('mcp.json: expected HTTP connections to both documented servers');
+    }
     for (const s of servers) {
       if (!s.url || !s.url.startsWith('https://')) fail(`mcp.json: server url must be https (${s.url})`);
     }

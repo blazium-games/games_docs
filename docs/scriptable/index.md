@@ -32,7 +32,7 @@ You do not have to write everything from scratch:
 | Server-authoritative lobby admission, chat filtering, lobby actions, turn timers, or room state | **Scripted Lobby pack** | [Scripted Lobby Scripting](./scripted-lobby-scripting.md) |
 | Lobbies that read player currency/progress or award items & coins at match end | **Combined Scripted Lobby + Scripted API** (`sapi.call`, `sapi.read`, `lobby.call`) | [Scripted Lobby Scripting](./scripted-lobby-scripting.md#calling-the-scripted-api) |
 | Ready-made JSON request/response contracts or client integration test fixtures | **Payload cookbook** | [Payloads Cookbook](./payloads.md) |
-| Using Cursor, Claude Code, or Codex to generate and test packs safely | **AI authoring workflow** | [AI Authoring Guide](./ai-authoring.md) |
+| Using a [connected coding agent](../connectors.md) to generate and test packs safely | **AI authoring workflow** | [AI Authoring Guide](./ai-authoring.md) |
 
 ## Public example repositories
 
