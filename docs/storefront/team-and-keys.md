@@ -16,6 +16,8 @@ An admin needs the owner's approval to create or delete a deploy key, delete a b
 
 On **Launch**, the owner can select **Admins can publish without asking** and save the permission. It starts off and applies to website admins only. The owner can always publish directly on the website. An [MCP publication request](../mcp/approvals.md) still needs a separate decision, including when the agent acts for the owner.
 
+For a [school class](../schools.md#control-link-only-sharing), changing a linked project to **Link only** follows these publication rules by default. The class lead can disable that requirement separately. Existing visibility stays the same until someone saves an authorized change.
+
 | Request | The owner has | The admin then has |
 | --- | --- | --- |
 | Create or delete a deploy key | 6 hours to answer | 6 hours to do it again |

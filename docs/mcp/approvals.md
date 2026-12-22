@@ -56,6 +56,8 @@ Each approval is decided once. After it is approved, denied or expired, the link
 
 ## Publishing a page
 
+Changing a [class project](../schools.md#control-link-only-sharing) to **Link only** requires a separate `make_public` decision when the class rule is on. This is the default. An approval to share a link cannot be reused for an immediate or scheduled public launch.
+
 Publishing immediately and choosing a release time are separate decisions. The request names the caller, page and exposure. A new date needs a new decision. Until the owner approves and the caller repeats the action, the page and any existing launch date stay as they were. Denial or expiry leaves them unchanged.
 
 An admin's agent cannot decide for the owner. When `agent_can_approve` is false, wait for the owner. For an agent acting on the owner's account, the delegation rules below apply. Even with website permission for admins, an MCP call requires individual approval every time.

@@ -26,6 +26,14 @@ Grow includes everything Free includes. Scale includes everything Grow includes.
 
 Rows are kept until they are 5 years old, so a later upgrade can read them again. A daily job then deletes analytics events, crash reports, and bug tickets older than 5 years.
 
+## School coverage and billing
+
+Eligible projects [linked to a school class](./schools.md#check-school-coverage) can receive Grow or Scale for a limited period. Look for **Provided by your school until** on **Plan**. The deadline is in UTC. School coverage counts toward the school's project limit. It gives you the higher of the school and paid plans. Scale anticheat access still requires a signed NDA and contract.
+
+- With school coverage alone there is no subscription or automatic renewal. You cannot start a checkout for a level the school already covers.
+- If the game already has a paid subscription, the project owner receives a notice. The existing subscription keeps its renewal terms. Compare the plans before choosing **Cancel at the end of this period**. A school grant leaves your cash-out rate unchanged.
+- School administrators receive reminders 60, 30 and 7 days before coverage ends when the grant spans those dates. At expiry the project uses its remaining paid plan or returns to Free. Open lobbies stay open. Free shows the latest 45 days of history. Earlier records remain stored.
+
 ## What each plan adds
 
 Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for Cursor, VS Code, and Claude Code, plus the CLI. Distribution on Free is the Blazium store, the web player, and BlaziumLauncher. Free also includes lobbies (relay, or scripted with Luau, with a small lobby data quota), with the limits in [Lobby limits](#lobby-limits) below.

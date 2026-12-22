@@ -22,7 +22,19 @@ If an invitation is unavailable, check the account you used and ask an administr
 
 Under **Your classes**, enter the class name and choose where to keep it before selecting **Create class**. Choose **Personal** for work you want to keep when you leave. A class assigned to a school belongs to that school. Add lesson material, then select **Save lesson**. Keep student and account details out of the lesson text.
 
-A school administrator who leads a school class can link a game they own using **Link a school project**. Check the game UID carefully. The link stays with the class after handover. Linking a project gives nobody new administrative rights. A complimentary school plan applies to eligible linked projects up to the school's limit and end date. Existing paid subscriptions continue separately. Check the project's **Plan** page before making a billing change.
+A school administrator who leads a school class can link a game they own using **Link a school project**. Check the game UID carefully. The link stays with the class after handover. Linking a project gives nobody new administrative rights. Check the class sharing rule before inviting project admins.
+
+## Control Link only sharing
+
+A class lead can change **Require owner approval for Link only** under **Project sharing** in a school class. The box starts checked. Select **Save sharing rule** to apply your choice to future changes on all linked projects. Saving the rule leaves current visibility alone. Anyone who receives a Link only address can pass it on.
+
+With the rule on, changing a project to **Link only** follows the [owner approval rules](./storefront/team-and-keys.md). The owner can make the change on the website. Website admins ask first unless the owner has given them permission to publish. Connected AI tools must ask even if they act for the owner. Clearing the box removes the extra step for Link only. It has no effect on public launches or release dates.
+
+## Check school coverage
+
+The school has a project limit. Open the game's **Plan** page to check the level and end time in UTC. School coverage stays with the linked project when another teacher takes over. It never follows a teacher to a personal game.
+
+If you already pay for the project, the higher level applies. Check the separate subscription before deciding whether to cancel it. School coverage never starts a charge or cancels one for you. Read [school coverage and billing](./plans.md#school-coverage-and-billing) for reminders and what happens at the end.
 
 ## Invite and manage teachers
 
