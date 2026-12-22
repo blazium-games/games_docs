@@ -6,7 +6,7 @@ description: OAuth 2.1, PKCE, dynamic client registration, and discovery endpoin
 
 # OAuth and discovery
 
-This page is for MCP client authors. If you use Cursor, VS Code, or Claude Code, the [Connect](./index.md) page is all you need.
+This page is for MCP client authors. For client setup and sign-in instructions, start with [Connectors](../connectors.md).
 
 ## OAuth details
 

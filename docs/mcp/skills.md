@@ -6,7 +6,7 @@ description: Read the Blazium Games agent skills straight from the MCP servers w
 
 # Skills over MCP
 
-Both MCP servers implement the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`). An agent connected to Blazium Games can load the same [agent skills](https://blazium.games/skill.md) that the Cursor and Claude plugins install, without downloading anything first. No sign-in is needed.
+Both MCP servers implement the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`). An agent connected to Blazium Games can load the same [agent skills](https://blazium.games/skill.md) listed in [Connectors](../connectors.md#included-skills), without downloading anything first. No sign-in is needed.
 
 | Server | Skills |
 |--------|--------|

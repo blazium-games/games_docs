@@ -52,7 +52,8 @@ const MCP_DISCOVERY = `## Discovery
 - [Player protected resource](https://mcp.blazium.games/.well-known/oauth-protected-resource/player): RFC 9728 discovery for the player endpoint.
 - [Player authorization server](https://mcp.blazium.games/.well-known/oauth-authorization-server/player): RFC 8414 discovery for the player endpoint.
 - [chauffeur CLI](https://docs.blazium.games/docs/cli): Uploads builds, images, and symbols. MCP never uploads files.
-- [Developer setup](https://docs.blazium.games/docs/mcp): Cursor, VS Code, Claude Code, scopes, and OAuth.
+- [Connectors](https://docs.blazium.games/docs/connectors) covers setup and permissions for each client.
+- [Developer setup](https://docs.blazium.games/docs/mcp) explains access scopes and OAuth.
 - [Player setup](https://docs.blazium.games/docs/mcp/player): Player scopes, keys, and tools.
 - [Agent skills](https://blazium.games/skill.md): Which skill to load for which job. The index with a digest for each skill is https://blazium.games/.well-known/agent-skills/index.json.
 `;

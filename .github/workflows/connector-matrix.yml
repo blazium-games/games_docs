@@ -1,0 +1,32 @@
+name: Connector matrix
+on:
+  schedule:
+    - cron: "20 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check:connectors
+      - name: Compare the CLI, Hub, both Engine branches and published skill packs
+        run: |
+          set -euo pipefail
+          fetch_source() {
+            local name="$1" repo="$2" branch="$3" file="$4"
+            mkdir -p "profiles/$name/$(dirname "$file")"
+            curl -fsSL --retry 3 --max-time 45 "https://raw.githubusercontent.com/blazium-games/$repo/$branch/$file" --output "profiles/$name/$file"
+          }
+          fetch_source cli blazium-cli main skill/targets.json
+          fetch_source hub blazium-hub main scripts/gdscript/learn_view.gd
+          fetch_source dev blazium blazium-dev modules/justamcp/tools/justamcp_agent_policy.cpp
+          fetch_source stable blazium blazium_4.8 modules/justamcp/tools/justamcp_agent_policy.cpp
+          fetch_source packs games_skill master scripts/packs.py
+          python3 scripts/check_connectors.py profiles/cli profiles/hub profiles/dev profiles/stable profiles/packs

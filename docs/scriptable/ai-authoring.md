@@ -6,7 +6,7 @@ description: Instructions, prompt patterns, constraints, validation loop, AGENTS
 
 # AI Authoring Guide
 
-AI coding agents (Cursor, Claude Code, Codex) work well on Blazium Scriptable packs when they verify every API against the type definitions and manifest rules, test locally, and let the game owner perform the website-only approvals.
+[Connected coding agents](../connectors.md) work well on Blazium Scriptable packs when they verify every API against the type definitions and manifest rules, test locally, and let the game owner perform the website-only approvals.
 
 ## Authoring guides in the example repositories
 
@@ -14,7 +14,7 @@ Read the repository `AGENTS.md` and type definitions before writing or modifying
 
 - **Scripted API (`games_sapi`)**: [`AGENTS.md`](https://github.com/blazium-games/scripted_api_examples/blob/master/AGENTS.md) and [`types/sapi.d.luau`](https://github.com/blazium-games/scripted_api_examples/blob/master/types/sapi.d.luau) in `blazium-games/scripted_api_examples`.
 - **Scripted Lobbies (`games_slobby`)**: [`AGENTS.md`](https://github.com/blazium-games/scripted_lobby_examples/blob/master/AGENTS.md), [`types/blazium_lobby.d.luau`](https://github.com/blazium-games/scripted_lobby_examples/blob/master/types/blazium_lobby.d.luau), and [`schema/blazium.schema.json`](https://github.com/blazium-games/scripted_lobby_examples/blob/master/schema/blazium.schema.json) in `blazium-games/scripted_lobby_examples`.
-- **Installed Cursor plugin skills**: `blazium-games-sapi` and `blazium-games-lobby-pack` in [Cursor plugin](../cursor-plugin.md).
+- **Installed Blazium Games skills**: `blazium-games-sapi` and `blazium-games-lobby-pack` in [Connectors](../connectors.md#included-skills).
 
 ## Hard constraints for agents
 

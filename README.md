@@ -1,23 +1,23 @@
 # Blazium Games docs
 
-Documentation for [Blazium Games](https://blazium.games) and the source of the Cursor plugin. It is not the Blazium engine docs.
+Documentation for the [Blazium Games platform](https://blazium.games), the connector directory and the Cursor plugin. See [Blazium Engine documentation](https://docs.blazium.app) for the editor.
 
 ## Install
 
 Read the site at [docs.blazium.games](https://docs.blazium.games).
 
-To use the plugin, add `blazium-games/games_skill` from **Cursor Settings > Plugins**, then enable **Blazium Games**.
+Choose a client in [Connectors](https://docs.blazium.games/docs/connectors). For Cursor, add `blazium-games/games_skill` from **Cursor Settings > Plugins**, then enable **Blazium Games**.
 
 ```bash
 npm install @blazium-games/skills
 ```
 
-The first time the agent uses a Blazium Games tool, Cursor opens a browser for the Blazium Games sign-in and consent page. No key is stored in the plugin.
+The first time the agent uses a Blazium Games tool, your OAuth client opens a browser for the Blazium Games sign-in and consent page. No key is stored in the plugin.
 
 ## Platform
 
 - Docs: [docs.blazium.games](https://docs.blazium.games) and the map [llms.txt](https://docs.blazium.games/llms.txt)
-- Skills: `npm install @blazium-games/skills`, or Cursor Settings > Plugins > `blazium-games/games_skill`. Index: [SKILL_TREE.md](https://github.com/blazium-games/games_skill/blob/master/SKILL_TREE.md)
+- Skills: `npm install @blazium-games/skills`, or [install a supported plugin](https://docs.blazium.games/docs/connectors). Index: [SKILL_TREE.md](https://github.com/blazium-games/games_skill/blob/master/SKILL_TREE.md)
 - MCP: [developer server](https://docs.blazium.games/docs/mcp) at `https://mcp.blazium.games/developer` (`/mcp` still reaches it), and [player server](https://docs.blazium.games/docs/mcp/player) at `https://mcp.blazium.games/player`
 - CLI: `npm install -g @blazium-games/cli` (`chauffeur`), guide at [docs.blazium.games/docs/cli](https://docs.blazium.games/docs/cli)
 - Launcher: download BlaziumLauncher for Windows and Linux at [blazium.games/app](https://blazium.games/app). The page shows the version from the launcher catalog. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app)
@@ -28,7 +28,7 @@ The first time the agent uses a Blazium Games tool, Cursor opens a browser for t
 
 This repository is the guide and the plugin source. It loads `./skills` and `mcp.json`. [games_skill](https://github.com/blazium-games/games_skill) is the versioned release that CI publishes to npm and to `https://cdn.blazium.app/games-skills/skills.json`.
 
-Full guide: [Cursor plugin docs](https://docs.blazium.games/docs/cursor-plugin).
+[Connectors](https://docs.blazium.games/docs/connectors) covers hosted developer and player access and local editor setup.
 
 The hosted [developer MCP server](https://docs.blazium.games/docs/mcp) is `https://mcp.blazium.games/developer`. `https://mcp.blazium.games/mcp` still reaches it. The [player server](https://docs.blazium.games/docs/mcp/player) is `https://mcp.blazium.games/player`. Both are listed in [mcp.json](mcp.json).
 
@@ -96,3 +96,38 @@ Privacy requests: [privacy@blazium.games](mailto:privacy@blazium.games).
 ## License
 
 Licensed under the MIT License — see [LICENSE](LICENSE).
+
+## Connectors
+
+Follow [the setup guide](https://docs.blazium.games/docs/connectors) for account requirements, local editor setup and privacy controls.
+
+| Client | Hosted access | Engine CLI | Checked |
+| --- | --- | --- | --- |
+| [Claude Code](https://docs.blazium.games/docs/connectors#claude) | Documented | `claude` | 2026-12-22 |
+| [Claude, Desktop and Cowork](https://docs.blazium.games/docs/connectors#claude-app) | Documented | — | 2026-12-22 |
+| [ChatGPT](https://docs.blazium.games/docs/connectors#chatgpt) | Documented | — | 2026-12-22 |
+| [Codex CLI](https://docs.blazium.games/docs/connectors#codex) | Documented | `codex` | 2026-12-22 |
+| [Cursor](https://docs.blazium.games/docs/connectors#cursor) | Documented | `cursor` | 2026-12-22 |
+| [VS Code with Copilot](https://docs.blazium.games/docs/connectors#vscode) | Documented | `vscode` | 2026-12-22 |
+| [GitHub Copilot CLI](https://docs.blazium.games/docs/connectors#copilot) | Documented | `copilot` | 2026-12-22 |
+| [Copilot cloud agent and code review](https://docs.blazium.games/docs/connectors#copilot-cloud) | Key only | — | 2026-12-22 |
+| [Grok Build](https://docs.blazium.games/docs/connectors#grok) | Documented | `grok` | 2026-12-22 |
+| [Grok chat](https://docs.blazium.games/docs/connectors#grok-chat) | Documented | — | 2026-12-22 |
+| [Antigravity](https://docs.blazium.games/docs/connectors#antigravity) | Documented | `antigravity` | 2026-12-22 |
+| [OpenCode V2](https://docs.blazium.games/docs/connectors#opencode) | Documented | `opencode` | 2026-12-22 |
+| [OpenCode V1](https://docs.blazium.games/docs/connectors#opencode-v1) | Documented | `opencode-v1` | 2026-12-22 |
+| [Devin Desktop and CLI](https://docs.blazium.games/docs/connectors#devin) | Documented | `devin` | 2026-12-22 |
+| [Devin Cloud](https://docs.blazium.games/docs/connectors#devin-cloud) | Documented | — | 2026-12-22 |
+| [Goose](https://docs.blazium.games/docs/connectors#goose) | Documented | `goose` | 2026-12-22 |
+| [Cline CLI](https://docs.blazium.games/docs/connectors#cline) | Documented | `cline` | 2026-12-22 |
+| [Kiro](https://docs.blazium.games/docs/connectors#kiro) | Documented | `kiro` | 2026-12-22 |
+| [Hermes Agent](https://docs.blazium.games/docs/connectors#hermes) | Documented | `hermes` | 2026-12-22 |
+| [OpenClaw](https://docs.blazium.games/docs/connectors#openclaw) | Documented | `openclaw` | 2026-12-22 |
+| [Gemini CLI](https://docs.blazium.games/docs/connectors#gemini) | Documented | `gemini` | 2026-12-22 |
+| [Zed](https://docs.blazium.games/docs/connectors#zed) | Documented | `zed` | 2026-12-22 |
+| [Amp](https://docs.blazium.games/docs/connectors#amp) | Documented | `amp` | 2026-12-22 |
+| [Roo Code](https://docs.blazium.games/docs/connectors#roo) | Documented | `roo` | 2026-12-22 |
+| [Muse](https://docs.blazium.games/docs/connectors#muse) | Unverified | — | 2026-12-22 |
+| [Aider](https://docs.blazium.games/docs/connectors#aider) | Not supported | — | 2026-12-22 |
+
+Update `connectors.json` from vendor references at least every 90 days. Run `npm run connectors` to regenerate this table, the setup guide and the discovery section. See [the maintenance guide](scripts/connectors.md).
