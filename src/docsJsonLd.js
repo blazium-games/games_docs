@@ -52,7 +52,16 @@ function modified(value) {
   return date.toISOString();
 }
 
-export function docPageGraph({ title, description, permalink, lastUpdatedAt, breadcrumbs }) {
+// Docusaurus serves docs/mcp/index.md at /docs/mcp. Markdown twins keep
+// the source path, including /index, regardless of the public HTML slug.
+export function markdownUrl(permalink, source) {
+  const file = source?.replaceAll("\\", "/").replace(/^@site\//, "");
+  return file?.startsWith("docs/") && file.endsWith(".md")
+    ? new URL(file, DOCS_ORIGIN).href
+    : `${DOCS_ORIGIN}${cleanPath(permalink)}.md`;
+}
+
+export function docPageGraph({ title, description, permalink, source, lastUpdatedAt, breadcrumbs }) {
   const path = cleanPath(permalink);
   const url = `${DOCS_ORIGIN}${path}`;
   const crumbs = breadcrumbs?.length ? breadcrumbs : [{ label: title, href: path }];
@@ -64,7 +73,7 @@ export function docPageGraph({ title, description, permalink, lastUpdatedAt, bre
     url,
     encoding: {
       "@type": "MediaObject",
-      contentUrl: `${url}.md`,
+      contentUrl: markdownUrl(permalink, source),
       encodingFormat: "text/markdown",
     },
     publisher: { "@id": ORG_ID },

@@ -20,7 +20,7 @@ The docs repo remains the guide and the plugin source: [github.com/blazium-games
 3. Enable the **Blazium Games** plugin.
 4. Ask the agent something like "Connect to Blazium Games and list my games". Cursor opens a browser for the Blazium Games sign-in and consent page the first time.
 
-If you only want the MCP server without skills, use [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blazium-games&config=eyJ1cmwiOiJodHRwczovL21jcC5ibGF6aXVtLmdhbWVzL21jcCJ9) instead.
+If you only want the MCP server without skills, use [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blazium-games&config=eyJ1cmwiOiJodHRwczovL21jcC5ibGF6aXVtLmdhbWVzL2RldmVsb3BlciJ9) instead.
 
 ## Skills
 

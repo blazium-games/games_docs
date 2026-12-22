@@ -27,7 +27,7 @@ function stripFrontMatter(text) {
 }
 
 export function docUrl(file, docsDir) {
-  const rel = relative(docsDir, file).split(sep).join("/").replace(/\.md$/, "");
+  const rel = relative(docsDir, file).split(sep).join("/").replace(/(?:\/index)?\.md$/, "");
   return `${DOCS_ORIGIN}/docs/${rel}`;
 }
 

@@ -1,3 +1,13 @@
+/* Inter by Rasmus Andersson. SIL Open Font License 1.1. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /**
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
@@ -6,7 +16,9 @@
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #AF40DF;
+  --ifm-font-family-base: "Inter", system-ui, sans-serif;
+  --ifm-heading-font-weight: 750;
+  --ifm-color-primary: #8634aa;
   --ifm-color-primary-dark: #9637C0;
   --ifm-color-primary-darker: #8531A9;
   --ifm-color-primary-darkest: #692686;
@@ -19,7 +31,10 @@
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #CB83EA;
+  --ifm-background-color: #111114;
+  --ifm-navbar-background-color: #09090b;
+  --ifm-font-color-base: #f4f4f5;
+  --ifm-color-primary: #c77dff;
   --ifm-color-primary-dark: #BD62E5;
   --ifm-color-primary-darker: #B54FE2;
   --ifm-color-primary-darkest: #AF40DF;
@@ -40,4 +55,19 @@
 .navbar-sidebar__item,
 .menu {
   padding-bottom: 8rem;
+}
+
+/* Infima uses max-content for these links on phones. Keep long labels
+ * inside the viewport when readers enlarge the text. */
+.footer__link-item {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 38em) {
+  .navbar__title {
+    white-space: normal;
+    line-height: 1.1;
+    font-size: min(1rem, 7vw);
+  }
 }
