@@ -46,6 +46,7 @@ chauffeur build --asset build.yml [flags]
 | `--asset` | text |  | Required. Path to build.yml |
 | `--channel` | text |  | Channel: 1-32 lowercase letters, digits, - or _ (stable, alpha, beta, or dev; a custom name is for managers) |
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
+| `--external-id` | text |  | The commit or release version your app reports in its telemetry for this build. 1 to 64 letters, digits, `.`, `_`, `+` or `-`, starting with a letter or digit |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any. Replaces the file's platforms |
 | `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip (needs a single platform) |
 
@@ -53,7 +54,10 @@ chauffeur build --asset build.yml [flags]
 chauffeur build --asset build.yml
 chauffeur build --asset build.yml --os windows --arch x86_64 --symbols build/symbols
 chauffeur build --asset build.yml --engine-version 4.3 --json
+chauffeur build --asset build.yml --os linux --external-id "$GITHUB_SHA"
 ```
+
+**External ID.** Use `--external-id` when your app sends its own commit or version in `X-Build-Id`, because it can't know the generated `build_id` when it is compiled. Crash reports and other telemetry are then matched to this build. The ID is kept per project, OS, architecture and channel. Registering one that already belongs to another build for the same target fails. The generated `build_id` does not change. The flag wins over `external_id` in the file.
 
 **Output.** Prints one `build_id` per platform, as `BLAZIUM_GAMES_BUILD_ID=...` lines for CI to read. With `--json`: `{"ok": true, "builds": [...], "media": {...}}`, where each build has `build_id`, `os`, `arch`, `channel` and, when uploaded, `symbols`.
 
@@ -95,6 +99,7 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--designations` | text |  | Comma-separated store shelves and launch hosts this build is for, such as steam,discord |
 | `--embed-supported` | yes/no |  | Allow this web build to be embedded on other sites |
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
+| `--external-id` | text |  | The commit or release version your app reports in its telemetry for this build. 1 to 64 letters, digits, `.`, `_`, `+` or `-`, starting with a letter or digit |
 | `--follow-symlinks` | yes/no |  | Upload symlink targets listed in the spec. Off by default. Without it a listed symlink is an error, so a link cannot pull in a file outside the folder by accident. `setfiles` needs the same flag to record the link. |
 | `--for-sale` | yes/no |  | Sell this build on its own (needs --price-cents) |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any |
@@ -110,6 +115,8 @@ chauffeur addfiles --asset addfiles.yml --os linux --arch arm64 --channel beta
 chauffeur addfiles --asset addfiles.yml --symbols build/game.sym --json
 chauffeur addfiles --asset web.yml --os web --demo
 ```
+
+**External ID.** `--external-id` works as in [`chauffeur build`](#chauffeur-build), but only when `addfiles` creates the build. If the build already exists, `addfiles` warns and leaves its ID as it is. Run `chauffeur build --external-id` to set it.
 
 **Output.** Prints the `build_id`, `file_uid` and `checksum` of the build the files went to. With `--json`: `{"ok": true, "builds": [{"build_id", "file_uid", "checksum", ...}]}`.
 
