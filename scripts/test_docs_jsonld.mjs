@@ -12,6 +12,7 @@ test("a doc page graph is a TechArticle with breadcrumbs and one organization", 
     title: "CLI </script>",
     description: "Deploy with chauffeur",
     permalink: "/docs/cli",
+    source: "@site/docs/cli/index.md",
     lastUpdatedAt: Date.parse("2026-12-01T00:00:00.000Z"),
     breadcrumbs: [
       { label: "Docs", href: "/docs/intro" },
@@ -29,7 +30,7 @@ test("a doc page graph is a TechArticle with breadcrumbs and one organization", 
   const site = graph["@graph"].find(node => node["@type"] === "WebSite");
   assert.equal(site.potentialAction, undefined);
   assert.ok(!text.includes("SearchAction"));
-  assert.equal(graph["@graph"][0].encoding.contentUrl, "https://docs.blazium.games/docs/cli.md");
+  assert.equal(graph["@graph"][0].encoding.contentUrl, "https://docs.blazium.games/docs/cli/index.md");
   assert.equal(graph["@graph"][0].dateModified, "2026-12-01T00:00:00.000Z");
 
   const home = docsHomeGraph();

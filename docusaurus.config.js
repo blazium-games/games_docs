@@ -39,7 +39,7 @@ function engineRedirects() {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Blazium Games Docs',
-  tagline: 'Blazium Games is a game publishing platform, with an infrastructure focus.',
+  tagline: 'Find and play games, publish your first build, or connect your tools to Blazium Games.',
   favicon: 'img/logo.svg',
 
   future: {

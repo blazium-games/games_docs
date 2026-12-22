@@ -4,6 +4,8 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { checkPublished } from "./lib/published.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const build = join(root, "build");
 
@@ -33,9 +35,43 @@ test("a built doc page contains one TechArticle and no docs SearchAction", () =>
   assert.ok(!html.includes("SearchAction"));
   assert.match(html, /name="?agent:endpoint"?/);
   assert.match(html, /rel="?alternate"?/);
-  assert.match(html, /\/docs\/cli\.md/);
+  assert.match(html, /\/docs\/cli\/index\.md/);
 
   const home = readFileSync(join(build, "index.html"), "utf8");
   assert.match(home, /CollectionPage/);
   assert.ok(!home.includes("SearchAction"));
+});
+
+test("every sitemap page has valid structured data and links to a real Markdown file", async () => {
+  const result = await checkPublished(path => {
+    const file = path === "/" ? "index.html" : path.includes(".") ? path : path + ".html";
+    return readFileSync(join(build, file), "utf8");
+  });
+  assert.ok(result.markdown > 100);
+});
+
+test("install links and category headings lead to working destinations", () => {
+  const developer = "https://mcp.blazium.games/developer";
+  for (const file of ["mcp.html", "cursor-plugin.html"]) {
+    const html = readFileSync(join(build, "docs", file), "utf8");
+    const links = [...html.matchAll(/<a [^>]*\bhref=["']?((?:cursor|vscode):[^"'\s>]+)/g)]
+      .map(([, value]) => new URL(value.replaceAll("&amp;", "&")));
+    assert.deepEqual(links.map(link => link.protocol), file === "mcp.html" ? ["cursor:", "vscode:"] : ["cursor:"]);
+    for (const link of links) {
+      const config = link.protocol === "cursor:"
+        ? Buffer.from(link.searchParams.get("config"), "base64").toString()
+        : decodeURIComponent(link.search.slice(1));
+      assert.equal(JSON.parse(config).url, developer);
+    }
+    assert.doesNotMatch(html, /<a [^>]*href=["']?#["']?(?:\s|>)/);
+  }
+});
+
+test("the three home illustrations expose one label each and hide their nested SVGs", () => {
+  const home = readFileSync(join(build, "index.html"), "utf8");
+  const main = home.split("<main>")[1].split("</main>")[0];
+  for (const label of ["Blazium MCP", "Blazium store", "Blazium deploys"]) {
+    assert.equal(main.split('aria-label="' + label + '"').length, 2);
+  }
+  assert.equal((main.match(/<svg [^>]*aria-hidden="?true"?/g) ?? []).length, 3);
 });

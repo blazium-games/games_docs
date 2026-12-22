@@ -46,7 +46,7 @@ function Feature({Svg, title, description, to}) {
         <Svg className={styles.featureSvg} role="img" />
       </div>
       <div className="text--center padding-horiz--md">
-        <Heading as="h3">
+        <Heading as="h2">
           <Link to={to}>{title}</Link>
         </Heading>
         <p>{description}</p>

@@ -21,3 +21,6 @@ yarn-error.log*
 .idea/
 .vscode/
 .DS_Store
+
+# Optional local Chrome guide cache. The skill itself is tracked.
+/.agents/skills/modern-web-guidance/guides/

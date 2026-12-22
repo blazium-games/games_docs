@@ -1,23 +1,68 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
-  padding: 4rem 0;
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+  color: #f4f4f5;
+  background: #111114;
   text-align: center;
-  position: relative;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroBanner h1 {
+  font-size: clamp(1.875rem, 5.5vw, 4.21rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.heroBanner p {
+  max-width: 44ch;
+  margin: 0 auto 1.75rem;
+  font-size: 1.125rem;
+  color: #d4d4d8;
+  text-wrap: pretty;
 }
 
 .buttons {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: center;
+}
+
+.buttons a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75em 1.25em;
+  white-space: normal;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  border-radius: 2em;
+  background: transparent;
+  border-color: #c77dff;
+  color: #f4f4f5;
+}
+
+.buttons a:first-child,
+.buttons a:hover {
+  background: #c77dff;
+  color: #09090b;
+}
+
+.buttons a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 38em) {
+  .buttons {
+    flex-direction: column;
+    max-width: 22rem;
+    margin: 0 auto;
+  }
+
+  .buttons a {
+    padding-inline: 0.5em;
+    font-size: 0.9375rem;
+  }
 }

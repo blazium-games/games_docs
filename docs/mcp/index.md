@@ -20,7 +20,7 @@ Signing in to the developer server and creating developer, project or deploy key
 | Endpoint | `https://mcp.blazium.games/developer` |
 | Auth | No token to connect. The connection is logged in only after sign-in succeeds, or after `elevate_session`. OAuth 2.1 with PKCE still works when the client opens the consent page |
 
-`https://mcp.blazium.games/mcp` still reaches this same server.
+Open `https://docs.blazium.games/docs/mcp` in your browser to read this guide. Use `https://mcp.blazium.games/developer` in your MCP client. Existing connections to the older `https://mcp.blazium.games/mcp` alias still work.
 
 Manage access at [blazium.games/settings/mcp](https://blazium.games/settings/mcp).
 
@@ -49,8 +49,8 @@ Website signup at [blazium.games/signup](https://blazium.games/signup) still wor
 
 Add the server URL only. Your client discovers the authorization server, opens a Blazium Games sign-in and consent page, and completes PKCE on its own.
 
-- [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blazium-games&config=eyJ1cmwiOiJodHRwczovL21jcC5ibGF6aXVtLmdhbWVzL21jcCJ9)
-- [Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22blazium-games%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.blazium.games%2Fmcp%22%7D)
+- [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=blazium-games&config=eyJ1cmwiOiJodHRwczovL21jcC5ibGF6aXVtLmdhbWVzL2RldmVsb3BlciJ9)
+- [Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22blazium-games%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.blazium.games%2Fdeveloper%22%7D)
 
 Cursor `mcp.json`:
 

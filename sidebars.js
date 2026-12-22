@@ -5,9 +5,9 @@ const sidebars = {
     {
       type: 'category',
       label: 'General',
+      link: { type: 'doc', id: 'intro' },
       items: [
         'about',
-        'intro',
         'faq',
         {
           type: 'category',
@@ -29,8 +29,8 @@ const sidebars = {
     {
       type: 'category',
       label: 'Creators',
+      link: { type: 'doc', id: 'creators/faq' },
       items: [
-        'creators/faq',
         'creators/pricing',
         'plans',
         'storefront/create-a-project',
@@ -135,6 +135,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Platform',
+      link: { type: 'doc', id: 'engines' },
       items: [
         {
           type: 'category',
@@ -186,7 +187,6 @@ const sidebars = {
         'anticheat',
         'sdk',
         'web-sdk',
-        'engines',
         'unity',
         'phaser',
         'steam-auth',
