@@ -12,7 +12,7 @@ This page covers the developer server at `https://mcp.blazium.games/developer`. 
 
 ## Publishing approval
 
-When `update_game` changes an existing listing to `public`, or a call sets or moves a scheduled release, expect `approval_required` with action `make_public`. This applies to the owner's agent too. When `agent_can_approve` is false, wait for the project owner. After approval, repeat the original call with the same target, exact release time and idempotency key. A pending request does not publish the page. See [publishing a page](./approvals.md#publishing-a-page).
+When `update_game` changes an existing listing to `public`, or a call sets or moves a scheduled release, expect `approval_required` with action `make_public`. The same action covers a change to `invisible` (Link only) for a project linked to a school class with link approval enabled. Each decision covers only the requested visibility. This applies to the owner's agent too. When `agent_can_approve` is false, wait for the project owner. After approval, repeat the original call with the same target, exact release time and idempotency key. A pending request does not publish the page. See [publishing a page](./approvals.md#publishing-a-page).
 
 ## Tools
 

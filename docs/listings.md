@@ -14,6 +14,8 @@ Creating listings needs [developer mode](./developer-mode.md). Adult content and
 
 The owner can publish from **Launch** once the checklist passes. When an admin chooses **Launch now**, schedules a launch or changes its time, the owner gets a request by default. Wait for approval, then repeat the same action with the same details. The page stays as it was while the request is pending. For an existing schedule, the previous date still applies.
 
+By default, a game [linked to a school class](./schools.md#control-link-only-sharing) also follows this approval process when an admin selects **Link only**. The class lead can turn the rule off. A pending request leaves the existing page alone. After approval, select **Link only** on **Launch** and submit it again. Approval for a link cannot make the page public.
+
 Only the owner can change **Admins can publish without asking** on **Launch**. This setting applies to website admins. See [team permissions](./storefront/team-and-keys.md) and [MCP approvals](./mcp/approvals.md).
 
 ## Listing types
