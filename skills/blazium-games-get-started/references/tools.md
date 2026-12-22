@@ -179,7 +179,7 @@ Amounts are integer US cents. Agents pay only from the stored balance, and only 
 | `get_approval` | `approval_id` | account | State of a purchase approval |
 | `confirm_approval` | `approval_id`, `code` | account, write | Approve with the 6-digit code the human read from their email |
 | `approve_request` | `approval_id`, `on_behalf_of_user`, `agent_assumes_responsibility` | account, write | Approve a waiting owner action yourself, for the person you act for. The owner is emailed. Then retry the original call with the same `idempotency_key` |
-| `list_approvals` | optional `status` | account | Your approvals with who decided each (`owner` or `agent`) |
+| `list_approvals` | optional `status` | account | Your approvals with who decided each (`owner`, `agent` or `staff`) |
 | `start_payout_setup` | none | account, money | Returns the Earnings page (`/dashboard/earnings`) where the human starts Stripe payout setup. Developer accounts only |
 | `get_payout_dashboard_link` | none | account, money | Returns the same Earnings page. The human opens the Express dashboard from there (`4095` before setup) |
 | `cash_out` | `amount_cents` (at least 2500), optional `method` (`stripe`, `stripe_crypto`, `solana`, `paypal`, `crypto`) | account, money | Cashes out available earnings to the account's own payout method. PayPal can take up to 14 business days and crypto (`stripe_crypto`, `solana`, legacy `crypto`) up to 45 business days; Stripe USD is processed on weekdays from 8:00am to 5:00pm Pacific. Waits for the owner's approval and the owner is emailed. Sale earnings can be cashed out once that sale's refund window ends, 7 days after the sale |

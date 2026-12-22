@@ -51,7 +51,9 @@ chauffeur never prints the secret, including in error messages and `--json` outp
 
 ## Rotating the key
 
-Issue a new deploy key on the **Deploy keys** tab or with MCP `request_deploy_key`. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. `request_deploy_key` returns both values once, after the project owner approves. The access token can be copied later from the Deploy keys tab. The secret cannot.
+Issue a new deploy key on the **Deploy keys** tab or with MCP `request_deploy_key`. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. `request_deploy_key` returns both values once, after the project owner approves. The owner has 6 hours to approve, and the key has to be collected within 6 hours of that. The access token can be copied later from the Deploy keys tab. The secret cannot.
+
+A deploy key has no expiry date. It works until it is replaced or deleted, or the admin who created it leaves the project.
 
 Rotate the key if it may have leaked, when someone with access leaves the project, or on a schedule.
 
