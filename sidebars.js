@@ -62,7 +62,7 @@ const sidebars = {
         'download-analytics',
         'anonymous-downloads',
         'editor-asset-library',
-        'cursor-plugin',
+        'connectors',
         {
           type: 'category',
           label: 'chauffeur CLI',

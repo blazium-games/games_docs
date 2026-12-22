@@ -93,7 +93,7 @@ Session cookies are now limited to the exact site that set them (blazium.games, 
 
 **Log out** on the website ends that browser's session and sends you to the home page. It works from any page, including after you were idle, and it clears your cookies even if the session had already ended. It does not sign your AI tools out.
 
-Your AI tools (Cursor, Claude, and any other MCP client) keep their own access until you end it. On **Settings, AI tools**, **Sign out of all AI tools** revokes every MCP key, access token and refresh token for the account, and each tool has to ask you to approve it again. Use it when you lose a laptop or an agent misbehaves. It leaves your website sessions alone. **Sign out everywhere** (`sign_out_everywhere`) ends every website session and leaves the AI tools as they are.
+Your [connected AI tools](./connectors.md) keep their own access until you end it. On **Settings, AI tools**, **Sign out of all AI tools** revokes every MCP key, access token and refresh token for the account, and each tool has to ask you to approve it again. Use it when you lose a laptop or an agent misbehaves. It leaves your website sessions alone. **Sign out everywhere** (`sign_out_everywhere`) ends every website session and leaves the AI tools as they are.
 
 ## MCP activity log
 

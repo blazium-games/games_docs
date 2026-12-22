@@ -50,13 +50,22 @@ test("every sitemap page has valid structured data and links to a real Markdown 
   assert.ok(result.markdown > 100);
 });
 
+test("legacy and short connector links point to the canonical guide", () => {
+  for (const path of ["docs/cursor-plugin.html", "docs/cursor-plugin/index.html", "connectors.html", "connectors/index.html"]) {
+    const fallback = readFileSync(join(build, path), "utf8");
+    assert.ok(fallback.includes(path.includes("cursor") ? "/docs/connectors#cursor" : "/docs/connectors"));
+  }
+  const guide = readFileSync(join(build, "docs", "connectors.html"), "utf8");
+  assert.match(guide, /id=["']?cursor["' >]/);
+});
+
 test("install links and category headings lead to working destinations", () => {
   const developer = "https://mcp.blazium.games/developer";
-  for (const file of ["mcp.html", "cursor-plugin.html"]) {
+  for (const file of ["connectors.html"]) {
     const html = readFileSync(join(build, "docs", file), "utf8");
     const links = [...html.matchAll(/<a [^>]*\bhref=["']?((?:cursor|vscode):[^"'\s>]+)/g)]
       .map(([, value]) => new URL(value.replaceAll("&amp;", "&")));
-    assert.deepEqual(links.map(link => link.protocol), file === "mcp.html" ? ["cursor:", "vscode:"] : ["cursor:"]);
+    assert.deepEqual(links.map(link => link.protocol), ["cursor:", "vscode:"]);
     for (const link of links) {
       const config = link.protocol === "cursor:"
         ? Buffer.from(link.searchParams.get("config"), "base64").toString()

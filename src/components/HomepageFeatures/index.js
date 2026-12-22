@@ -16,13 +16,12 @@ const FeatureList = [
     ),
   },
   {
-    title: 'MCP and Cursor plugin',
+    title: 'Connect an AI agent',
     Svg: require('@site/static/img/brand-mcp.svg').default,
-    to: '/docs/mcp',
+    to: '/docs/connectors',
     description: (
       <>
-        Let an AI agent manage your pages, builds, analytics, and keys through
-        the hosted MCP server or the official Cursor plugin.
+        Choose a client, set up developer or player access and check permissions before making changes.
       </>
     ),
   },

@@ -17,40 +17,11 @@ The developer server is https://mcp.blazium.games/developer. https://mcp.blazium
 
 ### 2. Connect
 
-Add the URL only. Leave Authorization out of this config.
+[Connectors](https://docs.blazium.games/docs/connectors) covers setup, sign-in, permissions and the separate local Blazium Engine connection.
 
-Cursor `mcp.json` for the developer server:
+Documented clients include Claude Code, Claude, Desktop and Cowork, ChatGPT, Codex CLI, Cursor, VS Code with Copilot, GitHub Copilot CLI, Grok Build, Grok chat, Antigravity, OpenCode V2, OpenCode V1, Devin Desktop and CLI, Devin Cloud, Goose, Cline CLI, Kiro, Hermes Agent, OpenClaw, Gemini CLI, Zed, Amp, Roo Code. Review each client's limits and verification notes.
 
-```json
-{
-  "mcpServers": {
-    "blazium-games": {
-      "url": "https://mcp.blazium.games/developer"
-    }
-  }
-}
-```
-
-Cursor `mcp.json` for the player server:
-
-```json
-{
-  "mcpServers": {
-    "blazium-games-player": {
-      "url": "https://mcp.blazium.games/player"
-    }
-  }
-}
-```
-
-Claude Code:
-
-```
-claude mcp add --transport http blazium-games https://mcp.blazium.games/developer
-claude mcp add --transport http blazium-games-player https://mcp.blazium.games/player
-```
-
-VS Code: MCP: Add Server, HTTP, then that server's URL.
+Choose Streamable HTTP and OAuth. Use https://mcp.blazium.games/developer or https://mcp.blazium.games/player. Leave secrets out of shared files and prompts.
 
 ### 3. Sign in, no bearer
 

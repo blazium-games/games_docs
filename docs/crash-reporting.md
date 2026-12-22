@@ -231,7 +231,7 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 
 Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message, app version, and OS. A new report can take a few minutes to join a group.
 
-In Cursor, the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
+In a [connected client](./connectors.md), the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
 
 ## Pulling crashes with chauffeur
 

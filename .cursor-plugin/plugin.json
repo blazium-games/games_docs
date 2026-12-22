@@ -2,12 +2,12 @@
   "name": "blazium-games",
   "displayName": "Blazium Games",
   "version": "1.2.0",
-  "description": "Blazium Games is a game publishing platform, with an infrastructure focus. From Cursor, publish store pages, builds, crash reports, analytics, and keys on the developer server, and find, review, install, and buy on the player server.",
+  "description": "Connect Cursor to Blazium Games for developer and player workflows. Manage game pages, check builds or search your library with the permissions you approve.",
   "author": {
     "name": "Blazium Games",
     "email": "support@blazium.games"
   },
-  "homepage": "https://docs.blazium.games/docs/mcp",
+  "homepage": "https://docs.blazium.games/docs/connectors#cursor",
   "repository": "https://github.com/blazium-games/games_docs",
   "license": "MIT",
   "keywords": [

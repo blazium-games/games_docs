@@ -24,13 +24,18 @@ function engineRedirects() {
   return {
     name: 'engine-redirects',
     async postBuild({outDir}) {
-      const html = '<!doctype html><meta http-equiv="refresh" content="0; url=/docs/engines"><link rel="canonical" href="/docs/engines"><script>location.replace("/docs/engines")</script>';
-      // docs/unity.md is a real page again (Unity and the native library), so only the old Godot URL redirects.
-      for (const slug of ['godot']) {
-        const dir = path.join(outDir, 'docs', slug);
+      const routes = [
+        ['docs/godot', '/docs/engines'],
+        ['docs/cursor-plugin', '/docs/connectors#cursor'],
+        ['connectors', '/docs/connectors'],
+      ];
+      for (const [slug, target] of routes) {
+        const dir = path.join(outDir, slug);
+        const href = JSON.stringify(target);
+        const html = '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=' + target + '"><link rel="canonical" href=' + href + '><a href=' + href + '>Continue to the guide</a><script>location.replace(' + href + ')</script>';
         fs.mkdirSync(dir, {recursive: true});
         fs.writeFileSync(path.join(dir, 'index.html'), html);
-        fs.writeFileSync(path.join(outDir, 'docs', slug + '.html'), html);
+        fs.writeFileSync(path.join(outDir, slug + '.html'), html);
       }
     },
   };
@@ -126,7 +131,7 @@ const config = {
             label: 'Docs',
           },
           {to: '/docs/mcp', label: 'MCP', position: 'left'},
-          {to: '/docs/cursor-plugin', label: 'Cursor plugin', position: 'left'},
+          {to: '/docs/connectors', label: 'Connectors', position: 'left'},
           {
             href: 'https://github.com/blazium-games/games_docs',
             label: 'GitHub',
@@ -162,7 +167,7 @@ const config = {
               {label: 'Reference', to: '/docs/mcp/reference'},
               {label: 'Player MCP', to: '/docs/mcp/player'},
               {label: 'Versioning', to: '/docs/mcp/versioning'},
-              {label: 'Cursor plugin', to: '/docs/cursor-plugin'},
+              {label: 'Connectors', to: '/docs/connectors'},
             ],
           },
           {

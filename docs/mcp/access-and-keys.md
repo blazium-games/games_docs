@@ -6,6 +6,8 @@ description: Account versus project access, project keys and admins, read-only t
 
 # Access and keys
 
+Use the [Connectors guide](../connectors.md) to choose a client, set up browser sign-in and test permissions before requesting write access.
+
 ## Access scope
 
 Account access (an account key, or OAuth with **Account**) reaches every project you own or administer. Project access (your project key, or OAuth with one project) reaches only that project:
