@@ -10,6 +10,12 @@ A public listing has to describe the game well enough for players and agents to 
 
 Creating listings needs [developer mode](./developer-mode.md). Adult content and the generative AI disclosure follow the [content rules](./content-rules.md), and [SEO and indexing](./seo-and-indexing.md) covers what search engines see. A new listing starts as a `draft` with `indexable` on, unless it is created with `indexable: false`. It can't become public until the checks below pass.
 
+## Publishing with a team
+
+The owner can publish from **Launch** once the checklist passes. When an admin chooses **Launch now**, schedules a launch or changes its time, the owner gets a request by default. Wait for approval, then repeat the same action with the same details. The page stays as it was while the request is pending. For an existing schedule, the previous date still applies.
+
+Only the owner can change **Admins can publish without asking** on **Launch**. This setting applies to website admins. See [team permissions](./storefront/team-and-keys.md) and [MCP approvals](./mcp/approvals.md).
+
 ## Listing types
 
 Pick the type on the **Settings** tab of the edit page, or pass `asset_type` to `create_game` or `update_game`.

@@ -12,7 +12,9 @@ Admins can edit the project, upload builds and manage keys. They can open the st
 
 ### When the owner has to approve
 
-Some things an admin does on the website wait for the owner, such as creating or deleting a deploy key, deleting a build or promoting a build to stable. The page tells the admin, and we email the owner a link to approve or deny.
+An admin needs the owner's approval to create or delete a deploy key, delete a build, promote a build to stable, make the page public or set or move a public launch. The website shows the request and emails the owner a link to approve or deny it.
+
+On **Launch**, the owner can select **Admins can publish without asking** and save the permission. It starts off and applies to website admins only. The owner can always publish directly on the website. An [MCP publication request](../mcp/approvals.md) still needs a separate decision, including when the agent acts for the owner.
 
 | Request | The owner has | The admin then has |
 | --- | --- | --- |
