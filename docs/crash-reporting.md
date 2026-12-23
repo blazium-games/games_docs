@@ -6,6 +6,8 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 # Crash reporting
 
+For averages and percentiles across player sessions, see [Performance metrics](./metrics.md).
+
 Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
 
 ## Official apps
