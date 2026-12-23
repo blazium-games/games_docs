@@ -270,7 +270,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 |-------|--------|
 | `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
 | `mcp:build.write` | Builds, channels, deploy info, scan status, symbols, bundle check |
-| `mcp:crash.read` | Crash reports, crash groups, crash analysis, and reading the crash webhook setting and signing key |
+| `mcp:crash.read` | Crash reports, crash groups, crash analysis and crash webhook settings. The signing key is never returned by a read. |
 | `mcp:crash.write` | Changing crash webhooks and refreshing the signing key. Also covers the crash read routes |
 | `mcp:bugs.read` | Listing bug tickets and reading the in-game bug reporter |
 | `mcp:bugs.write` | Updating bug tickets and changing the in-game bug reporter. Also covers the read routes |

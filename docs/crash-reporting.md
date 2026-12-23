@@ -249,7 +249,7 @@ Reports with a minidump are stackwalked with the Breakpad symbols uploaded for t
 
 ## Crash webhooks
 
-Webhook settings control notifications after Blazium Games accepts a report. They do not authorize uploads. For submission credentials, see [Game developers](#game-developers). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` can read the setting and the signing key. `mcp:crash.write` can change the webhooks and refresh the key, and it also covers the read routes. This key is not the bug reporter key. Refreshing one does not break the other.
+Webhook settings control notifications after Blazium Games accepts a report. They do not authorize uploads. For submission credentials, see [Game developers](#game-developers). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
 You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. The `signature` field is base64 HMAC-SHA1 of the JSON body before that field is added. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 

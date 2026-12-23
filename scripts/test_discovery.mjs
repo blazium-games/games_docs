@@ -194,3 +194,18 @@ test("generated files do not link to hosts that no longer resolve", () => {
     for (const host of dead) assert.ok(!text.includes(host), `${path} links to ${host}`);
   }
 });
+
+test("published MCP counts come from both server cards and preserve unrelated numbers", async () => {
+  const { serverCounts, refreshCounts } = await import("./lib/server-counts.mjs");
+  const card = names => ({serverInfo: {version: "1.4.0"}, tools: names.map(name => ({name}))});
+  const developer = {...card(["new", "old"]), deprecations: [{tools: ["old", "retired", "old"]}]};
+  const player = card(["read"]);
+  const counts = serverCounts(developer, player);
+  assert.deepEqual(counts, { version: "1.4.0", developer: 2, player: 1, remaining: 1 });
+  const result = refreshCounts("Version 1.2.3 has 7 developer tools and 8 player tools. It lists 6 tools instead of 7. Wait 7 days.", counts);
+  assert.equal(result, "Version 1.4.0 has 2 developer tools and 1 player tools. It lists 1 tools instead of 2. Wait 7 days.");
+  assert.equal(refreshCounts(result, counts), result);
+  assert.throws(() => serverCounts(developer, card([])));
+  assert.throws(() => serverCounts(card(["same", "same"]), player));
+  assert.throws(() => serverCounts(developer, {...player,serverInfo:{version:"1.5.0"}}));
+});

@@ -122,7 +122,14 @@ export function writeDocsArtifacts(root, outDir) {
     const rel = relative(docsDir, file).split(sep).join("/").replace(/\.md$/, "");
     const dest = join(outDir, "docs", `${rel}.md`);
     mkdirSync(dirname(dest), { recursive: true });
-    writeFileSync(dest, matter + readFileSync(file, "utf8"));
+    const body = matter + readFileSync(file, "utf8");
+    writeFileSync(dest, body);
+    // Older clients cached /docs/mcp.md. Adjust relative links for its shallower location.
+    if (rel === "mcp/index") {
+      const alias = body.replace(/\]\((\.\.?\/[^)]+)\)/g, (_, target) =>
+        "](" + new URL(target, "https://docs.blazium.games/docs/mcp/index.md").href + ")");
+      writeFileSync(join(outDir, "docs", "mcp.md"), alias);
+    }
   }
   const indexDir = join(outDir, ".well-known");
   mkdirSync(indexDir, { recursive: true });
