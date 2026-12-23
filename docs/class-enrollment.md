@@ -1,0 +1,53 @@
+---
+title: Join a class or invite students
+description: Join a Blazium Games class with a code or link, check approval, preview a roster and manage student invitations.
+---
+
+# Join a class or invite students
+
+Students join a class from [Schools](https://blazium.games/schools). A [school invitation for teaching staff](./schools.md#join-a-school) uses a different process.
+
+## Join as a student
+
+1. Open **Schools** and find **Join a class**. Paste the code or link your teacher shared into **Class code or link**.
+2. If signed out, select **Sign in to join** or **Create an account to join**. Verify your email. If you received a roster invitation, use the address your teacher invited. Stay in the same browser tab. If the browser blocks tab storage, paste the code again after signing in.
+3. Read the notice about what staff can see. Review the Terms of Service, Privacy Policy and developer terms. The checkboxes ask you to confirm that you are at least 18, accept the terms, confirm you read the privacy policy and enable developer tools for class projects. If you are under 18 or cannot agree, ask your teacher for another way to take part.
+4. Select **Join class**. You have to choose this even if you opened an invitation link. To discard a saved code before joining, select **Forget this code** if shown.
+
+Under **Classes you take**, **Awaiting approval** means the teacher needs to review your request. **Joined** means you can open the lesson when your teacher adds it. Check the team shown and expand **Who can see your class work** to review staff access.
+
+If a code is unavailable, ask your teacher to check the current link, expiration and available places. Keep the code private. Leave it out of screenshots and public posts.
+
+## Create a class code
+
+As the class lead, open the class under **Your classes** and expand **Students**. Archived and read-only classes cannot accept changes. If you have no class yet, [create one first](./schools.md#manage-your-profile-and-classes).
+
+1. Under **Class code**, set **Student limit** and **Code expires**. Choose between 1 and 500 places. Invitations and pending requests count toward the limit. The expiry uses your device’s clock and is saved in UTC. A code can last up to 366 days.
+2. Choose **Approve each student who joins with the code** if you need to check each request.
+3. Select **Create code** and confirm. Choose **Copy code** or **Copy link** before leaving. The code appears only once. Share it through your approved private course channel.
+
+To adjust an existing limit, expiry or approval choice, select **Save code settings**. **Replace code** immediately invalidates earlier codes and links. **Turn off code** stops new joins through that code. Students already enrolled stay in the class.
+
+## Invite from a roster
+
+Use only the roster information your institution has approved. Under **Invite from a roster**, paste the rows into **Roster CSV** or select **Or choose a CSV file**. The first line must be `name,email` or `name,email,team`. The limit is 500 student rows plus the header and 96 KiB in total.
+
+```csv
+name,email,team
+Ari Lee,ari@example.org,Blue
+Kim Liu,kim@example.org,Green
+```
+
+These addresses are fictional. Use them only to understand the format.
+
+1. Choose **Check roster** to review the preview. Check the names, email addresses and team assignments. This step sends no invitations.
+2. Correct any flagged rows and check the roster again after every edit.
+3. When the addresses and class are correct, check the box confirming that you reviewed the rows. Choose **Send invitations**. Check **People** for the resulting invitations.
+
+## Review requests and membership
+
+- **Wants to join** means a request needs a decision. Choose **Approve** or **Decline** for the right person.
+- **Invited** means an invitation is outstanding. Use **Send reminder** when it becomes available.
+- **Active** means the student has joined. To end class access, first agree on any project handover. Then select **Remove** and confirm **Keep work and remove**. The student keeps work on existing projects. Review separate project permissions as well.
+
+The class lead can see student emails. Keep the roster and its preview off shared displays.
