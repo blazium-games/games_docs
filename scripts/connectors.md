@@ -9,3 +9,16 @@ The documentation maintainers own `connectors.json`. Ask the respective client a
 5. Open the product PRs together. Publish changes only after any required client releases are available. Directory listings and changes to legal terms require separate owner review.
 
 The weekly check rejects expired profiles, missing client entries, stale generated output and mismatches with the released projects. An unavailable vendor or unverified product stays visibly qualified until a maintainer can confirm the flow.
+
+## Release checks
+
+When a server release changes its public tools, run `npm run refresh:counts`.
+This reads both public server cards and updates the documented version and tool counts.
+Review the Markdown diff before publishing. The normal plugin check compares the same
+values without writing files. A partial rollout or an empty card stops the update.
+
+After editing the catalog, run `node scripts/connector-readmes.mjs games_mcp ../games_mcp`
+from this repository. Use the matching repository name and local checkout path for
+`games_skill`, `games_cli`, `blazium-cli`, `blazium-hub`, `blazium-skills` and
+`blazium-subagents`. Append `--check` to verify an existing table without writing.
+Only the marked table and accompanying connection guidance are replaced on subsequent runs.

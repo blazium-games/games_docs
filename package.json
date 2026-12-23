@@ -6,6 +6,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "connectors": "node scripts/connectors.mjs",
+    "refresh:counts": "node scripts/check-plugin.mjs --write-counts",
     "check:connectors": "node scripts/connectors.mjs --check && node --test scripts/test_connectors.mjs",
     "start": "docusaurus start",
     "build": "node scripts/llms-full.mjs && docusaurus build",
