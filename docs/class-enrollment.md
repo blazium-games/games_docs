@@ -24,7 +24,9 @@ Open [Schools](https://blazium.games/schools). Under **Classes you take**, find 
 
 **Where to submit** — Keep using your university’s submission system unless your course tells you otherwise. Uploading a build to Blazium Games or saving a calendar does not hand in your work. Follow the submission steps in your course brief and keep your receipt.
 
-Choose **Download calendar (.ics)** to save upcoming dates to a private calendar. If a deadline changes, download the file again and replace the old entries. Your calendar app controls reminders. When all the dates have passed, you can still read the list. There is no calendar to download.
+Choose **Download calendar (.ics)** and import the file into a private calendar. Entries use **Class deadline** so names stay out of the file. Check **Your deadlines** to see which work is due. If a date changes, remove the old entries and import a fresh copy. The file does not update itself.
+
+For deadlines more than an hour away, the file asks your calendar app to remind you one hour before the deadline. Check that your app allows alerts. With an hour or less left, the file still includes the deadline without a reminder. Once all deadlines have passed, you can still read the list but there is no file to download.
 
 ## Before your school inbox closes
 
