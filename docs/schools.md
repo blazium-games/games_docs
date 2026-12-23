@@ -24,6 +24,8 @@ Under **Your classes**, enter the class name and choose where to keep it before 
 
 A school administrator who leads a school class can link a game they own using **Link a school project**. Check the game UID carefully. The link stays with the class after handover. Linking a project gives nobody new administrative rights. Check the class sharing rule before inviting project admins.
 
+[Join a class or invite students](./class-enrollment.md) to use a class code, check a roster or review a request.
+
 ## Control Link only sharing
 
 A class lead can change **Require owner approval for Link only** under **Project sharing** in a school class. The box starts checked. Select **Save sharing rule** to apply your choice to future changes on all linked projects. Saving the rule leaves current visibility alone. Anyone who receives a Link only address can pass it on.
