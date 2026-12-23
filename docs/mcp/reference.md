@@ -45,8 +45,8 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
-| `list_server_keys` | `uid` | Game server key prefixes and roles. No secrets |
-| `request_server_key` | `uid`, `role` (`game_server` or `private_server`) | Returns the secret once |
+| `list_server_keys` | `uid` | Game server key names, prefixes, roles, scopes and last use. No secrets |
+| `request_server_key` | `uid`, `role` (`game_server` or `private_server`), optional `name`, `scopes` (`game`, `reports`) | Returns the secret once. `reports` lets a server send crashes, events and bug reports. Without `scopes` the key gets `game` only. The owner changes an existing key on the website |
 | `revoke_server_key` | `uid`, `key_id` | Revokes one game server key |
 | `list_items` | `uid`, optional `cursor` | One page of item definitions. `next` is the cursor for the following page. Covered by `mcp:read` |
 | `create_item` | `uid`, `itemdef_id`, `name`, optional platform type, stats, sockets | Creates a definition. `unique` is only set here. Covered by `mcp:catalog.write` |
@@ -60,7 +60,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `request_mint_key` | `uid`, `name` | Returns the 128-character secret once. It can mint, set stats, socket, unsocket, and use items. A player token cannot |
 | `rename_mint_key` | `uid`, `key_id`, `name` | Covered by `mcp:keys.manage` |
 | `revoke_mint_key` | `uid`, `key_id` | Covered by `mcp:keys.manage` |
-| `list_game_crashes` | `uid`, optional `group`, `build_id`, `since`, `limit`, `next` | Crash reports, newest first, up to 100 a page. Filter by crash group (from `list_crash_groups`), build id, or an RFC 3339 time, and follow `next` for the following page. `chauffeur crashes pull` saves reports, dumps and logs for automation |
+| `list_game_crashes` | `uid`, optional `group`, `build_id`, `origin`, `since`, `limit`, `next` | Crash reports, newest first, up to 100 a page. Filter by crash group (from `list_crash_groups`), build id, or an RFC 3339 time, and follow `next` for the following page. `chauffeur crashes pull` saves reports, dumps and logs for automation |
 | `get_crash` | `uid`, `crash_id` | One crash report including stack excerpt |
 | `get_crash_stack` | `uid`, `crash_id`, optional `offset` | One page (at most 16 KiB) of the crash's symbolicated stackwalk as text. Call again with `next_offset` until it is absent. An error when the crash has no stackwalk yet (`has_stack` in `get_crash`). `chauffeur crashes stack` writes the whole file. Covered by `mcp:crash.read` |
 | `request_crash_download` | `uid`, `crash_id`, `kind` | Private download URL for `dump`, `log`, or `stack`, valid for 1 hour. Covered by `mcp:crash.read` |
@@ -173,7 +173,7 @@ Players review games they own and file bug tickets from the [player server](./pl
 | `get_review_reporter` | `uid` | Reads new-review webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned. The key is not the sale, crash, or bug reporter key. Covered by `mcp:write` or `mcp:catalog.write` |
 | `set_review_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns new-review webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:catalog.write` |
 | `reply_to_review` | `uid`, `review_uid`, `text` | Public reply shown under the review on the store page (up to 2000 characters). Empty text removes it. Write |
-| `list_bug_tickets` | `uid`, `status` (`open`, `fixed`, `unidentified`, `closed`), `page` | 50 tickets a page, newest first, with counts by status. Follow `next_page` until it is absent. `has_screenshot` and `has_log` say which files exist. A dump or log also has a `crash_id` for `get_crash` and `request_crash_download` |
+| `list_bug_tickets` | `uid`, `status` (`open`, `fixed`, `unidentified`, `closed`), `origin`, `page` | 50 tickets a page, newest first, with counts by status. Follow `next_page` until it is absent. `has_screenshot` and `has_log` say which files exist. A dump or log also has a `crash_id` for `get_crash` and `request_crash_download` |
 | `get_bug_ticket` | `uid`, `bug_uid` | One ticket, including `has_screenshot` and `has_log` |
 | `request_bug_screenshot` | `uid`, `bug_uid` | A one-hour `url` for the screenshot. The tool returns the link, not the image |
 | `get_bug_log` | `uid`, `bug_uid`, `offset` | One page of the log, at most 16 KiB. Call again with `next_offset` until it is absent |

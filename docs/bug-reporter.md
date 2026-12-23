@@ -31,11 +31,28 @@ The first time the reporter is turned on, that game gets its own signing key. It
 | `log` | 512 KiB. The service redacts a SteamID64, `discord_id`, a bearer token, an API key, an email address, and a session cookie before the log is stored. The text is stored with the ticket and is not put in the webhook |
 | `screenshot` | one PNG, JPEG, or WebP, up to 32 MiB, stored at the size the game sent |
 
-Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest uses. `X-App-Id` is the game uid and must match the path. `X-Build-Id` is that game's build uid. The signed webhook JSON and the Discord embed include `app_id` and `build_id` next to the version.
+Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest uses. `X-App-Id` is the game uid and must match the path. `X-Build-Id` is that game's build uid or its registered version. The signed webhook JSON and the Discord embed include `app_id` and `build_id` next to the version.
 
 Over the daily cap returns code `4291`.
 
 The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal plugin's `ReportBug` always send the in-game report. An empty build id, log, or screenshot path leaves that part out. On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot. On the engine, `report_ingame_bug` is the in-game call and `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses. A screenshot path has to sit under the game's user directory, and the read stops at 32 MiB. They send the Blazium JWT, or the Steam session from `sign_in_with_steam_ticket`, and they do not link Steamworks. See [Engines](./engines.md).
+
+## File a report without signing in
+
+`POST /api/v1/public/bugs` takes a report from a player who is not signed in. Send `X-App-Id` and `X-Build-Id`, as for a [crash report](./crash-reporting.md#what-your-game-needs). The reporter must be on for the game. The body is JSON, or a multipart form with files:
+
+| Field | Limit |
+|---|---|
+| `message` | required, 4000 characters |
+| `client_version`, `os`, `arch`, `channel` | optional. Send `os`, `arch` and `channel` when `X-Build-Id` is an `external_id` |
+| `log` | 512 KiB, as text in JSON or as a file. Redacted as above |
+| `screenshot` | one PNG, JPEG, or WebP, up to 2 MiB, only in a form |
+
+The ticket has no reporter account, so the player gets no notice when you close it. The report cannot carry a contact email. Each network address can file 10 a day for a game. These tickets have their own share of the game's allowance, 100 a day and 300 open at once, so a flood of them cannot stop signed-in players from reporting. Over a limit returns `4291` or `4290`.
+
+A dedicated server sends the same body to `POST /api/v1/server/bugs` with a [server key](./crash-reporting.md#send-reports-from-your-own-server).
+
+Every ticket has an [`origin`](./crash-reporting.md#who-sent-a-report): `player`, `tester`, `developer`, `test` or `server`.
 
 ## From the browser player
 
@@ -70,7 +87,7 @@ A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `un
 
 ## From MCP and chauffeur
 
-`list_bug_tickets` returns 50 tickets a page. Follow `next_page`. `get_bug_ticket` reads one. `request_bug_screenshot` returns a one-hour link, not the image. `get_bug_log` returns at most 16 KiB; call it again with `next_offset` until that field is absent.
+`list_bug_tickets` returns 50 tickets a page. Follow `next_page`. `origin` filters by who sent them. `get_bug_ticket` reads one. `request_bug_screenshot` returns a one-hour link, not the image. `get_bug_log` returns at most 16 KiB; call it again with `next_offset` until that field is absent.
 
 An agent that should hear about new tickets can use the MCP [Events](./mcp/events.md) feed instead of a webhook: `bug.created` for the game, by poll, stream, or its own signed webhook. The event carries the ticket id and triage fields only, never the player's message. Hosts that support MCP Apps show the tickets in the bugs view, where a click sets the status.
 
