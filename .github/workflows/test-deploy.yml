@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Check discovery credential scope
+        run: node --test scripts/test_discovery_credentials.mjs
       - name: Install dependencies
         run: npm ci
       - name: Audit production dependencies
