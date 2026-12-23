@@ -18,6 +18,18 @@ Under **Classes you take**, **Awaiting approval** means the teacher needs to rev
 
 If a code is unavailable, ask your teacher to check the current link, expiration and available places. Keep the code private. Leave it out of screenshots and public posts.
 
+## Check your next deadline
+
+Open [Schools](https://blazium.games/schools). Under **Classes you take**, find your active class and open **Your deadlines**. Look for **Next deadline**. The date includes extensions that apply to you and runs through the end of that day in the class time zone. If you and a teammate see different dates, check your own entry before asking your teacher.
+
+Choose **Download calendar (.ics)** to save upcoming dates to a private calendar. If a deadline changes, download the file again and replace the old entries. Your calendar app controls reminders. When all the dates have passed, you can still read the list. There is no calendar to download.
+
+## Before your school inbox closes
+
+Under **Classes you take**, expand **Graduating or losing access to your school email?** and select **Check your account email**. If you use a school address, ask [account support](https://blazium.games/support#account-and-payments) about switching to a personal address while you can still receive mail.
+
+Changing your password signs you out on every device and leaves your email address unchanged. Check that you can complete the second sign-in step first. If you have already lost your school inbox, contact support from an address you can use. Never send your password.
+
 ## Create a class code
 
 As the class lead, open the class under **Your classes** and expand **Students**. Archived and read-only classes cannot accept changes. If you have no class yet, [create one first](./schools.md#manage-your-profile-and-classes).
