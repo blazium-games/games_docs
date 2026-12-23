@@ -221,3 +221,65 @@ chauffeur setfiles --files build/linux --os linux --symbols build/symbols
 **Needs.** Nothing. It works offline and sends nothing.
 
 **Fails when.** The `--files` folder is missing or is not a folder, it holds a symlink (without `--follow-symlinks`, or a symlink that does not point at a file), the platform values are invalid, or the engine version is invalid (exit 1).
+
+## Class hand-ins
+
+**Pending release.** The class features below require the updated website, service and CLI. Check `chauffeur submit --help` before planning a deadline.
+
+Keep using your university's submission system unless your course explicitly says this hand-in replaces it.
+
+Teachers can open **Schools and teaching**, choose a class and expand **Milestones** to add a milestone. Set a brief, the due date, the required items and whether to accept late work. The deadline is the end of that calendar day in the class time zone. **Hand-ins and extensions** gives extra time to a team or one student. Only teaching staff and the intended recipient see the extension.
+
+Students can open **My hand-ins** in their class, choose a milestone, select the uploaded version, add a note and record AI use. Check the selected build ID and the displayed deadline. Submit again to record a new version. Earlier receipts remain available. If your team has no submission in the final 24 hours, watch for a reminder. If a scan fails, the team and teachers receive an alert.
+
+### Before you submit
+
+1. Sign in for the project with your personal account. A shared deploy key cannot identify a student.
+2. Upload a new version to a test channel allowed by your personal key. Use the same `--game` value for login and upload.
+3. Wait for the upload to finish. You can hand in while the virus scan is still running. The site records the submission time when it receives your hand-in. Starting a large upload before the deadline does not reserve a submission time.
+4. Open the receipt. If the scan fails, the file stays unavailable and the team and teacher receive a notice. Arrange a new version or an extension as needed.
+
+## `chauffeur login`
+
+**Pending release.** Run this once per project on a computer you control.
+
+```bash
+chauffeur login --game north --name "Lab laptop"
+```
+
+Use `--game` with the project ID or its short name. The optional `--name` is the device label. Use `--no-browser` to print the approval link instead of opening a browser. Approve the matching prompt in your own account. If you cannot store the login on a shared computer, use the website.
+
+The saved login is scoped to that project and the default Blazium services. Explicit credentials override a saved login. Keep keys, login codes and approval links out of classroom materials.
+
+## `chauffeur submit`
+
+**Pending release.** Use the IDs displayed in **My hand-ins**. The project in this example is `north`. Replace the example class, milestone and build values with yours.
+
+```bash
+chauffeur submit --game north --class level-design --milestone 2 --build-id bld_123 --note-file work.txt
+```
+
+| Option | What to provide |
+|---|---|
+| `--game` | The exact project ID or short name used with login |
+| `--class` | Class ID shown on the hand-in page |
+| `--milestone` | Milestone number |
+| `--build-id` | The exact build ID. Required for a build or patch notes |
+| `--note-file` | A UTF-8 note of up to 5,000 characters |
+| `--authorship` | One of `human`, `human_agent` or `agent_heavy` |
+| `--ai-uses` | Comma-separated choices from `art`, `audio`, `code`, `text`, `voice` and `runtime` |
+| `--ai-note-file` | A UTF-8 explanation of up to 500 characters |
+
+A successful submission returns a receipt, the time and whether it was late. Add `--json` for the receipt fields `handin`, `submitted_at`, `late` and `build_id`. Check **My hand-ins** before retrying a lost response. Repeating a submission keeps a separate version.
+
+The review page preserves the build ID, file hashes, page text, images, notes and submission time. Submitted builds stay locked until the class is archived and pending scans finish. To continue working, upload a different version. The marker can download a clean file or play an eligible browser build from the receipt.
+
+## `chauffeur logout`
+
+**Pending release.** Remove the local login for the exact value passed to `--game`.
+
+```bash
+chauffeur logout --game north
+```
+
+To end the key's access on the server too, open **Personal upload keys** on the website and revoke that device.

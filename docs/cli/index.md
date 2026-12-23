@@ -14,6 +14,10 @@ Agents that ship a build use the `blazium-games-deploy` skill from `npm install 
 
 chauffeur authenticates with the game's [deploy key](./authentication.md), so it runs the same way on your machine and in CI.
 
+## Class hand-ins
+
+The personal login and submission commands are **pending release**. See the [class workflow and command reference](./reference/builds-and-files.md#class-hand-ins) for login, deadlines, exact builds and receipts.
+
 ## Install
 
 ```bash
