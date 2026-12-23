@@ -18,7 +18,7 @@ Each achievement, stat, and funnel event names the writers that may change it. A
 | `scripted_lobby` | The published Luau pack running on the lobby host, for a player seated in that lobby. |
 | `scripted_api` | The game's [Scripted API](./scripted-api.md) logic, through `progress.unlock`, `progress.stat`, and `progress.event`, for the player the logic names. |
 
-Removing `client` stops a modified client from granting the stat. The game server key is not the deploy key and not an anticheat key. The secret is returned once.
+Removing `client` stops a modified client from granting the stat. The game server key is not the deploy key and not an anticheat key. The secret is returned once. A key acts for the game only while **Act for the game** is ticked on **Edit -> Server keys**. **Send reports** is a separate right, for [crashes, events and bug reports from your server](./crash-reporting.md#send-reports-from-your-own-server).
 
 `GET /api/v1/server/progress?user_uid=` uses the same key (`X-Server-Key` or `Bearer bgs_…`). The player must own the game. The body matches the player read: `achievements` (`slug`, `name`, `unlocked_at`) and `stats` (`slug`, `name`, `value`). A missing player and a player who does not own the game are refused the same way as a write. This read has its own limit, separate from the 120 writes a minute. The SDK method is `BlaziumAPI_ServerProgressRead(server_key, user_uid)`. The Godot plugin method is `server_progress(server_key, user_uid)`.
 
@@ -46,7 +46,7 @@ The store page lists the definitions. The library shows that player's unlocks an
 
 ## Funnels
 
-`session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` and `record_standard_events` send those six in one call.
+`session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` and `record_standard_events` send those six in one call. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as funnels instead.
 
 Any other name must be a registered funnel. Unknown names are refused. `get_game_analytics` adds an `events` block for registered events: count, unique devices, and a daily series. Pass `build` to limit that series. Visitor and download numbers stay as they are.
 

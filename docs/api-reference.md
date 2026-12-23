@@ -29,7 +29,7 @@ Most public routes need no credentials. The rest take a header:
 |---|---|---|
 | Player key or player OAuth token | `Authorization: Bearer ...` (or the `BLAZIUM_GAMES` header) | Optional on the [editor asset library](./editor-asset-library.md). Needs `player:read`. |
 | Deploy key | `X-Access-Token` and `X-Secret-Key` | Build registration. See [Deploy builds](./deploy.md). |
-| Game id | `X-App-Id` and `X-Build-Id` | Crash and event ingest. See [Crash reporting](./crash-reporting.md). |
+| Game id | `X-App-Id` and `X-Build-Id` | Crash, event and bug report ingest. Neither value is a secret. See [Crash reporting](./crash-reporting.md). |
 | Steam auth key | `Authorization: Bearer ...` | The `server` routes of [Steam auth verification](./steam-auth.md), from your own servers. |
 | Scoped game token | `Authorization: Bearer ...` | The [Scripted API](./scripted-api.md#tokens) and a game's lobby routes. A short-lived token for one game and one audience, which the SDK or the web player requests for the signed-in player. Refused everywhere else. |
 
@@ -81,8 +81,10 @@ Unless a row says otherwise, these limits are per IP address, per minute. Past a
 | Signed-out downloads (`/downloads/{file_uid}` and `/redirect`) | 60 |
 | OpenAPI document | 120 |
 | Press kit zip | 30 |
-| Events (`POST`) | 60 |
-| Crash reports (`POST /api/v1/public/crashes`) | 60 per game (counted by `X-App-Id`), not per IP |
+| Events (`POST /api/v1/public/events`) | 300, and 200,000 events a day per game |
+| Crash reports (`POST /api/v1/public/crashes`) | 60 per game, and 20 an hour and 100 a day per IP address for a game |
+| Bug reports (`POST /api/v1/public/bugs`) | 10 a day per IP address for a game, and 100 a day per game |
+| Reports with a server key (`/api/v1/server/crashes`, `/events`, `/bugs`) | 120 per key |
 
 Shelves, tags, the sitemap, mods and tools, and press kits also have overall limits across all callers.
 
@@ -119,6 +121,8 @@ The asset library, signed-out downloads, and the OpenAPI document allow any orig
 | `GET /api/v1/public/user/{user_id}/games/{game_id}/files` | A listing's public files. |
 | `POST /api/v1/public/crashes` | Send a crash report. |
 | `POST /api/v1/public/events` | Send game events. |
+| `POST /api/v1/public/bugs` | File a bug report without signing in. See [In-game bug reporter](./bug-reporter.md#file-a-report-without-signing-in). |
+| `POST /api/v1/server/crashes`, `/events`, `/bugs` | The same reports from a dedicated server, with a server key in `X-Server-Key`. See [Crash reporting](./crash-reporting.md#send-reports-from-your-own-server). |
 | `POST /api/v1/tool/upload/build` | Register a build with a deploy key. |
 | `POST /api/v1/oauth/token` | Exchange a project's sign-in code, or refresh that access token. See [Sign in with a project's application](./project-oauth.md). |
 | `GET /api/v1/oauth/userinfo` | The claims a player agreed to share. Accepts only an access token from the row above. |

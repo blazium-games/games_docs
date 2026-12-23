@@ -8,29 +8,64 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
 
-## Official apps
+## What your game needs
 
-For a crash in the [Blazium Editor](https://blazium.app/download), Blazium Hub or Blazium Games Launcher, open the standalone crash reporter. The reporter lists pending reports on this computer.
-
-1. Select a report and review the app and build. Leave attachments off unless you want to include the memory dump and any matching log. They may contain personal information.
-2. Choose **Get report code**. On `blazium.games`, sign in with a verified account, check the app and build match, and select **Authorize one report**. You can still cancel by closing the page.
-3. Select **Copy report code**. Paste the code only into the crash reporter. Never share it in a ticket or screenshot.
-4. Add an optional description and select **Send Report**. Authorization leaves your account ID out of the report. It does not remove personal information you include yourself.
-
-A code works for one accepted report and expires after ten minutes. If it expires, get a new one. If the connection fails, the report remains available. **Discard** deletes the local report and its attachments.
-
-## Game developers
-
-Your backend must authenticate crash submissions with the game's `X-Ingest-Secret`. Keep that secret on your server. Never place it in the game, a downloadable reporter, a URL, or a public repository. Ask the player for consent and validate the submission before forwarding it. One-time codes are reserved for the three official apps.
-
-Identify the release with two additional headers.
+A game identifies itself with two values. Neither is a secret, so both can ship inside the game. Players do not sign in and do not enter a code.
 
 | Header | Value |
 |--------|-------|
-| `X-App-Id` | The game uid |
-| `X-Build-Id` | The exact `build_id` or the registered `external_id` for that target |
+| `X-App-Id` | The app ID (game uid) |
+| `X-Build-Id` | The build's `build_id`, or the `external_id` you registered for that target |
 
-Get the build UUID from the upload response or `list_game_builds`. If you registered a commit or version using `external_id`, include the original `os`, `arch` and `channel` with each report. The service resolves the target and stores its build UUID. Unknown builds are rejected for third-party games. Only official apps retain unmatched reports marked `unregistered`.
+Copy both from your listing's **Edit -> Builds** tab. They are also in the upload response, `get_deploy_info` and `list_game_builds`. If you use an `external_id` such as a version or a commit, send the original `os`, `arch` and `channel` with each report, so the service can find the right build. The report is stored under that build's `build_id`.
+
+A build that is not registered to that app is refused with `4030`. Every OS, arch and channel is its own build.
+
+Ask the player before you send a report, and never put a secret in the game or in Project Settings.
+
+## Who sent a report
+
+Each crash and bug ticket has an `origin`, so you can tell players from your own testing and servers. The service decides it.
+
+| `origin` | Meaning |
+|----------|---------|
+| `player` | A build on the stable channel |
+| `tester` | A build on any other channel, such as `beta` |
+| `developer` | The editor or a debug build |
+| `test` | A setup test. It creates no upload addresses, webhooks or notices, and has its own small daily allowance |
+| `server` | Your own server, using a server key |
+
+A game can mark its report with `"editor_test": true`, `"editor": true` or `"debug_build": true`. It cannot claim to be a server. App IDs and build IDs are public, so treat `player` and `tester` as a description, not as proof. The Crash reports and Bug reports pages can filter by origin, and so can `list_game_crashes` and `list_bug_tickets`.
+
+## Send reports from your own server
+
+A dedicated server uses a server key, so its reports are marked `server` and have their own limits. Create the key on **Edit -> Server keys** with **Send reports** ticked, or with `request_server_key` and `scopes: ["reports"]`. It is shown once. Keep it on the server: never put it in a build that players download.
+
+| Route | Sends |
+|-------|-------|
+| `POST /api/v1/server/crashes` | The same body and answer as `/public/crashes` |
+| `POST /api/v1/server/events` | The same body as `/public/events`. Funnels must list the key's role as a writer |
+| `POST /api/v1/server/bugs` | A [bug ticket](./bug-reporter.md#file-a-report-without-signing-in) |
+
+Send the key in `X-Server-Key` and the build in `X-Build-Id`. `X-App-Id` is optional and must match the key's game. A key can send 120 reports a minute. It cannot read reports.
+
+A key made before this right existed, or a key for player-run servers, cannot send reports until the owner allows it on **Server keys**. Until then the answer is `4033`.
+
+A server has no player install, so do not send `boot_ok` or `crash` launch events from it. Record your own steps as [funnels](./progress.md#funnels) instead.
+
+### The older ingest secret
+
+A backend that already sends `X-Ingest-Secret` keeps working. Use a server key for anything new.
+
+## Official apps
+
+For a crash in the [Blazium Editor](https://blazium.app/download), Blazium Hub or Blazium Games Launcher, open the standalone crash reporter. It lists the reports waiting on this computer.
+
+1. Select a report. Leave attachments off unless you want to include the memory dump and any matching log. They may contain personal information.
+2. Choose **View details** to read what will be sent.
+3. Add an optional description and select **Send Report**.
+
+If sending fails, the report stays on the computer. **Discard** deletes the local report and its attachments. Crash reporter 0.1.11 and earlier still ask for a code for these three apps. Update the app, or choose **Get report code** and follow the page.
 
 ## Blazium Engine
 
@@ -40,7 +75,7 @@ Set these in Project Settings under `application/crash_reporter/`:
 |---------|-------|
 | `enabled` | `true` |
 | `upload_mode` | `InEngine`, `Sidecar`, or `Both` |
-| `endpoint` | Your backend’s HTTPS endpoint for accepting reports |
+| `endpoint` | `https://api.blazium.online/api/v1/public/crashes` |
 | `app_id` | The game uid |
 | `build_id` | The build UUID or registered external ID |
 | `app_version` | The build version |
@@ -48,23 +83,27 @@ Set these in Project Settings under `application/crash_reporter/`:
 | `require_user_consent` | `true` (recommended) |
 | `privacy_policy_url` | Your privacy policy |
 
-For the sidecar consent UI, place the [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) binary next to the game executable. Nothing is uploaded until the player confirms. Never put secrets in Project Settings.
+For the sidecar consent UI, place the [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) binary next to the game executable. Nothing is uploaded until the player confirms. In CI, write `build_id` into the project before each export, so every exported build reports as itself.
 
 ## Custom reporter
 
-Create the report from your server.
+Create the report from the game.
 
 ```http
 POST https://api.blazium.online/api/v1/public/crashes
 X-App-Id: <game uid>
 X-Build-Id: <build_id>
-X-Ingest-Secret: <server-side ingest secret>
 Content-Type: application/json
 
-{ "has_dump": true, "has_log": true, "app_name": "My Game", "app_version": "1.0.0",
+{ "id": "<random id for this crash>", "has_dump": true, "has_log": true,
+  "reads_upload_refusals": true, "app_name": "My Game", "app_version": "1.0.0",
   "engine_version": "4.8", "os": "windows", "arch": "x86_64",
   "user_message": "It froze on level 3", "anonymous": true, "metadata": {} }
 ```
+
+Send `has_dump` and `has_log` for the files you hold. This route takes no files itself and refuses a form that carries one with `4150`, so do not delete a file until its upload finishes.
+
+`id` is your own ID for the crash, 16 to 64 letters, digits, `-` or `_`. Sending the same `id` again returns the first report with `200` and `repeated: true`, plus an address for each file that has not arrived. Use it to retry without creating a second report.
 
 The `201` response contains the report `id` and an `uploads` object with a `dump` and/or `log` entry:
 
@@ -76,17 +115,21 @@ The `201` response contains the report `id` and an `uploads` object with a `dump
 | `max_bytes` | 64 MB |
 | `filename` | `dump.dmp` or `log.txt` |
 
-Upload each file with `PUT` to its `url`, as the raw body or a multipart `file` part. Each game has a daily limit on upload URLs. Past it, the report is still stored but `uploads` is empty.
+Upload each file with `PUT` to its `url`, as the raw body or a multipart `file` part. Each game has a daily limit on upload URLs. Past it, a sender that set `reads_upload_refusals` gets the report stored with an empty `uploads` and `uploads_refused: "daily_file_limit"`: keep the files and send the same `id` again the next day. Any other sender gets `4290`, and nothing is stored.
 
 | Code | Meaning |
 |------|---------|
 | `4001` | Invalid JSON body |
 | `4000` | Missing or oversized `X-App-Id` or `X-Build-Id` |
-| `4010` | Missing or incorrect ingest secret, or expired or invalid report code |
-| `4090` | The report code has already been used |
+| `4010` | The server key, ingest secret or report code you sent is not valid |
+| `4033` | Crash reporting is off for this project, or the server key may not send reports |
+| `4090` | That `id` is already used by another build's report, or the report code was already used |
+| `4150` | The form carries a file. Send JSON, then upload each file (`415`) |
 | `4030` | Unknown app id, or a `build_id` that does not belong to that app |
 | `4130` | `metadata` has more than 64 keys (`413`) |
-| `4290` | The game reached its daily crash report limit (`429`); try again tomorrow |
+| `4290` | A limit was reached (`429`). Keep the report and try again later |
+
+One network address can send a game 20 crash reports an hour and 100 a day. A game accepts 60 a minute and 5,000 a day. Common personal details, such as email addresses, tokens and home folder names, are removed from the text before it is stored.
 
 ## Custom events
 
@@ -99,7 +142,7 @@ Content-Type: application/json
 { "events": [ { "event": "item_used", "anonymous": true, "install_id": "<32 lowercase hex characters>" } ] }
 ```
 
-Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The service accepts a valid batch with HTTP 202.
+Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The service accepts a valid batch with HTTP 202. One network address can send 300 requests a minute.
 
 Ask players to opt in before generating a random 16-byte install ID. Encode it as 32 lowercase hexadecimal characters. Supply an explicit `anonymous` boolean. Keep the ID out of logs, URLs and custom properties. Use a separate random value for each game. Never use a hardware identifier. The service stores only a keyed hash specific to this game and privacy mode. Legacy anonymous `device_uid` values are discarded.
 
@@ -218,7 +261,7 @@ Reports with a minidump are stackwalked with the Breakpad symbols uploaded for t
 
 ## Crash webhooks
 
-Webhook settings control notifications after Blazium Games accepts a report. They do not authorize uploads. For submission credentials, see [Game developers](#game-developers). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
+Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
 You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. The `signature` field is base64 HMAC-SHA1 of the JSON body before that field is added. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 
@@ -260,7 +303,7 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 - `request_crash_download` with `kind` `stack`, `log`, or `dump` for a private link valid for 1 hour
 - `request_symbol_download` for a private link to one Breakpad symbol file of a build (from `list_build_symbols`)
 
-`list_game_crashes` takes `group`, `build_id`, `since` and `limit` (1 to 100), and returns a `next` cursor for the following page.
+`list_game_crashes` takes `group`, `build_id`, `origin`, `since` and `limit` (1 to 100), and returns a `next` cursor for the following page.
 
 Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message, app version, and OS. A new report can take a few minutes to join a group.
 
