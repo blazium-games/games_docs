@@ -18,7 +18,10 @@ export function validate(data, now = Date.now()) {
       assert.ok(a[key]?.trim(), a.id + " requires " + key);
     }
     const date = Date.parse(a.checked);
-    assert.ok(/^\d{4}-\d\d-\d\d$/.test(a.checked) && date <= now && now - date < 91 * 86400000,
+    assert.ok(/^\d{4}-\d\d-\d\d$/.test(a.checked) && Number.isFinite(date) &&
+      new Date(date).toISOString().slice(0, 10) === a.checked,
+      a.id + " requires a valid calendar date for checked (YYYY-MM-DD)");
+    assert.ok(date <= now && now - date < 91 * 86400000,
       "Review " + a.name + " against " + a.docs + " within 90 days of " + a.checked);
     assert.equal(new URL(a.docs).protocol, "https:");
     assert.ok(["tested", "documented", "not-supported", "unverified"].includes(a.status));
