@@ -26,6 +26,17 @@ A school administrator who leads a school class can link a game they own using *
 
 [Join a class or invite students](./class-enrollment.md) to use a class code, check a roster or review a request.
 
+## Set a class milestone
+
+Open **Your classes** and find the class you lead. If the class is read-only or archived, you cannot add a milestone.
+
+1. Under **Edit class settings**, check the **Time zone**. Open **Milestones** and enter a **Milestone title** that students will recognize.
+2. Set **Due on** to give students the whole day in the class time zone. Leave it blank for an open-ended task. In **Brief**, say where to submit and which receipt to keep.
+3. Under **What students must hand in**, choose at least one item. **Build** starts selected. For a reflection with no build, select **Written note** and clear **Build**. The other choices are **Store page** and **Patch notes**.
+4. Check **Allow late hand-ins** if the class accepts work after the deadline. Choose **Add milestone**. Check the date, late policy and required items in the saved entry.
+
+To give one student or team more time, [extend their deadline](#extend-a-deadline). Once a student has handed in work, you cannot remove that milestone.
+
 ## Review a class milestone
 
 In [Schools](https://blazium.games/schools), find your class under **Your classes**. The class lead and assigned teachers can choose **Show projects**. If the class has milestones, select one under **Milestone** before checking the table.
