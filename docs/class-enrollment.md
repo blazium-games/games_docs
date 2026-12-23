@@ -22,6 +22,8 @@ If a code is unavailable, ask your teacher to check the current link, expiration
 
 Open [Schools](https://blazium.games/schools). Under **Classes you take**, find your active class and open **Your deadlines**. Look for **Next deadline**. The date includes extensions that apply to you and runs through the end of that day in the class time zone. If you and a teammate see different dates, check your own entry before asking your teacher.
 
+**Where to submit** — Keep using your university’s submission system unless your course tells you otherwise. Uploading a build to Blazium Games or saving a calendar does not hand in your work. Follow the submission steps in your course brief and keep your receipt.
+
 Choose **Download calendar (.ics)** to save upcoming dates to a private calendar. If a deadline changes, download the file again and replace the old entries. Your calendar app controls reminders. When all the dates have passed, you can still read the list. There is no calendar to download.
 
 ## Before your school inbox closes

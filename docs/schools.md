@@ -42,6 +42,8 @@ If you lead a class with a dated milestone, open **Deadline extensions** and cho
 
 The later deadline applies. For example, if a team has until 12 May and one member has until 15 May, that student keeps 15 May. Existing receipts stay unchanged. To withdraw an extension, select the same recipient and choose **Review removal**, then **Confirm removal**.
 
+Tell students where to hand in their work and which receipt to keep. Blazium Games does not replace the university’s submission system unless the course explicitly says so. If you grant an extension here, check the university deadline separately.
+
 Students in an active class can check **Your deadlines** for their own dates. Each date includes the entire day in the class time zone. **Download calendar (.ics)** saves upcoming deadlines. After a change, download again and replace outdated entries in a private calendar. Share the [student steps for calendar changes](./class-enrollment.md#check-your-next-deadline) and the [account checklist before graduation](./class-enrollment.md#before-your-school-inbox-closes).
 
 ## Reuse a marking guide
