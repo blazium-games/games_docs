@@ -38,7 +38,15 @@ Helping run a project needs developer mode, so accepting an admin invite turns i
 
 ## Turn it off
 
-Click **Turn off developer mode** in the same place. It is refused with `4107` while you own a project or help run one: transfer or delete your projects and leave the teams you help run first. Your earnings and past sales stay on your account.
+Open [Settings](https://blazium.games/settings#developer) and choose **Turn off developer mode**. Your earnings and past sales stay on your account.
+
+If you see `4107`, check your [Dashboard](https://blazium.games/dashboard) before trying again.
+
+- **Projects you own** keep developer mode on. There is currently no self-service ownership transfer. Keep the account active if a class or team still depends on it. Adding another admin does not change ownership.
+- **Projects you help run** also keep developer mode on. Open the project’s team settings to leave. If the owner needs to approve your request, return to the same screen and finish leaving after approval.
+- **Active memberships on your page** must reach the end of their paid period.
+
+If you are leaving a school, review project ownership with your colleagues before closing your account. Keep projects that students still need.
 
 ## Terms versions
 
