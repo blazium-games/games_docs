@@ -41,14 +41,16 @@ A screensaver or live wallpaper is a zip with its `.scr` or `.exe` file at the t
 
 Every new project starts as a draft. Launch it on the **Launch** tab of the edit page, which also has the listing check, the release date and who can open the page before launch. Agents pass `visibility` to `create_game` or `update_game`.
 
-| Visibility | Who can open the store page |
+For a project outside a class, the following rules apply.
+
+| Setting | Who can open the page |
 |---|---|
 | `draft` | You and the project's admins who accepted their invite |
 | `owner` | You and the project's admins who accepted their invite. The site calls it **Team only** |
 | `invisible` | Anyone with the link. It stays out of search, browse and the sitemap |
 | `public` | Everyone. It needs the [listing check](#listing-check) to pass |
 
-Draft and owner pages show a notice saying who can see them, ask search engines not to index them, and can't be bought. Everyone else gets "not found", the same answer as for a page that doesn't exist.
+Draft and owner pages show a notice saying who can see them, ask search engines not to index them, and can't be bought. For an unlocked class-linked project, [eligible class staff](./classroom/teachers.md#review-a-private-listing) can also review the listing without gaining private build or admin access. Other visitors get the same response as for a missing page.
 
 ### Schedule a release
 

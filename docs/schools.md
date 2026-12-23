@@ -7,6 +7,13 @@ description: Join a school on Blazium Games, invite teachers, keep personal clas
 
 Open [Schools](https://blazium.games/schools) from **Settings** or your dashboard. Your teacher status belongs to your account. Each school separately controls access to its own classes.
 
+## Choose your task
+
+- [Teachers](./classroom/teachers.md) can set up a term, assign staff, review a linked listing and prepare a new term.
+- [Students](./classroom/students.md) can prepare an upload, read a crash and keep their work.
+- [Campus IT](./classroom/campus-it.md) can check network access and shared computers.
+- [Privacy reviewers](./classroom/data-protection.md) can check audience, data collection and handover.
+
 ## Join a school
 
 1. Open **Review teaching access** in the email. Sign in with the invited account. If the invitation went to an email address and you need an account, choose **Create an account** and verify that address.

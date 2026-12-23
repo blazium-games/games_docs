@@ -36,6 +36,10 @@ The files crawlers and agents read — robots.txt, sitemaps, security.txt, the A
 - **[Native SDK](./sdk.md)**: the Windows and Linux library a launcher game uses.
 - **[Web SDK](./web-sdk.md)**: `window.Blazium` for a browser game. The play origin injects it.
 
+## Teaching
+
+Use [Schools and teaching](./schools.md) for class setup, private project review, student uploads and campus checks.
+
 ## Help
 
 - Support: [blazium.games/support](https://blazium.games/support) or [support@blazium.games](mailto:support@blazium.games)

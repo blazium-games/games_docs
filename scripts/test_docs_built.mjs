@@ -84,3 +84,25 @@ test("the three home illustrations expose one label each and hide their nested S
   }
   assert.equal((main.match(/<svg [^>]*aria-hidden="?true"?/g) ?? []).length, 3);
 });
+
+test("school overview links to each teaching guide and distinguishes class review from admin access", () => {
+  const doc = (slug) => readFileSync(join(build, "docs", slug + ".html"), "utf8");
+  const overview = doc("schools").split("<article")[1].split("</article>")[0];
+  for (const audience of ["teachers", "students", "campus-it", "data-protection"]) {
+    const path = "classroom/" + audience;
+    assert.ok(overview.includes("/docs/" + path), path);
+    assert.match(doc(path), /<h1[ >]/);
+    assert.ok(existsSync(join(build, "docs", path + ".md")), path);
+  }
+  const student = doc("classroom/students").replace(/<[^>]*>/g, "");
+  assert.match(student, /--channel dev/);
+  assert.match(student, /--web-engine web --web-version 1 --web-variant custom/);
+  const access = "/docs/classroom/teachers#review-a-private-listing";
+  for (const page of ["listings", "classroom/students", "classroom/data-protection"]) {
+    assert.ok(doc(page).includes(access), page);
+  }
+  const guide = doc("classroom/teachers");
+  assert.match(guide, /id="?review-a-private-listing/);
+  assert.match(guide, /the listing only/);
+  assert.match(guide, /accepted project admins/);
+});

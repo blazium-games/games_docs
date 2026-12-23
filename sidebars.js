@@ -28,6 +28,17 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: 'Teaching',
+      link: { type: 'doc', id: 'schools' },
+      items: [
+        'classroom/teachers',
+        'classroom/students',
+        'classroom/campus-it',
+        'classroom/data-protection',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Creators',
       link: { type: 'doc', id: 'creators/faq' },
       items: [
@@ -39,7 +50,6 @@ const sidebars = {
         'content-rules',
         'press-kit',
         'developer-mode',
-        'schools',
         {
           type: 'category',
           label: 'Payments',
