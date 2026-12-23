@@ -43,6 +43,22 @@ test("the review window allows 90 calendar days and rejects the next day", () =>
   assert.throws(() => validate(copy, start + 91 * day), /within 90 days/);
 });
 
+test("review dates must exist on the calendar, including in leap years", () => {
+  const copy = structuredClone(data);
+  const review = (date, now) => {
+    for (const agent of copy.agents) agent.checked = date;
+    validate(copy, Date.parse(now));
+  };
+  review("2028-02-29", "2028-03-01");
+  for (const [date, now] of [
+    ["2027-02-29", "2027-03-01"],
+    ["2028-02-30", "2028-03-01"],
+    ["2026-11-31", "2026-12-01"],
+  ]) {
+    assert.throws(() => review(date, now), /valid calendar date/);
+  }
+});
+
 test("an omitted skill or a broken pack fails verification", () => {
   const copy = structuredClone(data);
   copy.packs["blazium-games"].pop();
