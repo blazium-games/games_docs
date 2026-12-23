@@ -26,6 +26,32 @@ A school administrator who leads a school class can link a game they own using *
 
 [Join a class or invite students](./class-enrollment.md) to use a class code, check a roster or review a request.
 
+## Review a class milestone
+
+In [Schools](https://blazium.games/schools), find your class under **Your classes**. The class lead and assigned teachers can choose **Show projects**. If the class has milestones, select one under **Milestone** before checking the table.
+
+1. Enter a name in **Project or team**. The counts follow your search. Clear the search to include the whole class.
+2. Choose **Needs attention** to find late hand-ins or projects without a linked team. Check which applies before following up. **No hand-in** means there is no receipt for this milestone. The class date may still be ahead, the work may be undated or a student may have a private extension.
+3. Check **Hand-in status** and **Sort by**, then choose **Export visible rows to CSV**. Only the rows in the table are exported. To export every project for this milestone, clear the search and choose **All statuses** first. Keep the file in your course’s private storage.
+
+**Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Check the milestone title before comparing a receipt with a table row. Submission times use UTC.
+
+## Extend a deadline
+
+If you lead a class with a dated milestone, open **Deadline extensions** and choose that milestone. Under **Student or project team**, check who the change affects. Enter the new date in **Extend through**, choose **Review extension**, then check the recipient, date and class time zone before choosing **Confirm extension**.
+
+The later deadline applies. For example, if a team has until 12 May and one member has until 15 May, that student keeps 15 May. Existing receipts stay unchanged. To withdraw an extension, select the same recipient and choose **Review removal**, then **Confirm removal**.
+
+Students in an active class can check **Your deadlines** for their own dates. Each date includes the entire day in the class time zone. **Download calendar (.ics)** saves upcoming deadlines. After a change, download again and replace outdated entries in a private calendar.
+
+## Reuse a marking guide
+
+In **Rubric templates**, choose **New rubric**. Give it a title and choose **Points** or **Competency levels**. Describe observable work in each level. For example, for the criterion “Can a player find the exit?”, distinguish “needs directions” from “finds the exit unaided”.
+
+Choose **Save private template** for your own use. To share a guide with teachers at the same school, check **Share this template with teachers at this school** and choose **Save and share template**. Leave names and marks out of templates.
+
+To reuse a guide, select it under **Saved templates** in the destination class and choose **Copy privately to this class**. Choose **Edit a copy** to adapt the criteria without changing the source. Saving a template does not assign a grade. Record marks in your institution’s grading system.
+
 ## Control Link only sharing
 
 A class lead can change **Require owner approval for Link only** under **Project sharing** in a school class. The box starts checked. Select **Save sharing rule** to apply your choice to future changes on all linked projects. Saving the rule leaves current visibility alone. Anyone who receives a Link only address can pass it on.
