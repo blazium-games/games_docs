@@ -69,6 +69,8 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
+The exported game needs an export template that contains the crash reporter. The standard Blazium templates do not include it yet, so a game exported with them saves and sends nothing, even with every setting below filled in. Build your Windows or Linux template with `crash_reporter=yes` and choose it as the custom template in the export preset. To check an export, look for the `CrashReporter` singleton with `Engine.has_singleton("CrashReporter")`.
+
 Set these in Project Settings under `application/crash_reporter/`:
 
 | Setting | Value |
@@ -83,7 +85,7 @@ Set these in Project Settings under `application/crash_reporter/`:
 | `require_user_consent` | `true` (recommended) |
 | `privacy_policy_url` | Your privacy policy |
 
-For the sidecar consent UI, place the [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) binary next to the game executable. Nothing is uploaded until the player confirms. In CI, write `build_id` into the project before each export, so every exported build reports as itself.
+For the sidecar consent UI, place the [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) binary next to the game executable. Use the latest release: version 0.1.12 and earlier can close as soon as they open. Nothing is uploaded until the player confirms. In CI, write `build_id` into the project before each export, so every exported build reports as itself.
 
 ## Custom reporter
 
