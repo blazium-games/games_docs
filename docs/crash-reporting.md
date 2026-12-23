@@ -96,10 +96,12 @@ X-App-Id: <game uid>
 X-Build-Id: <build_id>
 Content-Type: application/json
 
-{ "events": [ { "event": "level_complete", "anonymous": true, "device_uid": "<random per install>" } ] }
+{ "events": [ { "event": "item_used", "anonymous": true, "install_id": "<32 lowercase hex characters>" } ] }
 ```
 
-Send up to 100 events per request; more returns `4130` (`413`). The response is `202`. Use a random per-install id, not a hardware identifier.
+Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The service accepts a valid batch with HTTP 202.
+
+Ask players to opt in before generating a random 16-byte install ID. Encode it as 32 lowercase hexadecimal characters. Supply an explicit `anonymous` boolean. Keep the ID out of logs, URLs and custom properties. Use a separate random value for each game. Never use a hardware identifier. The service stores only a keyed hash specific to this game and privacy mode. Legacy anonymous `device_uid` values are discarded.
 
 ## Standard events
 
@@ -108,17 +110,25 @@ Six event names have fixed meanings. Send them from every build and your listing
 | Event | When | Fields |
 |-------|------|--------|
 | `session_start` | The game process started | |
-| `boot_ok` | The first frame of the main menu or first scene rendered | `device_uid` (required), `ms` since start (optional, 0 to 600000) |
+| `boot_ok` | The first frame of the main menu or first scene rendered | `install_id` (required), `ms` since start (optional, 0 to 600000) |
 | `first_input` | The player's first key, click or touch | `ms` since start (optional, 0 to 600000) |
 | `session_end` | The game is closing normally | `seconds` played this session (required, whole number 0 to 86400) |
 | `quit` | The player chose to quit | |
-| `crash` | Sent by the crash reporter, or on the next launch after an unclean exit | `device_uid` (required) |
+| `crash` | On the next launch after a confirmed native crash, with consent | `install_id` (required) |
 
 If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. A custom name such as `level_complete` is a registered funnel, recorded by the signed-in client, a server key, or the scripted lobby. Unknown names are refused on that route. See [Progress](./progress.md).
 
-A `crash` before a device's first `boot_ok` counts as a crash on boot. Health counts devices, so send the same random `device_uid` from every event of one install.
+A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for a health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
 
-A Blazium or Godot autoload can send them:
+### Blazium Engine settings
+
+Enable `application/analytics/install_health` and `require_user_consent` only after your service supports install health. Call `Analytics.set_consent(true)` only when a player accepts. Use `Analytics.reset_install_id()` to clear the saved identity and queued analytics. Calling `Analytics.set_consent(false)` withdraws consent. The identifier lives in `user://analytics/install_id`.
+
+With separate consent for native crash events, enable `application/analytics/record_crash_events` and configure the same app and build for Analytics and CrashReporter. Call `Analytics.flush()` at an appropriate point after startup. It sends a single crash event for the failed session under the original build. Script errors, freezes and manual dumps do not count as native crashes. Sharing a detailed report remains a separate choice.
+
+### Example for a custom integration
+
+Use this autoload if you send launch events directly. Call `start_after_consent()` only after the player agrees, and call `reset_install_id()` to clear the saved ID and stop reporting. Choose one integration to avoid duplicate events.
 
 ```gdscript
 extends Node
@@ -126,23 +136,35 @@ extends Node
 const ENDPOINT := "https://api.blazium.online/api/v1/public/events"
 const APP_ID := "<game uid>"
 const BUILD_ID := "<build_id>"
+const ID_PATH := "user://launch_install_id"
 
-var _device_uid := ""
+var _install_id := ""
 var _started_ms := 0
 var _input_sent := false
 
-func _ready() -> void:
+func start_after_consent() -> void:
+	if not _install_id.is_empty():
+		return
+	_install_id = _load_install_id()
+	if _install_id.is_empty():
+		return
 	_started_ms = Time.get_ticks_msec()
-	_device_uid = _load_device_uid()
 	_send("session_start")
 	await get_tree().process_frame
 	_send("boot_ok", {"ms": _elapsed_ms()})
 
+func reset_install_id() -> void:
+	_install_id = ""
+	_input_sent = false
+	if FileAccess.file_exists(ID_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ID_PATH))
+
 func _input(event: InputEvent) -> void:
-	if _input_sent or not (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton):
+	if _install_id.is_empty() or _input_sent:
 		return
-	_input_sent = true
-	_send("first_input", {"ms": _elapsed_ms()})
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton:
+		_input_sent = true
+		_send("first_input", {"ms": _elapsed_ms()})
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -159,25 +181,36 @@ func _elapsed_ms() -> int:
 func _session_seconds() -> int:
 	return mini((Time.get_ticks_msec() - _started_ms) / 1000, 86400)
 
-func _load_device_uid() -> String:
-	var path := "user://device_uid"
-	if FileAccess.file_exists(path):
-		return FileAccess.get_file_as_string(path).strip_edges()
+func _load_install_id() -> String:
+	if FileAccess.file_exists(ID_PATH):
+		var saved := FileAccess.get_file_as_string(ID_PATH).strip_edges()
+		if saved.length() == 32 and saved.is_valid_hex_number(false) and saved != "0".repeat(32):
+			return saved.to_lower()
 	var uid := Crypto.new().generate_random_bytes(16).hex_encode()
-	FileAccess.open(path, FileAccess.WRITE).store_string(uid)
+	if uid.length() != 32:
+		return ""
+	var file := FileAccess.open(ID_PATH, FileAccess.WRITE)
+	if file == null:
+		return ""
+	file.store_string(uid)
+	file.close()
 	return uid
 
 func _send(name: String, fields := {}) -> void:
-	var ev := {"event": name, "anonymous": true, "device_uid": _device_uid}
+	if _install_id.is_empty():
+		return
+	var ev := {"event": name, "anonymous": true, "install_id": _install_id}
 	ev.merge(fields)
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
-	http.request(ENDPOINT, ["Content-Type: application/json", "X-App-Id: " + APP_ID, "X-Build-Id: " + BUILD_ID],
+	var err := http.request(ENDPOINT, ["Content-Type: application/json", "X-App-Id: " + APP_ID, "X-Build-Id: " + BUILD_ID],
 		HTTPClient.METHOD_POST, JSON.stringify({"events": [ev]}))
+	if err != OK:
+		http.queue_free()
 ```
 
-Set `BUILD_ID` for each export (see [CI](./cli/ci.md#crash-reporter-ids)). Requests sent while the window is closing may not finish; set `get_tree().auto_accept_quit = false` and quit after the request completes if you need every `session_end`. Ask players for consent where your privacy policy requires it.
+Set `APP_ID` and the registered `BUILD_ID` for each export (see [CI](./cli/ci.md#crash-reporter-ids)). This example stores the random ID in `user://launch_install_id`. Requests sent while the window closes may not finish. If your game needs a final session event, set `get_tree().auto_accept_quit = false` and quit after the request completes or times out.
 
 ## Symbols
 
@@ -185,7 +218,7 @@ Reports with a minidump are stackwalked with the Breakpad symbols uploaded for t
 
 ## Crash webhooks
 
-Crash ingest stays open and still needs no secret. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` can read the setting and the signing key. `mcp:crash.write` can change the webhooks and refresh the key, and it also covers the read routes. This key is not the bug reporter key. Refreshing one does not break the other.
+Webhook settings control notifications after Blazium Games accepts a report. They do not authorize uploads. For submission credentials, see [Game developers](#game-developers). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` can read the setting and the signing key. `mcp:crash.write` can change the webhooks and refresh the key, and it also covers the read routes. This key is not the bug reporter key. Refreshing one does not break the other.
 
 You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. The `signature` field is base64 HMAC-SHA1 of the JSON body before that field is added. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 

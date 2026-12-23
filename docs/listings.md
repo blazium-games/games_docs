@@ -215,7 +215,7 @@ Games that send the [standard events](./crash-reporting.md#standard-events) get 
 | `problematic` | Launch problems reported | Below mixed |
 | `unrated` | Not enough launch data | Not enough devices have launched it yet |
 
-The store page and search show the band of the newest stable build. The Builds tab shows every build's band and device count; the MCP `get_build_health` tool also returns the raw counts and median session length.
+The store page and search show the band of the newest stable build. The Builds tab shows each build's band, distinct device count and the share of counted devices that had no crash in the last 30 days. **Limited sample** means a counting limit affected the result. Each game can count up to five new installations per network address in 24 hours. The MCP `get_build_health` tool also returns the raw counts and median session length.
 
 ## Shelves
 
