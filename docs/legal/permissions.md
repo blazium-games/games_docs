@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: December 2, 2026**
+**Effective Date: December 26, 2026**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
 It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
@@ -125,6 +125,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | `mcp:bugs.write` | Developer | Updating bug tickets and changing the in-game bug reporter. |
 | `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, turning Steam auth on or off, syncing the Steam item schema, and turning on inventory and transfers. The Web API key and ticket secret can be replaced but are never shown back. |
 | `mcp:analytics.read` | Developer | Reading visitor analytics and custom events. |
+| `mcp:analytics.write` | Developer | Changing analytics event definitions, reference data, and funnels. |
 | `mcp:keys.manage` | Developer | Listing and rotating deploy keys and MCP keys. |
 | `mcp:money` | Developer | Pricing, sales, game keys and gift links, wallet, library, and downloads. |
 | `mcp:anticheat` | Developer | Requesting anticheat for a game you own, and, after an NDA and a contract are signed, reading that game's anticheat reports and managing its server keys. Not included in `mcp:read` or `mcp:write`. |
