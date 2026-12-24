@@ -182,6 +182,8 @@ const sidebars = {
         'progress',
         'web-player',
         'inventory',
+        'telemetry',
+        'store-privacy-forms',
         'crash-reporting',
         'bug-reporter',
         'anticheat',
