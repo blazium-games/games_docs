@@ -186,6 +186,7 @@ const sidebars = {
         'telemetry',
         'store-privacy-forms',
         'crash-reporting',
+        'metrics',
         'bug-reporter',
         'anticheat',
         'analytics/sdk-event-api',

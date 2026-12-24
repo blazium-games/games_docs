@@ -8,6 +8,8 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets. For the unified consent flow (crashes, script errors, performance metrics, and usage), field inventory, and install-ID export/deletion across engines, see [Know how your game runs](./telemetry.md) and [Store privacy forms](./store-privacy-forms.md).
 
+For frame time, memory and other measurements, see [Performance metrics](./metrics.md).
+
 ## What your game needs
 
 A game identifies itself with two values. Neither is a secret, so both can ship inside the game. Players do not sign in and do not enter a code.
@@ -45,6 +47,7 @@ A dedicated server uses a server key, so its reports are marked `server` and hav
 |-------|-------|
 | `POST /api/v1/server/crashes` | The same body and answer as `/public/crashes` |
 | `POST /api/v1/server/events` | The same body as `/public/events`. Funnels must list the key's role as a writer |
+| `POST /api/v1/server/metrics` | The same body as [`/public/metrics`](./metrics.md) |
 | `POST /api/v1/server/bugs` | A [bug ticket](./bug-reporter.md#file-a-report-without-signing-in) |
 
 Send the key in `X-Server-Key` and the build in `X-Build-Id`. `X-App-Id` is optional and must match the key's game. A key can send 120 reports a minute. It cannot read reports.
