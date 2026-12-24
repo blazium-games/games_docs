@@ -29,6 +29,12 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.37.0, script errors:
+
+- New tool `list_script_errors` lists [script errors](../script-errors.md) that did not end the game. They are not part of any crash number.
+- `get_crash_reporter` returns `web_errors`, and `set_crash_reporter` takes it. It lets the browser player ask players for error reports, and is off by default.
+- `percentiles_estimated` in `get_sapi_analytics` says when `p50_ms` and `p95_ms` are estimates.
+
 Developer server 1.36.0, analytics questions:
 
 - `query_analytics` answers questions about any period: split by up to two fields, filtered, and compared with another period. It covers players, retention, playtime, store visits, downloads, browser plays, sales and custom events. Player numbers are `null`, with a `reason`, until the daily player numbers are worked out.

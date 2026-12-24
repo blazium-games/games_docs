@@ -35,6 +35,8 @@ Ask the player before you send a report, and never put a secret in the game or i
 | Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
 | Unity, Unreal, other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
 
+Script errors need an engine or plugin version that has them. [Script errors](./script-errors.md) says which.
+
 The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `errors` or `none`. For `errors` and `none` it has no `crash_free_rate`, unless the game reported a crash itself.
 
 ## Who sent a report
