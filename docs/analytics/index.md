@@ -1,0 +1,46 @@
+---
+slug: /analytics
+title: Analytics
+sidebar_label: Overview
+sidebar_position: 1
+description: Where to start with analytics on Blazium Games. Send events from your game, read the numbers, and see what each number means.
+---
+
+# Analytics
+
+Blazium Games is a game publishing platform, with an infrastructure focus. It counts visits and downloads of your store page for you. Your game can also send events, such as a finished level, and you read them on the game's **Analytics** page.
+
+Every analytics report is free on every plan. The plan only sets how far back you can read: 45 days on Free, 1 year on Grow and 5 years on Scale. See [Free, Grow, and Scale](../plans.md).
+
+## Start here
+
+1. [Send your first event](./first-event.md) from Godot, Unity, Unreal, a browser game or a terminal.
+2. [Choose what to track](./what-to-track.md) for your kind of game.
+3. Look up a name and its fields in the [event list](./events.md).
+4. Read [what each number means](./numbers.md).
+5. Ask your own questions and save the charts with [Explore and dashboards](./explore.md).
+
+## More
+
+| Page | Use it when |
+|---|---|
+| [Send events from your server](./from-your-server.md) | You run a dedicated server or a backend |
+| [Launch events](./launch-events.md) | You want to know if a build starts and runs well |
+| [Custom events](../custom-events.md) | You need a name that is not in the event list, or fields with numbers to average |
+| [Consent and children](./consent.md) | You decide when to ask players, and what to do for children |
+| [Ask an agent](./ask-an-agent.md) | You want answers in a chat instead of on a page |
+| [Moving from GameAnalytics](./from-gameanalytics.md) | Your game already sends events there |
+| [Download analytics](../download-analytics.md) | You want visits, downloads and browser plays |
+| [Unified SDK event API](./sdk-event-api.md) | You write an SDK or your own client |
+
+## What each SDK can do today
+
+| Engine or language | How it sends events | Keeps unsent events and tries again |
+|---|---|---|
+| Godot 4.3 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 | Yes, on disk |
+| Browser games | `window.Blazium`, which is already in the page of a game on Blazium Games | Yes, unless the browser blocks storage |
+| Unity | An HTTP request from your code | No. Your code decides |
+| Unreal | An HTTP request from your code | No. Your code decides |
+| Anything else | An HTTP request | No. Your code decides |
+
+The Unity and Unreal SDKs also have `RecordEvent`. It is for steps of a [funnel](../progress.md#funnels) and needs a signed-in player. For the events on these pages, use the HTTP request.

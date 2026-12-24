@@ -8,7 +8,7 @@ description: window.Blazium on the play origin, the calls a browser game can mak
 
 # Web SDK
 
-A browser game talks to Blazium through `window.Blazium`. The play origin `https://GAME_UID.play.blazium.online` injects `<script src="/blazium-sdk.js"></script>` before the game. That file is version `1.0.0`. The response also sends `X-Blazium-Sdk-Version`.
+A browser game talks to Blazium through `window.Blazium`. The play origin `https://GAME_UID.play.blazium.online` injects `<script src="/blazium-sdk.js"></script>` before the game. The response sends the version of the file in `X-Blazium-Sdk-Version`, and `window.Blazium.version` has it too.
 
 The public copy is [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js), with the call list in [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). `games_player` embeds the same bytes and serves them. A behavior change is not live until a `games_player` release ships those bytes. `BLAZIUM_SDK=0` omits the script tag. The route still serves the file. The script stays on `window.Blazium` when an engine later assigns its own factory.
 
@@ -49,7 +49,7 @@ These calls are same-origin posts to the play page (`/blazium/...`). The browser
 
 The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invalidated`, `wallet.updated`, `focus.gained`, `focus.lost`, `lifecycle.visible`, `lifecycle.hidden`, `net.online`, `net.offline`, `overlay.changed`, `launch.intent`, `audio.host_mute`, and `lifecycle.fullscreen`. `getInitDataJson()` is the init payload the host sent, or `{}` before it arrives.
 
-For typed analytics events, browser unload delivery, sessions, and consent rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
+To send analytics events, see [Send your first event](./analytics/first-event.md#browser-game). For browser unload delivery, sessions, and consent rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
 
 ## Ship a browser pack
 

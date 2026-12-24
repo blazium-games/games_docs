@@ -50,6 +50,31 @@ test("every sitemap page has valid structured data and links to a real Markdown 
   assert.ok(result.markdown > 100);
 });
 
+test("teaching links lead to the current headings and keep all three guides in the sidebar", () => {
+  const page = path => readFileSync(join(build, path), "utf8");
+  const guides = [
+    ["schools", "set-up-a-class-for-a-new-term", "Set up a class"],
+    ["class-enrollment", "join-as-a-student", "Join as a student"],
+    ["campus-network", "", "Campus network guide"],
+  ];
+  for (const [slug, section, label] of guides) {
+    const href = "/docs/" + slug + (section ? "#" + section : "");
+    for (const file of ["index.html", "docs/intro.html"]) {
+      const footer = page(file).split("<footer").at(-1).split("</footer>")[0];
+      const links = [...footer.matchAll(/<a\b[^>]*\bhref=["']?([^"'\s>]+)["']?[^>]*>([^<]*)<\/a>/g)];
+      assert.deepEqual(links.filter(([, url]) => url === href).map(([, , text]) => text), [label], file + " " + href);
+    }
+    const html = page("docs/" + slug + ".html");
+    if (section) {
+      const ids = [...html.matchAll(/<h2\b[^>]*\bid=["']?([^"'\s>]+)/g)].map(([, id]) => id);
+      assert.ok(ids.includes(section), href);
+    }
+    const sidebar = html.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+    for (const [other] of guides) assert.ok(sidebar.includes("/docs/" + other), slug + " to " + other);
+    assert.ok(page("llms.txt").includes("](https://docs.blazium.games" + href + ")"), href);
+  }
+});
+
 test("legacy and short connector links point to the canonical guide", () => {
   for (const path of ["docs/cursor-plugin.html", "docs/cursor-plugin/index.html", "connectors.html", "connectors/index.html"]) {
     const fallback = readFileSync(join(build, path), "utf8");
@@ -98,4 +123,31 @@ test("unified SDK event API page, Markdown twin, and JSON schemas are built clea
   assert.equal(schema.calls.length, 20);
   assert.equal(Object.keys(schema.built_in_events).length, 14);
   assert.ok(vectors.cases.length >= 14);
+});
+
+test("short readings have complete guides, source links and reachable local targets", () => {
+  const index = readFileSync(join(build, "llms.txt"), "utf8");
+  const urls = [...index.matchAll(/\]\(https:\/\/docs\.blazium\.games\/llms\/([\w-]+\.txt)\)/g)].map(m => m[1]);
+  assert.deepEqual(urls.sort(), readdirSync(join(build, "llms")).sort());
+  const full = readFileSync(join(build, "llms-full.txt"), "utf8");
+  assert.ok(urls.length > 0);
+  for (const file of urls) {
+    const reading = readFileSync(join(build, "llms", file), "utf8");
+    assert.ok(Buffer.byteLength(reading) < Buffer.byteLength(full) / 4, file);
+    assert.doesNotMatch(reading, /\]\((?:\.\.?\/|#|\/)|^---\ntitle:/m);
+    const sources = [...reading.matchAll(/^Source: (https:\/\/docs\.blazium\.games\/docs\/\S+)\n\n# .+/gm)];
+    assert.ok(sources.length > 1, file);
+    assert.equal(new Set(sources.map(m => m[1])).size, sources.length);
+    for (const [, target] of reading.matchAll(/(?:Source: |\]\()(https:\/\/docs\.blazium\.games\/[^\s)]+)/g)) {
+      const { pathname, hash } = new URL(target);
+      const html = [join(build, pathname + ".html"), join(build, pathname, "index.html")].find(existsSync);
+      if (!html) assert.ok(existsSync(join(build, pathname)), target);
+      if (html && hash) {
+        // The HTML minifier can remove quotes from a heading ID.
+        const ids = readFileSync(html, "utf8").matchAll(/\sid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g);
+        const fragment = decodeURIComponent(hash.slice(1));
+        assert.ok(Array.from(ids, m => m[1] ?? m[2] ?? m[3]).includes(fragment), target);
+      }
+    }
+  }
 });

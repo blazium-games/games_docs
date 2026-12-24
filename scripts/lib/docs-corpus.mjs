@@ -114,8 +114,43 @@ export function agentFrontMatter() {
   ].join("\n");
 }
 
+// Short, task-specific readings for clients that cannot load the whole manual.
+// Keep each guide complete and in reading order. The source file is also the
+// base for its local links, including those in nested index.md pages.
+const readings = {
+  teaching: ["schools", "class-enrollment", "campus-network"],
+  players: ["storefront/find-a-game", "storefront/buy-and-download", "storefront/library", "storefront/desktop-app", "storefront/get-help"],
+  publishing: ["storefront/create-a-project", "listings", "graphical_assets_guidelines", "press-kit", "anonymous-downloads"],
+  uploads: ["cli/index", "cli/configuration", "cli/uploads", "cli/media", "cli/troubleshooting"],
+  browser: ["web-player", "storefront/embed", "web-sdk", "phaser"],
+};
+
+function readingPage(docsDir, name) {
+  const source = join(docsDir, name + ".md");
+  const url = docUrl(source, docsDir);
+  const markdown = stripFrontMatter(readFileSync(source, "utf8").replaceAll("\r\n", "\n")).trim();
+  const base = DOCS_ORIGIN + "/docs/" + name + ".md";
+  const body = markdown.replace(/\]\(((?:\.\.?\/|#|\/)[^\s)]*)\)/g, (_, href) => {
+    const target = new URL(href, base);
+    target.pathname = target.pathname.replace(/(?:\/index)?\.md$/, "");
+    return "](" + target.href + ")";
+  });
+  return "Source: " + url + "\n\n" + body;
+}
+
+function writeReadings(docsDir, outDir) {
+  const dir = join(outDir, "llms");
+  mkdirSync(dir, { recursive: true });
+  for (const [topic, pages] of Object.entries(readings)) {
+    const title = "# Blazium Games — " + topic;
+    const articles = pages.map(name => readingPage(docsDir, name));
+    writeFileSync(join(dir, topic + ".txt"), [title, ...articles].join("\n\n") + "\n");
+  }
+}
+
 export function writeDocsArtifacts(root, outDir) {
   const docsDir = join(root, "docs");
+  writeReadings(docsDir, outDir);
   const matter = agentFrontMatter();
   for (const file of walk(docsDir)) {
     if (!file.endsWith(".md") || file.includes("llms-full")) continue;
