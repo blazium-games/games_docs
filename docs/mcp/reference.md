@@ -42,6 +42,11 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_stats` | `uid`, `stats` | Replaces the stat list. Covered by `mcp:catalog.write` |
 | `get_funnels` | `uid` | Registered analytics events and their writers |
 | `set_funnels` | `uid`, `funnels` | Replaces the funnel list. Covered by `mcp:catalog.write` |
+| `get_event_definitions` | `uid` | [Custom events](../custom-events.md), their fields, and the last ten versions of the list |
+| `set_event_definition` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations` | Adds or changes one custom event. Covered by `mcp:analytics.write` |
+| `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
+| `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
+| `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
@@ -276,6 +281,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 | `mcp:bugs.write` | Updating bug tickets and changing the in-game bug reporter. Also covers the read routes |
 | `mcp:steam.manage` | Reading and changing Steam auth settings. The Web API key and ticket secret can be set and are never returned |
 | `mcp:analytics.read` | Visitor analytics and events |
+| `mcp:analytics.write` | Changing custom event definitions and funnels. Also covers the read routes |
 | `mcp:keys.manage` | Deploy keys, MCP keys, game server keys, Scripted API secrets, MCP access for admins, and project admins |
 | `mcp:money` | Pricing, editions, sales, sale and refund webhooks, game keys and gift links, wallet, purchases, library, downloads |
 | `mcp:anticheat` | Anticheat for one game. Not included in `mcp:read`, `mcp:write`, or **Full access**. See [Anticheat](#anticheat). |

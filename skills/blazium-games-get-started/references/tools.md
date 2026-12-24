@@ -22,6 +22,11 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `set_stats` | `uid`, `stats` | mcp:catalog.write | Replaces the stat list |
 | `get_funnels` | `uid` | | Registered analytics events and writers |
 | `set_funnels` | `uid`, `funnels` | mcp:catalog.write | Replaces the funnel list |
+| `get_event_definitions` | `uid` | mcp:analytics.read | Custom analytics events, their fields and the last ten versions |
+| `set_event_definition` | `uid`, `event_name`, `fields`, `warn_only`, `aggregations` | mcp:analytics.write | Adds or changes one event |
+| `set_event_definitions` | `uid`, `definitions`, `confirm_remove` | mcp:analytics.write | Replaces the list. Refuses to remove an event that `confirm_remove` does not name |
+| `restore_event_definitions` | `uid`, `version_uid`, `confirm` | mcp:analytics.write | Shows what an earlier version changes. `confirm` restores it |
+| `get_event_results` | `uid`, `event_name`, `days`, `build`, `origin` | mcp:analytics.read | Counts by day and build, numbers of each field, and events that did not fit |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |
