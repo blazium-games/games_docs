@@ -29,6 +29,11 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.38.0, groups of players:
+
+- `list_player_groups`, `set_player_group` and `delete_player_group` read and change [groups of players](../analytics/player-groups.md).
+- `query_analytics`, `query_retention`, `query_cohorts` and `set_analytics_view` take `segment`, the uid of a group, to count only its players.
+
 Developer server 1.37.0, cohort tables:
 
 - `query_cohorts` follows groups of players from their start, for example the new players of two builds, and shows for each later day or week who came back, or the sessions, playtime, revenue or one event for each player.
