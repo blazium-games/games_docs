@@ -24,7 +24,7 @@ Blazium is the marketplace. The buyer pays Blazium. On top of the price, the buy
 
 Grow includes everything Free includes. Scale includes everything Grow includes. The window covers analytics events, including funnel series and owner stats, crash report list and detail, and bug ticket list and detail. Funnel, achievement, and stat definitions stay. The bug intake caps stay. A Free game can still receive new crashes and bug reports. Developer tools that call these private routes see the same cutoff, and so do `chauffeur crashes` and `chauffeur bugs`.
 
-Rows are kept until they are 5 years old, so a later upgrade can read them again. A daily job then deletes analytics events, crash reports, and bug tickets older than 5 years.
+Analytics, crash and bug rows are kept until they are 5 years old, so a later upgrade can read them again. A daily job then deletes analytics events, crash reports, and bug tickets older than 5 years. [Performance metrics](./metrics.md#limits) have the same history on each plan, but days outside it are deleted.
 
 ## School coverage and billing
 

@@ -183,6 +183,7 @@ const sidebars = {
         'web-player',
         'inventory',
         'crash-reporting',
+        'metrics',
         'bug-reporter',
         'anticheat',
         'sdk',
