@@ -29,7 +29,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `list_preview_applications` | `uid`, optional `before` | Applicants for an alpha or beta, newest first. Username and seat, never an email. `pending` counts everyone waiting. `next_before` is the next page |
 | `decide_preview_application` | `uid`, `user_uid`, `username` (invite), `action` (`accept`, `decline`, `remove`, `grant`, or `invite`), optional `idempotency_key` | Accept grants a preview seat. Decline and remove revoke it. `invite` grants a seat by username. `grant` gives that person ownership and waits for the account owner. A seat does not unlock the other sold channel. Write |
 | `grant_preview_ownership` | `uid`, `confirm` (must be true), optional `idempotency_key` | Gives ownership to every current preview holder. Skips people who already own the game. Waits for the account owner. Write |
-| `get_game_analytics` | `uid`, optional `build` | Visitor analytics, the 30-day `downloads` block, and registered funnel events (count, unique devices, daily series). See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
+| `get_game_analytics` | `uid`, optional `build` | Store page views and visitors, the 30-day `downloads` and `plays` blocks, the store funnel, sign-ins and connections, registered funnel events, stable build health, and Scripted API and lobby use. The periods are fixed: 30 days, or the [plan's history](../plans.md). Days are UTC. `build` limits only the registered events. `truncated` marks a block that hit its row limit. See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
 | `get_web_player` | `uid` | Browser player settings: enabled, full build, demo build, size, embed, Discord, Telegram, connect hosts, and share links. An unverified host includes its stable TXT value. Free allows 1, Grow 5, and Scale 10. Web and Phaser packs use the verified hosts. `saas_services` turns on staff-published hosts, which do not use a slot |
 | `add_connect_host` | `uid`, `host`, optional `wildcard` | Saves an outbound hostname and returns `id`, `txt_name`, `token`, and `state`. `token` is a stable hash of the account and the domain. It does not expire, and a later list shows it again. Covered by `mcp:build.write` |
 | `verify_connect_host` | `uid`, `host_id` | Checks the TXT record. A missing or wrong record leaves the host and returns the reason. Verify can wait for DNS. Covered by `mcp:build.write` |
@@ -416,7 +416,7 @@ Field values:
 | `sign_in` | none | Sign in with a typed password and, when a code is required, confirm it. The connection is logged in only after sign-in succeeds |
 | `draft_game_page` | `pitch` | Draft a name, tagline, and description from a short pitch |
 | `improve_game_copy` | `description` | Rewrite an existing description, keeping the facts |
-| `analytics_summary` | `uid` | Summarize recent visitors |
+| `analytics_summary` | `uid` | Summarize the last 30 days of views, visitors, downloads and purchases |
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |
@@ -429,14 +429,14 @@ Field values:
 | `blazium-games://me` | Authenticated user. Account only |
 | `blazium-games://games` | Games list |
 | `blazium-games://games/{uid}` | One game page |
-| `blazium-games://games/{uid}/analytics` | Visitor analytics |
+| `blazium-games://games/{uid}/analytics` | The same answer as `get_game_analytics` |
 | `blazium-games://games/{uid}/crashes` | Crash reports |
 | `blazium-games://games/{uid}/deploy` | Non-secret deploy endpoints and the short code of each deploy key |
 | `blazium-games://games/{uid}/builds` | Builds and crash reporter `build_id` values |
 | `ui://blazium-games/account.html` | Account status, with links to finish sign-in on the website |
 | `ui://blazium-games/approval.html` | Approval status, confirm link, and the emailed code |
 | `ui://blazium-games/dev-game.html` | Store pages you can edit |
-| `ui://blazium-games/analytics.html` | Visitor analytics |
+| `ui://blazium-games/analytics.html` | Analytics: number tiles, daily line charts and tables |
 | `ui://blazium-games/sales.html` | Sales, and a price form that saves when you click |
 | `ui://blazium-games/crashes.html` | Crash reports and a private download link |
 | `ui://blazium-games/bugs.html` | Bug tickets, with buttons to mark one fixed, unidentified, closed, or open, and the log |

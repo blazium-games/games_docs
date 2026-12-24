@@ -25,7 +25,8 @@ Game and account analytics include a `downloads` object:
 | `by_client` | `[{ "client", "count" }]`: the program that downloaded. |
 | `by_outcome` | `[{ "outcome", "count" }]`: every attempt, including refusals. |
 | `by_country` | `[{ "country", "count" }]`: two-letter country codes, where known. |
-| `daily` | `[{ "day", "count" }]`: downloads that went through, per UTC day. |
+| `daily` | `[{ "day", "count" }]`: downloads that went through, per UTC day. A day with none is left out. |
+| `truncated` | `true` when there were more attempts than one report reads (200,000). Only the newest are counted, so the numbers are too low. Left out otherwise. |
 
 Each entry in `per_game` on the account page also has `downloads`, the 30-day total for that project.
 
