@@ -29,6 +29,12 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.34.0, custom events:
+
+- `get_event_definitions`, `set_event_definition`, `set_event_definitions`, `restore_event_definitions` and `get_event_results` manage [custom events](../custom-events.md) and read their results.
+- New scope `mcp:analytics.write`. `mcp:write` covers it too.
+- The `events` block of `get_game_analytics` counts every event. `truncated` is gone from it. `complete` and `reason` say when the totals could not be worked out.
+
 Developer and player servers 1.33.0, buyer service fee:
 
 - `quote_purchase` returns `service_fee_cents`, the 8% + $0.25 the buyer pays on top of the price, and `total_cents` includes it. `buy_post` expects the same total in `confirm_total_cents`.

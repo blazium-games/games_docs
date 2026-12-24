@@ -60,6 +60,7 @@ const sidebars = {
         'storefront/builds-and-reports',
         'deploy',
         'download-analytics',
+        'custom-events',
         'anonymous-downloads',
         'editor-asset-library',
         'connectors',
