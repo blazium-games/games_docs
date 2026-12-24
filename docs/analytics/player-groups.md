@@ -1,14 +1,14 @@
 ---
-title: Groups of players
+title: Player groups
 sidebar_position: 7
 description: Save a group of players by what they did, use it as a filter on your reports, and see why small groups stay hidden.
 ---
 
-# Groups of players
+# Player groups
 
 Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events** and **Explore**.
 
-Open your game's **Analytics** page and choose **Groups**. The page appears when the daily player numbers of your game are worked out. Groups are on every [plan](../plans.md), with no limit that you pay to raise. The plan only decides how many days the rules look at.
+Open your game's **Analytics** page and choose **Player groups**. The link in the row at the top appears when the daily player numbers of your game are worked out. Until then no group has players. Groups are on every [plan](../plans.md), with no limit that you pay to raise. The plan only decides how many days the rules look at.
 
 ## Ready-made groups
 
@@ -42,7 +42,7 @@ A rule on spending, or on an event that carries an amount of money, needs access
 
 ## When a group is worked out
 
-A group is worked out when you save it, and then once a day. The page shows its size, the last day it covers and the time.
+Once the daily player numbers of your game are worked out, a group is worked out when you save it, and then once a day. The page shows its size, the last day it covers and the time.
 
 A report uses the players who are in the group **now**, also for the days before they joined it. "Active in the last 7 days" in a report about last month shows what today's active players did last month.
 

@@ -61,6 +61,7 @@ The row at the top leads to the other pages. **Fixed totals** has the last 30 da
 - Each game shows as many days as its own [plan](../plans.md) keeps: 45 days on Free, 1 year on Grow and 5 years on Scale. The table is open on every plan.
 - Only the owner and the managers of a game see its earnings.
 - A share needs at least 20 players or installs. Below the table you read why a number is missing. A missing number is never shown as 0.
+- Players, new players, retention and time played show **Not ready yet** until the daily player numbers of a game are worked out.
 - **Players of more than one of your games** counts players who are signed in to Blazium Games. It shows no number below 20 players.
 - **Download CSV** saves the table.
 

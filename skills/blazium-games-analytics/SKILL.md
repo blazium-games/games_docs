@@ -98,6 +98,7 @@ Read the answer with care:
 
 - `notes` says what to tell the person. Pass it on.
 - An answer has at most 200 rows. When it has `next`, call again with the same arguments and `next` before you add anything up.
+- Player numbers, retention, cohort tables and player groups are empty until the daily player numbers of the game are worked out. `get_analytics_coverage` says through which day they are. Say so, and do not read it as no players.
 - A value of `null` is not known. It is never 0. With `enough_data` set to `false` there were too few players for a ratio. In a cohort table `state` says it: `too_few_players`, `too_few_active` or `not_happened`. Do not work a hidden number out from other questions.
 - With `complete` set to `false` a part is still missing. Report `reason` when it is there.
 - With `limited_by_plan` set to `true` the plan shows a shorter period than you asked for. Report the dates in the answer and the first allowed day.

@@ -17,7 +17,7 @@ Open your game's **Analytics** page and choose **Explore**.
 3. Filter, for example by country or build, and split by up to two groups.
 4. Choose a number, a line, bars, a table or a histogram.
 
-Every chart has a table with the same numbers, and you can save them as CSV.
+Every chart has a table with the same numbers.
 
 ### Histograms
 
@@ -30,7 +30,7 @@ An average can hide that a few players play very much. A histogram shows how man
 | Earnings | What each buyer brought you, in US dollars |
 | A field of an event | A number field that you [registered](../custom-events.md#fields), such as `score` |
 
-Playtime and sessions come from the daily player numbers. A game without them sees the reason instead of a chart.
+Players, retention, playtime and sessions come from the daily player numbers. Until these are worked out for your game, you see the reason instead of a chart.
 
 ### How many players send an event
 

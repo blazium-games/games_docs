@@ -32,14 +32,15 @@ A name on Blazium Games has at most 64 characters, and a game can register 200 n
 Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-iq/overview/) lists these. We have no page for them today:
 
 - funnels that follow a player through steps in order
-- retention and cohorts, so how many players come back
-- groups of players to compare, and A/B tests
+- A/B tests
 - remote configs, so changing values without a new build
-- your own dashboards, and reports by email
+- reports by email
 - checking the receipt of a purchase
 - an SDK for Unity or Unreal that keeps events and tries again. You send them with [an HTTP request](./first-event.md#unity)
 
 If you need one of these every week, keep GameAnalytics for it.
+
+Retention, [cohort tables](../cohorts.md) and [player groups](./player-groups.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md).
 
 ## What you get here
 

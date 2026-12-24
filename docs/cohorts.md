@@ -8,7 +8,7 @@ description: Follow groups of players from the day, week or build they started w
 
 A cohort is a group of players who started together, for example in the same week or on the same build. A cohort table has one row for each group and one column for each day or week since the start, so you can compare the groups at the same age.
 
-Open **Analytics**, then **Cohorts**, on your project. Every [plan](./plans.md) has this report. The plan decides how far back the groups go: 45 days on Free, one year on Grow and five years on Scale. Older groups are not shown, and the page says so.
+Open **Analytics**, then **Cohorts**, on your project. The table needs the daily player numbers, and the link appears once they are worked out for your game. Every [plan](./plans.md) has this report. The plan decides how far back the groups go: 45 days on Free, one year on Grow and five years on Scale. Older groups are not shown, and the page says so.
 
 ## Did the new build keep players better?
 
