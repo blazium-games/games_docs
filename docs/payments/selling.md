@@ -67,6 +67,27 @@ Blazium Games collects and remits sales tax on game purchases through Stripe Tax
 
 The **Sales** button on the edit page lists purchases, donations, refunds, and your net earnings for that game. Agents can read the same list with `list_game_sales`.
 
+### Revenue and paying players
+
+The top of the Sales page shows a report for the days you choose. You can pick an edition and whether donations count, and download the days as a CSV file. Reports are free on every plan. How far back they go follows [your plan](../plans.md): 45 days on Free, 1 year on Grow, and 5 years on Scale.
+
+| Number | What it means |
+| --- | --- |
+| **Your share** | What your sales put in your balance, after refunds and disputes and before the [cash-out](./wallet-and-cash-out.md) fee. Sales made while the fee still came out of the price are counted after that fee. Tax, card fees and the buyer's service fee are never in it |
+| **Paying players** | Accounts with at least one sale that was not refunded or disputed |
+| **First-time payers** | Paying players whose first purchase of anything in this game is in these days |
+| **Per paying player** | Your share divided by paying players |
+| **Your share of a sale, on average** | Your share divided by the number of sales |
+| **Total for each paying player** | What a paying player has brought in by a number of days after their first purchase, up to day 90 |
+
+- All days are in UTC, and all amounts are in US dollars.
+- A sale counts on the day it was paid. A refund or a dispute takes it off that day, so an older day can change.
+- Donations are left out unless you include them. Memberships are paid to you and not to a game, so they are not here.
+- Paid Scripted API calls and your part of item trades between players are included.
+- The country of a sale is not recorded yet, so sales show as **Not recorded**. A country with fewer than 5 buyers in these days is never named.
+
+Revenue for each player, the share of players who pay, and the total for each player by day show **Not available yet** until daily player numbers are collected. Sales in other shops, such as Steam, are not counted.
+
 ## Download access
 
 Buyers of a paid game need a license to download it. You, your game admins, and anyone you grant a license to (through support) can always download. Free games stay downloadable by any verified account.
