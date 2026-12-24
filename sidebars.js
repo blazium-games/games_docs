@@ -40,6 +40,7 @@ const sidebars = {
         'press-kit',
         'developer-mode',
         'schools',
+        'class-enrollment',
         'campus-network',
         {
           type: 'category',
