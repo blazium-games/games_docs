@@ -35,7 +35,7 @@ The addon is [blazium-games/games_plugin](https://github.com/blazium-games/games
 
 The addon signs in on the login websocket, then uses that session for the lobby and for peer connections. Sign-in and lobbies are described in [Multiplayer](./multiplayer.md). It talks to Blazium over HTTP. It does not ship the native library.
 
-`server_progress` is the only call that uses `await`. Every other call returns through a signal. `record_standard_events` posts `session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` in one request with zero times. It is not a hook for each of those moments.
+`server_progress` is the only call that uses `await`. Every other call returns through a signal. `record_standard_events` sends one event, `session_start`. To send others, call `record_standard_batch` with their names. See [Launch events](./analytics/launch-events.md).
 
 `transfer_item` is the player call. `socket_item`, `unsocket_item`, `set_item_stats`, and `use_item` fail on a player session. Those need the owner, an accepted admin, or a mint key. Unity and Unreal forward those four to the library, and the server still rejects a player session.
 
@@ -99,7 +99,7 @@ A screenshot path has to stay under the game user directory (`user://` on Godot)
 
 Godot, Unity, and Unreal share ownership, achievement unlocks, stat writes, funnel events, a progress read of unlocks and stat values, `SetPresence` when the client may write presence, and the patch-note pull described in [Deploy builds](./deploy.md). For the shared typed event API, built-in fields, sessions, queue rules, and consent across every engine, see [Unified SDK event API](./analytics/sdk-event-api.md).
 
-The Godot addon also transfers an item. Unity and Unreal export the item calls and the server progress read. All three call the Scripted API: the SDK asks the host for a short-lived token for the game (`RequestToken` in the native library), and the Unity and Unreal clients send that token, never the login token. A browser build asks the play origin instead. See [Scripted API](./scripted-api.md#tokens). `record_standard_events` on all three is one batch with zero times, the same kind of call the native library makes.
+The Godot addon also transfers an item. Unity and Unreal export the item calls and the server progress read. All three call the Scripted API: the SDK asks the host for a short-lived token for the game (`RequestToken` in the native library), and the Unity and Unreal clients send that token, never the login token. A browser build asks the play origin instead. See [Scripted API](./scripted-api.md#tokens). `record_standard_events` on all three sends one event, `session_start`.
 
 ## Scoped tokens from the engine host
 

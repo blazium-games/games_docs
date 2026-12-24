@@ -10,6 +10,12 @@ description: One event API across Blazium Engine, Godot, Native C/C++, Unity, Un
 
 Every Blazium Games SDK shares one event contract: the same typed event calls, the same built-in fields, the same session and consent rules, and the same reliable delivery queue. Whether a game ships on Blazium Engine, Godot, Unity, Unreal, Defold, Phaser, C/C++, or plain JavaScript/TypeScript, a `level_complete` or `purchase` event produces the same wire payload and feeds the same reports.
 
+:::note
+
+This page is the plan that every SDK follows. Not every SDK has all of it yet, and some samples below use names that are not released. [What each SDK can do today](./index.md#what-each-sdk-can-do-today) and the samples in [Send your first event](./first-event.md) are for the released versions.
+
+:::
+
 Machine-readable specifications for code generators, SDK test suites, and CI:
 
 - Schema and limits: [https://docs.blazium.games/schemas/sdk-event-api-v1.json](https://docs.blazium.games/schemas/sdk-event-api-v1.json)
