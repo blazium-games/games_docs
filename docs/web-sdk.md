@@ -36,7 +36,7 @@ A result is `{ ok: true, data }` or `{ ok: false, error: { code, message, retrya
 | `lobby.iceServers` | Relay servers. Discord and Telegram return `NOT_SUPPORTED`. |
 | `lobby.forget` | Drop the cached lobby token and relay list. |
 | `lobby.send`, `lobby.start`, `lobby.ready`, `lobby.kick`, `lobby.chat`, `lobby.data` | Live lobby socket ops. The SDK opens `wss://lobby.blazium.online` after the lobby token. A Discord activity uses the proxy host. Discord and Telegram still return `NOT_SUPPORTED` for `lobby.iceServers`. |
-| `bugs.report`, `bugs.notices`, `bugs.ack` | File a bug and read or ack the notices for this player. |
+| `bugs.report`, `bugs.notices`, `bugs.ack` | File a bug and read or ack the notices for this player. `bugs.report` takes `message`, `log`, `screenshot` (a data URL, up to 2 MiB), `engine`, and optionally `report_id`, `build_id` and `session_id`. Use a new random `report_id` of 16 to 128 characters for each report and the same one for a retry: the retry returns the same ticket. |
 | `patches.notices`, `patches.ack` | Read or ack patch notices. |
 | `player.ownership`, `player.progress`, `player.achievement`, `player.stat`, `player.event`, `player.events`, `player.transfer` | Ownership, progress, and one item transfer. The cookie authorizes them. |
 | `chat.token` | A short-lived chat credential. |
