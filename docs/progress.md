@@ -44,9 +44,9 @@ An achievement unlocks once. A stat is an integer with op `set`, `add`, or `max`
 
 The store page lists the definitions. The library shows that player's unlocks and stat values. A game reads the same rows with `GET /api/v1/private/player/progress?game_id=`. The Godot plugin method is `progress()`. The SDK method is `BlaziumAPI_Progress()`. Unity and Unreal call `Progress()` on the user binding. The answer has `achievements` (`slug`, `name`, `unlocked_at`) and `stats` (`slug`, `name`, `value`).
 
-## Allowed events (formerly funnels) {#funnels}
+## Funnels
 
-This list sets which custom event names and writers are accepted by the progress routes — available on **every plan** (including Free). To follow players through multi-step ordered conversion funnels, see [Ordered funnels](./analytics/funnels.md). Legacy routes (`/games/{id}/funnels`), `progress.yml`'s `funnels:` key, and the `get_funnels` / `set_funnels` MCP tools stay working unchanged.
+**Allowed events and writers (legacy name: funnels).** This list sets which custom event names and writers are accepted by the progress routes — available on **every plan** (including Free). To follow players through multi-step ordered conversion funnels, see [Ordered funnels](./analytics/funnels.md). Legacy routes (`/games/{id}/funnels`), `progress.yml`'s `funnels:` key, and the `get_funnels` / `set_funnels` MCP tools stay working unchanged.
 
 `session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` in the native SDK, Unity, and Unreal sends `session_start` only. A browser build of Unity or Unreal sends it through the play page instead, without a player or device id. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as allowed events instead.
 
