@@ -150,7 +150,7 @@ Ask players to opt in before generating a random 16-byte install ID. Encode it a
 
 ## Standard events
 
-Six event names have fixed meanings. Send them from every build and your listing gets a [launch health band](./listings.md#launch-health), and new games can appear on the [Unheard of shelf](./listings.md#shelves).
+Six event names have fixed meanings. Send them from every build and the Builds tab shows a [launch health band](./listings.md#launch-health) for it. Launches of [signed-in players](#launches-that-count-for-the-store) also count for the band on your store page.
 
 | Event | When | Fields |
 |-------|------|--------|
@@ -164,6 +164,20 @@ Six event names have fixed meanings. Send them from every build and your listing
 If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. A custom name such as `level_complete` is a registered funnel, recorded by the signed-in client, a server key, or the scripted lobby. Unknown names are refused on that route. See [Progress](./progress.md).
 
 A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for a health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
+
+### Launches that count for the store
+
+The app ID and build ID are public, so anyone can send launch events with them. Those events fill your own numbers on the Builds tab. They never change the band on your store page, your place in search, or the shelves your game is on.
+
+A launch counts for the store when the player is signed in:
+
+1. Ask for a [scoped token](./standalone-sign-in.md#the-http-calls) with the `events` audience.
+2. Send it as `Authorization: Bearer <token>` with the events.
+3. Set `anonymous` to `false`, and only do so if the player agreed to it.
+
+The player must hold the game in their library, have a confirmed account that is at least a week old, and not work on the game. One player counts once, on however many devices they play. Up to five new players per network address count for a game each day. We store a keyed hash of the account for this game, not the account itself.
+
+The reply has `verified: true` when the events count for the store. Otherwise the events are stored as usual and `verified` is `false`. Tokens last about ten minutes, so ask for a new one before you send a queue of older events.
 
 ### Blazium Engine settings
 

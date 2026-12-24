@@ -31,7 +31,7 @@ Most public routes need no credentials. The rest take a header:
 | Deploy key | `X-Access-Token` and `X-Secret-Key` | Build registration. See [Deploy builds](./deploy.md). |
 | Game id | `X-App-Id` and `X-Build-Id` | Crash, event and bug report ingest. Neither value is a secret. See [Crash reporting](./crash-reporting.md). |
 | Steam auth key | `Authorization: Bearer ...` | The `server` routes of [Steam auth verification](./steam-auth.md), from your own servers. |
-| Scoped game token | `Authorization: Bearer ...` | The [Scripted API](./scripted-api.md#tokens) and a game's lobby routes. A short-lived token for one game and one audience, which the SDK or the web player requests for the signed-in player. Refused everywhere else. |
+| Scoped game token | `Authorization: Bearer ...` | The [Scripted API](./scripted-api.md#tokens), a game's lobby routes, and [launch events that count for the store](./crash-reporting.md#launches-that-count-for-the-store). A short-lived token for one game and one audience, which the SDK or the web player requests for the signed-in player. Refused everywhere else. |
 
 Player keys start with `bgames_play_` and are created at [blazium.games/settings/mcp](https://blazium.games/settings/mcp). Player OAuth tokens come from `https://mcp.blazium.games/.well-known/oauth-authorization-server/player`. See [Player MCP](./mcp/player.md).
 

@@ -109,7 +109,7 @@ Everything above is plain HTTPS, so the game can call it from its own HTTPS clie
 | `GET https://login.blazium.online/api/v1/session/{cid}?wait=10&seen=waiting` with `Authorization: Bearer <secret>` | Long-polls. Returns `state`: `waiting`, `pending` (with `gate`), or `complete` (with `jwt`, `user_id`, `display_name`). A 404 means the sign-in ended. |
 | `DELETE https://login.blazium.online/api/v1/session/{cid}` with the secret | Gives the sign-in back. |
 | `POST https://api.blazium.online/api/v1/public/token/refresh` with the session | Renews the session. Do it in its last third. |
-| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`. |
+| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. |
 | `POST https://api.blazium.online/api/v1/private/logout` with the session | Ends the session. |
 
 Renewing the session ends the scoped tokens made with the old one. Ask again after a renewal. A client that caches tokens must drop the cache when the session changes; the Unity and Unreal clients do.
@@ -121,6 +121,7 @@ Renewing the session ends the scoped tokens made with the old one. Ask again aft
 | Scripted API (`sapi.blazium.online`) | The `sapi` token. See [Scripted API](./scripted-api.md#tokens). |
 | Lobbies and ICE | The `lobby` token on the lobby routes. They return the ticket slobby and ICE use. |
 | Chat (Blazium IRC) | `POST /private/irc/token` with the session returns a ten minute password. It needs a username on the account. |
+| Launch events | The `events` token on `POST /api/v1/public/events`. See [Launches that count for the store](./crash-reporting.md#launches-that-count-for-the-store). |
 | Your dedicated server or backend | The `server` token. The server calls `POST /api/v1/server/verify-player` with its server key (`X-Server-Key`). Each token works once. |
 
 A player who signed in with Steam and has no Blazium account gets the `sapi` and `lobby` tokens through the Steam session, but has no chat, because chat belongs to an account. See [Steam sign-in](./steam-auth.md).
