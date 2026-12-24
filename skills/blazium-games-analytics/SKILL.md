@@ -86,7 +86,7 @@ Analytics are aggregate. Individual visitors are not identifiable through the MC
 2. Call `list_analytics_dimensions` with `uid` for the fields that split or filter, and with `name` for the values of one field, such as a build or an event name.
 3. Call `query_analytics` with the dates. The end day is the first day that is not counted. Take the step "total" for one number over the whole period.
 
-For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. To compare groups of players over time, such as the new players of two builds, call `query_cohorts`. For all games together, call `get_account_analytics`. When a number is missing, `get_analytics_coverage` says which days have numbers.
+For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. To compare groups of players over time, such as the new players of two builds, call `query_cohorts`. For all games together, call `get_account_analytics`. For "which of my games does best" or "how do my games compare", call `compare_games`: one call has every game with the change since the period before. When a value is `null`, report its `reason`. When a number is missing, `get_analytics_coverage` says which days have numbers.
 
 "New players and day 1 retention by country, December against November" is one call: the metrics `new_players` and `retention_day_1`, the dates 2026-12-01 to 2027-01-01, the step "total", split by `country`, compared with 2026-11-01..2026-12-01.
 

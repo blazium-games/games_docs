@@ -53,6 +53,19 @@ The row at the top leads to the other pages. **Fixed totals** has the last 30 da
 
 **All analytics** on the Dashboard adds up every project.
 
+### Compare your games
+
+**Compare your games** on the All analytics page puts every game that you own, manage or read reports of in one table. For each game it shows players, new players, how many came back on day 1 and day 7, time played, earnings, and the share of installs without a crash. Under each number is the change since the period before. Class projects are not in the table.
+
+- The page starts with the last 20 whole days, because every plan can compare those with the 20 days before. Choose other days at the top. Days are UTC.
+- Each game shows as many days as its own [plan](../plans.md) keeps: 45 days on Free, 1 year on Grow and 5 years on Scale. The table is open on every plan.
+- Only the owner and the managers of a game see its earnings.
+- A share needs at least 20 players or installs. Below the table you read why a number is missing. A missing number is never shown as 0.
+- **Players of more than one of your games** counts players who are signed in to Blazium Games. It shows no number below 20 players.
+- **Download CSV** saves the table.
+
+Over the API this is `GET /private/analytics/compare`, and in an MCP client the tool `compare_games`. A key needs `mcp:read`, or `mcp:analytics.read` with `mcp:money` for the earnings. With `mcp:analytics.read` alone the earnings are empty, with the reason.
+
 ## Crashes
 
 **Crashes** lists reports from builds that include the crash reporter, with the platform, version, build and message. **Dump**, **Log** and **Stack trace** download the files; each link works for an hour. See [Crash reporting](../crash-reporting.md).
