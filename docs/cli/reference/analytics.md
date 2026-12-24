@@ -1,7 +1,7 @@
 ---
 title: Analytics
 sidebar_position: 40
-description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, and convert and sync event schemas and references."
+description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
 ---
 
 # Analytics
@@ -10,7 +10,7 @@ description: "Reference for chauffeur analytics: ask for numbers of a game, save
 `query`, `export` and `metrics` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
 :::
 
-`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
+`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
 
@@ -77,6 +77,44 @@ Lists every number with its meaning, and the names each one can be split and fil
 ```bash
 chauffeur analytics metrics
 ```
+
+### `chauffeur analytics check`
+
+Scans local project scripts (`.gd`, `.cs`, `.cpp`, `.h`, `.ts`, `.js`, `.luau` and `.lua`) for analytics event calls and compares each event name against Blazium Games' built-in events and local schema definitions. Nothing is sent over the network: your project code and events stay on your machine.
+
+When an event name is not built-in or listed in the local schemas, `check` prints `file:line` and the closest matching name, then exits with code `1` so CI stops before a build is pushed.
+
+```bash
+chauffeur analytics check --dir .
+chauffeur analytics check --dir . --schemas analytics.json --json
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--dir` | path | `.` | Project directory to scan locally |
+| `--schemas` | paths | auto-detects local schema files such as `analytics.json` | One or more local JSON or YAML event schema files |
+| `--no-builtins` | flag | off | Disallow built-in game events unless they are also listed in `--schemas` |
+| `--strict-dynamic` | flag | off | Fail when an analytics call passes a variable or expression instead of a literal event name |
+
+### `chauffeur analytics codegen`
+
+Generates strongly-typed event name constants and helper functions from Blazium Games' 14 built-in game events and an optional local schema file. Runs completely offline and never sends project files over the network.
+
+```bash
+chauffeur analytics codegen --lang gdscript --out scripts/analytics_events.gd
+chauffeur analytics codegen --lang csharp --in analytics.json --namespace MyGame.Analytics --out AnalyticsEvents.cs
+chauffeur analytics codegen --lang cpp --in analytics.json --out analytics_events.hpp
+chauffeur analytics codegen --lang ts --in analytics.json --out src/analyticsEvents.ts
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--lang` | `gdscript`, `csharp`, `cpp`, `ts` | none (required) | Target language for generated wrappers |
+| `--in` | path | none | Optional local JSON or YAML schema definitions file |
+| `--out` | path | stdout | Output file path |
+| `--class` | name | `BlaziumAnalyticsEvents` | Generated class name for GDScript or C# |
+| `--namespace` | name | none | Generated namespace for C# or C++ |
+| `--include-builtins` | boolean | `true` | Include the 14 built-in game events alongside custom definitions |
 
 ### `chauffeur analytics convert`
 
