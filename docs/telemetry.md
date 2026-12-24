@@ -108,8 +108,8 @@ For player-submitted bug tickets with an optional log and screenshot, call `Blaz
 ### Godot (stock Godot with the Blazium Games addon)
 
 1. Install the [Blazium Games Godot addon](./sdk.md) and configure your `game_uid` and build ID.
-2. Save the player's four consent choices (`crashes`, `errors`, `performance`, `usage`) in `user://telemetry_consent.json` before sending any event or crash report.
-3. Call `BlaziumGames.set_telemetry_consent(...)` (or `set_category_consent`) so launch events and custom events stay off until `usage` is accepted and clear their local queue immediately when declined.
+2. Turn on `blazium/analytics/require_user_consent` in Project Settings. Without it, events are sent before the player has chosen.
+3. Call `set_consent(...)` on your `BlaziumGames` node with the player's choices, for example `{"crashes": true, "errors": true, "performance": false, "usage": true}`. The addon saves them. When `usage` is declined it deletes the events that wait on the device. See [Consent and children](./analytics/consent.md).
 4. Send standard launch events with `record_standard_batch(build_id, events, anonymous)` and in-game bug reports with `report_bug(...)`.
 5. Send crash reports over HTTP to `POST https://api.blazium.online/api/v1/public/crashes` only after the player agrees to `crashes` (see [Crash reporting](./crash-reporting.md#custom-reporter)).
 

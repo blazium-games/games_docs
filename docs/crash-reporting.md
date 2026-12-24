@@ -1,7 +1,7 @@
 ---
 title: Crash reporting
 sidebar_position: 5
-description: Send crash reports, dumps, logs, and custom events from your game to Blazium Games.
+description: Send crash reports, dumps, and logs from your game to Blazium Games.
 ---
 
 # Crash reporting
@@ -138,22 +138,7 @@ One network address can send a game 20 crash reports an hour and 100 a day. A ga
 
 ## Custom events
 
-```http
-POST https://api.blazium.online/api/v1/public/events
-X-App-Id: <game uid>
-X-Build-Id: <build_id>
-Content-Type: application/json
-
-{ "events": [ { "event": "item_used", "anonymous": true, "install_id": "<32 lowercase hex characters>" } ] }
-```
-
-Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The service accepts a valid batch with HTTP 202. One network address can send 300 requests a minute.
-
-Ask players to opt in before generating a random 16-byte install ID. Encode it as 32 lowercase hexadecimal characters. Supply an explicit `anonymous` boolean. Keep the ID out of logs, URLs and custom properties. Use a separate random value for each game. Never use a hardware identifier. The service stores only a keyed hash specific to this game and privacy mode. Legacy anonymous `device_uid` values are discarded.
-
-For typed gameplay events, built-in fields, sessions, persistent queues, retries, and consent across every SDK, see [Unified SDK event API](./analytics/sdk-event-api.md).
-
-`item_used` is a built-in name. Register other names, with their fields, as [Custom events](./custom-events.md).
+Events have their own pages now. Start with [Send your first event](./analytics/first-event.md). The names, fields and samples are in the [event list](./analytics/events.md), and your own names are in [Custom events](./custom-events.md).
 
 ## Standard events
 
@@ -186,97 +171,9 @@ The player must hold the game in their library, have a confirmed account that is
 
 The reply has `verified: true` when the events count for the store. Otherwise the events are stored as usual and `verified` is `false`. Tokens last about ten minutes, so ask for a new one before you send a queue of older events.
 
-### Blazium Engine settings
+### Send launch events
 
-Enable `application/analytics/install_health` and `require_user_consent` only after your service supports install health. Call `Analytics.set_consent(true)` only when a player accepts. Use `Analytics.reset_install_id()` to clear the saved identity and queued analytics. Calling `Analytics.set_consent(false)` withdraws consent. The identifier lives in `user://analytics/install_id`.
-
-With separate consent for native crash events, enable `application/analytics/record_crash_events` and configure the same app and build for Analytics and CrashReporter. Call `Analytics.flush()` at an appropriate point after startup. It sends a single crash event for the failed session under the original build. Script errors, freezes and manual dumps do not count as native crashes. Sharing a detailed report remains a separate choice.
-
-### Example for a custom integration
-
-Use this autoload if you send launch events directly. Call `start_after_consent()` only after the player agrees, and call `reset_install_id()` to clear the saved ID and stop reporting. Choose one integration to avoid duplicate events.
-
-```gdscript
-extends Node
-
-const ENDPOINT := "https://api.blazium.online/api/v1/public/events"
-const APP_ID := "<game uid>"
-const BUILD_ID := "<build_id>"
-const ID_PATH := "user://launch_install_id"
-
-var _install_id := ""
-var _started_ms := 0
-var _input_sent := false
-
-func start_after_consent() -> void:
-	if not _install_id.is_empty():
-		return
-	_install_id = _load_install_id()
-	if _install_id.is_empty():
-		return
-	_started_ms = Time.get_ticks_msec()
-	_send("session_start")
-	await get_tree().process_frame
-	_send("boot_ok", {"ms": _elapsed_ms()})
-
-func reset_install_id() -> void:
-	_install_id = ""
-	_input_sent = false
-	if FileAccess.file_exists(ID_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(ID_PATH))
-
-func _input(event: InputEvent) -> void:
-	if _install_id.is_empty() or _input_sent:
-		return
-	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton:
-		_input_sent = true
-		_send("first_input", {"ms": _elapsed_ms()})
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_send("session_end", {"seconds": _session_seconds()})
-
-func quit_game() -> void:
-	_send("quit")
-	_send("session_end", {"seconds": _session_seconds()})
-	get_tree().quit()
-
-func _elapsed_ms() -> int:
-	return mini(Time.get_ticks_msec() - _started_ms, 600000)
-
-func _session_seconds() -> int:
-	return mini((Time.get_ticks_msec() - _started_ms) / 1000, 86400)
-
-func _load_install_id() -> String:
-	if FileAccess.file_exists(ID_PATH):
-		var saved := FileAccess.get_file_as_string(ID_PATH).strip_edges()
-		if saved.length() == 32 and saved.is_valid_hex_number(false) and saved != "0".repeat(32):
-			return saved.to_lower()
-	var uid := Crypto.new().generate_random_bytes(16).hex_encode()
-	if uid.length() != 32:
-		return ""
-	var file := FileAccess.open(ID_PATH, FileAccess.WRITE)
-	if file == null:
-		return ""
-	file.store_string(uid)
-	file.close()
-	return uid
-
-func _send(name: String, fields := {}) -> void:
-	if _install_id.is_empty():
-		return
-	var ev := {"event": name, "anonymous": true, "install_id": _install_id}
-	ev.merge(fields)
-	var http := HTTPRequest.new()
-	add_child(http)
-	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
-	var err := http.request(ENDPOINT, ["Content-Type: application/json", "X-App-Id: " + APP_ID, "X-Build-Id: " + BUILD_ID],
-		HTTPClient.METHOD_POST, JSON.stringify({"events": [ev]}))
-	if err != OK:
-		http.queue_free()
-```
-
-Set `APP_ID` and the registered `BUILD_ID` for each export (see [CI](./cli/ci.md#crash-reporter-ids)). This example stores the random ID in `user://launch_install_id`. Requests sent while the window closes may not finish. If your game needs a final session event, set `get_tree().auto_accept_quit = false` and quit after the request completes or times out.
+How to send these events from Godot, a browser game, Blazium Engine or your own code is in [Launch events](./analytics/launch-events.md).
 
 ## Symbols
 

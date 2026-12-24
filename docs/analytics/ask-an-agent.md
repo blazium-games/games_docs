@@ -1,0 +1,70 @@
+---
+title: Ask an agent
+sidebar_position: 9
+description: Questions you can ask an AI agent about the analytics of your game, with example answers and the tools it uses.
+---
+
+# Ask an agent
+
+An AI agent can read your game's analytics through our MCP server. You ask in plain words and it looks up the numbers.
+
+[Connect your agent](../mcp/index.md) to `https://mcp.blazium.games/developer` first. It needs the scope `mcp:analytics.read`, or `mcp:read`, which covers more.
+
+## Did the new build make the game harder?
+
+> Compare level starts, completes and fails of builds 1.0.0 and 1.1.0 of my game.
+
+The agent calls `get_event_results`. This is part of a real answer, from a test game we filled with made-up events:
+
+```json
+{
+  "complete": true,
+  "events": [
+    { "name": "level_start", "count": 40,
+      "builds": [ { "build_id": "a057c9b1-…", "count": 25 }, { "build_id": "1978802c-…", "count": 15 } ] },
+    { "name": "level_complete", "count": 27,
+      "builds": [ { "build_id": "a057c9b1-…", "count": 20 }, { "build_id": "1978802c-…", "count": 7 } ] },
+    { "name": "level_fail", "count": 13,
+      "builds": [ { "build_id": "a057c9b1-…", "count": 5 }, { "build_id": "1978802c-…", "count": 8 } ] }
+  ]
+}
+```
+
+It matches the build IDs to versions with `list_game_builds`, and can then tell you:
+
+> In 1.0.0, 20 of 25 level starts ended in a finish (80%). In 1.1.0 it was 7 of 15 (47%), and there were 8 fails. The new build looks harder, but 15 starts are few. Check again when you have more.
+
+Ask for the counts behind each percentage. A share of 15 tries can change a lot by chance.
+
+## How long is a match?
+
+> What are the average and the middle length of a match in the last 30 days, by build?
+
+The agent calls `get_event_results` with `event_name` set to `match_end`. You get average, p50, p90 and the others for each number field. This works only when you [registered the field](../custom-events.md#fields) `seconds`. If you did not, the agent can register it with `set_event_definition` when its key may change analytics.
+
+## Does the new build crash more?
+
+> Is build 1.1.0 worse than 1.0.0?
+
+The agent calls `compare_builds`. The answer has the launch health of both builds, performance numbers and the crashes that only the second build has. It needs [launch events](./launch-events.md) and crash reports from your game.
+
+## How is my store page doing?
+
+> How many people visited my page in the last 30 days, and how many downloaded the game?
+
+The agent calls `get_game_analytics`. You cannot choose the dates of this answer. Most numbers cover the last 30 days, and some go back as far as [your plan](../plans.md).
+
+Visits and downloads are separate totals. An agent that says "3% of visitors downloaded it" is guessing. See [Store page](./numbers.md#store-page).
+
+## Which level do players quit?
+
+The agent cannot answer this from `level_complete` alone, because results are not split by the level. Send [one name for each level](./what-to-track.md#count-each-level-on-its-own) first.
+
+## Check what the agent tells you
+
+- `complete: false` means the number could not be worked out. It does not mean 0.
+- Days are UTC, and today is not over yet.
+- Your own runs and tests are left out unless you ask for them.
+- Ask "which tool and which filters did you use?" when a number looks odd.
+
+What each number means is in [What each number means](./numbers.md). All tools are in the [MCP reference](../mcp/reference.md).

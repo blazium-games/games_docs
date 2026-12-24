@@ -1,0 +1,197 @@
+// The samples of docs/analytics are what a new developer copies. This compares
+// them with scripts/testdata, whose copies games_service sends to its real
+// handlers (testdata/sdk), and with the released Godot addon and web SDK.
+import assert from "node:assert/strict";
+import { createHash, webcrypto } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import vm from "node:vm";
+
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+const page = name => read(`docs/analytics/${name}.md`);
+const requests = file => JSON.parse(read(`scripts/testdata/${file}.json`)).requests;
+const blocks = (text, lang) => [...text.matchAll(new RegExp("^```" + lang + "\\n([\\s\\S]*?)^```", "gm"))].map(m => m[1]);
+const section = (text, title) => text.split(/^### /m).find(part => part.startsWith(`${title}\n`));
+
+const docs = Object.fromEntries(requests("docs-pages").map(r => [r.id, r]));
+const firstEvent = page("first-event");
+const eventList = page("events");
+const spec = JSON.parse(read("static/schemas/sdk-event-api-v1.json"));
+
+const released = {
+  web: ["https://raw.githubusercontent.com/blazium-games/games_sdk/c48ef4cc70982f583a872434375a91b243d4f238/web/blazium-sdk.js", "af524293fec1abe765f1b0e01221579676f7fc3323725499d01cfcb6e0f9742e"],
+  godot: ["https://raw.githubusercontent.com/blazium-games/games_plugin/49ed9581f4a76641cdd55325c9b45c392dc5531b/addons/blazium_games/blazium_games.gd", "50b75dc09dc36944938f12278efda02abfa920d2cf049f1c38b742268d2153c6"],
+};
+
+async function source(name) {
+  const [url, hash] = released[name];
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      assert.equal(response.status, 200, url);
+      const text = await response.text();
+      assert.equal(createHash("sha256").update(text).digest("hex"), hash, url);
+      return text;
+    } catch (error) {
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
+function curl(text) {
+  const command = blocks(text, "bash").find(b => b.startsWith("curl"));
+  return {
+    url: command.match(/https:\S+/)[0],
+    headers: Object.fromEntries([...command.matchAll(/-H "([^:]+): ([^"]*)"/g)].map(m => [m[1].toLowerCase(), m[2]])),
+    body: JSON.parse(command.match(/-d '([\s\S]*)'/)[1]),
+  };
+}
+
+test("the terminal samples send the checked requests", () => {
+  const first = curl(firstEvent);
+  assert.equal(new URL(first.url).pathname, docs["first-event"].path);
+  assert.deepEqual(first.body, docs["first-event"].body);
+  assert.ok(first.headers["x-app-id"] && first.headers["x-build-id"]);
+
+  const server = curl(page("from-your-server"));
+  assert.equal(new URL(server.url).pathname, docs["from-your-server"].path);
+  assert.deepEqual(server.body, docs["from-your-server"].body);
+  assert.ok(server.headers["x-server-key"] && server.headers["x-build-id"]);
+});
+
+test("the Unity and Unreal samples send the same event as the terminal sample", () => {
+  const [cs] = blocks(section(firstEvent, "Unity"), "csharp");
+  const [, name, properties] = cs.match(/Send\(("[^"]+"), ("(?:\\.|[^"\\])*")\)/);
+  const parts = [...cs.match(/string body = (.*);/)[1].matchAll(/"(?:\\.|[^"\\])*"|name|properties/g)].map(m => m[0]);
+  const values = { name: JSON.parse(name), properties: JSON.parse(properties) };
+  assert.deepEqual(JSON.parse(parts.map(p => values[p] ?? JSON.parse(p)).join("")), docs["first-event"].body);
+
+  const [cpp] = blocks(section(firstEvent, "Unreal"), "cpp");
+  const text = [...cpp.matchAll(/TEXT\(("(?:\\.|[^"\\])*")\)/g)].map(m => JSON.parse(m[1]));
+  const fill = [text.find(t => t === "level_complete"), text.find(t => t.startsWith('{"level"'))];
+  const body = text.find(t => t.startsWith('{"editor_test"')).replaceAll("%s", () => fill.shift());
+  assert.deepEqual(JSON.parse(body), docs["first-event"].body);
+  for (const code of [cs, cpp]) {
+    for (const part of [docs["first-event"].path, "X-App-Id", "X-Build-Id"]) assert.ok(code.includes(part), part);
+  }
+});
+
+function browser(sdk, page = {}) {
+  const sent = [];
+  const quiet = { log() {}, info() {}, warn() {}, error() {} };
+  const window = {
+    fetch: async (url, init) => { sent.push({ url: String(url), init }); return new Response('{"ok":true,"count":1}', { status: 202 }); },
+    crypto: webcrypto, console: quiet, navigator: { language: "en-US" },
+    location: { href: "https://game.example/", origin: "https://game.example", hostname: "game.example", protocol: "https:", search: "" },
+    setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, addEventListener() {}, removeEventListener() {},
+    TextEncoder, TextDecoder, URL, URLSearchParams, AbortController, Response, ...page,
+  };
+  window.window = window.self = window.parent = window.top = window;
+  vm.createContext(window);
+  vm.runInContext(sdk, window);
+  return { sent, run: code => vm.runInContext(`(async () => {\n${code}\n})()`, window) };
+}
+
+const ids = text => text.replaceAll("YOUR_GAME_ID", docs["first-event"].headers["x-app-id"]).replaceAll("YOUR_BUILD_ID", docs["first-event"].headers["x-build-id"]);
+const steady = event => Object.fromEntries(Object.entries(event).filter(([key]) => !["event_id", "session_id", "client_time"].includes(key)));
+
+test("the browser samples send the checked request, and the event list works in the web SDK", async () => {
+  const sdk = await source("web");
+  const [code] = blocks(section(firstEvent, "Browser game"), "js");
+  const game = browser(sdk);
+  await game.run(ids(code));
+  const [want] = requests("web-docs-first-event");
+  assert.equal(game.sent.length, 1);
+  assert.equal(new URL(game.sent[0].url).pathname, want.path);
+  assert.equal(game.sent[0].init.headers["X-App-Id"], want.headers["x-app-id"]);
+  assert.equal(game.sent[0].init.headers["X-Build-Id"], want.headers["x-build-id"]);
+  const body = JSON.parse(game.sent[0].init.body);
+  assert.deepEqual({ ...body, events: body.events.map(steady) }, { ...want.body, events: want.body.events.map(steady) });
+
+  const helper = code.slice(0, code.indexOf("await "));
+  const setup = `${helper}\nawait analytics("configure", { app_id: "a", build_id: "b" });\n`;
+  for (const name of Object.keys(spec.built_in_events)) {
+    const list = browser(sdk);
+    await list.run(`${setup}${blocks(section(eventList, name), "js")[0]}\nawait analytics("flush");`);
+    const [event] = JSON.parse(list.sent[0].init.body).events;
+    assert.equal(event.event, name);
+    const { properties } = JSON.parse(blocks(section(eventList, name), "json")[0]);
+    for (const [field, value] of Object.entries(properties)) assert.deepEqual(event[field], value, `${name}.${field}`);
+  }
+
+  const launch = browser(sdk);
+  await launch.run(`const performance = { now: () => 1800.4 };\n${setup}${blocks(page("launch-events"), "js")[0]}\nawait analytics("flush");`);
+  assert.deepEqual(launch.sent.flatMap(s => JSON.parse(s.init.body).events).map(e => [e.event, e.ms]), [["session_start", undefined], ["boot_ok", 1800]]);
+});
+
+test("the browser consent sample sends only after yes", async () => {
+  const sdk = await source("web");
+  const helper = blocks(section(firstEvent, "Browser game"), "js")[0].split("await ")[0];
+  const [sample] = blocks(page("consent"), "js");
+  const parts = {};
+  const document = { querySelector: id => (parts[id] ??= { opened: 0, showModal() { this.opened++; }, close() {} }) };
+  const game = browser(sdk, { document });
+  const finish = 'await analytics("levelComplete", { level: "1-1" });\nawait analytics("flush");';
+  await game.run(`${helper}\n${sample}\n${finish}`);
+  assert.equal(parts["#ask"].opened, 1);
+  assert.equal(game.sent.length, 0, "nothing is sent before the answer");
+  await parts["#no"].onclick();
+  await game.run(`${helper}\n${finish}`);
+  assert.equal(game.sent.length, 0, "nothing is sent after no");
+  await parts["#yes"].onclick();
+  await game.run(`${helper}\n${finish}`);
+  assert.equal(game.sent.length, 1);
+});
+
+// The text between the bracket at start and the one that closes it.
+function inside(text, start) {
+  let depth = 0;
+  for (let i = start; i < text.length; i++) {
+    if ("([{".includes(text[i])) depth++;
+    if (")]}".includes(text[i]) && --depth === 0) return text.slice(start + 1, i);
+  }
+}
+
+function count(args) {
+  if (!args.trim()) return 0;
+  let depth = 0, parts = 1;
+  for (const char of args.replace(/"[^"]*"/g, "x")) {
+    if ("([{".includes(char)) depth++;
+    if (")]}".includes(char)) depth--;
+    if (char === "," && depth === 0) parts++;
+  }
+  return parts;
+}
+
+test("the event list has every built-in event with its fields", () => {
+  const known = /^`([a-z_]+)`$/;
+  const names = eventList.split("## Events\n")[1].split(/^### /m).slice(1).map(part => part.split("\n")[0]);
+  assert.deepEqual([...names].sort(), Object.keys(spec.built_in_events).sort());
+  for (const [name, { required, optional }] of Object.entries(spec.built_in_events)) {
+    const rows = section(eventList, name).split("\n").map(line => line.split("|").map(cell => cell.trim())).filter(cells => known.test(cells[1] ?? ""));
+    const fields = Object.fromEntries(rows.map(cells => [cells[1].match(known)[1], cells[3]]));
+    assert.deepEqual(fields, Object.fromEntries([...Object.keys(required).map(f => [f, "Yes"]), ...Object.keys(optional).map(f => [f, "No"])]), name);
+    const sample = JSON.parse(blocks(section(eventList, name), "json")[0]);
+    assert.equal(sample.event, name);
+    for (const field of Object.keys(sample.properties)) assert.ok(field in fields, `${name}.${field}`);
+    for (const field of Object.keys(required)) assert.ok(field in sample.properties, `${name}.${field}`);
+  }
+});
+
+test("the Godot samples only use what the released addon has", async () => {
+  const addon = await source("godot");
+  const pages = ["first-event", "events", "launch-events", "consent"].map(page).join("\n");
+  const code = blocks(pages, "gdscript").join("\n");
+  const used = new Set([...code.matchAll(/(?<!\.)\bblazium\.([a-z_]+)/g)].map(m => m[1]));
+  assert.ok(used.size > 15);
+  for (const name of used) assert.ok(new RegExp(`^(func|signal|var) ${name}\\b`, "m").test(addon), name);
+  let calls = 0;
+  for (const call of code.matchAll(/(?<!\.)\bblazium\.([a-z_]+)\(/g)) {
+    const args = inside(code, call.index + call[0].length - 1);
+    const signature = inside(addon, addon.search(new RegExp(`^func ${call[1]}\\(`, "m")) + `func ${call[1]}`.length);
+    const optional = (signature.match(/=/g) ?? []).length;
+    assert.ok(count(args) <= count(signature) && count(args) >= count(signature) - optional, `${call[1]}(${args}) and ${signature}`);
+    calls++;
+  }
+  assert.ok(calls > 15);
+});

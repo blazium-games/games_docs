@@ -26,7 +26,7 @@ You can also register a built-in name or a funnel step, to give it fields.
 
 ## Send an event
 
-[Send events](./crash-reporting.md#custom-events) with `POST /api/v1/public/events` from the game, or with `POST /api/v1/server/events` from a dedicated server. Put the fields in `properties`:
+[Send events](./analytics/first-event.md) with `POST /api/v1/public/events` from the game, or with `POST /api/v1/server/events` from a dedicated server. Put the fields in `properties`:
 
 ```json
 { "events": [ { "event": "match_end", "anonymous": true, "properties": { "score": 1200, "mode": "ranked" } } ] }
