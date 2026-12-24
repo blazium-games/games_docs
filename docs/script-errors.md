@@ -23,6 +23,38 @@ The engine sends the type, the `res://` file, line, function, call stack and sce
 
 An error in every frame is one entry with a count. The engine counts up to 100 different places in one run.
 
+The official release export templates leave out most GDScript checks. A release export reports `push_error()`, engine errors and scripts that do not load. It does not report a call on `null`, a missing key, a bad index or a failed `assert()`: there is no message, and the script usually goes on. A debug export reports them, so use one for playtests.
+
+## Collect them with stock Godot
+
+Use the [Godot plugin](https://github.com/blazium-games/games_plugin) 1.4.0 or newer, and turn on `blazium/errors/report` in **Project Settings**. It is off by default.
+
+- **Script errors** need Godot 4.5 or newer. Debug exports report every script error. Release exports report `push_error()` and errors the engine prints while a script runs, because the engine leaves out the other checks there. Turn on `debug/settings/gdscript/always_track_call_stacks` for release exports.
+- **Unclean exits** work in every supported version. A run that crashed, was ended from outside or lost power is one `UNCLEAN_EXIT` at the next start, with its last scene and build. There is no stack.
+- Script errors follow the `errors` choice of the player, and unclean exits follow `crashes`. The text of an error is sent only after the player accepted `errors` with `set_consent()`.
+
+## Errors in the browser player
+
+Turn on **Ask browser players for error reports** on the listing's **Edit -> Webhooks** tab, or set `web_errors` with `set_crash_reporter`. It is off by default and does not depend on the crash webhooks. It covers every engine and needs no code. While it is off, the page neither asks nor sends.
+
+1. A game fails in the browser. The page counts the place in the code and keeps it in memory.
+2. A small box asks the player whether error reports may be sent. It does not take the focus from the game, and it can show exactly what would be sent.
+3. After a yes, the page sends the counts through the play session. After a no it stops recording. The player can save the choice for this game.
+
+| Type | Meaning |
+| --- | --- |
+| `uncaught_error` | An error that no code handled |
+| `unhandled_rejection` | A promise that failed without a handler |
+| `SCRIPT_ERROR` | A script error that a Godot or Blazium game printed |
+| `abort` | The WebAssembly code stopped |
+| `out_of_memory` | The browser gave the game no more memory |
+| `webgl_context_lost` | The graphics context went away and did not return within three seconds |
+| `start_failed` | The game could not load |
+
+A report has the type, file path, line, function, stack, count and error text. The play token, emails, IP addresses and home folder names are removed. It has no player, browser or console output.
+
+A game can turn the reports off with `Blazium.analytics.setConsent({ analytics: true, errors: false })`. `setConsent(false)` and `deleteMyData()` do it too. A game cannot turn them on, because the page asks the player itself. Class playtests and supervised child accounts are never asked.
+
 ## Send errors
 
 Send a `POST` to `https://api.blazium.online/api/v1/public/errors` with the same `X-App-Id` and `X-Build-Id` headers as [crash reports](./crash-reporting.md#what-your-game-needs).
@@ -52,7 +84,7 @@ Send a `POST` to `https://api.blazium.online/api/v1/public/errors` with the same
 
 - `id` is a new random 32-character lowercase hex value for each batch. Keep it when you send the batch again, and it counts once.
 - An entry needs a `type`, and a `file`, `function` or `stack`. The newest call comes first in `stack`.
-- Only paths that start with `res://` are kept.
+- Only paths that start with `res://` are kept. A web address becomes a `res://` path without its host and query.
 - Add up the same error in your game and send its `count`, instead of one request for each.
 - `first_in_run` is true the first time you send this error in one run of the game. It counts the runs with the error.
 - `message` is optional. Send it only if the player agreed to share error texts. Emails, keys, IP addresses and home folder names in it are masked.

@@ -25,6 +25,18 @@ A build that is not registered to that app is refused with `4030`. Every OS, arc
 
 Ask the player before you send a report, and never put a secret in the game or in Project Settings.
 
+## What each platform captures
+
+| Platform | Crashes with a stack | Errors | How |
+| --- | --- | --- | --- |
+| Windows, Linux | Yes | Script errors | Blazium Engine, in export templates built with the crash reporter. See [Blazium Engine](#blazium-engine) |
+| Browser player | No | Uncaught errors, rejected promises, aborts, out of memory and a lost graphics context | The page asks the player. See [Errors in the browser player](./script-errors.md#errors-in-the-browser-player) |
+| macOS, Android, iOS | No | Script errors | Blazium Engine or the Godot plugin |
+| Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
+| Unity, Unreal, other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
+
+The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `errors` or `none`. For `errors` and `none` it has no `crash_free_rate`, unless the game reported a crash itself.
+
 ## Who sent a report
 
 Each crash and bug ticket has an `origin`, so you can tell players from your own testing and servers. The service decides it.
@@ -286,7 +298,7 @@ A report names what is still missing. `missing_modules` lists each file of the c
 
 ## Crash webhooks
 
-Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
+Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. `web_errors` in the same settings is a separate switch: it lets the browser player [ask players for error reports](./script-errors.md#errors-in-the-browser-player). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
 You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 

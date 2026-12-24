@@ -110,7 +110,7 @@ Each build can record its own price. A demo cannot be priced. A web demo is the 
 
 ## Report a bug from the player
 
-When the bug reporter is on for the game (see [In-game bug reporter](./bug-reporter.md#from-the-browser-player)), the browser player shows a small **Report a bug** tab in the corner of the game. It is drawn by the player itself, so it appears on the store page, in an embed, in Discord and Telegram, and on a direct play link. While the reporter is off, the player records nothing.
+When the bug reporter is on for the game (see [In-game bug reporter](./bug-reporter.md#from-the-browser-player)), the browser player shows a small **Report a bug** tab in the corner of the game. It is drawn by the player itself, so it appears on the store page, in an embed, in Discord and Telegram, and on a direct play link. While the reporter is off, the player draws no tab. Error reports are a separate choice: see [Errors in the browser player](./script-errors.md#errors-in-the-browser-player).
 
 The form asks what went wrong and offers an optional contact email. It says what is attached: the game's console output and uncaught errors (newest 500 KiB), the browser, engine, and screen size, and, only if the player ticks it, a screenshot. The player can untick the log. Play tokens, keys, and email addresses are removed from the log before it is sent. Typing in the form does not reach the game.
 
