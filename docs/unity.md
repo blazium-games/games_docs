@@ -128,6 +128,8 @@ A client init that returns `OK` still has to have a logged-on user (on the launc
 | `Progress()` | Reads unlocks and stat values |
 | `SetPresence(status)` | Sets presence when the client may write presence |
 
+In the editor, version 2.4.0 and later has a test mode: set `BlaziumTestMode.GameUid` and `BlaziumTestMode.BuildId`, and the Console shows what the service says about each event. See [Developer runs and test mode](./analytics/sdk-event-api.md#developer-runs-and-test-mode).
+
 In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that. The page's answer comes to `BlaziumWebHost.HostReply` as a method name and JSON, raised from `BlaziumApi.RunCallbacks`. `IsLoggedOn` and `LoginState` give the last state the page sent. Right after `Init` the page may not know yet, so ask again on a later frame.
 
 To send analytics events from Unity today, see [Send your first event](./analytics/first-event.md#unity). The shared rules for all SDKs are in [Unified SDK event API](./analytics/sdk-event-api.md#native-sdk-unity-and-unreal).

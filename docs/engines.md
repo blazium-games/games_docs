@@ -61,6 +61,8 @@ The plugin includes `blazium_api64.dll` and `libblazium_api.so`, and packaging a
 
 Do not call client init and dedicated-server init in the same process.
 
+In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `TestBuildId` under `[BlaziumGames]` in `Config/DefaultGame.ini`, and the Output Log shows what the service says about each event. See [Developer runs and test mode](./analytics/sdk-event-api.md#developer-runs-and-test-mode).
+
 `ReportBug` always sends the in-game report. An empty build id and an empty screenshot path omit those parts. The screenshot path check lives in the engine host, not in the plugin. This plugin does not proxy a Discord activity.
 
 ## game.blaze
