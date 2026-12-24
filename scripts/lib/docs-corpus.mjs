@@ -40,7 +40,10 @@ export function chunksFromMarkdown(markdown, pageUrl) {
   let title = "";
   let buf = [];
   const flush = () => {
-    const text = buf.join("\n").trim();
+    // Excerpts appear on a different host and may be cut mid-sentence.
+    // Keep the label for local links. The result URL leads to the full source.
+    const text = buf.join("\n").trim()
+      .replace(/!?\[([^\[\]\n]*)\]\((?![a-z][a-z0-9+.-]*:)[^)\n]*\)/gi, "$1");
     if (title) sections.push({ url: pageUrl, title, text: text.slice(0, 4000) });
     buf = [];
   };

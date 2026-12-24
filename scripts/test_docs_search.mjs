@@ -53,3 +53,20 @@ test("docs and agent instructions direct queries to the public search handler", 
     assert.ok(!text.includes("https://docs.blazium.games/.well-known/search?q="), name);
   }
 });
+
+test("search excerpts keep labels without pointing into the query handler's directory", () => {
+  const source = [
+    "# Guide",
+    "See [Setup](../cli/index.md#install), [chat](./chat.md) and [help](#help).",
+    "[Manual](https://docs.blazium.games/docs/cli) and [tools](references/tools.md).",
+    "![Window](/img/example.png)",
+  ].join("\n");
+  const [section] = chunksFromMarkdown(source, "https://docs.blazium.games/docs/intro");
+  assert.equal(section.text, [
+    "See Setup, chat and help.",
+    "[Manual](https://docs.blazium.games/docs/cli) and tools.",
+    "Window",
+  ].join("\n"));
+  const relative = /\]\((?:\.{1,2}\/|\/|#|references\/)/;
+  assert.ok(buildDocsIndex(root).every(item => !relative.test(item.text)));
+});
