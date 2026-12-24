@@ -79,7 +79,7 @@ The details for each service:
 - [Steam API disclosure](./legal/steam-api-disclosure.md)
 - [Permissions & Scopes](./legal/permissions.md) for the exact scopes we request
 
-Deleting your Blazium Games account unlinks all of them. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account).
+Deleting your Blazium Games account unlinks all of them and removes their IDs and names. A keyed one-way hash of each ID can stay, so that you can [restore the account](./faq.md#can-i-get-a-deleted-account-back) later. See the [Privacy Policy](https://blazium.games/privacy-policy#6-deleting-your-account).
 
 ## Troubleshooting
 
