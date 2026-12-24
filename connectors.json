@@ -62,7 +62,7 @@
       "maker": "Anthropic",
       "docs": "https://code.claude.com/docs/en/mcp",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "claude",
         "name": "Claude Code",
@@ -126,9 +126,9 @@
       "id": "codex",
       "name": "Codex CLI",
       "maker": "OpenAI",
-      "docs": "https://developers.openai.com/codex/mcp/",
+      "docs": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "codex",
         "name": "Codex CLI",
@@ -158,9 +158,9 @@
       "id": "cursor",
       "name": "Cursor",
       "maker": "Cursor",
-      "docs": "https://cursor.com/docs/context/mcp",
+      "docs": "https://docs.grok.com/build/agents-window/mcp",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "cursor",
         "name": "Cursor",
@@ -191,7 +191,7 @@
       "maker": "Microsoft",
       "docs": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "vscode",
         "name": "VS Code with Copilot",
@@ -208,7 +208,7 @@
       "plugins": "unverified",
       "acp": false,
       "setup": "Open the Command Palette, choose MCP: Add Server, select HTTP and paste the URL. Start the server and approve sign-in.",
-      "limits": "Managed installations can restrict MCP and Copilot tools.",
+      "limits": "Managed installations can restrict MCP and Copilot tools. Copilot sessions in VS Code are moving to the project .mcp.json file, and VS Code still forwards eligible .vscode/mcp.json servers to them.",
       "hostedCommand": "",
       "checkedWith": "",
       "editorCommand": "blazium-cli skill mcp-setup --agent vscode --scope project",
@@ -222,7 +222,7 @@
       "maker": "GitHub",
       "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "copilot",
         "name": "GitHub Copilot CLI",
@@ -271,7 +271,7 @@
       "maker": "xAI",
       "docs": "https://docs.grok.com/build/features/mcp-servers",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "grok",
         "name": "Grok Build",
@@ -318,9 +318,9 @@
       "id": "antigravity",
       "name": "Antigravity",
       "maker": "Google",
-      "docs": "https://antigravity.google/docs/cli/gcli-migration/",
+      "docs": "https://antigravity.google/docs/mcp",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "antigravity",
         "name": "Antigravity",
@@ -352,7 +352,7 @@
       "maker": "Anomaly",
       "docs": "https://opencode.ai/docs/mcp-servers",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "opencode",
         "name": "OpenCode V2",
@@ -416,12 +416,12 @@
       "maker": "Cognition",
       "docs": "https://docs.devin.ai/desktop/devin-local/customizations",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "devin",
         "name": "Devin Desktop and CLI",
         "project_skill_dir": ".devin/skills/blazium",
-        "global_skill_dir": ".devin/skills/blazium",
+        "global_skill_dir": ".agents/skills/blazium",
         "project_mcp_file": ".devin/mcp_config.json",
         "global_mcp_file": ".config/devin/mcp_config.json",
         "mcp_format": "json",
@@ -464,7 +464,7 @@
       "maker": "Block",
       "docs": "https://goose-docs.ai/docs/guides/config-files/",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "goose",
         "name": "Goose",
@@ -495,7 +495,7 @@
       "maker": "Cline",
       "docs": "https://docs.cline.bot/mcp/mcp-overview",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "cline",
         "name": "Cline CLI",
@@ -526,12 +526,12 @@
       "maker": "AWS",
       "docs": "https://kiro.dev/docs/mcp/configuration/",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "kiro",
         "name": "Kiro",
-        "project_skill_dir": ".agents/skills/blazium",
-        "global_skill_dir": ".agents/skills/blazium",
+        "project_skill_dir": ".kiro/skills/blazium",
+        "global_skill_dir": ".kiro/skills/blazium",
         "project_mcp_file": ".kiro/settings/mcp.json",
         "global_mcp_file": ".kiro/settings/mcp.json",
         "mcp_format": "json",
@@ -549,7 +549,7 @@
       "checkedWith": "",
       "editorCommand": "blazium-cli skill mcp-setup --agent kiro --scope project",
       "editorPath": ".kiro/settings/mcp.json",
-      "skillsFolder": ".agents/skills",
+      "skillsFolder": ".kiro/skills",
       "editorTip": "Reconnect in the Kiro MCP panel. Review each tool before enabling automatic approval."
     },
     {
@@ -558,7 +558,7 @@
       "maker": "Nous Research",
       "docs": "https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "hermes",
         "name": "Hermes Agent",
@@ -590,7 +590,7 @@
       "maker": "OpenClaw",
       "docs": "https://docs.openclaw.ai/tools/mcp",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "openclaw",
         "name": "OpenClaw",
@@ -621,7 +621,7 @@
       "maker": "Google",
       "docs": "https://geminicli.com/docs/reference/configuration/",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "gemini",
         "name": "Gemini CLI",
@@ -653,7 +653,7 @@
       "maker": "Zed Industries",
       "docs": "https://zed.dev/docs/reference/all-settings#context-servers",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "zed",
         "name": "Zed",
@@ -684,7 +684,7 @@
       "maker": "Amp",
       "docs": "https://ampcode.com/docs/customize/mcp",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "amp",
         "name": "Amp",
@@ -715,7 +715,7 @@
       "maker": "Roo Code",
       "docs": "https://github.com/RooCodeInc/Roo-Code/blob/main/apps/docs/docs/features/mcp/using-mcp-in-roo.mdx",
       "status": "documented",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "cli": {
         "id": "roo",
         "name": "Roo Code",
