@@ -91,9 +91,9 @@ The Unity package and the Unreal plugin also have an engine-native player sessio
 
 ## Bug reports
 
-The Godot addon's `report_bug`, Unity's `ReportBug`, and Unreal's `ReportBug` always send the in-game report. They take the message, version, OS, architecture, log, build id, and screenshot path, and an empty value leaves that part out. The build id goes in `X-Build-Id`.
+The Godot addon's `report_bug`, Unity's `ReportBug`, and Unreal's `ReportBug` always send the in-game report. They take the message, version, OS, architecture, log, build id, and screenshot path (the Godot addon takes the screenshot path before the build id), and an empty value leaves that part out. The build id goes in `X-Build-Id`.
 
-On the native library, `ReportInGameBug` sends every field. `ReportBug` sends the same in-game report with the log but without a build id or screenshot. On the engine, `report_ingame_bug` is the in-game call. `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses.
+On the native library, `ReportInGameBug` sends every field. `ReportBug` sends the same in-game report with the log but without a build id or screenshot. On the engine, `BlaziumGames.report_bug` is the in-game call. `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses.
 
 A screenshot path has to stay under the game user directory (`user://` on Godot) and stops at 32 MiB. The service redacts the log before storage. See [Bug reporter](./bug-reporter.md).
 
