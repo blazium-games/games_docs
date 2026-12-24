@@ -124,6 +124,8 @@ A client init that returns `OK` still has to have a logged-on user (on the launc
 
 In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that. The page's answer comes to `BlaziumWebHost.HostReply` as a method name and JSON, raised from `BlaziumApi.RunCallbacks`. `IsLoggedOn` and `LoginState` give the last state the page sent. Right after `Init` the page may not know yet, so ask again on a later frame.
 
+For typed game events, built-in fields, persistent queuing, and consent across Unity and native builds, see [Unified SDK event API](./analytics/sdk-event-api.md#native-sdk-unity-and-unreal).
+
 ## Bugs, patch notices, and items
 
 `ReportBug(message, clientVersion, osName, arch, logText, buildId, screenshotPath)` always calls the in-game report. `buildId` and `screenshotPath` default to empty, and an empty value omits that part. The screenshot path check lives in the engine host, not in the C# wrapper. The service redacts the log before storage.

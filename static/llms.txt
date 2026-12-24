@@ -126,6 +126,7 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 - [Deploy builds](https://docs.blazium.games/docs/deploy): Upload builds and symbols from CI.
 - [Crash reporting](https://docs.blazium.games/docs/crash-reporting): Crashes and the six standard launch events from a game.
+- [Unified SDK event API](https://docs.blazium.games/docs/analytics/sdk-event-api): Typed game events, built-in fields, sessions, persistent queue, retries, consent, and shared contract tests across every Blazium SDK.
 - [Progress](https://docs.blazium.games/docs/progress): Achievements, stats, registered funnel events, and rich presence.
 - [Engines](https://docs.blazium.games/docs/engines): Godot, Unity, and Unreal bindings.
 - [Sign-in without the launcher](https://docs.blazium.games/docs/standalone-sign-in): Sign a player in from a web, mobile, console, or desktop game outside the Blazium launcher, with a link, a QR code, or a short code. One session works for the Scripted API, lobbies, ICE, chat, and your own servers. Unity, Unreal, the SDK, and plain HTTP.

@@ -16,7 +16,7 @@ Blazium Games gives your game one privacy-first telemetry and reporting flow tie
 | **Usage & launch health** | Did the build boot, reach first input, and run crash-free? | Off until the player allows `usage` | Listing **Builds** health band, **Analytics** tab, `get_game_analytics` |
 | **Player bug reports** | What went wrong in the player's own words, with an optional log and screenshot? | Sent only when the player submits a report | Listing **Bugs** tab, `list_bug_tickets`, `chauffeur bugs` |
 
-For detailed transport formats, symbols, and webhook signatures, also see [Crash reporting](./crash-reporting.md), [In-game bug reporter](./bug-reporter.md), [Download analytics](./download-analytics.md), and [Store privacy forms](./store-privacy-forms.md).
+For detailed transport formats, symbols, and webhook signatures, also see [Unified SDK event API](./analytics/sdk-event-api.md), [Crash reporting](./crash-reporting.md), [In-game bug reporter](./bug-reporter.md), [Download analytics](./download-analytics.md), and [Store privacy forms](./store-privacy-forms.md).
 
 ## Four independent consent choices
 

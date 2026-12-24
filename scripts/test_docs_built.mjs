@@ -84,3 +84,18 @@ test("the three home illustrations expose one label each and hide their nested S
   }
   assert.equal((main.match(/<svg [^>]*aria-hidden="?true"?/g) ?? []).length, 3);
 });
+
+test("unified SDK event API page, Markdown twin, and JSON schemas are built cleanly", () => {
+  const html = readFileSync(join(build, "docs", "analytics", "sdk-event-api.html"), "utf8");
+  for (const id of ["blazium-engine", "godot-plugin", "native-sdk-unity-and-unreal", "web-sdk-phaser-and-defold", "shared-contract-tests"]) {
+    assert.match(html, new RegExp(`id=["']?${id}["' >]`), `missing heading anchor #${id}`);
+  }
+  const twin = readFileSync(join(build, "docs", "analytics", "sdk-event-api.md"), "utf8");
+  assert.ok(twin.startsWith("---\nagent:\n"));
+  assert.ok(twin.includes("# Unified SDK event API"));
+  const schema = JSON.parse(readFileSync(join(build, "schemas", "sdk-event-api-v1.json"), "utf8"));
+  const vectors = JSON.parse(readFileSync(join(build, "schemas", "sdk-event-contract-vectors-v1.json"), "utf8"));
+  assert.equal(schema.calls.length, 20);
+  assert.equal(Object.keys(schema.built_in_events).length, 14);
+  assert.ok(vectors.cases.length >= 14);
+});
