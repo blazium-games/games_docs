@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: d49c428e14d49eea9b04c04c680f836887e340cd3b667dc76b0f6e84d4cca413
+canonical_source_sha256: 8be9b0b2fe7b3994c200faca0c00f4a3b34ed06804805f5d2b8378231b711026
 ---
 
 :::note
@@ -175,7 +175,7 @@ When we delete an account:
 - your alpha and beta applications are deleted;
 - you are removed from your classes, and your name and email address are removed from the class lists. Work you handed in stays with the school without your name, username or email address. We do not change the text itself, so a name or other personal detail that you typed in it stays there;
 - your guest links to class projects stop working and their labels and instructions are removed, showcase entries you agreed to are hidden, and your agreements are deleted;
-- your project credits, the credit invitations you sent that nobody has accepted, and your portfolio are deleted;
+- your project credits, the credit invitations you sent that nobody has answered, and your portfolio are deleted;
 - your AI agents' event subscriptions are deleted.
 
 We keep the other records of the account, such as purchases, reviews, and achievements, without your name on them. Downloaded content licenses persist.
