@@ -50,6 +50,31 @@ test("every sitemap page has valid structured data and links to a real Markdown 
   assert.ok(result.markdown > 100);
 });
 
+test("teaching links lead to the current headings and keep all three guides in the sidebar", () => {
+  const page = path => readFileSync(join(build, path), "utf8");
+  const guides = [
+    ["schools", "set-up-a-class-for-a-new-term", "Set up a class"],
+    ["class-enrollment", "join-as-a-student", "Join as a student"],
+    ["campus-network", "", "Campus network guide"],
+  ];
+  for (const [slug, section, label] of guides) {
+    const href = "/docs/" + slug + (section ? "#" + section : "");
+    for (const file of ["index.html", "docs/intro.html"]) {
+      const footer = page(file).split("<footer").at(-1).split("</footer>")[0];
+      const links = [...footer.matchAll(/<a\b[^>]*\bhref=["']?([^"'\s>]+)["']?[^>]*>([^<]*)<\/a>/g)];
+      assert.deepEqual(links.filter(([, url]) => url === href).map(([, , text]) => text), [label], file + " " + href);
+    }
+    const html = page("docs/" + slug + ".html");
+    if (section) {
+      const ids = [...html.matchAll(/<h2\b[^>]*\bid=["']?([^"'\s>]+)/g)].map(([, id]) => id);
+      assert.ok(ids.includes(section), href);
+    }
+    const sidebar = html.match(/<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+    for (const [other] of guides) assert.ok(sidebar.includes("/docs/" + other), slug + " to " + other);
+    assert.ok(page("llms.txt").includes("](https://docs.blazium.games" + href + ")"), href);
+  }
+});
+
 test("legacy and short connector links point to the canonical guide", () => {
   for (const path of ["docs/cursor-plugin.html", "docs/cursor-plugin/index.html", "connectors.html", "connectors/index.html"]) {
     const fallback = readFileSync(join(build, path), "utf8");
