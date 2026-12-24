@@ -124,3 +124,30 @@ test("unified SDK event API page, Markdown twin, and JSON schemas are built clea
   assert.equal(Object.keys(schema.built_in_events).length, 14);
   assert.ok(vectors.cases.length >= 14);
 });
+
+test("short readings have complete guides, source links and reachable local targets", () => {
+  const index = readFileSync(join(build, "llms.txt"), "utf8");
+  const urls = [...index.matchAll(/\]\(https:\/\/docs\.blazium\.games\/llms\/([\w-]+\.txt)\)/g)].map(m => m[1]);
+  assert.deepEqual(urls.sort(), readdirSync(join(build, "llms")).sort());
+  const full = readFileSync(join(build, "llms-full.txt"), "utf8");
+  assert.ok(urls.length > 0);
+  for (const file of urls) {
+    const reading = readFileSync(join(build, "llms", file), "utf8");
+    assert.ok(Buffer.byteLength(reading) < Buffer.byteLength(full) / 4, file);
+    assert.doesNotMatch(reading, /\]\((?:\.\.?\/|#|\/)|^---\ntitle:/m);
+    const sources = [...reading.matchAll(/^Source: (https:\/\/docs\.blazium\.games\/docs\/\S+)\n\n# .+/gm)];
+    assert.ok(sources.length > 1, file);
+    assert.equal(new Set(sources.map(m => m[1])).size, sources.length);
+    for (const [, target] of reading.matchAll(/(?:Source: |\]\()(https:\/\/docs\.blazium\.games\/[^\s)]+)/g)) {
+      const { pathname, hash } = new URL(target);
+      const html = [join(build, pathname + ".html"), join(build, pathname, "index.html")].find(existsSync);
+      if (!html) assert.ok(existsSync(join(build, pathname)), target);
+      if (html && hash) {
+        // The HTML minifier can remove quotes from a heading ID.
+        const ids = readFileSync(html, "utf8").matchAll(/\sid=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g);
+        const fragment = decodeURIComponent(hash.slice(1));
+        assert.ok(Array.from(ids, m => m[1] ?? m[2] ?? m[3]).includes(fragment), target);
+      }
+    }
+  }
+});
