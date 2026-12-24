@@ -63,6 +63,7 @@ The agent cannot answer this from `level_complete` alone, because results are no
 ## Check what the agent tells you
 
 - `complete: false` means the number could not be worked out. It does not mean 0.
+- `sales_visible: false` means you or the key may not see purchases and earnings. They are null, and that does not mean 0. Sales are for the owner and the managers of the project, and the key needs `mcp:read` or `mcp:money`.
 - Days are UTC, and today is not over yet.
 - Your own runs and tests are left out unless you ask for them.
 - Ask "which tool and which filters did you use?" when a number looks odd.

@@ -47,6 +47,7 @@ Days are UTC, written `YYYY-MM-DD`. `daily[]`, `downloads.daily[]` and `plays.da
 | `last_30_days.players_active` | 30 days | Library players who played. A person who played two of the games counts once |
 | `funnel.visits`, `funnel.downloads`, `funnel.purchases` | 30 days | Page views, downloads from the store page (each signed-in player once, without the team) and purchases without donations. Totals for the same days, not one visitor's steps |
 | `funnel.download_rate`, `funnel.purchase_rate` | 30 days | Downloads per view, and purchases per download, as a ratio. The totals are not linked, so it is not a conversion rate and can be above 1. Left out when there is nothing to divide by |
+| `sales_visible`, `sales_hidden_reason` | Now | `sales_visible` is false for a team member who is not the owner or a manager, and for a key without `mcp:read` or `mcp:money`. Purchases and earnings are then null, not 0. Tell the person the reason |
 | `daily[].day`, `daily[].count` | 30 days | Store page views per day |
 | `total_views` | Plan history | Store page views (`visited` actions) |
 | `unique_visitors` | Plan history | Distinct browser sessions that viewed the page |
