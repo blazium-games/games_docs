@@ -47,6 +47,15 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
 | `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
 | `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
+| `query_analytics_histogram` | `uid`, `of` (`playtime`, `sessions`, `earnings` or `event_field`), optional `event`, `field`, `from`, `to`, `filters` | How a number is spread over players, buyers or events, with the average, the middle value and the share of the top tenth. Earnings need the owner or a manager |
+| `list_saved_analytics` | `uid` | The [saved charts and dashboards](../analytics/explore.md) you may see, and the four ready-made dashboards |
+| `get_analytics_view` | `uid`, `view_uid`, optional `from`, `to` | The numbers of a saved chart now. At most 200 rows. `notes` says what to tell the person |
+| `get_analytics_dashboard` | `uid`, `dashboard_uid` | The charts of a dashboard in their order, with size and question, and its `revision` |
+| `set_analytics_view` | `uid`, optional `view_uid`, `name`, `chart`, `shared`, `metrics` or `histogram`, `days` or `from` and `to`, `step`, `group_by`, `filters`, `compare_to`, `limit` | Saves a chart, or changes one with `view_uid`. What is left out stays, but `metrics` or `histogram` replaces the whole question. Covered by `mcp:analytics.write` |
+| `set_analytics_dashboard` | `uid`, `name`, `shared`, `items`, optional `dashboard_uid` with `revision` | Makes a dashboard, or replaces the name, charts and order of one. An old `revision` is refused. Covered by `mcp:analytics.write` |
+| `delete_analytics_view` | `uid`, `view_uid`, `confirm` | Deletes a saved chart, also from every dashboard, and ends its public link. Covered by `mcp:analytics.write` |
+| `delete_analytics_dashboard` | `uid`, `dashboard_uid`, `confirm` | Deletes a dashboard. Its charts stay saved. Covered by `mcp:analytics.write` |
+| `revoke_analytics_public_link` | `uid`, `view_uid` | Takes back the public link of a chart. A person makes one on the website. Covered by `mcp:analytics.write` |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |

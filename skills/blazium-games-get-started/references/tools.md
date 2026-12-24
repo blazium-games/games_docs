@@ -27,6 +27,15 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `set_event_definitions` | `uid`, `definitions`, `confirm_remove` | mcp:analytics.write | Replaces the list. Refuses to remove an event that `confirm_remove` does not name |
 | `restore_event_definitions` | `uid`, `version_uid`, `confirm` | mcp:analytics.write | Shows what an earlier version changes. `confirm` restores it |
 | `get_event_results` | `uid`, `event_name`, `days`, `build`, `origin` | mcp:analytics.read | Counts by day and build, numbers of each field, and events that did not fit |
+| `query_analytics_histogram` | `uid`, `of` (`playtime`, `sessions`, `earnings` or `event_field`), optional `event`, `field`, `from`, `to`, `filters` | mcp:analytics.read | How a number is spread over players, buyers or events, with the average, the middle value and the share of the top tenth. Earnings need the owner or a manager |
+| `list_saved_analytics` | `uid` | mcp:analytics.read | The saved charts and dashboards you may see, and the four ready-made dashboards |
+| `get_analytics_view` | `uid`, `view_uid`, optional `from`, `to` | mcp:analytics.read | The numbers of a saved chart now. At most 200 rows. `notes` says what to tell the person |
+| `get_analytics_dashboard` | `uid`, `dashboard_uid` | mcp:analytics.read | The charts of a dashboard in their order, with size and question, and its `revision` |
+| `set_analytics_view` | `uid`, optional `view_uid`, `name`, `chart`, `shared`, `metrics` or `histogram`, `days` or `from` and `to`, `step`, `group_by`, `filters`, `compare_to`, `limit` | mcp:analytics.write | Saves a chart, or changes one with `view_uid`. What is left out stays, but `metrics` or `histogram` replaces the whole question |
+| `set_analytics_dashboard` | `uid`, `name`, `shared`, `items`, optional `dashboard_uid` with `revision` | mcp:analytics.write | Makes a dashboard, or replaces the name, charts and order of one. An old `revision` is refused |
+| `delete_analytics_view` | `uid`, `view_uid`, `confirm` | mcp:analytics.write | Deletes a saved chart, also from every dashboard, and ends its public link |
+| `delete_analytics_dashboard` | `uid`, `dashboard_uid`, `confirm` | mcp:analytics.write | Deletes a dashboard. Its charts stay saved |
+| `revoke_analytics_public_link` | `uid`, `view_uid` | mcp:analytics.write | Takes back the public link of a chart. A person makes one on the website |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |

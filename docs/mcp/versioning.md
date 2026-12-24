@@ -29,6 +29,11 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.37.0, saved charts and dashboards:
+
+- `list_saved_analytics`, `get_analytics_view` and `get_analytics_dashboard` read [saved charts and dashboards](../analytics/explore.md). `query_analytics_histogram` shows how a number is spread.
+- `set_analytics_view`, `set_analytics_dashboard`, `delete_analytics_view`, `delete_analytics_dashboard` and `revoke_analytics_public_link` change them, with the scope `mcp:analytics.write`.
+
 Developer server 1.35.0, crashes and performance:
 
 - New tools `get_crash_group` and `update_crash_group` read and change one crash group. `list_crash_groups` takes filters, `sort` and `page`.
