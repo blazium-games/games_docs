@@ -31,10 +31,13 @@ Write clients that ignore fields they don't know.
 
 Developer server 1.36.0, analytics questions:
 
-- `query_analytics` answers questions about any period: split by up to two fields, filtered, and compared with another period. It covers players, retention, playtime, store visits, downloads, browser plays, sales and custom events.
+- `query_analytics` answers questions about any period: split by up to two fields, filtered, and compared with another period. It covers players, retention, playtime, store visits, downloads, browser plays, sales and custom events. Player numbers are `null`, with a `reason`, until the daily player numbers are worked out.
 - `query_retention` says how many new players came back after 1, 3, 7, 14 or 30 days.
 - `list_analytics_metrics` and `list_analytics_dimensions` list the numbers, fields and values to use in a question. `get_analytics_coverage` says which days have numbers.
 - `get_account_analytics` adds up the store numbers of all your games.
+- `failed_blocks` in `get_game_analytics`, and `complete` in `get_sapi_analytics` and `get_lobby_analytics`, say when numbers could not be loaded. Do not read those numbers as 0.
+- `get_game_build` and `set_host_fetch` return `host_fetch_paused` for a host file URL that is saved and off on the Free plan. `plan_required` with `in_use` in the browser player settings now means set up and off.
+- `public_band` and `verified_players` in `get_build_health` have no time limit any more. Each version needs 20 signed-in players who hold the game.
 
 Developer server 1.35.0, crashes and performance:
 

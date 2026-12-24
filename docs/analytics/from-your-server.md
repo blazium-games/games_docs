@@ -36,7 +36,7 @@ The body and the answer are the same as in [Send your first event](./first-event
 
 ## 3. Read it
 
-Open **Analytics**, then **Results and settings** under **Custom events**, and set **Sent by** to **Servers**.
+Open **Analytics**, then **Events**, and set **Sent by** to **Servers**.
 
 **Players** and **Everyone** include your servers too. Send each thing from one side only. If the server sends `match_end`, the game should not.
 

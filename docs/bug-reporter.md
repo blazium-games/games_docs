@@ -44,6 +44,10 @@ When a file cannot be stored, the answer is `503` with code `5030` and no ticket
 
 ### The call in your engine
 
+:::note
+This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.1, Unity package 2.3.2 and Unreal plugin 2.3.1. In those and older versions a picture that cannot be sent can be lost without a reason or stop the report, nothing is kept for later, and `BlaziumGames.report_bug` takes no build ID or picture and has no `bug_report_finished`. The Defold call is not in a released version yet.
+:::
+
 | Engine | Call | The outcome |
 |---|---|---|
 | Blazium Engine | `BlaziumGames.report_bug(message, client_version, os_name, arch, log_text, build_id, screenshot_path)` | Signal `bug_report_finished(result)` |

@@ -6,6 +6,10 @@ description: "Reference for chauffeur analytics: ask for numbers of a game, save
 
 # Analytics
 
+:::note
+`query`, `export` and `metrics` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
+:::
+
 `analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
@@ -38,7 +42,7 @@ chauffeur analytics query --game <game_uid> --metrics events:level_end --filter 
 | `--offset` | number | 0 | Groups to skip |
 | `--in` | path or `-` | none | Read the question from a JSON file or standard input. Flags replace what it says |
 
-In the table, `-` means that there is no value, for example because a ratio has fewer than 20 players behind it. `*` marks a number that can still change. A count of nothing is 0. `--json` prints the whole answer.
+In the table, `-` means that there is no value, for example because a ratio has fewer than 20 players behind it. Player numbers have no value until the service has worked out its daily player numbers, and the answer says so. `*` marks a number that can still change. A count of nothing is 0. `--json` prints the whole answer.
 
 Your [project plan](../../plans.md) decides how far back the numbers go: 45 days on Free, one year on Grow and five years on Scale. When you ask for more, the answer has the days that the plan shows, and says so.
 
