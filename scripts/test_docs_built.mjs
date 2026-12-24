@@ -164,3 +164,12 @@ test("missing or misdirected discovery tags fail the release check", () => {
   assert.throws(() => docMarkdown(home.slice(0, last) + bad + home.slice(last + query.length), origin), /docs search/);
   assert.throws(() => docMarkdown(home.replace(skills, "/.well-known/agent-skills/index.json"), origin), /skills index/);
 });
+
+// A marker such as [DAY OF RELEASE] stands for a fact that is known only at the release.
+test("no legal page has an open marker left", () => {
+  const legal = join(root, "docs", "legal");
+  for (const name of readdirSync(legal).filter(name => name.endsWith(".md"))) {
+    const text = readFileSync(join(legal, name), "utf8");
+    assert.deepEqual(text.match(/\[[A-Z]{2,}(?: [A-Z]+)+\]/g) ?? [], [], `${name}: fill in the marker`);
+  }
+});
