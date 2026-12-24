@@ -11,7 +11,7 @@ Blazium Games gives your game one privacy-first telemetry and reporting flow tie
 | Pillar | What it answers | Default when consent is required | Where to read it |
 | --- | --- | --- | --- |
 | **Crash reports** | Why did the native process crash or freeze? | Off until the player allows `crashes` | Listing **Crashes** tab, `list_crash_groups`, `list_game_crashes`, `chauffeur crashes` |
-| **Script errors** | Which non-crashing script errors are players hitting? | Off until the player allows `errors` | Listing **Crashes** tab, `list_game_crashes` |
+| **Script errors** | Which non-crashing script errors are players hitting? | Off until the player allows `errors` | [Script errors API](./script-errors.md#read-the-errors) |
 | **Performance metrics** | Where do frame times, rendering, memory, or network degrade? | Off until the player allows `performance` | Performance measurement windows per build and scene |
 | **Usage & launch health** | Did the build boot, reach first input, and run crash-free? | Off until the player allows `usage` | Listing **Builds** health band, **Analytics** tab, `get_game_analytics` |
 | **Player bug reports** | What went wrong in the player's own words, with an optional log and screenshot? | Sent only when the player submits a report | Listing **Bugs** tab, `list_bug_tickets`, `chauffeur bugs` |
@@ -23,7 +23,7 @@ For detailed transport formats, symbols, and webhook signatures, also see [Unifi
 Players choose each telemetry category on its own:
 
 1. **`crashes` (Crash reports):** native crash minidumps, crash metadata, sanitized logs, and freeze reports.
-2. **`errors` (Script errors):** non-crashing script error reports with sanitized breadcrumbs and tags.
+2. **`errors` (Script errors):** [script errors](./script-errors.md) that did not end the game: the place in the script and how often it failed.
 3. **`performance` (Performance metrics):** aggregated frame time, rendering, memory, and network measurement windows.
 4. **`usage` (Usage and launch health):** `session_start`, `boot_ok`, `first_input`, `session_end`, `quit`, confirmed native `crash` launch events, and registered custom events.
 
