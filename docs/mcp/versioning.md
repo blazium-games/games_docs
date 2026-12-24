@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.39.0, alerts:
+
+- `get_analytics_alerts` and `set_analytics_alerts` manage [alerts about player numbers](../analytics-alerts.md), and `set_weekly_report` turns the weekly report on or off. The event `analytics.alert` says that an alert started or ended.
+
 Developer server 1.38.0, more analytics questions:
 
 - `query_cohorts` follows groups of players from their start, for example the new players of two builds, and shows for each later day or week who came back, or the sessions, playtime, revenue or one event for each player.

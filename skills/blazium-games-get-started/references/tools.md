@@ -24,6 +24,9 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `get_analytics_coverage` | `uid` | | Which days have numbers, and how far back the plan shows |
 | `compare_games` | optional `from`, `to`, `limit`, `offset` | | All your games side by side, with the change since the period before |
 | `get_account_analytics` | optional `offset` | | Store numbers of all your games together, and per game |
+| `get_analytics_alerts` | `uid` | | Alerts about player numbers, which are open, and the weekly report |
+| `set_analytics_alerts` | `uid`, optional `rules`, `no_events`, `retention_drop`, `refused_events`, `email_owner` | | Change the alerts. `rules` is the whole list |
+| `set_weekly_report` | `uid`, `email` or `discord` | | Turn the weekly report on or off |
 | `get_achievements` | `uid` | | Achievement definitions and writers |
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
 | `get_stats` | `uid` | | Integer stats, op, and writers |

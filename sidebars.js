@@ -83,6 +83,7 @@ const sidebars = {
         },
         'custom-events',
         'player-data',
+        'analytics-alerts',
         'anonymous-downloads',
         'editor-asset-library',
         'connectors',
