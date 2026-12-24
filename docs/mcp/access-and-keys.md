@@ -48,6 +48,15 @@ Over MCP, rotating an account or deploy key, deleting a deploy key, creating mor
 
 Before rotating, find every place the old key is used (MCP client configs, CI secrets) so you can update them right away.
 
+## Agent sign-ins
+
+An agent can connect first and sign in afterwards with `login`. When the account already has a key, that sign-in gets its own key for the one connection. The key is never shown.
+
+- It ends when the agent calls `sign_out`, when you end it, or 48 hours after its last use.
+- It keeps working when the MCP server is updated. A connection signed in with a saved key through `elevate_session` calls `elevate_session` again after an update.
+- See and end sign-ins under **Signed-in agents** on [blazium.games/settings/mcp](https://blazium.games/settings/mcp). They do not count towards the limit of 10 player keys.
+- `sign_out` does not end a saved key. Revoke that key in settings if you no longer need it.
+
 ## Expired and revoked access
 
 An expired or revoked key or token gets `401` with `error="invalid_token"`. A client that used browser sign-in signs in again. A client with a key in its settings needs a new key there. A connection with no token at all is still accepted, and tools that need an account ask for sign-in.
