@@ -26,7 +26,7 @@ Game and account analytics include a `downloads` object:
 | `by_outcome` | `[{ "outcome", "count" }]`: every attempt, including refusals. |
 | `by_country` | `[{ "country", "count" }]`: two-letter country codes, where known. |
 | `daily` | `[{ "day", "count" }]`: downloads that went through, per UTC day. A day with none is left out. |
-| `truncated` | `true` when there were more attempts than one report reads (200,000). Only the newest are counted, so the numbers are too low. Left out otherwise. |
+| `truncated` | `true` when there were more attempts than one report reads (200,000). Only the newest are counted, so the numbers can be too low. Left out otherwise. |
 
 Each entry in `per_game` on the account page also has `downloads`, the 30-day total for that project.
 
@@ -55,6 +55,9 @@ A signed-out download counts as `website` only when the link carries `source=web
 | `grant` | A player you gave it to. |
 | `key` | A player who redeemed a key or gift link. |
 | `bundle` | A player who got it in a bundle. |
+| `membership` | A player who has it through a membership. |
+| `steam` | A player who linked a Steam copy. |
+| `preview` | A player with an alpha or beta seat. |
 
 ## Clients
 
