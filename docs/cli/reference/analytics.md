@@ -1,16 +1,78 @@
 ---
 title: Analytics
 sidebar_position: 40
-description: "Reference for chauffeur analytics: convert a data file into analytics schemas or references, and sync them to a game."
+description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, and convert and sync event schemas and references."
 ---
 
 # Analytics
 
-`analytics` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into Blazium Games analytics schemas or references, and syncs them to a game. `convert` writes a local manifest. `sync` sends a file or a manifest to the game.
+`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
 
-Convert and sync custom analytics event schemas and reference entities.
+### `chauffeur analytics query`
+
+Asks for one or more numbers of a game over a period: players, retention, sessions, playtime, events, store visits, downloads and sales. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+
+**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:analytics.read` scope. Purchases, buyers and earnings are only for the owner and the managers of the game, and an API key needs the `mcp:read` scope for them.
+
+```bash
+# New players and day 1 retention by country, against the period before
+chauffeur analytics query --game <game_uid> --metrics new_players,retention_day_1 --step total --by country --compare-to previous_period
+
+# How often players in Germany finished a level, for each day of December
+chauffeur analytics query --game <game_uid> --metrics events:level_end --filter country=DE --from 2026-12-01 --to 2027-01-01
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--metrics` | names | none | Up to 10 numbers. `events:level_end` counts one event |
+| `--from` | day or time | 30 days before `--to` | First day, as `2026-12-01`, or an RFC 3339 time. Days are UTC |
+| `--to` | day or time | now | First day that is not counted |
+| `--step` | `hour`, `day`, `week`, `month`, `total` | `day` | Length of one row. Player numbers have no hours |
+| `--by` | names | none | Split by one or two names |
+| `--filter` | test | none | `country=DE`, `country!=DE`, `referrer~reddit` (contains), `field.score>10` or `field.score<10`. Use it again to need all of them |
+| `--compare-to` | `previous_period`, or two days | none | Compare with another period, such as `2026-11-01..2026-12-01` |
+| `--sort` | name | first number, largest first | Sort by a number or a split name. Put `-` before it for the largest first |
+| `--limit` | 1 to 200 | 50 | Groups in the answer |
+| `--offset` | number | 0 | Groups to skip |
+| `--in` | path or `-` | none | Read the question from a JSON file or standard input. Flags replace what it says |
+
+In the table, `-` means that there is no value, for example because a ratio has fewer than 20 players behind it. `*` marks a number that can still change. A count of nothing is 0. `--json` prints the whole answer.
+
+Your [project plan](../../plans.md) decides how far back the numbers go: 45 days on Free, one year on Grow and five years on Scale. When you ask for more, the answer has the days that the plan shows, and says so.
+
+`--in` takes the body of `POST /private/analytics/query`, with everything the service knows, such as `or` filters and statistics of an event field:
+
+```json
+{
+  "metrics": [{"metric": "event_field", "event": "level_end", "field": "score", "statistic": "p90"}],
+  "group_by": ["platform"],
+  "filters": {"or": [{"field": "country", "is": "DE"}, {"field": "country", "is": "AT"}]}
+}
+```
+
+### `chauffeur analytics export`
+
+Asks the same as `analytics query` and saves the answer as a CSV with one row for each game, group and step. `--metrics`, `--from`, `--to`, `--step`, `--by`, `--filter`, `--compare-to`, `--sort`, `--limit`, `--offset` and `--in` work as they do for [`analytics query`](#chauffeur-analytics-query).
+
+```bash
+chauffeur analytics export --game <game_uid> --metrics active_players,new_players --by country --out players.csv
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--out` | path or `-` | none | CSV file to write. An existing file is replaced. `-` prints the CSV |
+
+Without `--limit` the file has every group. A number without a value is empty. The columns `complete` and `limited_by_plan` say if a number can still change and if the plan shows fewer days than you asked for. `--compare-to` needs `--step total`. A name that a spreadsheet would run as a formula starts with an apostrophe.
+
+### `chauffeur analytics metrics`
+
+Lists every number with its meaning, and the names each one can be split and filtered by. It needs the same login as `query`, and no game.
+
+```bash
+chauffeur analytics metrics
+```
 
 ### `chauffeur analytics convert`
 
