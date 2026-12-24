@@ -51,9 +51,18 @@ Grow adds larger lobby limits (the [lobby data store](./multiplayer.md#lobby-dat
 | Discord Activities | Free |
 | Every other platform, such as Telegram Mini Apps, YouTube Playables, TikTok, Douyin, WeChat, CrazyGames, Reddit, Newgrounds, Poki, Meta, GameDistribution, Yandex, Game Jolt, and Windows Store | Grow and up |
 
-A new setup on a Grow platform is refused on Free with code `4068` and a message such as `Publishing to CrazyGames requires the Grow plan`. This covers a build's platforms, `export_targets`, and mini-game `web_pack`, the platform switches of the browser player, and a new or rotated host file URL.
+Publishing to a Grow platform is refused on Free with code `4068` and a message such as `Publishing to CrazyGames requires the Grow plan`. This covers a build's platforms, `export_targets`, and mini-game `web_pack`, the platform switches of the browser player, and a new or rotated host file URL.
 
-What a game already has keeps working on Free, also after a downgrade. You can upload the next build for a platform the game already uses, and a host file URL that is on keeps downloading. Turning a platform or a URL off is always allowed. Turning it on again is a new setup. A school plan counts. Links to your page on another store and Steam sign-in are on every plan.
+On Free, every Grow platform is off, also one the game set up before:
+
+- The Telegram Mini App does not start, and a host file URL answers `402` with code `4068`.
+- New builds for that platform are refused, and the store page does not list it.
+- The setup is saved. It works again when the game is on Grow or Scale, with the same host file URL.
+- You can turn a platform or a URL off on Free. Turning it on, or getting a new URL, needs Grow.
+
+In the browser player settings, a platform with `plan_required` and `in_use` both true is set up and off. A build whose saved URL is off has `host_fetch_paused`. A game that is already published on another company's site stays there, because Blazium does not control it.
+
+A school plan counts as its plan. Links to your page on another store and Steam sign-in are on every plan.
 
 Scale adds anticheat settings for that game. Anticheat is by request. Free and Grow do not include anticheat settings. This page does not sell anticheat and does not set a license price. Scale history is 5 years.
 
