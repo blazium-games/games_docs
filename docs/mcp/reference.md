@@ -565,6 +565,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4055` | `idempotency_key` is required (up to 100 characters) |
 | `4056` | Top-up amount out of range |
 | `4080` | The project owner turned off MCP access for admins |
+| `4086` | The class setting blocks AI tools for this project, or lets them only read crash groups, stack traces, bug tickets and logs |
 | `4081` | Agent spending limits and MCP access settings can only be changed on the website |
 | `4082` | Agents pay from the balance, not by card; or only the owner can change MCP access for admins |
 | `4090` | Already done: you already own the game, or the crash has no dump, log, or stackwalk to download |
