@@ -49,6 +49,17 @@ Service URLs must use `https` (plain `http` is allowed only for `localhost`) and
 
 chauffeur never prints the secret, including in error messages and `--json` output.
 
+## Developer login
+
+A deploy key cannot change some game settings. `chauffeur progress apply` and `chauffeur analytics sync` sign in as a person who owns or administers the game.
+
+| Setting | Flag | Environment variable |
+|---------|------|----------------------|
+| Login token or API key | none, because arguments are visible to other users | `BLAZIUM_BEARER_TOKEN` |
+| Game UID | `--game` | `BLAZIUM_GAME_UID` |
+
+The value is a developer login token, or an API key from [Settings](https://blazium.games/settings/mcp). A key you create there covers every command. If you limit what a token can do, `progress apply` needs `mcp:catalog.write` and `analytics sync` needs `mcp:write`. These two commands never use the deploy key, even when it is set.
+
 ## Rotating the key
 
 Issue a new deploy key on the **Deploy keys** tab or with MCP `request_deploy_key`. Creating a new deploy key replaces the previous one. Uploads that used the old key stop working. `request_deploy_key` returns both values once, after the project owner approves. The owner has 6 hours to approve, and the key has to be collected within 6 hours of that. The access token can be copied later from the Deploy keys tab. The secret cannot.

@@ -76,11 +76,12 @@ These developer tools replace a whole list. Set calls need `mcp:catalog.write`.
 
 `get_achievements`, `set_achievements`, `get_stats`, `set_stats`, `get_funnels`, `set_funnels`, `get_presence_writers`, `set_presence_writers`, `list_server_keys`, `request_server_key`, `revoke_server_key`.
 
-A deploy key can upload the same lists. A section that is present replaces that list. A section that is absent is left as it is. Server keys stay on MCP and the private API.
+`chauffeur` reads and replaces the same lists. `progress show` uses the deploy key. `progress apply` needs a [developer login](./cli/authentication.md#developer-login), because a deploy key cannot change these lists. A section that is present replaces that list. A section that is absent is left as it is. Server keys stay on MCP and the private API.
 
 ```bash
 chauffeur progress show
-chauffeur progress apply --file progress.yml
+export BLAZIUM_BEARER_TOKEN=...   # an API key with mcp:catalog.write, or a login token
+chauffeur progress apply --game <game_uid> --file progress.yml
 ```
 
 ```yaml
