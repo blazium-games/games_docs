@@ -26,6 +26,38 @@ The lobby socket is `wss://lobby.blazium.online/`. ICE servers come from `https:
 
 Inside a Discord activity, the module and the Godot addon send API calls to `https://{applicationId}.discordsays.com/.proxy/blazium/api` and open `wss://{applicationId}.discordsays.com/.proxy/blazium/login/api/v1/connect` and `wss://{applicationId}.discordsays.com/.proxy/blazium/lobby/` instead of the public hosts. Turn lobbies on as Relay or Scripted, and leave the TURN switch off. Discord does not carry WebRTC. A Discord player still has to sign in and own the game or hold a license before the lobby socket accepts them. Unity and Unreal do not open these sockets. A Telegram Mini App uses `api.blazium.online`, `login.blazium.online`, and `lobby.blazium.online` directly. The same sign-in and license rule applies before the lobby socket accepts them. STUN and TURN are not offered.
 
+### Join with a code
+
+A player in a lobby can read out a short code, and one other player can join that lobby with it. Use it for a private lobby, a party on two devices, or a class. Both players must be signed in.
+
+| Call | Body | Answer |
+| --- | --- | --- |
+| `POST https://api.blazium.online/api/v1/private/lobbies/{game_uid}/codes` | `{"lobby_id": "..."}` | `201` with `code` (such as `BCDF-GH23`), `lobby_id`, `game_uid`, and `expires_in` in seconds |
+| `POST https://api.blazium.online/api/v1/private/lobbies/{game_uid}/join` | `{"code": "BCDF-GH23"}` | The ordinary join response, with the `lobby_id` the code belongs to |
+
+Send the player's session or a `lobby` token, as for the other lobby routes. After the second call, open the lobby socket with the `ticket` and send `join_lobby` with the `lobby_id` from the answer. The player does not need the lobby's password.
+
+- A code works once, for one player, for ten minutes, and only for the lobby it was made for. It ends when that lobby closes. A lobby can have 32 unused codes, so a host who invites a group makes one code for each player.
+- The host makes codes. In a lobby without a host and without a password, any player in it can. A code stops working when the player who made it leaves or could no longer make one.
+- The game's own rules still apply. The player must own the game or hold a license, must not be banned from the lobby, and needs a free seat. A full lobby, or a player who is still in another lobby, does not use the code up.
+- A code only opens the lobby. The seat is taken when the player joins on the socket, so another player can take the last seat first.
+- Send the code in the request body. Never put it in a link, a log, or an analytics event. Letters can be small or capital, and spaces and hyphens are ignored.
+
+| Status and code | Meaning |
+| --- | --- |
+| `404`, `4045` | The code is wrong, used, or too old. The answer does not say which. |
+| `404`, `4040` | You asked for a code for a lobby you are not in. |
+| `403`, `4036` | Only the host can make a code for this lobby. |
+| `403`, `4030` | The player is banned, or has no license for the game. |
+| `409`, `4100` | The lobby is full, or the player is already in a lobby. The message says which. |
+| `409`, `4097` | Lobbies are off for this game. |
+| `429`, `4290` | Too many tries, or too many unused codes in this lobby. Wait for the time in `Retry-After` when it is there. |
+| `503`, `5020` | The lobby service did not answer. Try again shortly. |
+
+A player can try 10 codes and make 30 in ten minutes. One address can try 60, which leaves room for a school. The engine, the SDK, and the Unity, Unreal and Godot packages have no call for codes yet, so a game makes these two requests itself.
+
+Crash reports, analytics, and bug reports never need a code. See [Crash reporting](./crash-reporting.md) and [In-game bug reporter](./bug-reporter.md).
+
 ## Scripted lobbies
 
 Turn scripted lobbies on in the game editor. Publish the Luau pack with the CLI:

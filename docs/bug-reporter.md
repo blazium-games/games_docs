@@ -39,7 +39,7 @@ The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal
 
 ## File a report without signing in
 
-`POST /api/v1/public/bugs` takes a report from a player who is not signed in. Send `X-App-Id` and `X-Build-Id`, as for a [crash report](./crash-reporting.md#what-your-game-needs). The reporter must be on for the game. The body is JSON, or a multipart form with files:
+`POST /api/v1/public/bugs` takes a report from a player who is not signed in. The player does not enter a code. Send `X-App-Id` and `X-Build-Id`, as for a [crash report](./crash-reporting.md#what-your-game-needs). The reporter must be on for the game. The body is JSON, or a multipart form with files:
 
 | Field | Limit |
 |---|---|
