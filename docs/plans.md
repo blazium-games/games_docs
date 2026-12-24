@@ -83,7 +83,9 @@ Every plan has lobbies. The limits grow with the plan so a game that is succeedi
 | Grow | 128 | 16 | 4 | 16 KiB | Yes |
 | Scale | 1,024 | 32 | 8 | 64 KiB | Yes |
 
-A request over a limit can be refused. When the plan's limit is the reason, the message names it and the plan that raises it, if there is one. Some requests over a limit may still succeed, so do not build a game that depends on that. Lobbies that are already open are never closed by a downgrade. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a limit.
+Each number is its own limit. Players per lobby is the size of one lobby, not a total for the game: every open lobby has its own places. On Free, that is up to 4 players in each lobby and up to 32 open lobbies, so 4 × 32 = 128 players in lobbies at the same time. Relay and scripted lobbies count together.
+
+A request to open a lobby over a limit is refused, and the message names the limit and the plan that raises it, if there is one. A player who joins a lobby that has no free place is told it is full. A downgrade never closes a lobby that is already open. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a limit.
 
 ## Scriptable call limits
 
