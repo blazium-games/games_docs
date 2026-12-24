@@ -6,9 +6,11 @@ description: Watch bug tickets, crashes, sales, refunds, reviews, build scans an
 
 # Events
 
-Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, and `build.scanned`.
+Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
 
 Events carry ids and a few triage fields, never text a player wrote. Read the details with the tool named in each event's description, for example `get_bug_ticket` for `bug.created`.
+
+`application.created` arrives when someone applies to or joins an [alpha or beta](../storefront/alpha-beta.md). It carries `game_uid`, `user_uid`, `username`, `stage` and `auto_joined`, which is true when the seat was given at once. An invite does not send it.
 
 ## Event types
 
@@ -19,6 +21,7 @@ Events carry ids and a few triage fields, never text a player wrote. Read the de
 | `sale.completed` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `refund.created` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `review.created` | developer | `game_uid` | `mcp:read` | `list_reviews` |
+| `application.created` | developer | `game_uid` | `mcp:read` | `list_preview_applications` |
 | `build.scanned` | developer | `game_uid` | `mcp:read` | `scan_status` |
 | `approval.decided` | developer and player | none | `mcp:read` or `player:read` | retry the call with the same `idempotency_key` |
 | `purchase.completed` | player | none | `player:read` | `get_library` |
