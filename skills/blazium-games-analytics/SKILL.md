@@ -76,6 +76,8 @@ Days are UTC, written `YYYY-MM-DD`. `daily[]`, `downloads.daily[]` and `plays.da
 
 `downloads.truncated` or `plays.truncated` set to `true` means the report reached its row limit. The numbers in that block can be too low, and days can be missing from it. Tell the user. `events[]`, `sapi` and `lobby` have no row limit. When `complete` is `false` in one of them, give the `reason` and do not report its numbers as 0.
 
+`failed_blocks` names each of `events`, `sapi` and `lobby` that could not be loaded. It is empty when all are fine. The numbers of a named block are unknown, even where they read 0. Say that they could not be loaded, and use the other blocks as usual.
+
 Analytics are aggregate. Individual visitors are not identifiable through the MCP.
 
 ## 4. Summarize
