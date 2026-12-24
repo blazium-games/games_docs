@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: 8be9b0b2fe7b3994c200faca0c00f4a3b34ed06804805f5d2b8378231b711026
+canonical_source_sha256: a912db7f7cae5d2de1e2b6a861d5e1226f0e9dccc68ab855d4898759268d9947
 ---
 
 :::note
@@ -24,7 +24,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Account information:** username, email address, password (stored as a hash), display name, avatar, and bio.
 - **Uploaded content:** game pages, descriptions, images, builds, and changelogs you publish.
 - **Communications:** messages you send to our email addresses or through support.
-- **Support tickets:** when you send a ticket from the [Support](https://blazium.games/support) page or from a class page, we keep the topic, the subject, your message, the best plan of your games or that you teach, and when you sent it. We post the topic, the subject and a short part of your message to a private Discord channel that only our staff can read. We do not add your name, email address or IP address to that post. When a staff member opens your ticket to answer it, Discord also shows that person your full message, your username and your email address.
+- **Support tickets:** when you send a ticket from the [Support](https://blazium.games/support) page or from a class page, we keep the topic, the subject, your message, the best plan of your games or that you teach, and when you sent it. We post the topic, the subject and a short part of your message to a private Discord channel that only our staff can read. We do not add your name, email address or IP address to that post.
 - **Email verification:** when you verify your email, we record the time it was verified.
 - **Authenticator app:** if you set one up, we keep its secret encrypted, a hash of each unused recovery code, and the last time step a code was accepted for, so a code cannot be used twice. If you choose to skip it, we record when you skipped.
 - **Legal acceptance:** which version of the Terms of Service and this Policy you accepted, and when.
