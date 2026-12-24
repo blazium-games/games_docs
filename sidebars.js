@@ -189,6 +189,7 @@ const sidebars = {
         'store-privacy-forms',
         'crash-reporting',
         'metrics',
+        'script-errors',
         'bug-reporter',
         'anticheat',
         'analytics/sdk-event-api',
