@@ -76,6 +76,7 @@ const sidebars = {
             'analytics/launch-events',
             'analytics/consent',
             'analytics/ask-an-agent',
+            'analytics/exports',
             'analytics/from-gameanalytics',
           ],
         },

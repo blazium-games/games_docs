@@ -29,6 +29,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 | [Custom events](../custom-events.md) | You need a name that is not in the event list, or fields with numbers to average |
 | [Consent and children](./consent.md) | You decide when to ask players, and what to do for children |
 | [Ask an agent](./ask-an-agent.md) | You want answers in a chat instead of on a page |
+| [Export data (CSV, raw events, scheduled copies)](./exports.md) | You want CSV downloads, raw `.jsonl.gz`/Parquet archives, or daily S3 copies |
 | [Moving from GameAnalytics](./from-gameanalytics.md) | Your game already sends events there |
 | [Download analytics](../download-analytics.md) | You want visits, downloads and browser plays |
 | [Unified SDK event API](./sdk-event-api.md) | You write an SDK or your own client |

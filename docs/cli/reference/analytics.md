@@ -174,3 +174,33 @@ chauffeur analytics sync --in events.json --game <game_uid> --mode schema --dry-
 | `--allow-remove` | flag | off | Allow a schema sync to remove event definitions that the file leaves out |
 
 Global flags `--access`, `--secret`, `--secret-stdin`, `--url`, `--upload` and `--json` apply as described in the [command reference](./index.md). `--dry-run` writes nothing, so run it first.
+
+### `chauffeur analytics export`
+
+Starts an asynchronous raw analytics event export (`.jsonl.gz` or `.parquet`), checks job status, lists jobs, or waits and downloads the completed archive. All exported rows have IP addresses, device fingerprints, and account IDs stripped while keeping the per-game `install_hash`. See [Export data](../../analytics/exports.md).
+
+**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or an API key allowed to access analytics exports. Report-only team members must be explicitly granted export access by the project owner.
+
+```bash
+chauffeur analytics export --game <game_uid> --from 2026-12-01 --to 2026-12-23 --wait --out events.jsonl.gz
+chauffeur analytics export --game <game_uid> --format parquet --event level_complete
+chauffeur analytics export --game <game_uid> --list
+chauffeur analytics export --game <game_uid> --job aex_123 --out events.jsonl.gz
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | The Blazium Games asset UID to export events from |
+| `--from` | `YYYY-MM-DD` or RFC 3339 | plan window start | Start date (UTC) within your plan's history |
+| `--to` | `YYYY-MM-DD` or RFC 3339 | today | End date (UTC) |
+| `--format` | `jsonl.gz`, `parquet` | `jsonl.gz` | Output archive format |
+| `--event` | event name | none | Optional event name filter |
+| `--build` | build ID | none | Optional build ID filter |
+| `--origin` | `player`, `developer`, `server`, `all` | none | Optional event origin filter |
+| `--wait` | flag | off | Poll until the job completes (required automatically when `--out` is set) |
+| `--out` | path | none | Save the completed archive to this local file path |
+| `--job` | export UID | none | Inspect status of or download an existing export job instead of starting a new one |
+| `--list` | flag | off | List recent export jobs for the game |
+| `--timeout` | duration | `5m` | Maximum time to wait when polling with `--wait` or `--out` |
+
+Once downloaded, **you are responsible for exported copies, including handling player deletion requests** in those files.

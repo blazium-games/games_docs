@@ -166,6 +166,8 @@ Content-Type: application/json
 The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
 
 > **Aggregate totals:** Historical aggregate totals (such as 30-day build launch-health counts and daily event totals) carry no installation identifier and remain in place after an install reset or deletion.
+>
+> **Developer-exported copies:** If you export analytics data via CSV, raw event archives, or scheduled daily S3 copies (see [Export data](./analytics/exports.md)), **you are responsible for those exported copies, including handling player deletion requests** in your external storage.
 
 ## School projects and child sessions
 
