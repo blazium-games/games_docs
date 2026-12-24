@@ -46,7 +46,7 @@ blazium-cli skill mcp-setup --agent claude --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Anthropic reference](https://code.claude.com/docs/en/mcp) · Documented · Reviewed 2026-12-22. Configuration checked with Claude Code 2.1.348.
+[Anthropic reference](https://code.claude.com/docs/en/mcp) · Documented · Reviewed 2026-12-23. Configuration checked with Claude Code 2.1.348.
 
 ### Claude, Desktop and Cowork {/* #claude-app */}
 
@@ -92,7 +92,7 @@ blazium-cli skill mcp-setup --agent codex --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[OpenAI reference](https://developers.openai.com/codex/mcp/) · Documented · Reviewed 2026-12-22. Configuration checked with Codex CLI 0.179.0.
+[OpenAI reference](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · Documented · Reviewed 2026-12-23. Configuration checked with Codex CLI 0.179.0.
 
 ### Cursor {/* #cursor */}
 
@@ -112,7 +112,7 @@ blazium-cli skill mcp-setup --agent cursor --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Cursor reference](https://cursor.com/docs/context/mcp) · Documented · Reviewed 2026-12-22.
+[Cursor reference](https://docs.grok.com/build/agents-window/mcp) · Documented · Reviewed 2026-12-23.
 
 ### VS Code with Copilot {/* #vscode */}
 
@@ -122,7 +122,7 @@ Open the Command Palette, choose MCP: Add Server, select HTTP and paste the URL.
 
 Approve only the access you need in Blazium Games. Ask “Which server am I connected to? List its available tools without making changes.”
 
-Managed installations can restrict MCP and Copilot tools.
+Managed installations can restrict MCP and Copilot tools. Copilot sessions in VS Code are moving to the project .mcp.json file, and VS Code still forwards eligible .vscode/mcp.json servers to them.
 
 **Blazium Engine** · Run MCP: List Servers, select blazium and start it in the trusted workspace. The local CLI writes `.vscode/mcp.json`.
 
@@ -132,7 +132,7 @@ blazium-cli skill mcp-setup --agent vscode --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Microsoft reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) · Documented · Reviewed 2026-12-22.
+[Microsoft reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) · Documented · Reviewed 2026-12-23.
 
 ### GitHub Copilot CLI {/* #copilot */}
 
@@ -154,7 +154,7 @@ blazium-cli skill mcp-setup --agent copilot --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[GitHub reference](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) · Documented · Reviewed 2026-12-22. Configuration checked with Copilot CLI 1.0.129.
+[GitHub reference](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) · Documented · Reviewed 2026-12-23. Configuration checked with Copilot CLI 1.0.129.
 
 ### Copilot cloud agent and code review {/* #copilot-cloud */}
 
@@ -186,7 +186,7 @@ blazium-cli skill mcp-setup --agent grok --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[xAI reference](https://docs.grok.com/build/features/mcp-servers) · Documented · Reviewed 2026-12-22. Configuration checked with Grok 1.0.77.
+[xAI reference](https://docs.grok.com/build/features/mcp-servers) · Documented · Reviewed 2026-12-23. Configuration checked with Grok 1.0.77.
 
 ### Grok chat {/* #grok-chat */}
 
@@ -220,7 +220,7 @@ blazium-cli skill mcp-setup --agent antigravity --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Google reference](https://antigravity.google/docs/cli/gcli-migration/) · Documented · Reviewed 2026-12-22. Configuration checked with Antigravity CLI 1.6.2.
+[Google reference](https://antigravity.google/docs/mcp) · Documented · Reviewed 2026-12-23. Configuration checked with Antigravity CLI 1.6.2.
 
 ### OpenCode V2 {/* #opencode */}
 
@@ -238,7 +238,7 @@ blazium-cli skill mcp-setup --agent opencode --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Anomaly reference](https://opencode.ai/docs/mcp-servers) · Documented · Reviewed 2026-12-22.
+[Anomaly reference](https://opencode.ai/docs/mcp-servers) · Documented · Reviewed 2026-12-23.
 
 ### OpenCode V1 {/* #opencode-v1 */}
 
@@ -278,7 +278,7 @@ blazium-cli skill mcp-setup --agent devin --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Cognition reference](https://docs.devin.ai/desktop/devin-local/customizations) · Documented · Reviewed 2026-12-22.
+[Cognition reference](https://docs.devin.ai/desktop/devin-local/customizations) · Documented · Reviewed 2026-12-23.
 
 ### Devin Cloud {/* #devin-cloud */}
 
@@ -308,7 +308,7 @@ blazium-cli skill mcp-setup --agent goose --scope global
 
 Ask “Describe the current scene without editing it.”
 
-[Block reference](https://goose-docs.ai/docs/guides/config-files/) · Documented · Reviewed 2026-12-22.
+[Block reference](https://goose-docs.ai/docs/guides/config-files/) · Documented · Reviewed 2026-12-23.
 
 ### Cline CLI {/* #cline */}
 
@@ -330,7 +330,7 @@ blazium-cli skill mcp-setup --agent cline --scope global
 
 Ask “Describe the current scene without editing it.”
 
-[Cline reference](https://docs.cline.bot/mcp/mcp-overview) · Documented · Reviewed 2026-12-22. Configuration checked with Cline CLI 3.0.77.
+[Cline reference](https://docs.cline.bot/mcp/mcp-overview) · Documented · Reviewed 2026-12-23. Configuration checked with Cline CLI 3.0.77.
 
 ### Kiro {/* #kiro */}
 
@@ -348,7 +348,7 @@ blazium-cli skill mcp-setup --agent kiro --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[AWS reference](https://kiro.dev/docs/mcp/configuration/) · Documented · Reviewed 2026-12-22.
+[AWS reference](https://kiro.dev/docs/mcp/configuration/) · Documented · Reviewed 2026-12-23.
 
 ### Hermes Agent {/* #hermes */}
 
@@ -366,7 +366,7 @@ blazium-cli skill mcp-setup --agent hermes --scope global
 
 Ask “Describe the current scene without editing it.”
 
-[Nous Research reference](https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md) · Documented · Reviewed 2026-12-22.
+[Nous Research reference](https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md) · Documented · Reviewed 2026-12-23.
 
 ### OpenClaw {/* #openclaw */}
 
@@ -384,7 +384,7 @@ blazium-cli skill mcp-setup --agent openclaw --scope global
 
 Ask “Describe the current scene without editing it.”
 
-[OpenClaw reference](https://docs.openclaw.ai/tools/mcp) · Documented · Reviewed 2026-12-22.
+[OpenClaw reference](https://docs.openclaw.ai/tools/mcp) · Documented · Reviewed 2026-12-23.
 
 ### Gemini CLI {/* #gemini */}
 
@@ -402,7 +402,7 @@ blazium-cli skill mcp-setup --agent gemini --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Google reference](https://geminicli.com/docs/reference/configuration/) · Documented · Reviewed 2026-12-22.
+[Google reference](https://geminicli.com/docs/reference/configuration/) · Documented · Reviewed 2026-12-23.
 
 ### Zed {/* #zed */}
 
@@ -420,7 +420,7 @@ blazium-cli skill mcp-setup --agent zed --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Zed Industries reference](https://zed.dev/docs/reference/all-settings#context-servers) · Documented · Reviewed 2026-12-22.
+[Zed Industries reference](https://zed.dev/docs/reference/all-settings#context-servers) · Documented · Reviewed 2026-12-23.
 
 ### Amp {/* #amp */}
 
@@ -438,7 +438,7 @@ blazium-cli skill mcp-setup --agent amp --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Amp reference](https://ampcode.com/docs/customize/mcp) · Documented · Reviewed 2026-12-22.
+[Amp reference](https://ampcode.com/docs/customize/mcp) · Documented · Reviewed 2026-12-23.
 
 ### Roo Code {/* #roo */}
 
@@ -456,7 +456,7 @@ blazium-cli skill mcp-setup --agent roo --scope project
 
 Ask “Describe the current scene without editing it.”
 
-[Roo Code reference](https://github.com/RooCodeInc/Roo-Code/blob/main/apps/docs/docs/features/mcp/using-mcp-in-roo.mdx) · Documented · Reviewed 2026-12-22.
+[Roo Code reference](https://github.com/RooCodeInc/Roo-Code/blob/main/apps/docs/docs/features/mcp/using-mcp-in-roo.mdx) · Documented · Reviewed 2026-12-23.
 
 ### Muse {/* #muse */}
 
@@ -524,3 +524,5 @@ The local editor can expose project files and running scenes to your agent. Revi
 - **A timeout appears.** Check whether sign-in is pending and review [service status](https://status.blazium.games). Reconnect and retry a read. Check activity before repeating a payment, deployment or other change.
 
 - **The editor refuses access.** Check the local port and session token. Restart the client with the refreshed private environment.
+
+- **The editor answers HTTP 401 with a correct token.** Some clients remove token variables before they start a local command. For Codex, Copilot CLI, Gemini CLI, Hermes, OpenClaw and Roo Code, update the Engine CLI, run the setup command again and restart the client. The new entry names the variables to pass on and holds no token.

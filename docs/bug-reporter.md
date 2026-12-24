@@ -6,7 +6,7 @@ description: Let a game file a bug with a Blazium login or a Steam session, and 
 
 # In-game bug reporter
 
-The reporter is off until you turn it on for that game. A Blazium Engine game files an in-game report with `BlaziumGames.report_bug`. That singleton is not the Godot addon node. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on.
+The reporter is off until you turn it on for that game. A Blazium Engine game files an in-game report with `BlaziumGames.report_bug`. That singleton is not the Godot addon node. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on. For how bug reports fit alongside crashes, script errors, performance metrics, and player consent, see [Know how your game runs](./telemetry.md).
 
 ## Turn it on
 
@@ -39,7 +39,7 @@ The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal
 
 ## File a report without signing in
 
-`POST /api/v1/public/bugs` takes a report from a player who is not signed in. Send `X-App-Id` and `X-Build-Id`, as for a [crash report](./crash-reporting.md#what-your-game-needs). The reporter must be on for the game. The body is JSON, or a multipart form with files:
+`POST /api/v1/public/bugs` takes a report from a player who is not signed in. The player does not enter a code. Send `X-App-Id` and `X-Build-Id`, as for a [crash report](./crash-reporting.md#what-your-game-needs). The reporter must be on for the game. The body is JSON, or a multipart form with files:
 
 | Field | Limit |
 |---|---|

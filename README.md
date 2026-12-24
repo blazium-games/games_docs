@@ -103,30 +103,30 @@ Follow [the setup guide](https://docs.blazium.games/docs/connectors) for account
 
 | Client | Hosted access | Engine CLI | Checked |
 | --- | --- | --- | --- |
-| [Claude Code](https://docs.blazium.games/docs/connectors#claude) | Documented | `claude` | 2026-12-22 |
+| [Claude Code](https://docs.blazium.games/docs/connectors#claude) | Documented | `claude` | 2026-12-23 |
 | [Claude, Desktop and Cowork](https://docs.blazium.games/docs/connectors#claude-app) | Documented | — | 2026-12-22 |
 | [ChatGPT](https://docs.blazium.games/docs/connectors#chatgpt) | Documented | — | 2026-12-22 |
-| [Codex CLI](https://docs.blazium.games/docs/connectors#codex) | Documented | `codex` | 2026-12-22 |
-| [Cursor](https://docs.blazium.games/docs/connectors#cursor) | Documented | `cursor` | 2026-12-22 |
-| [VS Code with Copilot](https://docs.blazium.games/docs/connectors#vscode) | Documented | `vscode` | 2026-12-22 |
-| [GitHub Copilot CLI](https://docs.blazium.games/docs/connectors#copilot) | Documented | `copilot` | 2026-12-22 |
+| [Codex CLI](https://docs.blazium.games/docs/connectors#codex) | Documented | `codex` | 2026-12-23 |
+| [Cursor](https://docs.blazium.games/docs/connectors#cursor) | Documented | `cursor` | 2026-12-23 |
+| [VS Code with Copilot](https://docs.blazium.games/docs/connectors#vscode) | Documented | `vscode` | 2026-12-23 |
+| [GitHub Copilot CLI](https://docs.blazium.games/docs/connectors#copilot) | Documented | `copilot` | 2026-12-23 |
 | [Copilot cloud agent and code review](https://docs.blazium.games/docs/connectors#copilot-cloud) | Key only | — | 2026-12-22 |
-| [Grok Build](https://docs.blazium.games/docs/connectors#grok) | Documented | `grok` | 2026-12-22 |
+| [Grok Build](https://docs.blazium.games/docs/connectors#grok) | Documented | `grok` | 2026-12-23 |
 | [Grok chat](https://docs.blazium.games/docs/connectors#grok-chat) | Documented | — | 2026-12-22 |
-| [Antigravity](https://docs.blazium.games/docs/connectors#antigravity) | Documented | `antigravity` | 2026-12-22 |
-| [OpenCode V2](https://docs.blazium.games/docs/connectors#opencode) | Documented | `opencode` | 2026-12-22 |
+| [Antigravity](https://docs.blazium.games/docs/connectors#antigravity) | Documented | `antigravity` | 2026-12-23 |
+| [OpenCode V2](https://docs.blazium.games/docs/connectors#opencode) | Documented | `opencode` | 2026-12-23 |
 | [OpenCode V1](https://docs.blazium.games/docs/connectors#opencode-v1) | Documented | `opencode-v1` | 2026-12-22 |
-| [Devin Desktop and CLI](https://docs.blazium.games/docs/connectors#devin) | Documented | `devin` | 2026-12-22 |
+| [Devin Desktop and CLI](https://docs.blazium.games/docs/connectors#devin) | Documented | `devin` | 2026-12-23 |
 | [Devin Cloud](https://docs.blazium.games/docs/connectors#devin-cloud) | Documented | — | 2026-12-22 |
-| [Goose](https://docs.blazium.games/docs/connectors#goose) | Documented | `goose` | 2026-12-22 |
-| [Cline CLI](https://docs.blazium.games/docs/connectors#cline) | Documented | `cline` | 2026-12-22 |
-| [Kiro](https://docs.blazium.games/docs/connectors#kiro) | Documented | `kiro` | 2026-12-22 |
-| [Hermes Agent](https://docs.blazium.games/docs/connectors#hermes) | Documented | `hermes` | 2026-12-22 |
-| [OpenClaw](https://docs.blazium.games/docs/connectors#openclaw) | Documented | `openclaw` | 2026-12-22 |
-| [Gemini CLI](https://docs.blazium.games/docs/connectors#gemini) | Documented | `gemini` | 2026-12-22 |
-| [Zed](https://docs.blazium.games/docs/connectors#zed) | Documented | `zed` | 2026-12-22 |
-| [Amp](https://docs.blazium.games/docs/connectors#amp) | Documented | `amp` | 2026-12-22 |
-| [Roo Code](https://docs.blazium.games/docs/connectors#roo) | Documented | `roo` | 2026-12-22 |
+| [Goose](https://docs.blazium.games/docs/connectors#goose) | Documented | `goose` | 2026-12-23 |
+| [Cline CLI](https://docs.blazium.games/docs/connectors#cline) | Documented | `cline` | 2026-12-23 |
+| [Kiro](https://docs.blazium.games/docs/connectors#kiro) | Documented | `kiro` | 2026-12-23 |
+| [Hermes Agent](https://docs.blazium.games/docs/connectors#hermes) | Documented | `hermes` | 2026-12-23 |
+| [OpenClaw](https://docs.blazium.games/docs/connectors#openclaw) | Documented | `openclaw` | 2026-12-23 |
+| [Gemini CLI](https://docs.blazium.games/docs/connectors#gemini) | Documented | `gemini` | 2026-12-23 |
+| [Zed](https://docs.blazium.games/docs/connectors#zed) | Documented | `zed` | 2026-12-23 |
+| [Amp](https://docs.blazium.games/docs/connectors#amp) | Documented | `amp` | 2026-12-23 |
+| [Roo Code](https://docs.blazium.games/docs/connectors#roo) | Documented | `roo` | 2026-12-23 |
 | [Muse](https://docs.blazium.games/docs/connectors#muse) | Unverified | — | 2026-12-22 |
 | [Aider](https://docs.blazium.games/docs/connectors#aider) | Not supported | — | 2026-12-22 |
 

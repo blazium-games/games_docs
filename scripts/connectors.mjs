@@ -118,6 +118,7 @@ export function outputs(data) {
     "- **No sign-in window opens.** Ensure the server is enabled. Select Authenticate in your client and allow the browser to return to it. Confirm that your server URL ends in " + code("/developer") + " or " + code("/player") + ".",
     "- **A timeout appears.** Check whether sign-in is pending and review [service status](https://status.blazium.games). Reconnect and retry a read. Check activity before repeating a payment, deployment or other change.",
     "- **The editor refuses access.** Check the local port and session token. Restart the client with the refreshed private environment.",
+    "- **The editor answers HTTP 401 with a correct token.** Some clients remove token variables before they start a local command. For Codex, Copilot CLI, Gemini CLI, Hermes, OpenClaw and Roo Code, update the Engine CLI, run the setup command again and restart the client. The new entry names the variables to pass on and holds no token.",
   ];
   const readme = [
     "## Connectors",
