@@ -159,6 +159,14 @@ const config = {
             ],
           },
           {
+            title: 'Teaching',
+            items: [
+              {label: 'Set up a class', to: '/docs/schools#set-up-a-class-for-a-new-term'},
+              {label: 'Join as a student', to: '/docs/class-enrollment#join-as-a-student'},
+              {label: 'Campus network guide', to: '/docs/campus-network'},
+            ],
+          },
+          {
             title: 'MCP',
             items: [
               {label: 'Connect', to: '/docs/mcp'},
