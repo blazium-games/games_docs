@@ -92,9 +92,14 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 - [Payments](https://docs.blazium.games/docs/payments): Selling, buying, the balance, cash-outs across 4 rails (Stripe USD on weekdays 8:00am–5:00pm Pacific, Stripe Crypto up to 45 business days, Direct Solana USDC up to 45 business days, PayPal up to 14 business days) at 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A buyer asks for a purchase refund from the library inside the 7-day, under-2-hours window; staff decide, and the refund goes to the account balance as credit that cannot be cashed out. Donations are not refundable. The buyer pays a service fee of 8% + $0.25 on top of the price, plus card processing. The developer gets the full price.
 - [HTTP 402 (MPP, x402 V2, and Payment Channels)](https://docs.blazium.games/docs/payments/mpp-and-x402): Machine Payments Protocol (`MPP`), `x402 V2`, direct store checkout, Solana Payment Channels (`session` / `upto`), metered Scripted API endpoints, and `chauffeur` payment commands ([CLI payments](https://docs.blazium.games/docs/cli/payments)).
 
+## Teaching
+
+- [Set up a class](https://docs.blazium.games/docs/schools#set-up-a-class-for-a-new-term) walks teachers through term dates, staff roles and inviting students.
+- [Join as a student](https://docs.blazium.games/docs/class-enrollment#join-as-a-student) covers joining by code or link, checking deadlines and preparing for graduation.
+- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check.
+
 ## Desktop launcher
 
-- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check.
 - Download BlaziumLauncher at https://blazium.games/app. The page shows the version, filenames, sizes, and checksums from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 and Linux x86_64. macOS is not supported. There is no arm64 launcher package.
 - [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
 
