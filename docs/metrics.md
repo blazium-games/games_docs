@@ -1,0 +1,139 @@
+---
+title: Performance metrics
+description: Send frame time, memory and other measurements from your game, and compare builds.
+---
+
+# Performance metrics
+
+Metrics answer questions such as "is the new build slower?" Your game adds up its own measurements and sends a summary, called a **window**, about once a minute.
+
+Anyone who knows your app ID and build ID can send windows, so treat every number as **player-reported**. Blazium Games never uses them for payouts or public rankings.
+
+Ask the player before you collect performance data. Do not put names, emails, account IDs or file paths in any field.
+
+## Send windows
+
+Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the same `X-App-Id` and `X-Build-Id` headers as [crash reports](./crash-reporting.md#what-your-game-needs). An unregistered build is refused.
+
+```json
+{
+  "os": "windows",
+  "arch": "x86_64",
+  "channel": "stable",
+  "session_id": "5f0c7a1e9b2d4c6f8a3e1d7b0c9f2a44",
+  "gpu_family": "rtx 40",
+  "scene": "harbor",
+  "attributes": { "quality": "high" },
+  "windows": [
+    {
+      "id": "0d9b1c5e7f3a42688c1de0f4a7b29356",
+      "name": "frame_time",
+      "type": "distribution",
+      "unit": "ms",
+      "start": 1766534400,
+      "end": 1766534460,
+      "count": 4,
+      "sum": 66,
+      "min": 12,
+      "max": 21,
+      "buckets": [[109, 1], [112, 1], [114, 1], [116, 1]]
+    }
+  ]
+}
+```
+
+- `id` is a new random 32-character lowercase hex value for each window. Keep it when you send a window again. A repeated window is stored once.
+- `session_id` is a random value for one run of the game. Send the same one in your crash report's `metadata`, and a slow window leads you to its crash.
+- `start` and `end` are Unix seconds. A window covers at most one hour, is at most seven days old and cannot be in the future.
+- `session_id`, `scene`, `gpu_family` and `attributes` can also be set on one window. It then ignores the batch's value.
+- A batch holds up to 200 windows and 512 KiB. A batch or window can have up to 16 attributes.
+
+| Type | Use it for | Needs |
+| --- | --- | --- |
+| `counter` | Things that add up, such as hitches | `count`, `sum`, `min`, `max` |
+| `gauge` | A level, such as memory in use | `count`, `sum`, `min`, `max` |
+| `distribution` | Anything you want percentiles of, such as frame time | The same, and `buckets` |
+
+A metric name keeps the type and unit it was first sent with.
+
+### Buckets
+
+Every distribution uses the same buckets, so windows from any player and day can be added together. Send pairs of bucket index and count, and leave out empty buckets.
+
+For a value `v` in the metric's unit:
+
+- `v` up to 2<sup>-10</sup> goes in bucket 0
+- otherwise the index is `ceil(8 * log2(v)) + 80`, up to 400
+- anything above 2<sup>40</sup> goes in bucket 401
+
+Each bucket is about 9% wide, so a percentile is accurate to about 9%.
+
+### Count devices
+
+To learn how many different devices an answer is based on, add an `install_id`: a random 32-character lowercase hex value that you keep on the device. Send it only if the player agreed. The service stores a scrambled number that is different in every game, never the ID. Without it, windows still count and the number of devices stays 0.
+
+### Read the answer
+
+The answer is `202` when the batch was read.
+
+| Field | Meaning |
+| --- | --- |
+| `count` | Accepted windows, including ones you sent before |
+| `inserted` | Windows stored by this request |
+| `rejected` | Refused windows by `index`, each with a reason. Do not send them again |
+| `limited` | Labels that were dropped or stored as `other` |
+
+On `429` or `503`, wait and send the same windows again with the same IDs.
+
+### From your own server
+
+A dedicated server sends the same body to `/api/v1/server/metrics` with its [server key](./crash-reporting.md#send-reports-from-your-own-server). Those windows have origin `server` and their own daily allowance.
+
+## Limits
+
+Every plan can use every metrics report. A plan only changes how far back you can look and how many windows you can send.
+
+| | Free | Grow | Scale |
+| --- | ---: | ---: | ---: |
+| History | 45 days | 1 year | 5 years |
+| Hourly detail | 45 days | 45 days | 45 days |
+| Single windows, for the worst list | 7 days | 7 days | 7 days |
+| New windows a day | 25,000 | 250,000 | 1,000,000 |
+
+One network address can send at most half of a game's daily windows, and 120 requests a minute.
+
+If a plan ends, older days are hidden at once and deleted 30 days later.
+
+A game can use 64 metric names, 8 attribute names, 32 values for each attribute, 200 scenes and 64 GPU families in 45 days. Further values are stored as `other`. Use a few fixed values, such as `low`, `medium` and `high`.
+
+## Read your metrics
+
+New windows appear within an hour. Use one of these:
+
+- **A developer login or MCP token** with `mcp:analytics.read`: `GET /api/v1/private/games/{game_id}/metrics`
+- **A deploy key**, for CI: `GET /api/v1/tool/metrics`, which always reads the key's own game
+
+Add the rest of the path to either one.
+
+| Path | Answers |
+| --- | --- |
+| `/metrics` | Which metrics exist, their units, when they were last seen, and the label values in use |
+| `/metrics/query` | One metric over time |
+| `/metrics/compare` | One metric in two builds |
+| `/metrics/worst` | The 20 worst windows of today and the six days before (UTC), with their session and its crashes |
+
+```text
+GET /api/v1/tool/metrics/query?metric=frame_time&statistic=p95&group_by=scene&from=2026-12-01
+GET /api/v1/tool/metrics/compare?metric=frame_time&build_a=BUILD_1&build_b=BUILD_2&scene=harbor
+```
+
+- `statistic` is `average`, `min`, `max`, `sum`, `count`, `p50`, `p75`, `p90`, `p95` or `p99`.
+- `step` is `day` or `hour`. `from` and `to` are dates or RFC 3339 times. Without them you get 30 days, or one day by the hour.
+- Filter with `build`, `scene`, `os`, `gpu_family`, `sent_via`, `origin` or `attributes.quality`. Group by any one of them with `group_by`.
+- Without an `origin` you get players and testers. Your own editor and debug runs, setup tests and servers are left out. Use `origin=all` to include them. The origins are the same as for [crash reports](./crash-reporting.md#who-sent-a-report).
+
+### How sure is the answer?
+
+Every measurement comes with its number of `windows`, `samples` and `devices`. Above 64 devices the number is an estimate, and `devices_estimated` is true.
+
+A comparison needs 20 devices and 50 windows in both builds. Below that, `verdict` is `not_enough_data` and no change is given. Otherwise it is `higher`, `lower`, or `no_clear_change` for a change under 10%. It tells you that the numbers differ, not why: the builds may have been played on different devices.

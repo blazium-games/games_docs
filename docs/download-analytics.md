@@ -93,7 +93,7 @@ A signed-in download on the website is requested by the site's own server for th
 
 ## Through MCP
 
-`get_game_analytics` and the `blazium-games://games/{uid}/analytics` resource return the same payload as the project's analytics page, including `downloads` and `plays`. A token needs `mcp:read` or `mcp:analytics.read`. See the [MCP reference](./mcp/reference.md).
+`get_game_analytics` and the `blazium-games://games/{uid}/analytics` resource return the same payload as the project's analytics page, including `downloads` and `plays`. `failed_blocks` lists `events`, `sapi` or `lobby` when that part could not be loaded. Its numbers are unknown then, even where they read 0. The page says "These numbers could not be loaded" instead. A token needs `mcp:read` or `mcp:analytics.read`. See the [MCP reference](./mcp/reference.md).
 
 ## Store page visits
 

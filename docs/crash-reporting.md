@@ -8,6 +8,8 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets. For the unified consent flow (crashes, script errors, performance metrics, and usage), field inventory, and install-ID export/deletion across engines, see [Know how your game runs](./telemetry.md) and [Store privacy forms](./store-privacy-forms.md).
 
+For frame time, memory and other measurements, see [Performance metrics](./metrics.md).
+
 ## What your game needs
 
 A game identifies itself with two values. Neither is a secret, so both can ship inside the game. Players do not sign in and do not enter a code.
@@ -45,6 +47,7 @@ A dedicated server uses a server key, so its reports are marked `server` and hav
 |-------|-------|
 | `POST /api/v1/server/crashes` | The same body and answer as `/public/crashes` |
 | `POST /api/v1/server/events` | The same body as `/public/events`. Funnels must list the key's role as a writer |
+| `POST /api/v1/server/metrics` | The same body as [`/public/metrics`](./metrics.md) |
 | `POST /api/v1/server/bugs` | A [bug ticket](./bug-reporter.md#file-a-report-without-signing-in) |
 
 Send the key in `X-Server-Key` and the build in `X-Build-Id`. `X-App-Id` is optional and must match the key's game. A key can send 120 reports a minute. It cannot read reports.
@@ -150,6 +153,8 @@ Ask players to opt in before generating a random 16-byte install ID. Encode it a
 
 For typed gameplay events, built-in fields, sessions, persistent queues, retries, and consent across every SDK, see [Unified SDK event API](./analytics/sdk-event-api.md).
 
+`item_used` is a built-in name. Register other names, with their fields, as [Custom events](./custom-events.md).
+
 ## Standard events
 
 Six event names have fixed meanings. Send them from every build and the Builds tab shows a [launch health band](./listings.md#launch-health) for it. Launches of [signed-in players](#launches-that-count-for-the-store) also count for the band on your store page.
@@ -163,7 +168,7 @@ Six event names have fixed meanings. Send them from every build and the Builds t
 | `quit` | The player chose to quit | |
 | `crash` | On the next launch after a confirmed native crash, with consent | `install_id` (required) |
 
-If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. A custom name such as `level_complete` is a registered funnel, recorded by the signed-in client, a server key, or the scripted lobby. Unknown names are refused on that route. See [Progress](./progress.md).
+If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. Other names are built in, registered as [Custom events](./custom-events.md), or steps of a [funnel](./progress.md#funnels). Unknown names are refused.
 
 A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for a health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
 
@@ -354,7 +359,9 @@ The owner and accepted project managers can change the status, assign a problem 
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
 
-- `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 groups), with counts per build
+- `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 a page), with status and counts per build
+- `get_crash_group` for one group with its history, and `update_crash_group` to set its status, assignee or note
+- `compare_builds` for the crash groups that only the newer of two builds has
 - `list_game_crashes` for recent reports
 - `list_bug_tickets` for bug reports players filed, 50 a page (`next_page`), with a `crash_id` when they attached a dump or log
 - `get_bug_ticket`, `request_bug_screenshot` (a link, not the image), and `get_bug_log` (one page; follow `next_offset`)
