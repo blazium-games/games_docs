@@ -311,7 +311,9 @@ An agent connected over MCP can watch `crash.created` (optionally for one `build
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
 
-- `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 groups), with counts per build
+- `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 a page), with status and counts per build
+- `get_crash_group` for one group with its history, and `update_crash_group` to set its status, assignee or note
+- `compare_builds` for the crash groups that only the newer of two builds has
 - `list_game_crashes` for recent reports
 - `list_bug_tickets` for bug reports players filed, 50 a page (`next_page`), with a `crash_id` when they attached a dump or log
 - `get_bug_ticket`, `request_bug_screenshot` (a link, not the image), and `get_bug_log` (one page; follow `next_offset`)

@@ -135,10 +135,25 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 | `list_channels` | `uid` | Each channel's build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
 | `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
 | `rollback_channel` | `uid`, `channel` | Moves the channel back to the build it pointed at before. Nothing is deleted. Write |
-| `list_crash_groups` | `uid` | Up to 100 crash groups, most recently seen first, with `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash` |
+| `list_crash_groups` | `uid`, optional `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | Crash groups, most recently seen first, up to 100 a page (`next_page`), with `status`, `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash`. `sort` is `last_seen`, `first_seen` or `count` |
+| `get_crash_group` | `uid`, `group` | One crash group with its frames, counts per build, assignee, note, `history` and `revision`. Covered by `mcp:crash.read` |
+| `update_crash_group` | `uid`, `group`, `revision`, and at least one of `status`, `assignee`, `note` | `status` is `open`, `fixed` (optional `fixed_build_id`) or `ignored` (optional `ignored_until` or `ignore_events`). A `revision` that is out of date answers `409`. The change is kept in the group's history with the agent's name. Covered by `mcp:crash.write` |
 | `get_build_provenance` | `uid`, `file_uid` | Uploader, how it was uploaded (`deploy_key` with an 8-character `key_ref`, or `website`), upload time, checksum, and scan history. Never returns a secret |
 
 Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message, app version, and OS before that. A new report can take a few minutes to join a group.
+
+### Performance
+
+These tools read the performance metrics a game sends. All need `mcp:analytics.read`, which `mcp:read` covers. Below 20 devices or 50 windows an answer says `not_enough_data` or `enough_data: false`, and the number is not a result.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `list_metrics` | `uid` | Each metric's name, type, unit, last time seen and windows in the last 7 days, and up to 50 values each of scene, GPU family and custom attributes |
+| `query_metrics` | `uid`, `metric`, optional `statistic`, `step` (`day` or `hour`), `group_by`, `build`, `next`, and filters | One metric over time, for up to 20 groups. At most 100 points come back. Pass `next` with the same arguments for later points |
+| `compare_builds` | `uid`, `build_a`, `build_b` (a build id or a version), optional `metrics` (up to 6), `statistic`, and filters | [Launch health](../listings.md#launch-health), each metric, and the crash groups with reports only from `build_b`. Health also needs `mcp:read`, and crash groups need `mcp:crash.read`. A part the key may not read is named in `unavailable` |
+| `find_performance_issues` | `uid`, `metric`, optional `statistic`, `worst` (`highest` or `lowest`), `build`, and filters | The five worst scenes and GPU families with enough data, and the ten worst single windows of the last 7 days with the crashes of the same session |
+
+The filters are `scene`, `os`, `gpu_family`, `origin`, `attributes`, `from` and `to`. The `investigate_slow_build` prompt runs the comparison and then looks for the worst scene and hardware. Script errors and crash-free sessions are not part of the comparison yet.
 
 ### Build health, symbols and bundle check
 
@@ -146,7 +161,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_build_health` | `uid` | The last 50 builds with `devices`, `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days, plus the listing's public band and what each band means. See [Launch health](../listings.md#launch-health) |
+| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days. It counts devices, not sessions. It also has the listing's public band and what each band means. See [Launch health](../listings.md#launch-health) |
 | `list_build_symbols` | `uid`, `build_id` | Breakpad symbol files for a build: `module_name`, `debug_id`, `os`, `arch`, `size`, `checksum`, and the `chauffeur symbols` command to upload more |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |
@@ -417,6 +432,7 @@ Field values:
 | `draft_game_page` | `pitch` | Draft a name, tagline, and description from a short pitch |
 | `improve_game_copy` | `description` | Rewrite an existing description, keeping the facts |
 | `analytics_summary` | `uid` | Summarize the last 30 days of views, visitors, downloads and purchases |
+| `investigate_slow_build` | `uid`, `build_b`, optional `build_a` | Find out whether a build is slower or crashes more than another one, and where |
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |
