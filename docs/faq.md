@@ -24,4 +24,10 @@ Use the report link on the page, or the [report guide](./storefront/report.md). 
 
 ## How do I delete my account?
 
-Account deletion is in [Settings](https://blazium.games/settings). What is kept and for how long is in the [privacy policy](https://blazium.games/privacy-policy).
+Email [privacy@blazium.games](mailto:privacy@blazium.games) from the address on your account. Pay out your earnings and cancel your memberships first. [Settings > Delete account](https://blazium.games/settings/delete) says what we remove and what we keep, and the [privacy policy](https://blazium.games/privacy-policy#6-deleting-your-account) has the details.
+
+## Can I get a deleted account back?
+
+Sign up again with the same email address, or link the same GitHub, X, Discord or Steam account. If the old account can be found, [Settings > Delete account](https://blazium.games/settings/delete) asks if you want it back. Choose this before you buy or publish anything with the new account, because only an account that is still empty can be replaced.
+
+Purchases, reviews, achievements and projects come back. Account credit, saved cards, payout details, a paid plan and your friends list do not. If you asked us not to keep the hashes of your email address and linked accounts, the account cannot be restored.
