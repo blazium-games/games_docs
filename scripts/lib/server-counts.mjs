@@ -16,7 +16,9 @@ export function serverCounts(developer, player) {
   return { version, developer: dev.size, player: names(player).size, remaining: dev.size - removed.size };
 }
 
-export function refreshCounts(text, counts) {
+export function refreshCounts(text, counts, path) {
+  // Release notes record what the cards listed when that version shipped.
+  if (path === "docs/mcp/versioning.md") return text;
   return text
     .replace(/Version \d+\.\d+\.\d+/g, "Version " + counts.version)
     .replace(/\d+ developer tools/g, counts.developer + " developer tools")
