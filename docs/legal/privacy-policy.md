@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: 67568e2cdb55df8963d1c1870325d6995e5f6f80e4c07dfc9c8e52837df67e25
+canonical_source_sha256: e9611bd3e10007e3036fc73ca2e5b601fe8ec3955f5eda119880cba019f60094
 ---
 
 :::note
@@ -37,6 +37,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Class hand-ins:** when you hand in written work to a class, we store the text exactly as you sent it, each version you send, the time, the class, the project and your team, and, if you give them, your statements on who made the work and how AI was used. When you hand in a build, we store which files it had. The teachers assigned to the class can read the text while the class is open and you are in it, and we record each time a teacher opens it. Other students and the public cannot read it. Staff see it only to run the Service or to carry out a request.
 - **Guest links to class projects:** students can share downloads of their team's project with people outside the class only after the teacher who leads the class turns this on. It is off for every class until then. For each link we store its label, the instructions you type, the builds in it, when it ends, how often it was opened and when it was last opened. Anyone who has the link sees the game's name, the builds, your instructions and your username, and can download the files without an account. A link can have a password. It ends after 30 days unless you choose another date, at most 365 days, and you or the teacher can end it sooner.
 - **Class showcases:** a teacher can show team projects on a public page. We store the game, the team's name, the dates, and for each member of the team whether and when they agreed or withdrew. A game appears only when every member of its team has agreed to that showcase. Anyone with the address can see the page: the showcase's title and description, the name and picture of the game, the team's name and a link to its store page, which shows the username of the project's owner. Your own name is not added. If a member withdraws or a new member joins the team, the game is hidden.
+- **Outside markers:** the class lead can invite an examiner from outside the school to a class project until a set date. The examiner needs an account. They can see the project page and its builds, feedback, bug and crash reports, and the team name. They can't see the class list, email addresses or marks.
 - **Project credits and portfolio:** if somebody invites you to a credit on a team project, we store the role, its place in the list, and when you were invited and accepted. We store who invited you only until you answer. If you make a portfolio, we store the introduction, the web addresses you add (ArtStation, showreel, CV and LinkedIn), the projects you choose and their order, and the captions you write for screenshots and trailers. We store the address of your CV, not the file. Your portfolio is private until you turn it on.
 - **Reports:** when you report a game or page, we keep what you reported, the category and details you give, and, if you are not signed in, the email address you enter so we can follow up.
 - **Friends:** friend requests you send and receive, whether they were accepted, and when.
