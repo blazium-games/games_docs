@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: d62165ea31d9479e78e46b42d36bc0e997cd1825c4740ab4962f4d625ea48d0d
+canonical_source_sha256: 6ff643c37514275db0cbd08e28fbd620db01ff55be08868d7a674ed2a725ebb9
 ---
 
 :::note
@@ -54,7 +54,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 
 ### Payment information
 - **Card payments** go through Stripe Checkout. Your card number and billing address are entered on Stripe's page and kept by Stripe; we never see or store your full card number. We keep the ID Stripe gives your customer record and the IDs of each payment.
-- **Purchases and donations:** the game, the price, tax, fees, how you paid, the status (paid, refunded, disputed), and whether an AI agent made the purchase and which one.
+- **Purchases and donations:** the game, the price, tax, fees, how you paid, the status (paid, refunded, disputed), and whether an AI agent made the purchase and which one. We also keep the country of your billing address with each purchase or donation, and developers see it only in totals, where a country with fewer than 5 buyers is not named.
 - **Account balance:** a ledger of every top-up, purchase, sale, refund, and cash-out on your account.
 - **Tax:** Stripe Tax calculates tax from your billing address. For a balance purchase on the website with no billing address on file, your IP address is sent to Stripe Tax to estimate your location.
 - **Crypto payments, HTTP 402 (`MPP` / `x402 V2`), and Payment Channels:** the protocol (`mpp` or `x402`), the network (`solana`, `base`, or `tempo`), the amount, the blockchain transaction hash, challenge ID, and for Solana payment channels (`session` / `upto`) the channel PDA, payer public key, mint, cumulative voucher amounts and signatures, and metered Scripted API charges. The paying wallet address is public on the blockchain and may be verified via Coinbase's x402 facilitator, Solana RPC, Tempo RPC, or Stripe and recorded by Stripe.
@@ -87,8 +87,10 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 ### Information collected automatically
 - **Visit analytics on game pages:** a visit session ID, the page path without the query string, clicks and scrolls, whether the device is touch-capable, your browser's user agent, and the country derived from your IP address.
 - **Only if you accept analytics cookies:** your IP address, a browser fingerprint (hashes of canvas, font, feature, WebGL, network, and battery characteristics, which involves a request to Google's STUN server), your time zone and language, and Google Analytics.
+- If you accept analytics, we also record errors and loading speed of our website pages: the name of the page, the version of the site, the place in our code, and the name and main version of your browser. We do not store your address, your account or anything you typed with them. We do not collect this on school pages or while you are signed in.
 - If you decline, visits are counted by session only. We do not store your IP address or a fingerprint.
-- When you open a store page, we record the name of the website that sent you and any campaign tags in the link, so developers can see where visitors come from. We do not keep the full address.
+- When you open a store page, we record the name of the website that sent you and any campaign tags in the link, so developers can see where visitors come from. We do not keep the full address. If you then download, play in your browser, buy, donate to, or turn on alpha or beta builds of that game, we also record which website or campaign led you to its page, so developers can see what their links bring.
+- If you open a store page from a shelf or a search on Blazium Games, we also record which shelf it was, or the words of your search that are in the game's own name, tagline, genres or tags. We do not keep the other words with that visit.
 - **Request logs:** our servers log requests, including IP address and user agent, to run and secure the Service.
 - **AI agent sign-ins:** when an AI agent signs in to your account with your email and password, we make a key for that one connection. We keep a hash of the key, its first characters, what it may do, when it was made and last used, and when it ends. We never show it, and we do not store the key itself. You can see and end these sign-ins on **Settings, AI tools**.
 - **MCP event subscriptions:** when your AI agent asks us to send events to a web address, we keep the event it chose, the game, the address, the signing secret it gave us (encrypted, never shown again), the agent's name, when the subscription expires, and the result of the last delivery. Each call your agent makes to read or manage events is in the MCP activity log below, with the address and secret blanked.
