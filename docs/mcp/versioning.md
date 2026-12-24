@@ -29,6 +29,13 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.36.0, analytics questions:
+
+- `query_analytics` answers questions about any period: split by up to two fields, filtered, and compared with another period. It covers players, retention, playtime, store visits, downloads, browser plays, sales and custom events.
+- `query_retention` says how many new players came back after 1, 3, 7, 14 or 30 days.
+- `list_analytics_metrics` and `list_analytics_dimensions` list the numbers, fields and values to use in a question. `get_analytics_coverage` says which days have numbers.
+- `get_account_analytics` adds up the store numbers of all your games.
+
 Developer server 1.35.0, crashes and performance:
 
 - New tools `get_crash_group` and `update_crash_group` read and change one crash group. `list_crash_groups` takes filters, `sort` and `page`.

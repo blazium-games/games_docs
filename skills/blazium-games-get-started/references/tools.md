@@ -16,6 +16,12 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `decide_preview_application` | `uid`, `user_uid`, `username` (invite), `action` (`accept`, `decline`, `remove`, `grant`, or `invite`), optional `idempotency_key` | write | Accept grants a preview seat. Decline and remove revoke it. `invite` grants a seat by username. `grant` gives that person ownership and waits for the account owner. A seat does not unlock the other sold channel |
 | `grant_preview_ownership` | `uid`, `confirm` (must be true), optional `idempotency_key` | write | Give ownership to every current preview holder. Skips people who already own it. Waits for the account owner |
 | `get_game_analytics` | `uid`, optional `build` | | Store page views, visitors, downloads, browser plays, purchases, sign-ins, registered events, stable build health, Scripted API and lobby use. The periods are fixed (30 days, or the plan's history) and days are UTC. `build` limits only the registered events |
+| `query_analytics` | `uid`, `metrics`, optional `more_games`, `from`, `to`, `step`, `group_by`, `filters`, `compare_to`, `sort`, `limit`, `next` | | Numbers over dates you choose: players, retention, playtime, store visits, downloads, browser plays, sales and custom events. At most 200 rows, `next` reads on |
+| `query_retention` | `uid`, optional `days`, `rolling`, `cohort`, `from`, `to`, `group_by`, `filters`, `compare_to`, `next` | | How many new players came back 1, 3, 7, 14 or 30 days later |
+| `list_analytics_metrics` | | | The numbers `query_analytics` can answer |
+| `list_analytics_dimensions` | `uid`, optional `name`, `source`, `event`, `search`, `from`, `to`, `limit`, `offset` | | The fields that split or filter the numbers. With `name` the values of that field, most used first |
+| `get_analytics_coverage` | `uid` | | Which days have numbers, and how far back the plan shows |
+| `get_account_analytics` | optional `offset` | | Store numbers of all your games together, and per game |
 | `get_achievements` | `uid` | | Achievement definitions and writers |
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
 | `get_stats` | `uid` | | Integer stats, op, and writers |
