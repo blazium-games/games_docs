@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.37.0, comparing games:
+
+- `compare_games` puts all your games side by side, with the change since the period before and the number of signed-in players who play more than one of them.
+
 Developer server 1.36.0, analytics questions:
 
 - `query_analytics` answers questions about any period: split by up to two fields, filtered, and compared with another period. It covers players, retention, playtime, store visits, downloads, browser plays, sales and custom events.

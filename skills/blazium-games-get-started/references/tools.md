@@ -21,6 +21,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `list_analytics_metrics` | | | The numbers `query_analytics` can answer |
 | `list_analytics_dimensions` | `uid`, optional `name`, `source`, `event`, `search`, `from`, `to`, `limit`, `offset` | | The fields that split or filter the numbers. With `name` the values of that field, most used first |
 | `get_analytics_coverage` | `uid` | | Which days have numbers, and how far back the plan shows |
+| `compare_games` | optional `from`, `to`, `limit`, `offset` | | All your games side by side, with the change since the period before |
 | `get_account_analytics` | optional `offset` | | Store numbers of all your games together, and per game |
 | `get_achievements` | `uid` | | Achievement definitions and writers |
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
