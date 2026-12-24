@@ -15,8 +15,8 @@ The names on the left are from their [Unity](https://docs.gameanalytics.com/even
 | GameAnalytics | Blazium Games | What changes |
 |---|---|---|
 | Business event: `NewBusinessEvent`, `addBusinessEvent` | `purchase` | Amounts are in cents in both. `itemType` becomes `item_type`, `itemId` becomes `item_id` and `cartType` becomes `place`. We do not check receipts |
-| Resource event, source | `currency_earned` | You do not set up currencies and item types first |
-| Resource event, sink | `currency_spent` | The same |
+| Resource event, source | `currency_earned` | You do not set up currencies and item types first; see the [Economy report](./economy.md) |
+| Resource event, sink | `currency_spent` | The same; misspelled currencies stay separate with a hint |
 | Progression event with start, complete or fail | `level_start`, `level_complete`, `level_fail` | With one part, put it in `level`. With three parts, use `world`, `level` and `stage` |
 | Design event: `NewDesignEvent`, `addDesignEvent` | A [custom event](../custom-events.md), or a built-in name such as `tutorial_step` or `ui_action` | Names have no `:`. `boss:dragon:killed` can become `boss_dragon_killed`. Register the name once. Put the value in a number field |
 | Error event | `error_event` | The five severities are the same |
