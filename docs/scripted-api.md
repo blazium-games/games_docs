@@ -291,6 +291,8 @@ Lines are stored in the database, so they survive a restart and a move of the ga
 
 The **Analytics** page of the game shows Scripted API calls per day, errors, budget hits and the busiest logic. The Scripted API tab shows the same numbers with what each plan limit turned away, and a change log of everything done to the API and who did it. `chauffeur sapi analytics` and `chauffeur sapi audit` (or `get_sapi_analytics` and `get_sapi_audit` over MCP) read them from the terminal; `chauffeur sapi usage` shows stored data against the plan.
 
+`p50_ms` and `p95_ms` in these answers are the upper limit of the range in which half, or 95%, of the calls finished: 5, 10, 25, 50, 100, 250 or 500 ms, or 1, 2.5, 5, 10 or 30 seconds. They are never higher than the slowest call. The service keeps the number of calls in each range, so the numbers are right for any period. Older minutes have no such counts. When a period contains one, `percentiles_estimated` is true: `p50_ms` is then an average of the minutes and `p95_ms` is the slowest minute.
+
 ## Plans
 
 | | Free | Grow | Scale |
