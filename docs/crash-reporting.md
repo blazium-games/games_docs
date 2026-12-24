@@ -31,8 +31,8 @@ Each crash and bug ticket has an `origin`, so you can tell players from your own
 
 | `origin` | Meaning |
 |----------|---------|
-| `player` | A build on the stable channel |
-| `tester` | A build on any other channel, such as `beta` |
+| `player` | A build on the stable channel, or whose version was promoted to stable before the report |
+| `tester` | A build on any other channel, such as `beta`, that never reached stable |
 | `developer` | The editor or a debug build |
 | `test` | A setup test. It creates no upload addresses, webhooks or notices, and has its own small daily allowance |
 | `server` | Your own server, using a server key |
@@ -181,6 +181,17 @@ A launch counts for the store when the player is signed in:
 1. Ask for a [scoped token](./standalone-sign-in.md#the-http-calls) with the `events` audience.
 2. Send it as `Authorization: Bearer <token>` with the events.
 3. Set `anonymous` to `false`, and only do so if the player agreed to it.
+
+Only `boot_ok` and crash events change the band. `session_start` alone does not. These SDKs send the token for you:
+
+| SDK | From version | What the game does |
+|-----|--------------|--------------------|
+| Godot addon | 1.4.0 | Set `anonymous_analytics` to `false`, sign the player in before `start_session()`, then record `boot_ok` |
+| Web SDK on a Blazium play page | 1.4.0 | Call `analytics.setConsent(true)` when the player agrees, then `analytics.track({ name: 'boot_ok', fields: { ms: 900 } })` |
+| Unity package | 2.5.0 | Call `RecordLaunch` on `BlaziumPlayerSession`, not in WebGL |
+| Unreal plugin | 2.5.0 | Call `RecordLaunch` on `UBlaziumPlayerSession`, not in browser builds |
+
+They send it only for a signed-in player who agreed to analytics. Browser exports of Godot, Unity and Unreal, and the analytics built into Blazium Engine, do not send it yet. Neither do players who signed in with Steam only.
 
 The player must hold the game in their library, have a confirmed account, and not work on the game. One player counts once, on however many devices they play. Each version needs 20 such players for a band, on all platforms together. There is no time limit: a launch counts for as long as we store it, which is five years. Until a new version has its 20 players, the store shows the band of the last stable version that had them. Up to five new players per network address count for a game each day. We store a keyed hash of the account for this game, not the account itself.
 
