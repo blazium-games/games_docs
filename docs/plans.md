@@ -19,7 +19,7 @@ Blazium is the marketplace. The buyer pays Blazium. On top of the price, the buy
 | Plan | Price | History an owner or admin can read |
 |---|---|---|
 | Free | $0 | 45 days |
-| Grow | $29 per game per month | 360 days |
+| Grow | $29 per game per month | 1 year |
 | Scale | $99 per game per month | 5 years |
 
 Grow includes everything Free includes. Scale includes everything Grow includes. The window covers analytics events, including funnel series and owner stats, crash report list and detail, and bug ticket list and detail. Funnel, achievement, and stat definitions stay. The bug intake caps stay. A Free game can still receive new crashes and bug reports. Developer tools that call these private routes see the same cutoff, and so do `chauffeur crashes` and `chauffeur bugs`.
@@ -38,7 +38,7 @@ Eligible projects [linked to a school class](./schools.md#check-school-coverage)
 
 Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for [compatible clients](./connectors.md), plus the CLI. Distribution on Free is the Blazium store, the web player, and BlaziumLauncher. Free also includes lobbies (relay, or scripted with Luau, with a small lobby data quota), with the limits in [Lobby limits](#lobby-limits) below.
 
-Grow adds larger lobby limits (the [lobby data store](./multiplayer.md#lobby-data) and calls between lobby scripts and the Scripted API are on every plan, with bigger quotas), STUN/TURN relay, achievement and stats settings, more than one sign-in app per game, and 360 days of analytics, crash, and bug history. Grow also includes distribution beyond the Blazium store, web player, and launcher: Discord Activities are already on every plan, and Grow adds YouTube Playables, TikTok, WhatsApp, CrazyGames, Facebook, Google Play / Android, Windows Store, Epic Games Store, Steam, Game Jolt, and iOS. For Steam, that store still gets the info and permissions it requires. Epic and the other stores work the same way.
+Grow adds larger lobby limits (the [lobby data store](./multiplayer.md#lobby-data) and calls between lobby scripts and the Scripted API are on every plan, with bigger quotas), STUN/TURN relay, achievement and stats settings, more than one sign-in app per game, and 1 year of analytics, crash, and bug history. Grow also includes distribution beyond the Blazium store, web player, and launcher: Discord Activities are already on every plan, and Grow adds YouTube Playables, TikTok, WhatsApp, CrazyGames, Facebook, Google Play / Android, Windows Store, Epic Games Store, Steam, Game Jolt, and iOS. For Steam, that store still gets the info and permissions it requires. Epic and the other stores work the same way.
 
 Scale adds anticheat settings for that game. Anticheat is by request. Free and Grow do not include anticheat settings. This page does not sell anticheat and does not set a license price. Scale history is 5 years.
 
