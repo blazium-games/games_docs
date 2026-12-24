@@ -11,6 +11,36 @@ Anyone who knows your app ID and build ID can send windows, so treat every numbe
 
 Ask the player before you collect performance data. Do not put names, emails, account IDs or file paths in any field.
 
+## Collect them with Blazium Engine
+
+:::note
+This needs a Blazium Engine 4.8 build that lists `application/analytics/performance` in **Project Settings**. In other versions, [send the windows yourself](#send-windows).
+:::
+
+Turn on `application/analytics/enabled` and the groups you need under `application/analytics/performance`. All of them are off at first, and nothing is measured until the player accepts `performance` in the [consent dialog](./telemetry.md#blazium-engine).
+
+| Group | Measures |
+| --- | --- |
+| `frame` | Frame time, frames over budget, and hitches over 50, 100 and 500 ms |
+| `cpu_gpu` | Process, physics, render and GPU time |
+| `rendering` | Draw calls, primitives, objects, video memory and shader compilations |
+| `memory` | Memory of the process, objects and nodes |
+| `network` | Peers. With ENet also ping, packet loss and traffic |
+| `loading` | Time to the first frame, and how long a scene change takes |
+
+Frames are summed up every 60 seconds and everything else every 5 minutes. Time in the background is left out. Windows wait in a file on the device, at most 1 MB, until they are sent.
+
+Name your quality setting to compare it later, and use a filter to change or drop a batch before it is stored:
+
+```gdscript
+Analytics.set_performance_quality("high")
+Analytics.set_performance_filter(func(batch):
+	batch.erase("gpu_family")
+	return batch)
+```
+
+Return `null` to drop the batch. Set the filter in an autoload, so that it is still there when the last batch is stored.
+
 ## Send windows
 
 Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the same `X-App-Id` and `X-Build-Id` headers as [crash reports](./crash-reporting.md#what-your-game-needs). An unregistered build is refused.
@@ -84,6 +114,8 @@ The answer is `202` when the batch was read.
 | `limited` | Labels that were dropped or stored as `other` |
 
 On `429` or `503`, wait and send the same windows again with the same IDs.
+
+On `403` with code `4033`, stop sending. Windows from [school projects and child sessions](./telemetry.md#school-projects-and-child-sessions) are never stored. If your game knows that a child is playing, do not send windows. You can also mark the request with `"child_session": true`, and it is refused.
 
 ### From your own server
 
