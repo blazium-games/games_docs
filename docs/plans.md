@@ -22,6 +22,8 @@ Blazium is the marketplace. The buyer pays Blazium. On top of the price, the buy
 | Grow | $29 per game per month | 1 year |
 | Scale | $99 per game per month | 5 years |
 
+Paying yearly is 20% off twelve months: $278.40 per game for Grow and $950.40 per game for Scale. Every plan has the same analytics reports. The plan only sets how far back they go.
+
 Grow includes everything Free includes. Scale includes everything Grow includes. The window covers analytics events, including funnel series and owner stats, crash report list and detail, and bug ticket list and detail. Funnel, achievement, and stat definitions stay. The bug intake caps stay. A Free game can still receive new crashes and bug reports. Developer tools that call these private routes see the same cutoff, and so do `chauffeur crashes` and `chauffeur bugs`.
 
 Rows are kept until they are 5 years old, so a later upgrade can read them again. A daily job then deletes analytics events, crash reports, and bug tickets older than 5 years.
@@ -36,15 +38,40 @@ Eligible projects [linked to a school class](./schools.md#check-school-coverage)
 
 ## What each plan adds
 
-Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for [compatible clients](./connectors.md), plus the CLI. Distribution on Free is the Blazium store, the web player, and BlaziumLauncher. Free also includes lobbies (relay, or scripted with Luau, with a small lobby data quota), with the limits in [Lobby limits](#lobby-limits) below.
+Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for [compatible clients](./connectors.md), plus the CLI. Free publishes to the Blazium store, the web player, BlaziumLauncher, and the [platforms that are free](#publishing-to-other-platforms). Free also includes lobbies (relay, or scripted with Luau, with a small lobby data quota), with the limits in [Lobby limits](#lobby-limits) below.
 
-Grow adds larger lobby limits (the [lobby data store](./multiplayer.md#lobby-data) and calls between lobby scripts and the Scripted API are on every plan, with bigger quotas), STUN/TURN relay, achievement and stats settings, more than one sign-in app per game, and 1 year of analytics, crash, and bug history. Grow also includes distribution beyond the Blazium store, web player, and launcher: Discord Activities are already on every plan, and Grow adds YouTube Playables, TikTok, WhatsApp, CrazyGames, Facebook, Google Play / Android, Windows Store, Epic Games Store, Steam, Game Jolt, and iOS. For Steam, that store still gets the info and permissions it requires. Epic and the other stores work the same way.
+Grow adds larger lobby limits (the [lobby data store](./multiplayer.md#lobby-data) and calls between lobby scripts and the Scripted API are on every plan, with bigger quotas), STUN/TURN relay, achievement and stats settings, more than one sign-in app per game, and 1 year of analytics, crash, and bug history. Grow also includes [publishing to other platforms](#publishing-to-other-platforms). Each store still gets the info and permissions it requires.
+
+### Publishing to other platforms
+
+| Platform | Plan |
+|---|---|
+| Blazium store, web player, and launcher | Free |
+| Steam, Itch.io, Epic, Google Play, and Apple App Store | Free, for now |
+| Discord Activities | Free |
+| Every other platform, such as Telegram Mini Apps, YouTube Playables, TikTok, Douyin, WeChat, CrazyGames, Reddit, Newgrounds, Poki, Meta, GameDistribution, Yandex, Game Jolt, and Windows Store | Grow and up |
+
+A new setup on a Grow platform is refused on Free with code `4068` and a message such as `Publishing to CrazyGames requires the Grow plan`. This covers a build's platforms, `export_targets`, and mini-game `web_pack`, the platform switches of the browser player, and a new or rotated host file URL.
+
+What a game already has keeps working on Free, also after a downgrade. You can upload the next build for a platform the game already uses, and a host file URL that is on keeps downloading. Turning a platform or a URL off is always allowed. Turning it on again is a new setup. A school plan counts. Links to your page on another store and Steam sign-in are on every plan.
 
 Scale adds anticheat settings for that game. Anticheat is by request. Free and Grow do not include anticheat settings. This page does not sell anticheat and does not set a license price. Scale history is 5 years.
 
 One sign-in application is included on Free. Another one needs Grow ($29/mo per game); Scale includes it.
 
 A game may name outbound connect hosts the browser player may call: 1 on Free, 5 on Grow, and 10 on Scale. A staff-published service does not use one of those slots. Web and Phaser packs use the same verified hosts.
+
+## Analytics definitions
+
+The definitions of your analytics events and the lookup lists they refer to share one storage limit for each game:
+
+| Plan | Storage |
+|---|---|
+| Free | 5 MiB |
+| Grow | 50 MiB |
+| Scale | 500 MiB |
+
+A save that would go over the limit is refused. What is already stored stays. The events that players send do not count toward this limit.
 
 ## Lobby limits
 
@@ -56,7 +83,7 @@ Every plan has lobbies. The limits grow with the plan so a game that is succeedi
 | Grow | 128 | 16 | 4 | 16 KiB | Yes |
 | Scale | 1,024 | 32 | 8 | 64 KiB | Yes |
 
-A lobby request over a limit is refused with a message that names the limit and the plan that raises it; lobbies already open are never closed by a downgrade. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a cap.
+A request over a limit can be refused. When the plan's limit is the reason, the message names it and the plan that raises it, if there is one. Some requests over a limit may still succeed, so do not build a game that depends on that. Lobbies that are already open are never closed by a downgrade. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a limit.
 
 ## Scriptable call limits
 
@@ -73,13 +100,9 @@ Both Scripted API logic (`api.http`, `webhook.send`, `items.list`, `api.call`, `
 
 \* Internal calls are counted separately from third-party outbound calls and are currently tracked in log-only mode without blocking normal games. See [Scripted API reference → Limits](./scripted-api-reference.md#limits) and [Scriptable Functionality](./scriptable/index.md) for storage, CPU, memory, and pack limits.
 
-## Launch offer
-
-Until January 31, 2027, Grow is $10 per game per month for 3 months, or 20% off yearly at $278.40 per game per year. After that date the monthly Grow price is $29 per game.
-
 ## Conversion add-on
 
-We can do the move for you. We convert your game to Blazium and set up hosting, crash reports, and distribution. You keep ownership and your own store accounts. It is a one-time fee, starting at $24.99. To ask for one, use the quote form on the Pricing page, then confirm your email address. We reply with your quote. See the launch offer above for the Grow price after you convert.
+We can do the move for you. We convert your game to Blazium and set up hosting, crash reports, and distribution. You keep ownership and your own store accounts. It is a one-time fee, starting at $24.99. To ask for one, use the quote form on the Pricing page, then confirm your email address. We reply with your quote.
 
 ## Changes and failed renewals
 
