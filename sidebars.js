@@ -73,6 +73,7 @@ const sidebars = {
             'analytics/numbers',
             'analytics/explore',
             'cohorts',
+            'analytics/player-groups',
             'analytics/from-your-server',
             'analytics/launch-events',
             'analytics/consent',

@@ -92,6 +92,8 @@ For "how many players come back", call `query_retention`. Split it by `platform`
 
 "Did build 1.3 keep new players better than 1.2?" is one call of `query_cohorts` with `group_by` "first_build". Compare the two rows in the same column, such as day 7, and say how many players each group has. A small difference between small groups can be chance.
 
+For "only players who did X", call `list_player_groups` and send the uid of the group as `segment`. If no group fits, propose rules and save one with `set_player_group` when the person agrees. A hidden number is not 0. Never work it out from other answers.
+
 Read the answer with care:
 
 - `notes` says what to tell the person. Pass it on.

@@ -35,6 +35,8 @@ Developer server 1.38.0, more analytics questions:
 - `list_saved_analytics`, `get_analytics_view` and `get_analytics_dashboard` read [saved charts and dashboards](../analytics/explore.md). `query_analytics_histogram` shows how a number is spread.
 - `set_analytics_view`, `set_analytics_dashboard`, `delete_analytics_view`, `delete_analytics_dashboard` and `revoke_analytics_public_link` change them, with the scope `mcp:analytics.write`.
 - `compare_games` puts all your games side by side, with the change since the period before and the number of signed-in players who play more than one of them.
+- `list_player_groups`, `set_player_group` and `delete_player_group` read and change [groups of players](../analytics/player-groups.md).
+- `query_analytics`, `query_retention`, `query_cohorts` and `set_analytics_view` take `segment`, the uid of a group, to count only its players.
 
 Developer server 1.37.0, script errors:
 

@@ -19,6 +19,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 3. Look up a name and its fields in the [event list](./events.md).
 4. Read [what each number means](./numbers.md).
 5. Ask your own questions and save the charts with [Explore and dashboards](./explore.md).
+6. Save a [group of players](./player-groups.md) and use it as a filter.
 
 ## More
 
