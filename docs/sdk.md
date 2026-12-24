@@ -25,6 +25,8 @@ Each release has:
 
 Windows and Linux only. There is no macOS library. Headers, the `game.blaze` schema, and the samples are MIT. The binaries are under [SDK_AGREEMENT.txt](https://github.com/blazium-games/games_sdk/blob/main/SDK_AGREEMENT.txt). You may ship them unmodified inside your game. Check `SHA256SUMS.txt` before you ship a library.
 
+The Linux library is for x86-64 systems with glibc 2.28 and the libstdc++ of GCC 8, or newer. Debian 10, Ubuntu 20.04 and RHEL 8 are the oldest that have both. Releases up to sdk-v2.3.9 need glibc 2.38 and do not load on Ubuntu 22.04 or Debian 12.
+
 ## Which path
 
 | You are building | Use |

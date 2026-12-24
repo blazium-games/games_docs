@@ -119,6 +119,8 @@ The `auth` field of each logic decides who may run it.
 
 A game server key works on every logic. Create one with `request_server_key` over MCP; the secret is returned once. It is not the deploy key.
 
+When you revoke a key with `revoke_server_key`, the Scripted API refuses it within ten seconds with `4304` (`unauthorized`). If the Scripted API cannot check keys because of an outage, a key it accepted shortly before can work for up to one minute.
+
 ### Tokens
 
 A game never sends the player's login session to the Scripted API. It sends a scoped token: an HS256 token for one audience (`sapi`) and one game, which expires after 10 minutes by default (the platform can set 1 to 15 minutes). The SDK and the web player ask for it. They never create one themselves, and a scoped token cannot be used to ask for another.
