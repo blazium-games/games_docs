@@ -6,7 +6,7 @@ description: Watch bug tickets, crashes, sales, refunds, reviews, build scans an
 
 # Events
 
-Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
+Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `analytics.first_event`, `bug.created`, `crash.created`, `crash.ready`, `crash_group.created`, `crash_group.regressed`, `launch_health.dropped`, `crash_free.dropped`, `performance.regressed`, `error_group.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
 
 Events carry ids and a few triage fields, never text a player wrote. Read the details with the tool named in each event's description, for example `get_bug_ticket` for `bug.created`.
 
@@ -18,7 +18,14 @@ Events carry ids and a few triage fields, never text a player wrote. Read the de
 |-------|--------|-----------|-------|--------------|
 | `analytics.first_event` | developer | `game_uid`, optional `build_id` | `mcp:analytics.read` | `list_recent_events` |
 | `bug.created` | developer | `game_uid` | `mcp:bugs.read` | `get_bug_ticket` |
-| `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, or `chauffeur crashes pull <crash_id>` |
+| `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, or `chauffeur crashes pull <crash_id>` (excludes bug tickets and `test` origin reports) |
+| `crash.ready` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, `get_crash_stack` (emitted once when promised files arrive and symbolicate or bounded wait ends) |
+| `crash_group.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash_group` |
+| `crash_group.regressed` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash_group` |
+| `launch_health.dropped` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_build_health` |
+| `crash_free.dropped` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_build_health` |
+| `performance.regressed` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | performance metrics on dashboard or `get_build_health` |
+| `error_group.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `list_crash_groups` |
 | `sale.completed` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `refund.created` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `review.created` | developer | `game_uid` | `mcp:read` | `list_reviews` |
@@ -68,7 +75,7 @@ The developer server also has tools, for agents and MCP Apps views that cannot c
 
 The `watch_game_events` prompt walks an agent through choosing events and a delivery mode.
 
-A game's deploy key can read `bug.created`, `build.scanned` and `crash.created` for its own game with `chauffeur events list` and `chauffeur events tail`, which suits CI. See [Bug reports and events](../cli/reference/bugs-and-events.md#chauffeur-events).
+A game's deploy key can read `bug.created`, `build.scanned`, `crash.created`, `crash.ready`, `crash_group.created`, `crash_group.regressed`, `launch_health.dropped`, `crash_free.dropped`, `performance.regressed`, and `error_group.created` for its own game with `chauffeur events list` and `chauffeur events tail`, which suits CI. See [Bug reports and events](../cli/reference/bugs-and-events.md#chauffeur-events).
 
 ## Errors
 

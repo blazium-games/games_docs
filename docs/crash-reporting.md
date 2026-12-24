@@ -278,7 +278,19 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 
 A URL is included only for a file that is already stored. `dump_url`, `log_url`, and `stack_url` use the same signature as a private object: base64 HMAC-SHA1 of `GET\n\n\n{expires}\n/{path}`, with `path` like `games/<game uid>/crashes/<crash id>/log`. `GET` that URL to download the file. A bad or expired signature is rejected. If the file is not stored yet, the response is not found.
 
-A report with no dump and no log is delivered as soon as it is accepted. A report with a dump is delivered once its stack is stored. A report with only a log is not delivered yet, so read those on the dashboard. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+A report with no promised files is delivered as soon as it is accepted. A report with a dump is delivered once its stack is stored (or after a bounded wait if the upload never arrives), and a report with only a log is delivered once the log is stored. Failed deliveries are retried automatically through the durable webhook outbox, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+
+## Telemetry alerts
+
+Good defaults work out of the box with no setup required. Configure preferences, quiet hours, rate caps, thresholds, and test delivery on **Edit -> Webhooks** (`#telemetry-alerts`):
+
+- **`crash_group.created`**: sent once when a new crash group appears. If a metadata group moves into a stack group, only one alert is emitted.
+- **`crash_group.regressed`**: sent once when a crash group marked fixed comes back on a newer build, with a link to **Edit -> Builds** to roll back manually (builds are never rolled back automatically).
+- **`launch_health.dropped`** and **`crash_free.dropped`**: evaluated from daily build health snapshots (`build_health_daily`) and automatically closed when a build recovers.
+- **`performance.regressed`**: evaluated hourly against the previous stable build on matching scene, GPU family, and OS for p95 frame time, hitch rate, and memory once sample devices and windows pass minimum noise thresholds; automatically closed on recovery.
+- **`crash.ready`**: emitted once on the MCP / `chauffeur` event feed when promised crash files arrive and symbolicate (or after the bounded wait). Player bug tickets (`bug.created`) and `test` origin reports never emit `crash.created`.
+
+Each open problem fires once until it recovers or is marked fixed. Alerts deliver to your Crash notifications webhooks (signed JSON or Discord embeds), the MCP event feed (`events/poll`, `events/stream`, `events/subscribe`), `chauffeur events tail`, and email to the game owner for the first alert on a new build.
 
 ### Check a webhook signature
 
