@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { DOCS_ORIGIN } from "./docs-corpus.mjs";
+import { DOCS_ORIGIN, DOCS_SEARCH, SKILLS_INDEX } from "./docs-corpus.mjs";
 
 function pathOf(url) {
   const parsed = new URL(url);
@@ -15,12 +15,20 @@ function attribute(tag, name) {
 }
 
 export function docMarkdown(html, expected) {
-  const links = html.match(/<link\s[^>]*>/gi) ?? [];
+  const head = html.split("</head>")[0];
+  const links = head.match(/<link\s[^>]*>/gi) ?? [];
+  const endpoints = (head.match(/<meta\s[^>]*>/gi) ?? [])
+    .filter(tag => attribute(tag, "name") === "agent:endpoint");
+  const search = links.filter(tag => attribute(tag, "rel") === "search" && attribute(tag, "type") === "text/markdown");
+  const skills = links.filter(tag => attribute(tag, "rel") === "describedby" && attribute(tag, "type") === "application/json");
+  assert.deepEqual(endpoints.map(tag => attribute(tag, "content")), [DOCS_SEARCH], "docs search endpoint on " + expected);
+  assert.deepEqual(search.map(tag => attribute(tag, "href")), [DOCS_SEARCH], "docs search link on " + expected);
+  assert.deepEqual(skills.map(tag => attribute(tag, "href")), [SKILLS_INDEX], "skills index on " + expected);
   const canonical = links.filter(link => attribute(link, "rel") === "canonical");
   assert.equal(canonical.length, 1, expected);
   assert.equal(attribute(canonical[0], "href"), expected);
   // Local callback URLs are legitimate in code examples, never in page metadata.
-  assert.doesNotMatch(html.split("</head>")[0], /https?:\/\/(?:localhost|127\.0\.0\.1)\b/i, expected);
+  assert.doesNotMatch(head, /https?:\/\/(?:localhost|127\.0\.0\.1)\b/i, expected);
   const graphs = [...html.matchAll(/(<script\s[^>]*>)([\s\S]*?)<\/script>/gi)]
     .filter(([, tag]) => attribute(tag, "type") === "application/ld+json")
     .flatMap(([, , json]) => JSON.parse(json)["@graph"]);
@@ -44,6 +52,7 @@ export async function checkPublished(read) {
   }
   const legacy = await read("/docs/mcp.md");
   assert.match(legacy, /^---\r?\nagent:\r?\n/);
+  assert.ok(legacy.includes(JSON.stringify(DOCS_SEARCH)), "legacy docs search endpoint");
   assert.ok(legacy.includes("https://docs.blazium.games/docs/connectors.md"));
   const sitemap = await read("/sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
@@ -54,7 +63,9 @@ export async function checkPublished(read) {
     for (const url of work) {
       const path = docMarkdown(await read(pathOf(url)), url);
       if (!path) continue;
-      assert.match(await read(path), /^---\r?\nagent:\r?\n/, path);
+      const markdown = await read(path);
+      assert.match(markdown, /^---\r?\nagent:\r?\n/, path);
+      assert.ok(markdown.split("\n---")[0].includes("endpoint: " + JSON.stringify(DOCS_SEARCH)), "docs search endpoint in " + path);
       files.add(path);
     }
   }

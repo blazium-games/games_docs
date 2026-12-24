@@ -9,7 +9,7 @@ Other indexes: https://blazium.games/llms.txt and https://mcp.blazium.games/llms
 
 Prefer the structured MCP servers over scraping HTML: [developer](https://mcp.blazium.games/developer) and [player](https://mcp.blazium.games/player).
 
-Search the docs at https://docs.blazium.games/.well-known/search?q={query} and the store at https://blazium.games/.well-known/search?q={query}. Results are Markdown.
+Search the docs at https://blazium.games/.well-known/docs-search?q={query} and the store at https://blazium.games/.well-known/search?q={query}. Results are Markdown.
 
 ### 1. Which server
 

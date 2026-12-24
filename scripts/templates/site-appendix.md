@@ -20,7 +20,7 @@ into the generated file. Do not put the opening summary here: it is SITE_HEADER.
 
 ## For AI agents
 
-- Search the store at https://blazium.games/.well-known/search?q={query} and the docs at https://docs.blazium.games/.well-known/search?q={query}. Results are Markdown. Use that instead of crawling pages. [Discovery](https://docs.blazium.games/docs/discovery).
+- Search the store at https://blazium.games/.well-known/search?q={query} and the docs at https://blazium.games/.well-known/docs-search?q={query}. Results are Markdown. Use that instead of crawling pages. [Discovery](https://docs.blazium.games/docs/discovery).
 - Connect https://mcp.blazium.games/developer. No token is needed to connect. Call `initialize`, then `prompts/get` for `setup_account` (a new person) or `sign_in` (a person who already has an account). Leave Authorization out of the connect config. [MCP](https://docs.blazium.games/docs/mcp).
 - Ask before spending money, changing a price, or setting a page to `public`. The default spending mode asks every time. A purchase or donation past the agent's limit waits for server approval, and a cash-out always asks. As an agent-skill confirmation step (not a server approval gate), confirm the price with the human before `set_game_price` and confirm before visibility `public`. [Agent purchases](https://docs.blazium.games/docs/payments/agent-purchases). [Approvals](https://docs.blazium.games/docs/mcp/approvals).
 - Check npm for the latest `@blazium-games/cli` (the command is `chauffeur`) and `@blazium-games/skills`. Do not pin a version from memory. [CLI](https://docs.blazium.games/docs/cli). [Connectors](https://docs.blazium.games/docs/connectors).

@@ -33,12 +33,23 @@ test("markdown twins start with the agent block", () => {
     assert.ok(!legacy.includes("](../"));
     const twin = readFileSync(join(dir, "docs", "discovery.md"), "utf8");
     assert.ok(twin.startsWith("---\nagent:\n"));
-    assert.ok(twin.includes("https://docs.blazium.games/.well-known/search?q={query}"));
+    assert.ok(twin.includes("https://blazium.games/.well-known/docs-search?q={query}"));
     assert.ok(twin.includes("# Discovery files"));
     const index = JSON.parse(readFileSync(join(dir, ".well-known", "search-index.json"), "utf8"));
     assert.ok(Array.isArray(index.sections));
     assert.ok(index.sections.every(section => !String(section.url).includes("llms-full")));
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("docs and agent instructions direct queries to the public search handler", () => {
+  for (const name of [
+    "docs/discovery.md", "docs/seo-and-indexing.md", "static/llms.txt",
+    "scripts/templates/site-appendix.md", "skills/blazium-games-get-started/SKILL.md",
+  ]) {
+    const text = readFileSync(join(root, name), "utf8");
+    assert.ok(text.includes("https://blazium.games/.well-known/docs-search?q={query}"), name);
+    assert.ok(!text.includes("https://docs.blazium.games/.well-known/search?q="), name);
   }
 });

@@ -7,6 +7,8 @@ import { dirname, join, relative, sep } from "node:path";
 
 export const DOCS_ORIGIN = "https://docs.blazium.games";
 export const STORE_ORIGIN = "https://blazium.games";
+export const DOCS_SEARCH = `${STORE_ORIGIN}/.well-known/docs-search?q={query}`;
+export const SKILLS_INDEX = `${STORE_ORIGIN}/.well-known/agent-skills/index.json`;
 export const AGENT_INSTRUCTIONS = "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
 
 function walk(dir, out = []) {
@@ -106,7 +108,7 @@ export function agentFrontMatter() {
     "---",
     "agent:",
     `  instructions: ${JSON.stringify(AGENT_INSTRUCTIONS)}`,
-    `  endpoint: ${JSON.stringify(`${DOCS_ORIGIN}/.well-known/search?q={query}`)}`,
+    `  endpoint: ${JSON.stringify(DOCS_SEARCH)}`,
     '  method: "GET"',
     `  documentation: ${JSON.stringify(`${DOCS_ORIGIN}/docs/discovery`)}`,
     "---",
