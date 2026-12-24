@@ -51,14 +51,14 @@ chauffeur never prints the secret, including in error messages and `--json` outp
 
 ## Developer login
 
-A deploy key cannot change some game settings. `chauffeur progress apply` and `chauffeur analytics sync` sign in as a person who owns or administers the game.
+A deploy key cannot change some game settings or read analytics. `chauffeur progress apply`, `chauffeur analytics sync`, `query`, `export` and `metrics` sign in as a person who owns or administers the game.
 
 | Setting | Flag | Environment variable |
 |---------|------|----------------------|
 | Login token or API key | none, because arguments are visible to other users | `BLAZIUM_BEARER_TOKEN` |
 | Game UID | `--game` | `BLAZIUM_GAME_UID` |
 
-The value is a developer login token, or an API key from [Settings](https://blazium.games/settings/mcp). A key you create there covers every command. If you limit what a token can do, `progress apply` needs `mcp:catalog.write` and `analytics sync` needs `mcp:write`. These two commands never use the deploy key, even when it is set.
+The value is a developer login token, or an API key from [Settings](https://blazium.games/settings/mcp). A key you create there covers every command. If you limit what a token can do, `progress apply` needs `mcp:catalog.write`, `analytics sync` needs `mcp:write`, and `analytics query`, `export` and `metrics` need `mcp:analytics.read`. These commands never use the deploy key, even when it is set.
 
 ## Rotating the key
 
