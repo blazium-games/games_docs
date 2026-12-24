@@ -40,6 +40,7 @@ const sidebars = {
         'press-kit',
         'developer-mode',
         'schools',
+        'campus-network',
         {
           type: 'category',
           label: 'Payments',
