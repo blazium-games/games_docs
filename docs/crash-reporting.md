@@ -72,9 +72,51 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
-The exported game needs an export template that contains the crash reporter. The standard Blazium templates do not include it yet, so a game exported with them saves and sends nothing, even with every setting below filled in. Build your Windows or Linux template with `crash_reporter=yes` and choose it as the custom template in the export preset. To check an export, look for the `CrashReporter` singleton with `Engine.has_singleton("CrashReporter")`.
+Official export templates from **0.9.99+** (Blazium 4.8 line) and **0.6.1012+** (Blazium 4.3 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter")` and `Engine.has_singleton("Analytics")`.
 
-Set these in Project Settings under `application/crash_reporter/`:
+Desktop official template archives also carry verified **crash reporter 0.1.13+** binaries for Windows and Linux (`x86_64` and `x86_32`). Earlier crash reporter releases (0.1.12 and older) can close as soon as they open and are rejected by the exporter.
+
+### Connect a game in the Hub
+
+1. Close the project in the Editor. In Blazium Hub, open **Connect Project to Blazium Games**, select your game, and tick **Set up reporting for this project**. New projects start with both reporting boxes unchecked.
+2. Choose **Offer crash reports on desktop**, **Allow anonymous analytics after player consent**, or both, and enter your game's HTTPS privacy policy URL.
+   - Under crash reports, **Include scene and recent actions** (`capture_context` and `include_scene_tree`) adds the active scene path, scene tree outline, and recent breadcrumbs before the crash (no screenshots).
+   - **Include the log** (`include_logs`) adds the last 64 KB of the game log, redacted for tokens, emails, and secrets.
+   - Analytics asks for player consent in game before you call `Analytics.set_consent(true)` and leaves installation tracking off by default.
+3. Click **Connect Project** and reopen the project in Blazium Editor. If `application/config/version` was blank, the Hub sets it to `0.1.0`. Leave `build_id` empty so exports inherit the current project version.
+
+### Export and register the build
+
+1. Open **Project > Export** and pick a Windows, Linux, or Web preset. The export dialog displays separate warnings if any required piece is missing:
+   - Missing game ID (link the project in Blazium Hub)
+   - Missing or invalid project version / build ID
+   - Template missing `crash_reporter` or `analytics` (upgrade to templates `0.9.99+` / `0.6.1012+`, or select a custom template built with `crash_reporter=yes analytics=yes`)
+   - Missing or outdated (`< 0.1.13`) crash reporter binary
+2. On Windows and Linux presets, **Blazium > Bundle Crash Reporter** defaults to **Use project setting**, which automatically locates, verifies (PE/ELF architecture, minimum version `0.1.13`, and SHA-256), and copies `crash_reporter.exe` or `crash_reporter` beside the exported executable and inside `.zip` exports. You can also point **Crash Reporter Source Path** at a verified local binary.
+3. Export the game. When manifest generation is enabled, the Editor writes `<game>.blazium-build.yml` beside the exported executable or archive without overwriting hand-written manifests.
+4. Register the build with [`chauffeur build`](./cli/reference/builds-and-files.md#chauffeur-build) using your game's deploy credentials (keep deploy credentials out of the game and exported files):
+
+```bash
+chauffeur build --asset NightShift.exe.blazium-build.yml
+```
+
+#### Two builds with one version
+
+The generated manifest uses `application/config/version` as `external_id` and records a `# export_sha256:` fingerprint comment for the exported file.
+
+- If you export changed files while keeping the same `application/config/version` and target (`os`, `arch`, `channel`), the Editor warns that the build contents changed under the same `external_id`. Uploading again updates that single build row, so crashes and analytics from both binaries are grouped under one build.
+- If you keep the same `external_id` across two *different* `version` strings for the same target, the service refuses the upload with HTTP `409` (`4090`) so older telemetry is never silently redirected.
+- Bump `application/config/version` (up to 32 characters) for each release, or stamp a unique `build_id` such as `1.0.0+gitsha` in CI before each export.
+
+### Check the connection
+
+Open **Project > Tools > Send test report...** in Blazium Editor, choose the Windows or Linux preset, and select **Send test report**.
+
+The Editor posts one test marker (`"editor_test": true`) directly to `https://api.blazium.online/api/v1/public/crashes` with your public `X-App-Id` and `X-Build-Id`—no sign-in or one-time approval code is needed. An HTTP `201` reply displays the receipt ID, which appears under **Single reports** on your game's dashboard with `origin: test` (no crash, attachments, or webhook notifications). If the service replies `403`, verify that `<game>.blazium-build.yml` has been registered with `chauffeur build` for the matching OS, architecture, and channel.
+
+### Manual Project Settings reference
+
+If you configure settings by hand or in CI instead of the Hub wizard, set these under `application/crash_reporter/`:
 
 | Setting | Value |
 |---------|-------|
@@ -82,13 +124,15 @@ Set these in Project Settings under `application/crash_reporter/`:
 | `upload_mode` | `InEngine`, `Sidecar`, or `Both` |
 | `endpoint` | `https://api.blazium.online/api/v1/public/crashes` |
 | `app_id` | The game uid |
-| `build_id` | The build UUID or registered external ID |
-| `app_version` | The build version |
+| `build_id` | Leave blank to inherit `application/config/version`, or set a registered build UUID / external ID |
+| `app_version` | Leave blank to inherit `application/config/version`, or set the build version |
 | `build_channel` | `stable`, `beta`, and so on |
 | `require_user_consent` | `true` (recommended) |
-| `privacy_policy_url` | Your privacy policy |
+| `privacy_policy_url` | Your game's HTTPS privacy policy |
+| `capture_context` / `include_scene_tree` | Optional (`true` to include active scene path, outline, and recent breadcrumbs) |
+| `include_logs` | Optional (`true` to include redacted 64 KB log tail) |
 
-For the sidecar consent UI, place the [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) binary next to the game executable. Use the latest release: version 0.1.12 and earlier can close as soon as they open. Nothing is uploaded until the player confirms. In CI, write `build_id` into the project before each export, so every exported build reports as itself.
+For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. Nothing is uploaded until the player confirms.
 
 ## Custom reporter
 
