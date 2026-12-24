@@ -280,6 +280,46 @@ In **test mode** (recommended on by default inside the editor):
 - Events flush immediately rather than waiting 30 seconds or 50 events.
 - Every server response and every `rejected[]` row is logged clearly with the event name, error code, and suggested fix (such as registering an unknown custom event name or using a built-in event).
 
+What each SDK does today:
+
+| SDK | Test mode | What it needs |
+| --- | --- | --- |
+| Unity 2.4.0 | On in the editor, off in builds. The Console shows the answer. | `BlaziumTestMode.GameUid` and `BlaziumTestMode.BuildId` |
+| Unreal 2.4.0 | On in the editor, off in packaged games. The Output Log shows the answer. | `TestGameUid` and `TestBuildId` under `[BlaziumGames]` in `Config/DefaultGame.ini` |
+| Web SDK 1.3.0 | Off until you call `Blazium.analytics.configure({ editor_test: true })`. The browser console shows the answer. | The game and build that analytics already uses |
+
+```
+[Blazium test] level_1: accepted.
+[Blazium test] level_complete: accepted, but level_complete has no field scroe. Did you mean score?
+[Blazium test] boss_killed: refused. boss_killed is not registered. Register it at https://blazium.games/edit/<game_uid>/analytics/events, or use a built-in event such as level_complete.
+```
+
+### Check events without storing them
+
+Add `"dry_run": true` to a batch for `POST /api/v1/public/events` to check it with the same rules and store nothing. It does not use the game's daily allowance. The answer is a `200` with one row in `results` for each event:
+
+```json
+{
+  "ok": true,
+  "dry_run": true,
+  "count": 1,
+  "build_id": "<build_id>",
+  "unregistered": false,
+  "results": [
+    {
+      "index": 0,
+      "event": "level_complete",
+      "ok": true,
+      "warnings": [
+        { "field": "scroe", "reason": "unknown field", "message": "level_complete has no field scroe. Did you mean score?" }
+      ]
+    }
+  ]
+}
+```
+
+`ok` at the top is `false` when any event would be refused. An accepted event can still have `warnings`. The answer to a stored batch with `"editor_test": true` has the same `results`.
+
 A public client cannot set `"origin": "server"`. Only `/api/v1/server/events` with a valid server key produces `origin: "server"`.
 
 ## Routes and compression
