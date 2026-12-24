@@ -117,9 +117,12 @@ A client init that returns `OK` still has to have a logged-on user (on the launc
 | `UnlockAchievement(slug)` | Unlocks that achievement slug |
 | `SetStat(slug, value)` | Writes a stat. `value` is a 64-bit integer |
 | `RecordEvent(name)` | Records one funnel event |
-| `RecordStandardEvents(buildId, deviceUid)` | One batch of launch events with zero times. `deviceUid` defaults to `unity`. It is not a hook for each moment. |
+| `RecordEvent(name, fieldsJson)` | The same with fields: a JSON object of at most 4 KiB, such as `{"score":1200}`. The desktop library cannot send fields yet, so there it returns `NOT_SUPPORTED` and sends nothing. |
+| `RecordStandardEvents(buildId, deviceUid)` | Records `session_start`. On desktop, pass your own random id for the install as `deviceUid`. Without one, all players share one id. In a WebGL build no device id is sent, `buildId` must be the build the page is running, and a repeated call in one run counts once. |
 | `Progress()` | Reads unlocks and stat values |
 | `SetPresence(status)` | Sets presence when the client may write presence |
+
+In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that. The page's answer comes to `BlaziumWebHost.HostReply` as a method name and JSON, raised from `BlaziumApi.RunCallbacks`. `IsLoggedOn` and `LoginState` give the last state the page sent. Right after `Init` the page may not know yet, so ask again on a later frame.
 
 ## Bugs, patch notices, and items
 
