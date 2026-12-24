@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: d4b58fb635d0bc75f3b7f265ced6e31df9f13b5268a3de47e12717ed23d25599
+canonical_source_sha256: e8700c868e5e1547d6d2b4da719cf3c607b98a3ad4f1259c103228b1b44dd1c1
 ---
 
 :::note
@@ -134,6 +134,8 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **Project credits and portfolios:** a credit shows your username and your role, and only after you accept it. You choose whether it is public or appears only on a portfolio that you share by link. A public portfolio can be opened by anyone. A link-only portfolio can be opened by anyone who has the link. We ask search engines not to list portfolio pages. You can withdraw a credit, or make your portfolio private, at any time, and our service then stops showing it immediately. A page that is already open can show it until it next checks with us, usually within a minute. We cannot remove copies, screenshots or PDFs that other people saved.
 - **Game developers:** see analytics, crash reports, bug tickets, and alpha and beta applications for their own games, the data their game stores for you, their game's anticheat records, and their patrons as described above. For sales, they see the buyer's username, the amount, the date, and the status, never payment details. If they turn on webhooks, we send them the notices described above. Their AI agents can receive the events described above.
 - **Teachers of a class:** if a project belongs to a class, the teachers of that class see which AI tools were used on it through our MCP server: the project and its team, the tool name, the time, and whether the call succeeded or was refused. They do not see who made the call, what was typed, the arguments or the results. They see this for the 30 days we keep the MCP activity log.
+- **Class dashboard:** the teachers of a class see, for each project of the class, the usernames of the team's members, who uploaded the newest build and when, the builds on each channel with their scan result, and how many crashes and open bug reports the project has. The list of recent class events names the project and the team, not a person.
+- **Class summary emails:** a teacher can ask for a daily or weekly email about a class. It has only counts, such as the number of uploads and hand-ins, and no student's name, work or mark. It is off until the teacher turns it on.
 - **Web addresses your AI agent chooses:** if your agent subscribes to events, we send those events, signed, to the address it gave. That address is chosen by you or your agent, not by us, and what happens there is up to whoever runs it. We send them only to public https addresses that first confirm they asked for them. You can see and end every subscription in [MCP settings](https://blazium.games/settings/mcp), and revoking the agent's key ends them.
 - **Legal requirements:** only when a federal or state court of the United States has ordered us to disclose it and the order was properly served, or when a United States statute requires a report, such as a report of child sexual abuse material or a tax information return for payouts. We do not answer subpoenas without a court order, informal requests, or requests from authorities outside the United States. See section 5 of the [Terms of Service](./terms-of-service.md#5-governing-law-venue-and-legal-process).
 - **Business transfers:** in connection with a merger, acquisition, or asset sale.
