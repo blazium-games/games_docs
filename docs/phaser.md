@@ -28,7 +28,7 @@ HTML, JavaScript, CSS, JSON, text, images, audio (`mp3`, `ogg`, `wav`, `m4a`, `a
 
 ## Plugin
 
-The first-party plugin is [blazium-games/games_phaser](https://github.com/blazium-games/games_phaser). It wraps `window.Blazium`, which the web player injects. The same game runs when that object is missing, so a local preview does not need the host. The example game is [demo_game_phaser_example](https://github.com/blazium-games/demo_game_phaser_example).
+The first-party plugin is [blazium-games/games_phaser](https://github.com/blazium-games/games_phaser). It wraps `window.Blazium`, which the web player injects. The same game runs when that object is missing, so a local preview does not need the host. The example game is [demo_game_phaser_example](https://github.com/blazium-games/demo_game_phaser_example). For typed analytics calls, browser unload delivery, and session rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
 
 ## Hosts
 

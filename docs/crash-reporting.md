@@ -148,6 +148,8 @@ Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The 
 
 Ask players to opt in before generating a random 16-byte install ID. Encode it as 32 lowercase hexadecimal characters. Supply an explicit `anonymous` boolean. Keep the ID out of logs, URLs and custom properties. Use a separate random value for each game. Never use a hardware identifier. The service stores only a keyed hash specific to this game and privacy mode. Legacy anonymous `device_uid` values are discarded.
 
+For typed gameplay events, built-in fields, sessions, persistent queues, retries, and consent across every SDK, see [Unified SDK event API](./analytics/sdk-event-api.md).
+
 ## Standard events
 
 Six event names have fixed meanings. Send them from every build and your listing gets a [launch health band](./listings.md#launch-health), and new games can appear on the [Unheard of shelf](./listings.md#shelves).

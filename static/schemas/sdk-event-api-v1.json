@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0.0",
+  "id": "https://docs.blazium.games/schemas/sdk-event-api-v1.json",
+  "title": "Blazium Games Unified SDK Event API Specification",
+  "description": "Canonical event calls, built-in event field schemas, envelope fields, session rules, delivery limits, consent choices, and route requirements shared by Blazium Games SDKs.",
+  "routes": {
+    "public_events": {
+      "method": "POST",
+      "url": "https://api.blazium.online/api/v1/public/events",
+      "auth": "public_app_and_build",
+      "required_headers": ["Content-Type", "X-App-Id", "X-Build-Id"],
+      "optional_headers": ["Content-Encoding"],
+      "accepted_content_encodings": ["identity", "gzip"],
+      "success_status": 202,
+      "rate_limit": {
+        "requests_per_minute_per_ip": 300,
+        "events_per_day_per_game": 200000
+      },
+      "use_for": "Default route for all game telemetry: launch health, sessions, built-in game events, custom events, and client-writable funnel steps without requiring player sign-in."
+    },
+    "server_events": {
+      "method": "POST",
+      "url": "https://api.blazium.online/api/v1/server/events",
+      "auth": "server_key",
+      "required_headers": ["Content-Type", "X-Server-Key", "X-Build-Id"],
+      "optional_headers": ["X-App-Id", "Content-Encoding"],
+      "accepted_content_encodings": ["identity", "gzip"],
+      "success_status": 202,
+      "rate_limit": {
+        "requests_per_minute_per_key": 120
+      },
+      "use_for": "Authoritative game servers and dedicated servers sending server-side events or relaying player events with a secret server key that holds the reports scope."
+    },
+    "signed_in_progress": {
+      "method": "POST",
+      "url": "https://api.blazium.online/api/v1/private/player/progress",
+      "auth": "player_bearer_token",
+      "required_headers": ["Content-Type", "Authorization"],
+      "success_status": 200,
+      "use_for": "Achievements, integer stats, rich presence, and player-attributed funnel steps that must verify the signed-in player."
+    },
+    "web_player_relay": {
+      "method": "POST",
+      "url": "/blazium/progress/write",
+      "auth": "same_origin_play_cookie",
+      "required_headers": ["Content-Type"],
+      "use_for": "Same-origin play-page relay for browser games hosted on https://<game_uid>.play.blazium.online when writing signed-in progress or launch batches tied to the verified play session."
+    }
+  },
+  "limits": {
+    "max_batch_events": 100,
+    "sdk_max_request_bytes": 262144,
+    "service_max_unpacked_body_bytes": 524288,
+    "web_unload_max_bytes": 65536,
+    "max_event_bytes": 4096,
+    "max_fields_per_event": 32,
+    "max_object_depth": 2,
+    "max_queue_bytes": 5242880,
+    "max_queue_age_days": 7,
+    "flush_interval_seconds": 30,
+    "flush_event_threshold": 50,
+    "session_pause_timeout_seconds": 1800,
+    "session_heartbeat_seconds": 60,
+    "client_time_max_past_seconds": 604800,
+    "client_time_max_future_seconds": 300,
+    "header_id_max_length": 64,
+    "identifier_pattern": "^[a-z][a-z0-9_.-]{0,63}$",
+    "hex32_pattern": "^[0-9a-f]{32}$",
+    "boot_ms_min": 0,
+    "boot_ms_max": 600000,
+    "session_seconds_min": 0,
+    "session_seconds_max": 86400
+  },
+  "field_types": [
+    "string",
+    "int",
+    "float",
+    "bool",
+    "enum",
+    "duration_ms",
+    "currency_cents"
+  ],
+  "envelope_fields": [
+    {
+      "name": "event",
+      "type": "string",
+      "required": true,
+      "pattern": "^[a-z][a-z0-9_.-]{0,63}$",
+      "description": "Event name (launch event, built-in game event, registered custom schema, or client-writable funnel step)."
+    },
+    {
+      "name": "event_id",
+      "type": "string",
+      "required": true,
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Fresh random 16-byte lowercase hex identifier per event, preserved unchanged across retries so partial batches deduplicate safely. Must differ from install_id and session_id and must not be all zeros."
+    },
+    {
+      "name": "session_id",
+      "type": "string",
+      "required": true,
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Random 16-byte lowercase hex identifier shared by analytics events, crash reports, and bug reports for the same gameplay session. Must differ from install_id and must not be all zeros."
+    },
+    {
+      "name": "client_time",
+      "type": "int",
+      "required": true,
+      "description": "Whole Unix timestamp in seconds when the event occurred on the client, accepted within 7 days in the past and 5 minutes ahead."
+    },
+    {
+      "name": "anonymous",
+      "type": "bool",
+      "required": true,
+      "description": "Explicit privacy mode boolean. Always true when sending without a signed-in player account."
+    },
+    {
+      "name": "install_id",
+      "type": "string",
+      "required": false,
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "Consented random 16-byte lowercase hex identifier scoped to one game install. Generated only after usage consent when consent is required, never derived from hardware or OS IDs, and hashed by the service per game and privacy mode."
+    },
+    {
+      "name": "app_version",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "description": "Human-readable game version string (for example, 1.4.2)."
+    },
+    {
+      "name": "build_id",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "description": "Build UUID or registered external build identifier matching X-Build-Id."
+    },
+    {
+      "name": "platform",
+      "type": "string",
+      "required": true,
+      "enum": ["windows", "linux", "macos", "android", "ios", "web", "console"],
+      "description": "Normalized target platform where the game is running."
+    },
+    {
+      "name": "os",
+      "type": "string",
+      "required": false,
+      "max_length": 32,
+      "description": "Target OS dimension used with arch and channel when resolving an external build identifier."
+    },
+    {
+      "name": "arch",
+      "type": "string",
+      "required": false,
+      "max_length": 32,
+      "description": "CPU or web target architecture (for example, x86_64, arm64, wasm32)."
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "required": false,
+      "max_length": 32,
+      "description": "Release channel (for example, stable, beta, alpha)."
+    },
+    {
+      "name": "os_version",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "description": "Operating system or browser runtime version string (for example, Windows 11 24H2 or Android 15)."
+    },
+    {
+      "name": "sdk_name",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "description": "Identifier of the sending SDK (for example, blazium-engine, godot-plugin, native-sdk, unity-sdk, unreal-sdk, web-sdk, phaser-sdk, defold-sdk)."
+    },
+    {
+      "name": "sdk_version",
+      "type": "string",
+      "required": true,
+      "max_length": 32,
+      "description": "Semantic version of the sending SDK."
+    },
+    {
+      "name": "engine_version",
+      "type": "string",
+      "required": true,
+      "max_length": 64,
+      "description": "Game engine name and version (for example, Blazium 4.8, Godot 4.4.1, Unity 2022.3.40f1, Unreal 5.5, Phaser 3.87)."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": true,
+      "max_length": 16,
+      "description": "BCP 47 locale/language tag chosen by the player or OS (for example, en-US, ja-JP, pt-BR)."
+    },
+    {
+      "name": "config_version",
+      "type": "string",
+      "required": false,
+      "max_length": 64,
+      "description": "Active remote configuration version applied on the client, omitted when none is active."
+    },
+    {
+      "name": "experiment_version",
+      "type": "string",
+      "required": false,
+      "max_length": 64,
+      "description": "Active experiment or test assignment version on the client, omitted when none is active."
+    }
+  ],
+  "forbidden_identifiers": [
+    "device_serial",
+    "hardware_id",
+    "advertising_id",
+    "idfa",
+    "gaid",
+    "mac_address",
+    "imei",
+    "imsi",
+    "raw_ip"
+  ],
+  "developer_markers": {
+    "batch_fields": [
+      {
+        "name": "editor",
+        "type": "bool",
+        "classified_origin": "developer",
+        "origin_reason": "editor",
+        "description": "Set automatically by SDKs when running inside an engine editor."
+      },
+      {
+        "name": "debug_build",
+        "type": "bool",
+        "classified_origin": "developer",
+        "origin_reason": "debug_build",
+        "description": "Set automatically by SDKs in debug or development builds."
+      },
+      {
+        "name": "editor_test",
+        "type": "bool",
+        "classified_origin": "test",
+        "origin_reason": "setup_test",
+        "description": "Set when SDK test mode is active so test events verify delivery immediately without counting toward player totals."
+      }
+    ],
+    "server_origin_claim": {
+      "name": "origin",
+      "allowed_values": ["server", "player"],
+      "default": "server",
+      "description": "Honored only on /api/v1/server/events. A public client cannot claim origin=server."
+    }
+  },
+  "consent": {
+    "categories": [
+      {
+        "name": "crashes",
+        "description": "Native crash reports, minidumps, and crash launch events."
+      },
+      {
+        "name": "errors",
+        "description": "Script error reports and manual error_event entries."
+      },
+      {
+        "name": "performance",
+        "description": "Frame rate, frame time, memory, and load timing metrics."
+      },
+      {
+        "name": "usage",
+        "description": "Sessions, launch health, built-in gameplay events, custom events, and install_id generation."
+      }
+    ],
+    "rules": {
+      "persisted_by_sdk": true,
+      "store_nothing_before_choice_when_required": true,
+      "send_nothing_before_choice_when_required": true,
+      "decline_empties_category_queue": true,
+      "decline_usage_deletes_install_id": true,
+      "school_and_child_sessions_stay_off": true
+    }
+  },
+  "device_counters": [
+    {
+      "name": "attempt",
+      "scope": "per_level",
+      "type": "int",
+      "description": "1-based attempt counter persisted per level identifier on the device. Incremented on level_start and attached automatically to level_start, level_complete, and level_fail unless explicitly overridden."
+    },
+    {
+      "name": "total_playtime_seconds",
+      "scope": "per_install",
+      "type": "int",
+      "description": "Cumulative active gameplay seconds tracked locally across sessions for the current install."
+    },
+    {
+      "name": "session_count",
+      "scope": "per_install",
+      "type": "int",
+      "description": "1-based sequential count of sessions started on the device for the current install."
+    }
+  ],
+  "queue_eviction_order": [
+    {
+      "tier": 1,
+      "priority": "drop_first",
+      "events": ["custom_track_events", "ui_action"],
+      "description": "Free-form track() events and UI/screen navigation events are dropped oldest-first when the 5 MiB queue limit is reached."
+    },
+    {
+      "tier": 2,
+      "priority": "drop_second",
+      "events": [
+        "level_start",
+        "level_complete",
+        "level_fail",
+        "currency_earned",
+        "currency_spent",
+        "item_acquired",
+        "item_used",
+        "match_start",
+        "match_end",
+        "tutorial_step",
+        "ad_event",
+        "error_event"
+      ],
+      "description": "Built-in gameplay, economy, ad, and error events are dropped oldest-first only after tier 1 is empty."
+    },
+    {
+      "tier": 3,
+      "priority": "drop_last",
+      "events": [
+        "session_start",
+        "boot_ok",
+        "first_input",
+        "session_end",
+        "quit",
+        "crash",
+        "purchase"
+      ],
+      "description": "Session lifecycle, launch health, and purchase events are preserved longest."
+    }
+  ],
+  "retry_policy": {
+    "partial_batches_required": true,
+    "preserve_event_id_on_retry": true,
+    "respect_retry_after_header": true,
+    "initial_backoff_seconds": 2,
+    "max_backoff_seconds": 300,
+    "backoff_multiplier": 2,
+    "jitter_ratio": 0.25,
+    "status_actions": {
+      "202": "Delete accepted events and delete only the indices returned in rejected[]. Emit diagnostic warning for each rejected row.",
+      "400": "Drop malformed batch after logging error; do not retry unchanged malformed JSON or conflicting build target dimensions.",
+      "401": "Stop retrying on server/signed-in routes until credentials are refreshed.",
+      "403": "On code 4030 (unknown app/build), surface configuration error and pause retries for that build. On code 4033 (project reporting paused), stop sending for the current session.",
+      "413": "If batch has more than one event, split batch in half and retry. If a single event exceeds 4096 bytes, drop that event and warn.",
+      "429": "Keep entire batch with unchanged event_id values. Wait for Retry-After header if present, otherwise apply exponential backoff with jitter.",
+      "5xx": "Keep entire batch with unchanged event_id values. Retry with exponential backoff and jitter.",
+      "network_error": "Keep entire batch persisted on disk with unchanged event_id values. Retry with exponential backoff and jitter."
+    }
+  },
+  "calls": [
+    {
+      "canonical": "track",
+      "emits_event": "<name>",
+      "parameters": ["name", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.track(name, fields = {})",
+        "csharp": "BlaziumAnalytics.Track(name, fields = null)",
+        "c_flat": "BlaziumAPI_TrackEvent(name, fields_json)",
+        "cpp": "BlaziumAnalytics()->Track(name, fields_json)",
+        "js_ts": "blazium.analytics.track(name, fields?)",
+        "lua_defold": "blazium.analytics.track(name, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::Track(Name, Fields)"
+      }
+    },
+    {
+      "canonical": "level_start",
+      "emits_event": "level_start",
+      "parameters": ["level", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.level_start(level, fields = {})",
+        "csharp": "BlaziumAnalytics.LevelStart(level, fields = null)",
+        "c_flat": "BlaziumAPI_LevelStart(level, fields_json)",
+        "cpp": "BlaziumAnalytics()->LevelStart(level, fields_json)",
+        "js_ts": "blazium.analytics.levelStart(level, fields?)",
+        "lua_defold": "blazium.analytics.level_start(level, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::LevelStart(Level, Fields)"
+      }
+    },
+    {
+      "canonical": "level_complete",
+      "emits_event": "level_complete",
+      "parameters": ["level", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.level_complete(level, fields = {})",
+        "csharp": "BlaziumAnalytics.LevelComplete(level, fields = null)",
+        "c_flat": "BlaziumAPI_LevelComplete(level, fields_json)",
+        "cpp": "BlaziumAnalytics()->LevelComplete(level, fields_json)",
+        "js_ts": "blazium.analytics.levelComplete(level, fields?)",
+        "lua_defold": "blazium.analytics.level_complete(level, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::LevelComplete(Level, Fields)"
+      }
+    },
+    {
+      "canonical": "level_fail",
+      "emits_event": "level_fail",
+      "parameters": ["level", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.level_fail(level, fields = {})",
+        "csharp": "BlaziumAnalytics.LevelFail(level, fields = null)",
+        "c_flat": "BlaziumAPI_LevelFail(level, fields_json)",
+        "cpp": "BlaziumAnalytics()->LevelFail(level, fields_json)",
+        "js_ts": "blazium.analytics.levelFail(level, fields?)",
+        "lua_defold": "blazium.analytics.level_fail(level, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::LevelFail(Level, Fields)"
+      }
+    },
+    {
+      "canonical": "currency_earned",
+      "emits_event": "currency_earned",
+      "parameters": ["currency", "amount", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.currency_earned(currency, amount, fields = {})",
+        "csharp": "BlaziumAnalytics.CurrencyEarned(currency, amount, fields = null)",
+        "c_flat": "BlaziumAPI_CurrencyEarned(currency, amount, fields_json)",
+        "cpp": "BlaziumAnalytics()->CurrencyEarned(currency, amount, fields_json)",
+        "js_ts": "blazium.analytics.currencyEarned(currency, amount, fields?)",
+        "lua_defold": "blazium.analytics.currency_earned(currency, amount, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::CurrencyEarned(Currency, Amount, Fields)"
+      }
+    },
+    {
+      "canonical": "currency_spent",
+      "emits_event": "currency_spent",
+      "parameters": ["currency", "amount", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.currency_spent(currency, amount, fields = {})",
+        "csharp": "BlaziumAnalytics.CurrencySpent(currency, amount, fields = null)",
+        "c_flat": "BlaziumAPI_CurrencySpent(currency, amount, fields_json)",
+        "cpp": "BlaziumAnalytics()->CurrencySpent(currency, amount, fields_json)",
+        "js_ts": "blazium.analytics.currencySpent(currency, amount, fields?)",
+        "lua_defold": "blazium.analytics.currency_spent(currency, amount, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::CurrencySpent(Currency, Amount, Fields)"
+      }
+    },
+    {
+      "canonical": "item_acquired",
+      "emits_event": "item_acquired",
+      "parameters": ["item_id", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.item_acquired(item_id, fields = {})",
+        "csharp": "BlaziumAnalytics.ItemAcquired(itemId, fields = null)",
+        "c_flat": "BlaziumAPI_ItemAcquired(item_id, fields_json)",
+        "cpp": "BlaziumAnalytics()->ItemAcquired(item_id, fields_json)",
+        "js_ts": "blazium.analytics.itemAcquired(itemId, fields?)",
+        "lua_defold": "blazium.analytics.item_acquired(item_id, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::ItemAcquired(ItemId, Fields)"
+      }
+    },
+    {
+      "canonical": "item_used",
+      "emits_event": "item_used",
+      "parameters": ["item_id", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.item_used(item_id, fields = {})",
+        "csharp": "BlaziumAnalytics.ItemUsed(itemId, fields = null)",
+        "c_flat": "BlaziumAPI_ItemUsed(item_id, fields_json)",
+        "cpp": "BlaziumAnalytics()->ItemUsed(item_id, fields_json)",
+        "js_ts": "blazium.analytics.itemUsed(itemId, fields?)",
+        "lua_defold": "blazium.analytics.item_used(item_id, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::ItemUsed(ItemId, Fields)"
+      }
+    },
+    {
+      "canonical": "purchase",
+      "emits_event": "purchase",
+      "parameters": ["currency", "amount_cents", "item_id", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.purchase(currency, amount_cents, item_id, fields = {})",
+        "csharp": "BlaziumAnalytics.Purchase(currency, amountCents, itemId, fields = null)",
+        "c_flat": "BlaziumAPI_Purchase(currency, amount_cents, item_id, fields_json)",
+        "cpp": "BlaziumAnalytics()->Purchase(currency, amount_cents, item_id, fields_json)",
+        "js_ts": "blazium.analytics.purchase(currency, amountCents, itemId, fields?)",
+        "lua_defold": "blazium.analytics.purchase(currency, amount_cents, item_id, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::Purchase(Currency, AmountCents, ItemId, Fields)"
+      }
+    },
+    {
+      "canonical": "ad",
+      "emits_event": "ad_event",
+      "parameters": ["action", "ad_type", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.ad(action, ad_type, fields = {})",
+        "csharp": "BlaziumAnalytics.Ad(action, adType, fields = null)",
+        "c_flat": "BlaziumAPI_AdEvent(action, ad_type, fields_json)",
+        "cpp": "BlaziumAnalytics()->Ad(action, ad_type, fields_json)",
+        "js_ts": "blazium.analytics.ad(action, adType, fields?)",
+        "lua_defold": "blazium.analytics.ad(action, ad_type, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::Ad(Action, AdType, Fields)"
+      }
+    },
+    {
+      "canonical": "error",
+      "emits_event": "error_event",
+      "parameters": ["severity", "message", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.error(severity, message, fields = {})",
+        "csharp": "BlaziumAnalytics.Error(severity, message, fields = null)",
+        "c_flat": "BlaziumAPI_ErrorEvent(severity, message, fields_json)",
+        "cpp": "BlaziumAnalytics()->Error(severity, message, fields_json)",
+        "js_ts": "blazium.analytics.error(severity, message, fields?)",
+        "lua_defold": "blazium.analytics.error(severity, message, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::Error(Severity, Message, Fields)"
+      }
+    },
+    {
+      "canonical": "screen",
+      "emits_event": "ui_action",
+      "parameters": ["screen_name", "fields?"],
+      "bindings": {
+        "gdscript": "Analytics.screen(screen_name, fields = {})",
+        "csharp": "BlaziumAnalytics.Screen(screenName, fields = null)",
+        "c_flat": "BlaziumAPI_Screen(screen_name, fields_json)",
+        "cpp": "BlaziumAnalytics()->Screen(screen_name, fields_json)",
+        "js_ts": "blazium.analytics.screen(screenName, fields?)",
+        "lua_defold": "blazium.analytics.screen(screen_name, fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::Screen(ScreenName, Fields)"
+      }
+    },
+    {
+      "canonical": "set_global_fields",
+      "emits_event": null,
+      "parameters": ["fields"],
+      "bindings": {
+        "gdscript": "Analytics.set_global_fields(fields)",
+        "csharp": "BlaziumAnalytics.SetGlobalFields(fields)",
+        "c_flat": "BlaziumAPI_SetGlobalFields(fields_json)",
+        "cpp": "BlaziumAnalytics()->SetGlobalFields(fields_json)",
+        "js_ts": "blazium.analytics.setGlobalFields(fields)",
+        "lua_defold": "blazium.analytics.set_global_fields(fields)",
+        "unreal": "UBlaziumAnalyticsSubsystem::SetGlobalFields(Fields)"
+      }
+    },
+    {
+      "canonical": "set_player_group",
+      "emits_event": null,
+      "parameters": ["group", "value"],
+      "bindings": {
+        "gdscript": "Analytics.set_player_group(group, value)",
+        "csharp": "BlaziumAnalytics.SetPlayerGroup(group, value)",
+        "c_flat": "BlaziumAPI_SetPlayerGroup(group, value)",
+        "cpp": "BlaziumAnalytics()->SetPlayerGroup(group, value)",
+        "js_ts": "blazium.analytics.setPlayerGroup(group, value)",
+        "lua_defold": "blazium.analytics.set_player_group(group, value)",
+        "unreal": "UBlaziumAnalyticsSubsystem::SetPlayerGroup(Group, Value)"
+      }
+    },
+    {
+      "canonical": "start_session",
+      "emits_event": "session_start",
+      "parameters": [],
+      "bindings": {
+        "gdscript": "Analytics.start_session()",
+        "csharp": "BlaziumAnalytics.StartSession()",
+        "c_flat": "BlaziumAPI_StartSession()",
+        "cpp": "BlaziumAnalytics()->StartSession()",
+        "js_ts": "blazium.analytics.startSession()",
+        "lua_defold": "blazium.analytics.start_session()",
+        "unreal": "UBlaziumAnalyticsSubsystem::StartSession()"
+      }
+    },
+    {
+      "canonical": "end_session",
+      "emits_event": "session_end",
+      "parameters": [],
+      "bindings": {
+        "gdscript": "Analytics.end_session()",
+        "csharp": "BlaziumAnalytics.EndSession()",
+        "c_flat": "BlaziumAPI_EndSession()",
+        "cpp": "BlaziumAnalytics()->EndSession()",
+        "js_ts": "blazium.analytics.endSession()",
+        "lua_defold": "blazium.analytics.end_session()",
+        "unreal": "UBlaziumAnalyticsSubsystem::EndSession()"
+      }
+    },
+    {
+      "canonical": "set_consent",
+      "emits_event": null,
+      "parameters": ["choices"],
+      "bindings": {
+        "gdscript": "Analytics.set_consent(choices)",
+        "csharp": "BlaziumAnalytics.SetConsent(choices)",
+        "c_flat": "BlaziumAPI_SetConsent(choices_json)",
+        "cpp": "BlaziumAnalytics()->SetConsent(choices_json)",
+        "js_ts": "blazium.analytics.setConsent(choices)",
+        "lua_defold": "blazium.analytics.set_consent(choices)",
+        "unreal": "UBlaziumAnalyticsSubsystem::SetConsent(Choices)"
+      }
+    },
+    {
+      "canonical": "flush",
+      "emits_event": null,
+      "parameters": [],
+      "bindings": {
+        "gdscript": "Analytics.flush()",
+        "csharp": "BlaziumAnalytics.Flush()",
+        "c_flat": "BlaziumAPI_FlushEvents()",
+        "cpp": "BlaziumAnalytics()->Flush()",
+        "js_ts": "blazium.analytics.flush()",
+        "lua_defold": "blazium.analytics.flush()",
+        "unreal": "UBlaziumAnalyticsSubsystem::Flush()"
+      }
+    },
+    {
+      "canonical": "reset_install_id",
+      "emits_event": null,
+      "parameters": [],
+      "bindings": {
+        "gdscript": "Analytics.reset_install_id()",
+        "csharp": "BlaziumAnalytics.ResetInstallId()",
+        "c_flat": "BlaziumAPI_ResetInstallId()",
+        "cpp": "BlaziumAnalytics()->ResetInstallId()",
+        "js_ts": "blazium.analytics.resetInstallId()",
+        "lua_defold": "blazium.analytics.reset_install_id()",
+        "unreal": "UBlaziumAnalyticsSubsystem::ResetInstallId()"
+      }
+    },
+    {
+      "canonical": "delete_my_data",
+      "emits_event": null,
+      "parameters": [],
+      "bindings": {
+        "gdscript": "Analytics.delete_my_data()",
+        "csharp": "BlaziumAnalytics.DeleteMyData()",
+        "c_flat": "BlaziumAPI_DeleteMyData()",
+        "cpp": "BlaziumAnalytics()->DeleteMyData()",
+        "js_ts": "blazium.analytics.deleteMyData()",
+        "lua_defold": "blazium.analytics.delete_my_data()",
+        "unreal": "UBlaziumAnalyticsSubsystem::DeleteMyData()"
+      }
+    }
+  ],
+  "launch_events": {
+    "session_start": {
+      "required_fields": {},
+      "optional_fields": {
+        "session_count": { "type": "int", "min": 1 }
+      }
+    },
+    "boot_ok": {
+      "required_fields": {},
+      "optional_fields": {
+        "ms": { "type": "duration_ms", "min": 0, "max": 600000 }
+      },
+      "requires_install_id_unless_anonymous_partial": true
+    },
+    "first_input": {
+      "required_fields": {},
+      "optional_fields": {
+        "ms": { "type": "duration_ms", "min": 0, "max": 600000 }
+      }
+    },
+    "session_end": {
+      "required_fields": {
+        "seconds": { "type": "int", "min": 0, "max": 86400 }
+      },
+      "optional_fields": {
+        "total_playtime_seconds": { "type": "int", "min": 0 },
+        "ending": { "type": "enum", "values": ["clean", "recovered"] }
+      }
+    },
+    "quit": {
+      "required_fields": {},
+      "optional_fields": {}
+    },
+    "crash": {
+      "required_fields": {},
+      "optional_fields": {},
+      "requires_install_id_unless_anonymous_partial": true
+    }
+  },
+  "built_in_events": {
+    "level_start": {
+      "category": "progression",
+      "required": {
+        "level": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "world": { "type": "string", "max_length": 128 },
+        "stage": { "type": "string", "max_length": 128 },
+        "score": { "type": "float" },
+        "attempt": { "type": "int", "min": 1 },
+        "seconds": { "type": "int", "min": 0, "max": 86400 },
+        "reason": { "type": "string", "max_length": 128 }
+      }
+    },
+    "level_complete": {
+      "category": "progression",
+      "required": {
+        "level": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "world": { "type": "string", "max_length": 128 },
+        "stage": { "type": "string", "max_length": 128 },
+        "score": { "type": "float" },
+        "attempt": { "type": "int", "min": 1 },
+        "seconds": { "type": "int", "min": 0, "max": 86400 },
+        "reason": { "type": "string", "max_length": 128 }
+      }
+    },
+    "level_fail": {
+      "category": "progression",
+      "required": {
+        "level": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "world": { "type": "string", "max_length": 128 },
+        "stage": { "type": "string", "max_length": 128 },
+        "score": { "type": "float" },
+        "attempt": { "type": "int", "min": 1 },
+        "seconds": { "type": "int", "min": 0, "max": 86400 },
+        "reason": { "type": "string", "max_length": 128 }
+      }
+    },
+    "currency_earned": {
+      "category": "economy",
+      "required": {
+        "currency": { "type": "string", "min_length": 1, "max_length": 64 },
+        "amount": { "type": "float", "exclusive_min": 0 }
+      },
+      "optional": {
+        "item_type": { "type": "string", "max_length": 64 },
+        "item_id": { "type": "string", "max_length": 128 },
+        "balance": { "type": "float", "min": 0 }
+      }
+    },
+    "currency_spent": {
+      "category": "economy",
+      "required": {
+        "currency": { "type": "string", "min_length": 1, "max_length": 64 },
+        "amount": { "type": "float", "exclusive_min": 0 }
+      },
+      "optional": {
+        "item_type": { "type": "string", "max_length": 64 },
+        "item_id": { "type": "string", "max_length": 128 },
+        "balance": { "type": "float", "min": 0 }
+      }
+    },
+    "item_acquired": {
+      "category": "economy",
+      "required": {
+        "item_id": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "item_type": { "type": "string", "max_length": 64 },
+        "amount": { "type": "int", "min": 1 },
+        "source": { "type": "string", "max_length": 128 }
+      }
+    },
+    "item_used": {
+      "category": "economy",
+      "required": {
+        "item_id": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "item_type": { "type": "string", "max_length": 64 },
+        "amount": { "type": "int", "min": 1 },
+        "source": { "type": "string", "max_length": 128 }
+      }
+    },
+    "match_start": {
+      "category": "multiplayer",
+      "required": {},
+      "optional": {
+        "mode": { "type": "string", "max_length": 64 },
+        "map": { "type": "string", "max_length": 128 },
+        "result": { "type": "string", "max_length": 64 },
+        "score": { "type": "float" },
+        "seconds": { "type": "int", "min": 0, "max": 86400 },
+        "players": { "type": "int", "min": 1 }
+      }
+    },
+    "match_end": {
+      "category": "multiplayer",
+      "required": {},
+      "optional": {
+        "mode": { "type": "string", "max_length": 64 },
+        "map": { "type": "string", "max_length": 128 },
+        "result": { "type": "string", "max_length": 64 },
+        "score": { "type": "float" },
+        "seconds": { "type": "int", "min": 0, "max": 86400 },
+        "players": { "type": "int", "min": 1 }
+      }
+    },
+    "tutorial_step": {
+      "category": "onboarding",
+      "required": {
+        "step": { "type": "int", "min": 0 }
+      },
+      "optional": {
+        "name": { "type": "string", "max_length": 128 },
+        "completed": { "type": "bool" }
+      }
+    },
+    "ui_action": {
+      "category": "interface",
+      "required": {
+        "name": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "screen": { "type": "string", "max_length": 128 }
+      }
+    },
+    "purchase": {
+      "category": "monetization",
+      "required": {
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "amount": { "type": "currency_cents", "min": 0 },
+        "item_id": { "type": "string", "min_length": 1, "max_length": 128 }
+      },
+      "optional": {
+        "item_type": { "type": "string", "max_length": 64 },
+        "place": { "type": "string", "max_length": 128 },
+        "store": { "type": "string", "max_length": 64 },
+        "transaction_id": { "type": "string", "max_length": 128 }
+      }
+    },
+    "ad_event": {
+      "category": "monetization",
+      "required": {
+        "action": {
+          "type": "enum",
+          "values": ["request", "loaded", "shown", "clicked", "reward_received", "failed_show"]
+        },
+        "ad_type": {
+          "type": "enum",
+          "values": ["video", "rewarded_video", "playable", "interstitial", "offer_wall", "banner", "app_open"]
+        }
+      },
+      "optional": {
+        "network": { "type": "string", "max_length": 64 },
+        "placement": { "type": "string", "max_length": 128 },
+        "revenue": { "type": "float", "min": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "reason": { "type": "string", "max_length": 128 },
+        "seconds": { "type": "int", "min": 0, "max": 86400 }
+      }
+    },
+    "error_event": {
+      "category": "diagnostics",
+      "required": {
+        "severity": {
+          "type": "enum",
+          "values": ["debug", "info", "warning", "error", "critical"]
+        },
+        "message": { "type": "string", "min_length": 1, "max_length": 1024 }
+      },
+      "optional": {
+        "where": { "type": "string", "max_length": 256 }
+      }
+    }
+  },
+  "error_codes": {
+    "4000": { "http": 400, "meaning": "Missing or oversized X-App-Id or X-Build-Id header." },
+    "4001": { "http": 400, "meaning": "Unreadable body or unpacked request body exceeds 512 KiB." },
+    "4002": { "http": 400, "meaning": "Invalid JSON batch structure or conflicting os, arch, or channel targets within one batch." },
+    "4003": { "http": 503, "meaning": "Transient storage failure in partial mode (returns 400 in non-partial mode); retry with unchanged event_id values." },
+    "4010": { "http": 401, "meaning": "Missing, invalid, or revoked X-Server-Key on /api/v1/server/events." },
+    "4030": { "http": 403, "meaning": "Unknown X-App-Id, unknown X-Build-Id for this app, or X-App-Id mismatch with the server key." },
+    "4033": { "http": 403, "meaning": "Reporting is off or paused for this project, or the server key does not hold the reports scope." },
+    "4050": { "http": 405, "meaning": "Method not allowed; use POST." },
+    "4130": { "http": 413, "meaning": "More than 100 events in a batch, or an individual event exceeds 4096 bytes (row-level in partial mode)." },
+    "4158": { "http": 400, "meaning": "Invalid event name, disallowed writer, bad field or envelope value, NUL byte, depth > 2, or more than 32 fields (row-level in partial mode)." },
+    "4290": { "http": 429, "meaning": "Per-IP rate limit or per-game daily event quota reached. Respect Retry-After and retry with unchanged event_id values." },
+    "5000": { "http": 500, "meaning": "Transient server lookup failure. Keep batch and retry with backoff." },
+    "5001": { "http": 503, "meaning": "Transient project reporting state check failure. Keep batch and retry with backoff." },
+    "5030": { "http": 503, "meaning": "Install health or event schema service temporarily unavailable. Keep batch and retry with backoff." }
+  }
+}
