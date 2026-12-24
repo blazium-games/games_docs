@@ -62,6 +62,7 @@ const sidebars = {
         'deploy',
         'download-analytics',
         'custom-events',
+        'player-data',
         'anonymous-downloads',
         'editor-asset-library',
         'connectors',
