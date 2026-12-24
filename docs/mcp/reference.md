@@ -29,7 +29,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `list_preview_applications` | `uid`, optional `before` | Applicants for an alpha or beta, newest first. Username and seat, never an email. `pending` counts everyone waiting. `next_before` is the next page |
 | `decide_preview_application` | `uid`, `user_uid`, `username` (invite), `action` (`accept`, `decline`, `remove`, `grant`, or `invite`), optional `idempotency_key` | Accept grants a preview seat. Decline and remove revoke it. `invite` grants a seat by username. `grant` gives that person ownership and waits for the account owner. A seat does not unlock the other sold channel. Write |
 | `grant_preview_ownership` | `uid`, `confirm` (must be true), optional `idempotency_key` | Gives ownership to every current preview holder. Skips people who already own the game. Waits for the account owner. Write |
-| `get_game_analytics` | `uid`, optional `build` | Store page views and visitors, the 30-day `downloads` and `plays` blocks, the store funnel, sign-ins and connections, registered funnel events, stable build health, and Scripted API and lobby use. The periods are fixed: 30 days, or the [plan's history](../plans.md). Days are UTC. `build` limits only the registered events. `truncated` marks a block that hit its row limit. See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
+| `get_game_analytics` | `uid`, optional `build` | Store page views and visitors, the 30-day `downloads` and `plays` blocks, the store funnel, sign-ins and connections, registered funnel events, stable build health, and Scripted API and lobby use. The periods are fixed: 30 days, or the [plan's history](../plans.md). Days are UTC. `build` limits only the registered events. `truncated` marks a block that hit its row limit. `failed_blocks` names each of `events`, `sapi` and `lobby` that could not be loaded. Their numbers are unknown, even where they read 0. See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
 | `get_web_player` | `uid` | Browser player settings: enabled, full build, demo build, size, embed, Discord, Telegram, connect hosts, and share links. An unverified host includes its stable TXT value. Free allows 1, Grow 5, and Scale 10. Web and Phaser packs use the verified hosts. `saas_services` turns on staff-published hosts, which do not use a slot |
 | `add_connect_host` | `uid`, `host`, optional `wildcard` | Saves an outbound hostname and returns `id`, `txt_name`, `token`, and `state`. `token` is a stable hash of the account and the domain. It does not expire, and a later list shows it again. Covered by `mcp:build.write` |
 | `verify_connect_host` | `uid`, `host_id` | Checks the TXT record. A missing or wrong record leaves the host and returns the reason. Verify can wait for DNS. Covered by `mcp:build.write` |
@@ -42,6 +42,11 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_stats` | `uid`, `stats` | Replaces the stat list. Covered by `mcp:catalog.write` |
 | `get_funnels` | `uid` | Registered analytics events and their writers |
 | `set_funnels` | `uid`, `funnels` | Replaces the funnel list. Covered by `mcp:catalog.write` |
+| `get_event_definitions` | `uid` | [Custom events](../custom-events.md), their fields, and the last ten versions of the list |
+| `set_event_definition` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations` | Adds or changes one custom event. Covered by `mcp:analytics.write` |
+| `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
+| `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
+| `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
@@ -91,7 +96,7 @@ See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sap
 | `list_sapi_packs` | `uid` | Checksum, channel, size, publisher, the channels each serves, and its logic list |
 | `activate_sapi_pack` | `uid`, `checksum`, optional `channel` | Serves a stored pack on a channel (default `stable`). An empty checksum stops the channel. Also how you roll back. Waits for the owner's approval. Covered by `mcp:catalog.write` |
 | `get_sapi_logs` | `uid`, optional `logic`, `channel`, `level`, `request_id`, `since`, `until`, `cursor`, `limit` | Stored script logs, oldest first, at most 1000 lines a page. `since` and `until` take RFC 3339 or Unix milliseconds. When a page is full the reply has `next_cursor`; pass it as `cursor` for the older lines. Secret values are scrubbed |
-| `get_sapi_analytics` | `uid` | Calls, errors, refusals (storage, rate, run budget, feature off) and latency per day and per logic |
+| `get_sapi_analytics` | `uid` | Calls, errors, refusals (storage, rate, run budget, feature off) and latency per day and per logic. `complete: false` means the numbers could not be loaded, and `reason` says why |
 | `get_sapi_audit` | `uid`, optional `limit`, `before` | Every change to the Scripted API (packs, settings, features, data, config, secrets, staff stops) with who made it, newest first. Follow `next_before` for older entries |
 | `get_sapi_usage` | `uid` | Stored data, keys, players and leaderboard entries against the plan, plus the outbound and internal call allowances. `read_only` is true while writes are blocked. The internal allowances only log for now |
 | `get_sapi_data` | `uid`, optional `scope`, `channel`, `user`, `prefix`, `after`, `limit` | One page of keys and values in a scope (`global`, `channel` or `user`), at most 200. Follow `next` |
@@ -123,7 +128,7 @@ See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the 
 | `get_lobby_config`, `set_lobby_config` | `uid`, and for set `name`, `channel`, `value`, `public`, `delete` | Lobby remote config. Covered by `mcp:catalog.write` |
 | `list_lobby_secrets`, `set_lobby_secret` | `uid`, and for set `name`, `channel`, `value`, `delete` | Write-only secrets for lobby scripts. Deleting waits for the owner's approval. Covered by `mcp:keys.manage` |
 | `get_lobby_usage` | `uid` | Lobby data against the plan, with the plan's lobby limits and script call allowances |
-| `get_lobby_analytics` | `uid` | Lobbies opened and closed, peaks, joins, requests turned away at a plan cap, lobby data use and TURN use over the plan's history window |
+| `get_lobby_analytics` | `uid` | Lobbies opened and closed, peaks, joins, requests turned away at a plan cap, lobby data use and TURN use over the plan's history window. `complete: false` means the numbers could not be loaded, and `reason` says why |
 | `get_lobby_audit` | `uid`, optional `limit`, `before` | Every change to lobby data with who made it, newest first. Follow `next_before` for older entries. Secret values are never recorded |
 
 ### Releases and trust
@@ -135,10 +140,25 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 | `list_channels` | `uid` | Each channel's build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
 | `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
 | `rollback_channel` | `uid`, `channel` | Moves the channel back to the build it pointed at before. Nothing is deleted. Write |
-| `list_crash_groups` | `uid` | Up to 100 crash groups, most recently seen first, with `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash` |
+| `list_crash_groups` | `uid`, optional `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | Crash groups, most recently seen first, up to 100 a page (`next_page`), with `status`, `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash`. `sort` is `last_seen`, `first_seen` or `count` |
+| `get_crash_group` | `uid`, `group` | One crash group with its frames, counts per build, assignee, note, `history` and `revision`. Covered by `mcp:crash.read` |
+| `update_crash_group` | `uid`, `group`, `revision`, and at least one of `status`, `assignee`, `note` | `status` is `open`, `fixed` (optional `fixed_build_id`) or `ignored` (optional `ignored_until` or `ignore_events`). A `revision` that is out of date answers `409`. The change is kept in the group's history with the agent's name. Covered by `mcp:crash.write` |
 | `get_build_provenance` | `uid`, `file_uid` | Uploader, how it was uploaded (`deploy_key` with an 8-character `key_ref`, or `website`), upload time, checksum, and scan history. Never returns a secret |
 
 Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message and OS before that. A new report can take a few minutes to join a group.
+
+### Performance
+
+These tools read the performance metrics a game sends. All need `mcp:analytics.read`, which `mcp:read` covers. Below 20 devices or 50 windows an answer says `not_enough_data` or `enough_data: false`, and the number is not a result.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `list_metrics` | `uid` | Each metric's name, type, unit, last time seen and windows in the last 7 days, and up to 50 values each of scene, GPU family and custom attributes |
+| `query_metrics` | `uid`, `metric`, optional `statistic`, `step` (`day` or `hour`), `group_by`, `build`, `next`, and filters | One metric over time, for up to 20 groups. At most 100 points come back. Pass `next` with the same arguments for later points |
+| `compare_builds` | `uid`, `build_a`, `build_b` (a build id or a version), optional `metrics` (up to 6), `statistic`, and filters | [Launch health](../listings.md#launch-health), each metric, and the crash groups with reports only from `build_b`. Health also needs `mcp:read`, and crash groups need `mcp:crash.read`. A part the key may not read is named in `unavailable` |
+| `find_performance_issues` | `uid`, `metric`, optional `statistic`, `worst` (`highest` or `lowest`), `build`, and filters | The five worst scenes and GPU families with enough data, and the ten worst single windows of the last 7 days with the crashes of the same session |
+
+The filters are `scene`, `os`, `gpu_family`, `origin`, `attributes`, `from` and `to`. The `investigate_slow_build` prompt runs the comparison and then looks for the worst scene and hardware. Script errors and crash-free sessions are not part of the comparison yet.
 
 ### Build health, symbols and bundle check
 
@@ -146,7 +166,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_build_health` | `uid` | The last 50 builds with `devices`, `boot_ok`, `crash_on_boot`, `median_session_seconds`, `band`, `verified_players` and `public_band` over the last 30 days, plus the listing's public band and what each band means. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
+| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds`, `band`, `verified_players` and `public_band` over the last 30 days, plus the listing's public band and what each band means. It counts devices, not sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
 | `list_build_symbols` | `uid`, `build_id` | Breakpad symbol files for a build: `module_name`, `debug_id`, `os`, `arch`, `size`, `checksum`, and the `chauffeur symbols` command to upload more |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |
@@ -276,6 +296,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 | `mcp:bugs.write` | Updating bug tickets and changing the in-game bug reporter. Also covers the read routes |
 | `mcp:steam.manage` | Reading and changing Steam auth settings. The Web API key and ticket secret can be set and are never returned |
 | `mcp:analytics.read` | Visitor analytics and events |
+| `mcp:analytics.write` | Changing custom event definitions and funnels. Also covers the read routes |
 | `mcp:keys.manage` | Deploy keys, MCP keys, game server keys, Scripted API secrets, MCP access for admins, and project admins |
 | `mcp:money` | Pricing, editions, sales, sale and refund webhooks, game keys and gift links, wallet, purchases, library, downloads |
 | `mcp:anticheat` | Anticheat for one game. Not included in `mcp:read`, `mcp:write`, or **Full access**. See [Anticheat](#anticheat). |
@@ -417,6 +438,7 @@ Field values:
 | `draft_game_page` | `pitch` | Draft a name, tagline, and description from a short pitch |
 | `improve_game_copy` | `description` | Rewrite an existing description, keeping the facts |
 | `analytics_summary` | `uid` | Summarize the last 30 days of views, visitors, downloads and purchases |
+| `investigate_slow_build` | `uid`, `build_b`, optional `build_a` | Find out whether a build is slower or crashes more than another one, and where |
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |

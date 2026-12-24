@@ -83,8 +83,9 @@ Unless a row says otherwise, these limits are per IP address, per minute. Past a
 | Press kit zip | 30 |
 | Events (`POST /api/v1/public/events`) | 300, and 200,000 events a day per game |
 | Crash reports (`POST /api/v1/public/crashes`) | 60 per game, and 20 an hour and 100 a day per IP address for a game |
+| Metrics (`POST /api/v1/public/metrics`) | 120, and a [daily number of windows](./metrics.md#limits) per game |
 | Bug reports (`POST /api/v1/public/bugs`) | 10 a day per IP address for a game, and 100 a day per game |
-| Reports with a server key (`/api/v1/server/crashes`, `/events`, `/bugs`) | 120 per key |
+| Reports with a server key (`/api/v1/server/crashes`, `/events`, `/metrics`, `/bugs`) | 120 per key |
 
 Shelves, tags, the sitemap, mods and tools, and press kits also have overall limits across all callers.
 
@@ -121,8 +122,9 @@ The asset library, signed-out downloads, and the OpenAPI document allow any orig
 | `GET /api/v1/public/user/{user_id}/games/{game_id}/files` | A listing's public files. |
 | `POST /api/v1/public/crashes` | Send a crash report. |
 | `POST /api/v1/public/events` | Send game events. |
+| `POST /api/v1/public/metrics` | Send [performance metrics](./metrics.md). |
 | `POST /api/v1/public/bugs` | File a bug report without signing in. See [In-game bug reporter](./bug-reporter.md#file-a-report-without-signing-in). |
-| `POST /api/v1/server/crashes`, `/events`, `/bugs` | The same reports from a dedicated server, with a server key in `X-Server-Key`. See [Crash reporting](./crash-reporting.md#send-reports-from-your-own-server). |
+| `POST /api/v1/server/crashes`, `/events`, `/metrics`, `/bugs` | The same reports from a dedicated server, with a server key in `X-Server-Key`. See [Crash reporting](./crash-reporting.md#send-reports-from-your-own-server). |
 | `POST /api/v1/tool/upload/build` | Register a build with a deploy key. |
 | `POST /api/v1/oauth/token` | Exchange a project's sign-in code, or refresh that access token. See [Sign in with a project's application](./project-oauth.md). |
 | `GET /api/v1/oauth/userinfo` | The claims a player agreed to share. Accepts only an access token from the row above. |

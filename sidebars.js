@@ -40,6 +40,7 @@ const sidebars = {
         'press-kit',
         'developer-mode',
         'schools',
+        'class-enrollment',
         'campus-network',
         {
           type: 'category',
@@ -61,6 +62,7 @@ const sidebars = {
         'storefront/builds-and-reports',
         'deploy',
         'download-analytics',
+        'custom-events',
         'anonymous-downloads',
         'editor-asset-library',
         'connectors',
@@ -186,6 +188,7 @@ const sidebars = {
         'telemetry',
         'store-privacy-forms',
         'crash-reporting',
+        'metrics',
         'bug-reporter',
         'anticheat',
         'analytics/sdk-event-api',

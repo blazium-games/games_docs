@@ -42,6 +42,7 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | [blazium-games-crash-reporting](skills/blazium-games-crash-reporting/SKILL.md) | Sends crashes and events from a game |
 | [blazium-games-debug-crash](skills/blazium-games-debug-crash/SKILL.md) | Triages crashes and maps them to your code |
 | [blazium-games-analytics](skills/blazium-games-analytics/SKILL.md) | Summarizes store page traffic |
+| [blazium-games-performance](skills/blazium-games-performance/SKILL.md) | Compares builds and finds slow scenes and hardware |
 | [blazium-games-keys](skills/blazium-games-keys/SKILL.md) | Inspects and rotates MCP and deploy keys |
 | [blazium-games-module](skills/blazium-games-module/SKILL.md) | Blazium engine login, lobby, and ICE |
 | [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon for other engines |

@@ -67,14 +67,16 @@ Days are UTC, written `YYYY-MM-DD`. `daily[]`, `downloads.daily[]` and `plays.da
 | `connections.sign_ins`, `connections.login_started`, `connections.abandoned`, `connections.by_provider` | Plan history | Player sign-ins finished, started and given up, and finished sign-ins by provider |
 | `connections.lobby_admitted`, `connections.lobby_refused`, `connections.lobby_failed` | Plan history | Lobby joins |
 | `connections.ice_sessions`, `connections.ice_denied`, `connections.signal_connections` | Plan history | Multiplayer connections. Every number in `connections` also has a 30-day twin, such as `connections.sign_ins_30d` |
-| `events[].name`, `events[].count`, `events[].unique_devices`, `events[].daily[].count` | Plan history | Custom events registered with `set_funnels`. Launch events such as `boot_ok` are never here |
+| `events[].name`, `events[].count`, `events[].unique_devices`, `events[].daily[].count` | Plan history | Funnel events registered with `set_funnels`. `complete` is `false` when the numbers could not be worked out. `get_event_results` has the fields and builds. Launch events such as `boot_ok` are never here |
 | `health.band`, `health.devices`, `health.boot_ok`, `health.crash_on_boot`, `health.median_session_seconds` | 30 days | Launch health of the stable build, counted in devices. It is updated about once an hour while launch events arrive, so a build that nobody launches keeps its last numbers. Left out when the build never had launch events. `get_build_health` has the newest 50 builds, with the time of each update |
 | `crashes_7d` | 7 days | Crash reports |
 | `reviews.count`, `reviews.enjoyed`, `reviews.quality_avg`, `reviews.unreplied` | All time | Player reviews |
 | `sapi.enabled`, `sapi.totals.calls`, `sapi.totals.errors`, `sapi.totals.refused`, `sapi.daily[].calls`, `sapi.logics[].logic` | Plan history | Scripted API use. `get_sapi_analytics` returns the same block |
 | `lobby.plan`, `lobby.totals.lobbies_created`, `lobby.totals.peak_players`, `lobby.totals.cap_rejected`, `lobby.daily[].joins` | Plan history | Lobby use, the plan and refusals at its limits. `get_lobby_analytics` returns the same block |
 
-`downloads.truncated`, `plays.truncated` or `events[].truncated` set to `true` means the report reached its row limit. The numbers in that block can be too low, and days can be missing from it. The mark on `events[]` covers all events together. Tell the user. `sapi` and `lobby` have a row limit too, but do not say when they reach it.
+`downloads.truncated` or `plays.truncated` set to `true` means the report reached its row limit. The numbers in that block can be too low, and days can be missing from it. Tell the user. `events[]`, `sapi` and `lobby` have no row limit. When `complete` is `false` in one of them, give the `reason` and do not report its numbers as 0.
+
+`failed_blocks` names each of `events`, `sapi` and `lobby` that could not be loaded. It is empty when all are fine. The numbers of a named block are unknown, even where they read 0. Say that they could not be loaded, and use the other blocks as usual.
 
 Analytics are aggregate. Individual visitors are not identifiable through the MCP.
 
@@ -88,7 +90,7 @@ Report in a few sentences, with the period of each number:
 - Downloads by source, and refusals worth fixing (many `payment_required` or `sign_in_required` attempts, for example). The answer does not say where refused attempts came from
 - One suggestion, such as improving the tagline if views are high but downloads are low
 
-For crash trends, use `blazium-games-debug-crash` instead. To be told about each new crash or bug report as it arrives rather than reading totals, subscribe to `crash.created` and `bug.created` (see `blazium-games-crash-reporting`).
+For crash trends, use `blazium-games-debug-crash` instead. For performance numbers or to compare two builds, use `blazium-games-performance`. To be told about each new crash or bug report as it arrives rather than reading totals, subscribe to `crash.created` and `bug.created` (see `blazium-games-crash-reporting`).
 
 ## Docs
 

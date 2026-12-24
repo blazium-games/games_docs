@@ -490,6 +490,7 @@ The full [Blazium Games plugin](https://github.com/blazium-games/games_skill) in
 | `blazium-games-crash-reporting` | developer |
 | `blazium-games-debug-crash` | developer |
 | `blazium-games-analytics` | developer |
+| `blazium-games-performance` | developer |
 | `blazium-games-keys` | developer |
 | `blazium-games-module` | developer |
 | `blazium-games-plugin` | developer |

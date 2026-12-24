@@ -45,11 +45,12 @@ Syncs a manifest, or a raw JSON, YAML, CSV, TSV, INI or TOML file, to a game's a
 
 **Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:write` scope.
 
-References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list. An API key can send at most 8 KB in one request, so a larger schema file needs a login token.
+References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list, so the command first prints which events would be added, changed and removed. It removes nothing unless you pass `--allow-remove`. A file without events is refused, and so is a record without an `event` key. An API key can send at most 8 KB in one request, so a larger schema file needs a login token.
 
 ```bash
 chauffeur analytics sync --in items_manifest.json --game <game_uid> --dry-run
 chauffeur analytics sync --in items.csv --game <game_uid> --entity-type item
+chauffeur analytics sync --in events.json --game <game_uid> --mode schema --dry-run
 ```
 
 | Flag | Value | Default | Meaning |
@@ -65,6 +66,7 @@ chauffeur analytics sync --in items.csv --game <game_uid> --entity-type item
 | `--category-field` | text | `category` | Column or key that holds the category |
 | `--flatten` | flag | off | Flatten nested objects deeper than depth 2 |
 | `--api-url` | URL | `--url` | Older name of `--url` |
-| `--dry-run` | flag | off | Check the data against the plan's limits without writing |
+| `--dry-run` | flag | off | Show what would change and check the plan's data limit without saving |
+| `--allow-remove` | flag | off | Allow a schema sync to remove event definitions that the file leaves out |
 
 Global flags `--access`, `--secret`, `--secret-stdin`, `--url`, `--upload` and `--json` apply as described in the [command reference](./index.md). `--dry-run` writes nothing, so run it first.

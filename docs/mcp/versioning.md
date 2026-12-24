@@ -29,6 +29,18 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.35.0, crashes and performance:
+
+- New tools `get_crash_group` and `update_crash_group` read and change one crash group. `list_crash_groups` takes filters, `sort` and `page`.
+- New tools `list_metrics`, `query_metrics`, `compare_builds` and `find_performance_issues` read performance metrics. See [Performance](./reference.md#performance). The `investigate_slow_build` prompt uses them.
+- `get_build_health`, `list_crash_groups` and `get_crash_group` declare an `outputSchema`.
+
+Developer server 1.34.0, custom events:
+
+- `get_event_definitions`, `set_event_definition`, `set_event_definitions`, `restore_event_definitions` and `get_event_results` manage [custom events](../custom-events.md) and read their results.
+- New scope `mcp:analytics.write`. `mcp:write` covers it too.
+- The `events` block of `get_game_analytics` counts every event. `truncated` is gone from it. `complete` and `reason` say when the totals could not be worked out.
+
 Developer and player servers 1.33.0, buyer service fee:
 
 - `quote_purchase` returns `service_fee_cents`, the 8% + $0.25 the buyer pays on top of the price, and `total_cents` includes it. `buy_post` expects the same total in `confirm_total_cents`.
