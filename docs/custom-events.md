@@ -15,14 +15,14 @@ Custom events are on every plan. The plan only decides [how far back](./plans.md
 | Name | Set up |
 |---|---|
 | `level_start`, `level_complete`, `level_fail`, `item_acquired`, `item_used`, `currency_earned`, `currency_spent`, `match_start`, `match_end`, `tutorial_step`, `ui_action`, `purchase`, `ad_event`, `error_event` | None. These names are built in |
-| A [funnel](./progress.md#funnels) step | The funnel lists who may send it |
+| An [allowed event](./progress.md#funnels) | The allowed-events list names who may send it |
 | Any other name | Register it first, as below |
 
 A name is made of lowercase letters, digits, `_`, `.` and `-`, starts with a letter, and has at most 64 characters. Names that Blazium Games records itself, such as `session_start` and `login_completed`, cannot be registered. A game can register 200 events.
 
 If your game registered such a name before it was taken, the definition stays in your list but is not used, and the page says so. `session_start` and the other launch events are stored without checking your fields. Events with a sign-in or connection name are left out, counted under **Events that did not fit**, and do not stop the rest of the request. Register the event under another name, send that name from the game, and remove the old definition.
 
-You can also register a built-in name or a funnel step, to give it fields.
+You can also register a built-in name or an allowed event to give it typed fields. To follow players through ordered steps across any of these events, see [Ordered funnels](./analytics/funnels.md).
 
 ## Send an event
 

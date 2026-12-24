@@ -74,6 +74,10 @@ The game ID and the build ID are public, so someone else could send events with 
 
 The store funnel, under **Fixed totals**, shows visits, downloads and purchases of the same 30 days. They are three separate totals. They do not follow one visitor from the visit to the purchase. The page shows them for each 100 visits. Only the owner and the managers of the project see purchases and earnings. For other team members the page says that they are hidden.
 
+## Ordered funnels
+
+[Ordered funnels](./funnels.md) follow the same player or session across up to 10 ordered steps within a conversion window. Every step conversion, overall conversion, and drop-off rate reports both the percentage and its exact numerator and denominator. For the built-in **Store to first play** funnel, anonymous store visits and anonymous downloads cannot be linked to individual players and are always separated from the signed-in linked counts.
+
 The exact rules, and who is left out, are in [Download analytics](../download-analytics.md).
 
 ## Launch health

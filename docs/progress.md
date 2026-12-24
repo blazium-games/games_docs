@@ -1,14 +1,14 @@
 ---
 slug: /progress
-title: Progress, funnels, and presence
+title: Progress, allowed events, and presence
 sidebar_label: Progress
 sidebar_position: 8
-description: Achievements, integer stats, funnel events, rich presence, and who is allowed to write them.
+description: Achievements, integer stats, allowed events (legacy funnels list), rich presence, and who is allowed to write them.
 ---
 
-# Progress, funnels, and presence
+# Progress, allowed events, and presence
 
-Each achievement, stat, and funnel event names the writers that may change it. A call is refused when the caller's role is not in that list. An empty writer list refuses every write. A new definition defaults to `client`.
+Each achievement, stat, and allowed event (formerly called a funnel event) names the writers that may change it. A call is refused when the caller's role is not in that list. An empty writer list refuses every write. A new definition defaults to `client`.
 
 | Writer | Who it is |
 |---|---|
@@ -44,11 +44,13 @@ An achievement unlocks once. A stat is an integer with op `set`, `add`, or `max`
 
 The store page lists the definitions. The library shows that player's unlocks and stat values. A game reads the same rows with `GET /api/v1/private/player/progress?game_id=`. The Godot plugin method is `progress()`. The SDK method is `BlaziumAPI_Progress()`. Unity and Unreal call `Progress()` on the user binding. The answer has `achievements` (`slug`, `name`, `unlocked_at`) and `stats` (`slug`, `name`, `value`).
 
-## Funnels
+## Allowed events (formerly funnels) {#funnels}
 
-`session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` in the native SDK, Unity, and Unreal sends `session_start` only. A browser build of Unity or Unreal sends it through the play page instead, without a player or device id. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as funnels instead.
+This list sets which custom event names and writers are accepted by the progress routes — available on **every plan** (including Free). To follow players through multi-step ordered conversion funnels, see [Ordered funnels](./analytics/funnels.md). Legacy routes (`/games/{id}/funnels`), `progress.yml`'s `funnels:` key, and the `get_funnels` / `set_funnels` MCP tools stay working unchanged.
 
-A signed-in client, a server key or the scripted lobby can also record events on the progress routes. There, every name must be a registered funnel, and other names are refused. `POST /api/v1/public/events` takes more: [built-in events](./analytics/events.md) such as `level_complete` need no setup, and names you registered as [custom events](./custom-events.md) work too. In a browser build, Unity and Unreal can add fields: `RecordEvent("level_complete", "{\"score\":1200}")`. `get_game_analytics` adds an `events` block for funnel events: count, unique devices, and totals by day and build. Pass `build` to limit it. `complete` is `false`, with a `reason`, when the totals could not be worked out. To give an event fields and see their results, register it as a [custom event](./custom-events.md). Visitor and download numbers stay as they are. For built-in game events, typed SDK calls, sessions, and delivery rules on `POST /api/v1/public/events`, see [Unified SDK event API](./analytics/sdk-event-api.md).
+`session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` in the native SDK, Unity, and Unreal sends `session_start` only. A browser build of Unity or Unreal sends it through the play page instead, without a player or device id. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as allowed events instead.
+
+A signed-in client, a server key or the scripted lobby can also record events on the progress routes. There, every name must be an allowed event, and other names are refused. `POST /api/v1/public/events` takes more: [built-in events](./analytics/events.md) such as `level_complete` need no setup, and names you registered as [custom events](./custom-events.md) work too. In a browser build, Unity and Unreal can add fields: `RecordEvent("level_complete", "{\"score\":1200}")`. `get_game_analytics` adds an `events` block for allowed events: count, unique devices, and totals by day and build. Pass `build` to limit it. `complete` is `false`, with a `reason`, when the totals could not be worked out. To give an event fields and see their results, register it as a [custom event](./custom-events.md). Visitor and download numbers stay as they are. For built-in game events, typed SDK calls, sessions, and delivery rules on `POST /api/v1/public/events`, see [Unified SDK event API](./analytics/sdk-event-api.md).
 
 ## Rich presence
 
