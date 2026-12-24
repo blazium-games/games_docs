@@ -53,6 +53,15 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
 | `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
 | `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
+| `list_event_schemas` | `uid` | Custom event schemas alongside Blazium's built-in event catalog (`builtin_events`), allowed field types, aggregations, and metadata storage usage. Covered by `mcp:analytics.read` |
+| `list_event_references` | `uid`, optional `entity_type` | Registered reference entities (items, levels, enemies, characters) with names, categories, image URLs, attributes, and storage usage. Covered by `mcp:analytics.read` |
+| `upsert_event_schema` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations`, `confirm` | Safely adds or updates one custom event schema without touching others. Leave `confirm` false first for a dry-run preview; pass `confirm: true` to save. Covered by `mcp:analytics.write` |
+| `delete_event_schema` | `uid`, `event_name`, optional `confirm` | Safely removes one custom event schema without touching others. Leave `confirm` false first for a dry-run preview; pass `confirm: true` to delete. Covered by `mcp:analytics.write` |
+| `set_event_references` | `uid`, `references`, optional `dry_run` | Upserts up to 500 reference entities with human-readable names, categories, optional public https `image_url`, and attributes. Pass `dry_run: true` to preview bytes first. Covered by `mcp:analytics.write` |
+| `list_recent_events` | `uid`, optional `event`, `build`, `platform`, `session`, `origin`, `test_only`, `own_first`, `sent_via`, `from`, `to`, `limit`, `before` | Newest stored analytics events, filterable by event name, build, session, or developer/test runs (`test_only` or `own_first`). Follow `next` via `before`. Covered by `mcp:analytics.read` |
+| `get_event_refusals` | `uid`, optional `days`, `build`, `origin`, `kind` | Refused analytics events and telemetry batches with counts, reasons, closest-name typo suggestions, and fixes. Covered by `mcp:analytics.read` |
+| `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | Dry-run validates 1 to 100 sample events against built-in specs, custom schemas, funnel writers, and references without saving anything or counting refusals. Covered by `mcp:analytics.read` |
+| `check_analytics_setup` | `uid` | Checks `app_id`, registered builds, last event, last session, last test run, SDK/engine versions, recent refusals, and `missing_steps`. Covered by `mcp:analytics.read` |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
@@ -222,7 +231,7 @@ The same feed as the `events/*` methods (see [Events](./events.md)), for agents 
 | Tool | Inputs | Notes |
 |------|--------|-------|
 | `list_event_subscriptions` | optional `uid` | This account's webhook subscriptions: event, game, callback host, agent, last delivery, and whether delivery is active. Never returns a callback URL or a secret |
-| `list_game_events` | `uid`, optional `event` (`bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`; default `bug.created`), `cursor` | The `events/poll` answer for one game. The first call starts from now; pass the returned `cursor` next time |
+| `list_game_events` | `uid`, optional `event` (`analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`; default `bug.created`), `cursor` | The `events/poll` answer for one game. The first call starts from now; pass the returned `cursor` next time |
 | `revoke_event_subscription` | `sub_id` | Stops one subscription at once. `events/subscribe` makes a new one |
 
 ### Copyright notices
@@ -448,6 +457,7 @@ Field values:
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |
+| `instrument_game` | `uid`, optional `engine` | Read the game project, propose a concise privacy-safe event plan (confirming before any personal or free-text fields), register schemas with dry runs, validate samples, add tracking code, and verify test events arrive |
 | `watch_game_events` | `uid`, optional `events` and `delivery` (`poll`, `stream`, or `webhook`) | Choose events for a game and a delivery mode, then set it up. See [Events](./events.md) |
 
 ## Resources

@@ -6,7 +6,7 @@ description: Watch bug tickets, crashes, sales, refunds, reviews, build scans an
 
 # Events
 
-Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
+Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
 
 Events carry ids and a few triage fields, never text a player wrote. Read the details with the tool named in each event's description, for example `get_bug_ticket` for `bug.created`.
 
@@ -16,6 +16,7 @@ Events carry ids and a few triage fields, never text a player wrote. Read the de
 
 | Event | Server | Arguments | Scope | Read it with |
 |-------|--------|-----------|-------|--------------|
+| `analytics.first_event` | developer | `game_uid`, optional `build_id` | `mcp:analytics.read` | `list_recent_events` |
 | `bug.created` | developer | `game_uid` | `mcp:bugs.read` | `get_bug_ticket` |
 | `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, or `chauffeur crashes pull <crash_id>` |
 | `sale.completed` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
