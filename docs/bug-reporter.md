@@ -6,7 +6,7 @@ description: Let a game file a bug with a Blazium login or a Steam session, and 
 
 # In-game bug reporter
 
-The reporter is off until you turn it on for that game. A Blazium Engine game files an in-game report with `BlaziumGames.report_bug`. That singleton is not the Godot addon node. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on. For how bug reports fit alongside crashes, script errors, performance metrics, and player consent, see [Know how your game runs](./telemetry.md).
+The reporter is off until you turn it on for that game. A Blazium Engine game files an in-game report with `BlaziumGames.report_bug`. That singleton is not the Godot addon node, and it is not `Blazium.report_bug`, the short report the launcher uses. A licensed Blazium player can still file a ticket from the store with `report_bug`. The in-game route is only available when the reporter is on. For how bug reports fit alongside crashes, script errors, performance metrics, and player consent, see [Know how your game runs](./telemetry.md).
 
 ## Turn it on
 
@@ -22,20 +22,44 @@ The first time the reporter is turned on, that game gets its own signing key. It
 
 ## File a report from the game
 
-`POST /api/v1/games/{game_uid}/bugs` accepts a Blazium player JWT or a Steam session for that same game. The body is multipart:
+`POST /api/v1/games/{game_uid}/bugs` accepts a Blazium player JWT or a Steam session for that same game. The body is a multipart form, or JSON of up to 4 MiB without a screenshot:
 
 | Field | Limit |
 |---|---|
 | `message` | required, 4000 characters |
 | `client_version`, `os`, `arch`, `build_id` | optional. `build_id` is the fallback when `X-Build-Id` is absent |
-| `log` | 512 KiB. The service redacts a SteamID64, `discord_id`, a bearer token, an API key, an email address, and a session cookie before the log is stored. The text is stored with the ticket and is not put in the webhook |
+| `session_id` | optional. The 32-character id of the game's analytics session. The ticket then lists the crashes and errors of the same session |
+| `log` | The last 512 KiB are kept. The service redacts a SteamID64, `discord_id`, a bearer token, an API key, an email address, and a session cookie before the log is stored. The text is stored with the ticket and is not put in the webhook |
 | `screenshot` | one PNG, JPEG, or WebP, up to 32 MiB, stored at the size the game sent |
 
-Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest uses. `X-App-Id` is the game uid and must match the path. `X-Build-Id` is that game's build uid or its registered version. The signed webhook JSON and the Discord embed include `app_id` and `build_id` next to the version.
+Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest uses. `X-App-Id` is the game uid and must match the path. `X-Build-Id` is that game's build uid or its registered version. A build the service does not know does not refuse the report: the ticket is kept, and `unknown_build` shows you what the game sent. The signed webhook JSON and the Discord embed include `app_id` and `build_id` next to the version.
 
 Over the daily cap returns code `4291`.
 
-The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal plugin's `ReportBug` always send the in-game report. An empty build id, log, or screenshot path leaves that part out. On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot. On the engine, `report_ingame_bug` is the in-game call and `Blazium.report_bug` is the short store-style report (message, OS, architecture) that the launcher uses. A screenshot path has to sit under the game's user directory, and the read stops at 32 MiB. They send the Blazium JWT, or the Steam session from `sign_in_with_steam_ticket`, and they do not link Steamworks. See [Engines](./engines.md).
+### Send a report again
+
+Send an `Idempotency-Key` header of 16 to 128 letters, digits, `.`, `_`, `:` or `-`, and use the same key when you try the same report again. The service keeps one ticket: the second answer is `200` with the same `bug_uid`. The key also works on the two routes below. A key in another form returns code `4055`.
+
+When a file cannot be stored, the answer is `503` with code `5030` and no ticket is made, so the report can be sent again.
+
+### The call in your engine
+
+| Engine | Call | The outcome |
+|---|---|---|
+| Blazium Engine | `BlaziumGames.report_bug(message, client_version, os_name, arch, log_text, build_id, screenshot_path)` | Signal `bug_report_finished(result)` |
+| Godot plugin | `report_bug(message, client_version, os_name, arch, log_text, screenshot_path, build_id)` | Signal `bug_reported(bug_uid)`, `bug_report_failed(message)` or `bug_report_saved(report_id)` |
+| Unity | `BlaziumUser.ReportBug(message, clientVersion, osName, arch, logText, buildId, screenshotPath)` | The returned JSON. In a browser build, `BlaziumWebHost.HostReply` |
+| Unreal | `FBlaziumApi::Get().ReportBug(Message, ClientVersion, OsName, Arch, LogText, BuildId, ScreenshotPath)` | The returned JSON. In a browser build, call it again with the same values until the answer is there |
+| Defold | `blazium.games.report_bug({message, log, build_id, screenshot_path})` | `blazium.games.bug_report_result()` |
+
+An empty value leaves that part out. **The last two values are the other way round in the Godot plugin.** On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot.
+
+- **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB.
+- **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. Unity and Unreal still need the launcher for this.
+- **Without a connection**, the Godot plugin keeps up to five reports for seven days and sends them later with the same key. The other engines tell the game that it failed.
+- The Godot plugin has a ready-made form, `BlaziumBugForm`. It takes a picture before it opens, shows it, and lets the player leave it out. Technical details are sent only when the player ticks them.
+
+See [Engines](./engines.md).
 
 ## File a report without signing in
 
@@ -44,11 +68,11 @@ The Godot plugin's `report_bug`, the Unity package's `ReportBug`, and the Unreal
 | Field | Limit |
 |---|---|
 | `message` | required, 4000 characters |
-| `client_version`, `os`, `arch`, `channel` | optional. Send `os`, `arch` and `channel` when `X-Build-Id` is an `external_id` |
-| `log` | 512 KiB, as text in JSON or as a file. Redacted as above |
+| `client_version`, `os`, `arch`, `channel`, `session_id` | optional. Send `os`, `arch` and `channel` when `X-Build-Id` is an `external_id` |
+| `log` | The last 512 KiB are kept, as text in JSON or as a file. Redacted as above |
 | `screenshot` | one PNG, JPEG, or WebP, up to 2 MiB, only in a form |
 
-The ticket has no reporter account, so the player gets no notice when you close it. The report cannot carry a contact email. Each network address can file 10 a day for a game. These tickets have their own share of the game's allowance, 100 a day and 300 open at once, so a flood of them cannot stop signed-in players from reporting. Over a limit returns `4291` or `4290`.
+A build id the service does not know is refused here. The ticket has no reporter account, so the player gets no notice when you close it. The report cannot carry a contact email. Each network address can file 10 a day for a game. These tickets have their own share of the game's allowance, 100 a day and 300 open at once, so a flood of them cannot stop signed-in players from reporting. Over a limit returns `4291` or `4290`.
 
 A dedicated server sends the same body to `POST /api/v1/server/bugs` with a [server key](./crash-reporting.md#send-reports-from-your-own-server).
 
@@ -61,6 +85,7 @@ A player of the browser build can report a bug from the **Report a bug** tab in 
 The ticket goes through the same checks as an in-game report: the 4000-character message, the 512 KiB log, the per-game limits, the redaction of tokens and email addresses, and the webhooks. What differs:
 
 - The ticket has `source` `web_player`, `os` `web`, the build, and the engine and browser the page reported. `play_session` identifies the play session.
+- The build is the one the play session serves. A `build_id` from the game that the store does not know is kept as `unknown_build`.
 - The log is the game's console output, with the page's tokens removed.
 - The screenshot is capped at 2 MiB.
 - An anonymous report has no reporter account. `contact_email` is set only if the player typed one, and only you and our staff can see it. You can reply to a signed-in reporter, or to that email.
@@ -83,7 +108,7 @@ When a ticket is marked `fixed` or `unidentified`, the player who filed it can r
 
 ## On the website
 
-A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `unidentified`, or `closed`. A player reads their own reports, including closed ones, at `/bugs`. The player cannot change status.
+A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `unidentified`, or `closed`. When a report names its play session, the ticket links to the crashes of that session. A player reads their own reports, including closed ones, at `/bugs`. The player cannot change status.
 
 ## From MCP and chauffeur
 
