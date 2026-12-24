@@ -263,9 +263,9 @@ Reports with a minidump are stackwalked with the Breakpad symbols uploaded for t
 
 ## Crash webhooks
 
-Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Crash webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
+Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
-You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. The `signature` field is base64 HMAC-SHA1 of the JSON body before that field is added. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
+You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 
 ```json
 {
@@ -287,7 +287,23 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 
 A URL is included only for a file that is already stored. `dump_url`, `log_url`, and `stack_url` use the same signature as a private object: base64 HMAC-SHA1 of `GET\n\n\n{expires}\n/{path}`, with `path` like `games/<game uid>/crashes/<crash id>/log`. `GET` that URL to download the file. A bad or expired signature is rejected. If the file is not stored yet, the response is not found.
 
-A report with no dump and no log is delivered as soon as it is accepted. After a dump or log upload finishes, and again after the stack is stored, the same webhooks are called once more. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+A report with no dump and no log is delivered as soon as it is accepted. A report with a dump is delivered once its stack is stored. A report with only a log is not delivered yet, so read those on the dashboard. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+
+### Check a webhook signature
+
+Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. A Discord webhook is not signed. Bug report webhooks use the same header with the bug reporter's own key.
+
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+// rawBody is the request body exactly as it arrived, before JSON.parse.
+export function isFromBlazium(header, rawBody, signingKey) {
+  const match = /^t=(\d+),v1=([0-9a-f]{64})$/.exec(header ?? "");
+  if (!match || Math.abs(Date.now() / 1000 - Number(match[1])) > 300) return false;
+  const expected = createHmac("sha256", signingKey).update(`${match[1]}.`).update(rawBody).digest();
+  return timingSafeEqual(expected, Buffer.from(match[2], "hex"));
+}
+```
 
 An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. A deploy key can read the same event with `chauffeur events tail --event crash.created`. These crash webhooks and their signing key are separate from event subscriptions.
 
@@ -300,7 +316,7 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 - `list_bug_tickets` for bug reports players filed, 50 a page (`next_page`), with a `crash_id` when they attached a dump or log
 - `get_bug_ticket`, `request_bug_screenshot` (a link, not the image), and `get_bug_log` (one page; follow `next_offset`)
 - `update_bug_ticket` to mark a player bug report `fixed`, `unidentified`, or `closed`, or reopen it with `open`
-- `get_crash` for metadata, the player's message, and the stack excerpt
+- `get_crash` for metadata, the player's message, and whether a stack exists
 - `get_crash_stack` for the whole stackwalk, one page at a time (follow `next_offset`)
 - `request_crash_download` with `kind` `stack`, `log`, or `dump` for a private link valid for 1 hour
 - `request_symbol_download` for a private link to one Breakpad symbol file of a build (from `list_build_symbols`)
