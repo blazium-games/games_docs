@@ -6,7 +6,7 @@ description: Name your own analytics events, give them fields, choose what happe
 
 # Custom events
 
-Blazium Games is a game publishing platform, with an infrastructure focus. Your game can send its own events, such as a finished match, and you read the results on the game's **Analytics** page under **Custom events**.
+Blazium Games is a game publishing platform, with an infrastructure focus. Your game can send its own events, such as a finished match, and you read the results on the game's **Analytics** page under **Events**.
 
 Custom events are on every plan. The plan only decides [how far back](./plans.md) the results go.
 
@@ -96,7 +96,7 @@ A request with an unknown app ID cannot be listed, because it names no game. The
 
 ## Change the list
 
-On the **Custom events** page you can add or change one event, or upload the whole list as a JSON file. **Download the list** gives you a file in the same form:
+On the **Events** page you can add or change one event, or upload the whole list as a JSON file. **Download the list** gives you a file in the same form:
 
 ```json
 {

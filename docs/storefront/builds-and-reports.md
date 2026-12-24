@@ -45,9 +45,9 @@ Your own rating covers the last 30 days. The store page shows a badge that count
 
 ## Analytics
 
-Open **Analytics** from the project's Dashboard card or the bar at the top of the edit page. For the last 30 days it shows visitors, views, actions, countries and downloads. **Download JSON** saves the numbers.
+Open **Analytics** from the project's Dashboard card or the bar at the top of the edit page. It opens with the **Overview**: store visits, downloads, browser plays and sales for the days you choose, and compares them with the period before. Players are added once the daily player numbers are worked out. You can filter by country, platform and build. **Download the totals (CSV)** saves the numbers.
 
-The downloads section splits downloads by where they came from, how players had access, which client they used, and why downloads were refused. See [Download analytics](../download-analytics.md).
+The row at the top leads to the other pages. **Fixed totals** has the last 30 days, with actions and countries, and **Download JSON** saves them. Its downloads section splits downloads by where they came from, how players had access, which client they used, and why downloads were refused. See [Download analytics](../download-analytics.md).
 
 **Look up a player** shows one player's sessions, events and purchases, and exports or deletes their analytics. See [Look up one player](../player-data.md).
 

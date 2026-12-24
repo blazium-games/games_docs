@@ -16,7 +16,7 @@ description: The formula, the days, the delay and the limits behind each number 
 
 ## Events
 
-These are under **Custom events**, then **Results and settings**.
+These are on your game's **Analytics** page, under **Events**.
 
 | Number | Formula |
 |---|---|
@@ -72,7 +72,7 @@ The game ID and the build ID are public, so someone else could send events with 
 | Downloads | Download attempts that went through. Refused attempts are listed apart |
 | Browser plays | Plays in the browser player. They are not in the downloads |
 
-The store funnel shows visits, downloads and purchases of the same 30 days. They are three separate totals. They do not follow one visitor from the visit to the purchase. The page shows them for each 100 visits.
+The store funnel, under **Fixed totals**, shows visits, downloads and purchases of the same 30 days. They are three separate totals. They do not follow one visitor from the visit to the purchase. The page shows them for each 100 visits.
 
 The exact rules, and who is left out, are in [Download analytics](../download-analytics.md).
 

@@ -280,7 +280,7 @@ In **test mode** (recommended on by default inside the editor):
 - Events flush immediately rather than waiting 30 seconds or 50 events.
 - Every server response and every `rejected[]` row is logged clearly with the event name, error code, and suggested fix (such as registering an unknown custom event name or using a built-in event).
 
-What each SDK does today:
+What each SDK does, from the version in the table:
 
 | SDK | Test mode | What it needs |
 | --- | --- | --- |

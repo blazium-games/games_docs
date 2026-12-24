@@ -289,7 +289,7 @@ Any other client can call the URL directly. Send `Idempotency-Key` on writes you
 
 Lines are stored in the database, so they survive a restart and a move of the game between servers. A plan keeps a number of lines per game for its retention (1,000 lines for 1 day on Free, 20,000 for 7 days on Grow, 100,000 for 30 days on Scale), and older lines are removed. Add `--since` and `--until` (a time, or for chauffeur how long ago, such as `30m`, `2h` or `7d`) to read a window. A page is at most 1,000 lines, oldest first. When it is full, the reply has a `next_cursor`: pass it as `--cursor` (`cursor` over MCP) to read the lines before it. Lines that were queued while the database was down or slow can be dropped, and the service counts them. The whole-game purge removes the stored logs as well.
 
-The **Analytics** page of the game shows Scripted API calls per day, errors, budget hits and the busiest logic. The Scripted API tab shows the same numbers with what each plan limit turned away, and a change log of everything done to the API and who did it. `chauffeur sapi analytics` and `chauffeur sapi audit` (or `get_sapi_analytics` and `get_sapi_audit` over MCP) read them from the terminal; `chauffeur sapi usage` shows stored data against the plan.
+**Fixed totals**, on the **Analytics** page of the game, shows Scripted API calls per day, errors, budget hits and the busiest logic. The Scripted API tab shows the same numbers with what each plan limit turned away, and a change log of everything done to the API and who did it. `chauffeur sapi analytics` and `chauffeur sapi audit` (or `get_sapi_analytics` and `get_sapi_audit` over MCP) read them from the terminal; `chauffeur sapi usage` shows stored data against the plan.
 
 ## Plans
 

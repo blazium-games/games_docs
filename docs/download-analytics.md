@@ -8,7 +8,7 @@ description: How Blazium Games counts downloads of your builds, where they came 
 
 Blazium Games is a game publishing platform, with an infrastructure focus. Every download of one of your build files is recorded, whether it came from the website, the editor asset library, the API, or an agent. Attempts that were refused are recorded too.
 
-You see downloads on your project's **Analytics** page, on the account-wide [Analytics](https://blazium.games/dashboard/analytics) page, and through the MCP tool `get_game_analytics`. Each covers the last 30 days.
+You see downloads under **Fixed totals** on your project's **Analytics** page, on the account-wide [Analytics](https://blazium.games/dashboard/analytics) page, and through the MCP tool `get_game_analytics`. Each covers the last 30 days.
 
 ## The downloads block
 
@@ -118,7 +118,7 @@ The store funnel shows three totals for the same 30 days. They are not linked to
 
 ## Where players come from
 
-Your project's **Analytics** page links to **Where players come from**. It shows which websites and campaigns led to visits of your store page. The report is free on every plan. How far back it goes follows [your plan](https://blazium.games/pricing): 45 days on Free, 1 year on Grow, 5 years on Scale.
+Open your project's **Analytics** page and choose **Sources** for **Where players come from**. It shows which websites and campaigns led to visits of your store page. The report is free on every plan. How far back it goes follows [your plan](https://blazium.games/pricing): 45 days on Free, 1 year on Grow, 5 years on Scale.
 
 While the page says "Sources are not collected yet", nothing about sources is stored. You can already make links.
 

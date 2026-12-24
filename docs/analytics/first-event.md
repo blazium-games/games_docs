@@ -195,7 +195,7 @@ If you get something else:
 ## 3. See it on Blazium Games
 
 1. Open your game's **Analytics** page.
-2. Under **Custom events**, choose **Results and settings**.
+2. Choose **Events**.
 3. Set **Sent by** to **Everyone** and apply it.
 
 `level_complete` is in the list with a count of 1. Reload the page if you sent the event after you opened it. With **Players** the test event is hidden, so your tests never mix with real players.
