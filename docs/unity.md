@@ -122,7 +122,7 @@ A client init that returns `OK` still has to have a logged-on user (on the launc
 | `Progress()` | Reads unlocks and stat values |
 | `SetPresence(status)` | Sets presence when the client may write presence |
 
-In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that.
+In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that. The page's answer comes to `BlaziumWebHost.HostReply` as a method name and JSON, raised from `BlaziumApi.RunCallbacks`. `IsLoggedOn` and `LoginState` give the last state the page sent. Right after `Init` the page may not know yet, so ask again on a later frame.
 
 ## Bugs, patch notices, and items
 
