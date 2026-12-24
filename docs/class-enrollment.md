@@ -36,7 +36,7 @@ Changing your password signs you out on every device and leaves your email addre
 
 ## Create a class code
 
-As the class lead, open the class under **Your classes** and expand **Students**. Archived and read-only classes cannot accept changes. If you have no class yet, [create one first](./schools.md#manage-your-profile-and-classes).
+As the class lead, open the class under **Your classes** and expand **Students**. Archived and read-only classes cannot accept changes. If you have no class yet, [create one first](./schools.md#set-up-a-class-for-a-new-term).
 
 1. Under **Class code**, set **Student limit** and **Code expires**. Choose between 1 and 500 places. Invitations and pending requests count toward the limit. The expiry uses your device’s clock and is saved in UTC. A code can last up to 366 days.
 2. Choose **Approve each student who joins with the code** if you need to check each request.
@@ -46,7 +46,9 @@ To adjust an existing limit, expiry or approval choice, select **Save code setti
 
 ## Invite from a roster
 
-Use only the roster information your institution has approved. Under **Invite from a roster**, paste the rows into **Roster CSV** or select **Or choose a CSV file**. The first line must be `name,email` or `name,email,team`. The limit is 500 student rows plus the header and 96 KiB in total.
+As the [class lead](./schools.md#set-up-a-class-for-a-new-term), open **Students**. Check the places taken under **Class code**. A new class starts with 30 places. If two invitations are outstanding and nobody else has joined or requested a place, there is room for 28 more students. Review **People** before preparing your file.
+
+Use only the roster information your institution has approved. Give each new student a separate row and a unique email address. Leave out staff and anyone already listed. Under **Invite from a roster**, paste the rows into **Roster CSV** or select **Or choose a CSV file**. The first line must be `name,email` or `name,email,team`. The limit is 500 student rows plus the header and 96 KiB in total.
 
 ```csv
 name,email,team
@@ -54,7 +56,7 @@ Ari Lee,ari@example.org,Blue
 Kim Liu,kim@example.org,Green
 ```
 
-These addresses are fictional. Use them only to understand the format.
+These addresses are fictional. Use them only to understand the format. For 30 new students in an empty class, include the header once and 30 student rows. Keep the same number of columns in every row.
 
 1. Choose **Check roster** to review the preview. Check the names, email addresses and team assignments. This step sends no invitations.
 2. Correct any flagged rows and check the roster again after every edit.

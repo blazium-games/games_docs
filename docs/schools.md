@@ -20,7 +20,15 @@ If an invitation is unavailable, check the account you used and ask an administr
 
 **Your public teacher badge** shows that you teach. Leave **No school** selected to keep your affiliation private. To show a school, select its name and save. To remove the badge from your public profile, check **Hide my teacher badge** and select **Save badge**. Your teaching access stays the same.
 
-Under **Your classes**, enter the class name and choose where to keep it before selecting **Create class**. Choose **Personal** for work you want to keep when you leave. A class assigned to a school belongs to that school. Add lesson material, then select **Save lesson**. Keep student and account details out of the lesson text.
+## Set up a class for a new term
+
+1. Under **Your classes**, enter a **Class name**. Check **Where to keep it** before you select **Create class**. If you choose a school, it keeps the class when you leave. Choose **Personal** to keep the class yourself.
+2. Find the class card. Check the school name or **Personal**, then look for **Led by you**. Open **Edit class settings** and find **Term**.
+3. Enter the **Module code** and **Engine** if you use them. Set **Starts on** and **Ends on** together, or leave both dates empty. Enter a **Time zone** such as `Europe/London` or `UTC`. This determines when a class deadline ends. Choose **Save class settings** and check the dates and zone on the card.
+4. Add lesson material, then select **Save lesson**. Keep student and account details out of the lesson text.
+5. If another teacher is helping with a school class, expand **Staff** and choose a colleague under **School staff**. Check **Class role**. **Assistant** starts selected and can read the class. A **Teacher** can also edit the lesson. Select **Add to class** and verify the role beside the name.
+
+For a group of 30, check the available places before you [invite students from a roster](./class-enrollment.md#invite-from-a-roster).
 
 A school administrator who leads a school class can link a game they own using **Link a school project**. Check the game UID carefully. The link stays with the class after handover. Linking a project gives nobody new administrative rights. Check the class sharing rule before inviting project admins.
 
