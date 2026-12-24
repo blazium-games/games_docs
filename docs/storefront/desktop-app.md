@@ -15,9 +15,11 @@ Download it at [https://blazium.games/app](https://blazium.games/app). That page
 - **Windows**: the signed setup (`BlaziumLauncher-Setup-<version>.exe`). Windows 10 or 11, 64-bit. Run the setup. The program is `BlaziumLauncher.exe` under `{autopf}\Blazium\Games`. Shared tools live in `{autopf}\Blazium`.
 - **Linux**: the Debian package (`blazium-games_<version>_amd64.deb`), x86_64 only. Install it with `sudo apt install ./blazium-games_<version>_amd64.deb`. The program is `/opt/blazium/games/BlaziumLauncher`, with a menu entry. There is no arm64 package.
 
-macOS is not supported. No account is required to download. Sign in inside the app. An installed app updates itself from the catalog.
+macOS is not supported. No account is required to download. Sign in inside the app. By default the launcher checks the catalog for updates. On managed computers, IT can turn off launcher updates with the lab policy. Game updates remain available.
 
 If `blazium-cli` or BlaziumHub is already installed, either installer leaves BlaziumHub's `blazium://` handler and `hub_remote.json` alone and writes `launcher_remote.json` instead. Otherwise BlaziumLauncher registers `blazium://` itself. The Windows setup can also download BlaziumHub into the same folder.
+
+For shared lab computers, check the [campus network guide](../campus-network.md) for download and chat connections.
 
 ## What it does
 

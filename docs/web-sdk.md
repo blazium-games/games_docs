@@ -49,6 +49,8 @@ These calls are same-origin posts to the play page (`/blazium/...`). The browser
 
 The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invalidated`, `wallet.updated`, `focus.gained`, `focus.lost`, `lifecycle.visible`, `lifecycle.hidden`, `net.online`, `net.offline`, `overlay.changed`, `launch.intent`, `audio.host_mute`, and `lifecycle.fullscreen`. `getInitDataJson()` is the init payload the host sent, or `{}` before it arrives.
 
+For typed analytics events, browser unload delivery, sessions, and consent rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
+
 ## Ship a browser pack
 
 Upload with [chauffeur](./cli/index.md) as `os=web` plus `web_engine`, `web_version`, and `web_variant`. A plain page is `web_engine: web`, `web_version: "1"`, `web_variant: custom`, `os: web`, and `arch: wasm32`. three.js is `three` and PixiJS is `pixi`. Promote that build to stable. A deploy-key upload does not create the stable pointer by itself. Turn the [web player](./web-player.md) on with that build, then open the play origin. The file flags are in [builds and files](./cli/reference/builds-and-files.md).

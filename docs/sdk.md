@@ -8,7 +8,7 @@ description: The Windows and Linux native library a launcher game uses, and when
 
 # Native SDK
 
-A Windows or Linux game that runs from [BlaziumLauncher](./storefront/desktop-app.md) uses this library. A browser game uses the [web SDK](./web-sdk.md). Godot, Unity, Unreal, and Phaser use their own packages and call the same platform.
+A Windows or Linux game that runs from [BlaziumLauncher](./storefront/desktop-app.md) uses this library. A browser game uses the [web SDK](./web-sdk.md). Godot, Unity, Unreal, and Phaser use their own packages and call the same platform. For typed game events, sessions, delivery, and consent across every SDK, see [Unified SDK event API](./analytics/sdk-event-api.md#native-sdk-unity-and-unreal).
 
 The public drop is [blazium-games/games_sdk](https://github.com/blazium-games/games_sdk). The library version is the current `sdk-*` release. Standalone calls need 2.2.0 or newer. The Unity package stays at 2.2.0; that number is the minimum library for those calls, not the only published library version.
 
@@ -24,6 +24,8 @@ Each release has:
 | `redistributable-linux64.zip` | `libblazium_api.so` |
 
 Windows and Linux only. There is no macOS library. Headers, the `game.blaze` schema, and the samples are MIT. The binaries are under [SDK_AGREEMENT.txt](https://github.com/blazium-games/games_sdk/blob/main/SDK_AGREEMENT.txt). You may ship them unmodified inside your game. Check `SHA256SUMS.txt` before you ship a library.
+
+The Linux library is for x86-64 systems with glibc 2.28 and the libstdc++ of GCC 8, or newer. Debian 10, Ubuntu 20.04 and RHEL 8 are the oldest that have both. Releases up to sdk-v2.3.9 need glibc 2.38 and do not load on Ubuntu 22.04 or Debian 12.
 
 ## Which path
 

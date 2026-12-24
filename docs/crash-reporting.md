@@ -6,7 +6,9 @@ description: Send crash reports, dumps, logs, and custom events from your game t
 
 # Crash reporting
 
-Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets.
+Games send crashes to `https://api.blazium.online/api/v1/public/crashes`. Reports appear on your game's dashboard, through the MCP tools `list_game_crashes` and `get_crash`, and in a terminal or CI job through [`chauffeur crashes`](./cli/reference/crashes.md). Player-written bug tickets are separate: see [In-game bug reporter](./bug-reporter.md). Crash scopes do not list or update those tickets. For the unified consent flow (crashes, script errors, performance metrics, and usage), field inventory, and install-ID export/deletion across engines, see [Know how your game runs](./telemetry.md) and [Store privacy forms](./store-privacy-forms.md).
+
+For frame time, memory and other measurements, see [Performance metrics](./metrics.md).
 
 ## What your game needs
 
@@ -45,6 +47,7 @@ A dedicated server uses a server key, so its reports are marked `server` and hav
 |-------|-------|
 | `POST /api/v1/server/crashes` | The same body and answer as `/public/crashes` |
 | `POST /api/v1/server/events` | The same body as `/public/events`. Funnels must list the key's role as a writer |
+| `POST /api/v1/server/metrics` | The same body as [`/public/metrics`](./metrics.md) |
 | `POST /api/v1/server/bugs` | A [bug ticket](./bug-reporter.md#file-a-report-without-signing-in) |
 
 Send the key in `X-Server-Key` and the build in `X-Build-Id`. `X-App-Id` is optional and must match the key's game. A key can send 120 reports a minute. It cannot read reports.
@@ -148,9 +151,13 @@ Send up to 100 events per request. Larger batches return `4130` (HTTP 413). The 
 
 Ask players to opt in before generating a random 16-byte install ID. Encode it as 32 lowercase hexadecimal characters. Supply an explicit `anonymous` boolean. Keep the ID out of logs, URLs and custom properties. Use a separate random value for each game. Never use a hardware identifier. The service stores only a keyed hash specific to this game and privacy mode. Legacy anonymous `device_uid` values are discarded.
 
+For typed gameplay events, built-in fields, sessions, persistent queues, retries, and consent across every SDK, see [Unified SDK event API](./analytics/sdk-event-api.md).
+
+`item_used` is a built-in name. Register other names, with their fields, as [Custom events](./custom-events.md).
+
 ## Standard events
 
-Six event names have fixed meanings. Send them from every build and your listing gets a [launch health band](./listings.md#launch-health), and new games can appear on the [Unheard of shelf](./listings.md#shelves).
+Six event names have fixed meanings. Send them from every build and the Builds tab shows a [launch health band](./listings.md#launch-health) for it. Launches of [signed-in players](#launches-that-count-for-the-store) also count for the band on your store page.
 
 | Event | When | Fields |
 |-------|------|--------|
@@ -161,9 +168,23 @@ Six event names have fixed meanings. Send them from every build and your listing
 | `quit` | The player chose to quit | |
 | `crash` | On the next launch after a confirmed native crash, with consent | `install_id` (required) |
 
-If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. A custom name such as `level_complete` is a registered funnel, recorded by the signed-in client, a server key, or the scripted lobby. Unknown names are refused on that route. See [Progress](./progress.md).
+If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. Other names are built in, registered as [Custom events](./custom-events.md), or steps of a [funnel](./progress.md#funnels). Unknown names are refused.
 
 A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for a health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
+
+### Launches that count for the store
+
+The app ID and build ID are public, so anyone can send launch events with them. Those events fill your own numbers on the Builds tab. They never change the band on your store page, your place in search, or the shelves your game is on.
+
+A launch counts for the store when the player is signed in:
+
+1. Ask for a [scoped token](./standalone-sign-in.md#the-http-calls) with the `events` audience.
+2. Send it as `Authorization: Bearer <token>` with the events.
+3. Set `anonymous` to `false`, and only do so if the player agreed to it.
+
+The player must hold the game in their library, have a confirmed account that is at least a week old, and not work on the game. One player counts once, on however many devices they play. Up to five new players per network address count for a game each day. We store a keyed hash of the account for this game, not the account itself.
+
+The reply has `verified: true` when the events count for the store. Otherwise the events are stored as usual and `verified` is `false`. Tokens last about ten minutes, so ask for a new one before you send a queue of older events.
 
 ### Blazium Engine settings
 
@@ -261,6 +282,8 @@ Set `APP_ID` and the registered `BUILD_ID` for each export (see [CI](./cli/ci.md
 
 Reports with a minidump are stackwalked with the Breakpad symbols uploaded for their build. Without symbols, stacks only show addresses. Upload them with `chauffeur symbols`; see [Symbols](./cli/symbols.md).
 
+A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
+
 ## Crash webhooks
 
 Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
@@ -307,6 +330,31 @@ export function isFromBlazium(header, rawBody, signingKey) {
 
 An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. A deploy key can read the same event with `chauffeur events tail --event crash.created`. These crash webhooks and their signing key are separate from event subscriptions.
 
+## Crashes on the website
+
+Open your game, then **Crashes and bugs**. The page has three views:
+
+- **Problems** lists crash groups: reports with the same cause. Filter by status, build, system, time and sender, and sort by the newest report, the newest problem or the most reports.
+- **Single reports** lists every report, newest first, with its files.
+- **Builds** shows how many devices ran each build without a crash, how many reached the game, how many crashed on start, and the median session. It uses launch events from the last 30 days. A build with fewer than 20 devices shows "Not enough data".
+
+Open a problem to read the stack of the crashed thread, the player's message, all its reports, and its history. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+
+Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
+
+### Status of a problem
+
+| Status | Meaning |
+|---|---|
+| Open | Nobody has dealt with it yet. |
+| Fixed | Fixed in a build you chose, or in the next version you release. |
+| Came back | It was fixed, and a report arrived from a later release. |
+| Ignored | Hidden from the open list until you open it, until a time, or until a number of new reports. Then it opens again by itself. |
+
+Releases are ordered by when they were uploaded or promoted to a channel, not by version number. Reports from the fixed version or an older one do not bring a problem back.
+
+The owner and accepted project managers can change the status, assign a problem to somebody on the team, and write a note. Every change is kept in the history.
+
 ## Reading crashes
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
@@ -325,7 +373,7 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 
 `list_game_crashes` takes `group`, `build_id`, `origin`, `since` and `limit` (1 to 100), and returns a `next` cursor for the following page.
 
-Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message, app version, and OS. A new report can take a few minutes to join a group.
+Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message and OS, so the same crash in two versions is one group. A new report can take a few minutes to join a group.
 
 In a [connected client](./connectors.md), the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
 

@@ -48,7 +48,7 @@ The store page lists the definitions. The library shows that player's unlocks an
 
 `session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` in the native SDK, Unity, and Unreal sends `session_start` only. A browser build of Unity or Unreal sends it through the play page instead, without a player or device id. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as funnels instead.
 
-Any other name must be a registered funnel. Unknown names are refused. In a browser build, Unity and Unreal can add fields: `RecordEvent("level_complete", "{\"score\":1200}")`. `get_game_analytics` adds an `events` block for registered events: count, unique devices, and a daily series. Pass `build` to limit that series. Visitor and download numbers stay as they are.
+Any other name that a signed-in client, a server key or the scripted lobby records on the progress routes must be a registered funnel. Unknown names are refused. In a browser build, Unity and Unreal can add fields: `RecordEvent("level_complete", "{\"score\":1200}")`. `get_game_analytics` adds an `events` block for funnel events: count, unique devices, and totals by day and build. Pass `build` to limit it. `complete` is `false`, with a `reason`, when the totals could not be worked out. To give an event fields and see their results, register it as a [custom event](./custom-events.md). Visitor and download numbers stay as they are. For built-in game events, typed SDK calls, sessions, and delivery rules on `POST /api/v1/public/events`, see [Unified SDK event API](./analytics/sdk-event-api.md).
 
 ## Rich presence
 

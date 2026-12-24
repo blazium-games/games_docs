@@ -88,14 +88,15 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 ## Payments
 
-- [Plans](https://docs.blazium.games/docs/plans): Free, Grow at $29 per game per month, and Scale at $99 per game per month. Until January 31, 2027, Grow is $10 per game per month for 3 months, or $278.40 per game per year. A sale costs the developer nothing on every plan: the buyer pays a service fee of 8% + $0.25 on top of the price. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A $25 cash-out on Free costs $2.25 and transfers $22.75. Buyers pay card processing.
+- [Plans](https://docs.blazium.games/docs/plans): Free, Grow at $29 per game per month, and Scale at $99 per game per month. Paid yearly, Grow is $278.40 and Scale is $950.40 per game. A sale costs the developer nothing on every plan: the buyer pays a service fee of 8% + $0.25 on top of the price. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A $25 cash-out on Free costs $2.25 and transfers $22.75. Buyers pay card processing.
 - [Payments](https://docs.blazium.games/docs/payments): Selling, buying, the balance, cash-outs across 4 rails (Stripe USD on weekdays 8:00am–5:00pm Pacific, Stripe Crypto up to 45 business days, Direct Solana USDC up to 45 business days, PayPal up to 14 business days) at 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A buyer asks for a purchase refund from the library inside the 7-day, under-2-hours window; staff decide, and the refund goes to the account balance as credit that cannot be cashed out. Donations are not refundable. The buyer pays a service fee of 8% + $0.25 on top of the price, plus card processing. The developer gets the full price.
 - [HTTP 402 (MPP, x402 V2, and Payment Channels)](https://docs.blazium.games/docs/payments/mpp-and-x402): Machine Payments Protocol (`MPP`), `x402 V2`, direct store checkout, Solana Payment Channels (`session` / `upto`), metered Scripted API endpoints, and `chauffeur` payment commands ([CLI payments](https://docs.blazium.games/docs/cli/payments)).
 
 ## Desktop launcher
 
+- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check.
 - Download BlaziumLauncher at https://blazium.games/app. The page shows the version, filenames, sizes, and checksums from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 and Linux x86_64. macOS is not supported. There is no arm64 launcher package.
-- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. An installed app updates itself from the catalog. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
+- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
 
 ## chauffeur
 
@@ -126,6 +127,7 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 - [Deploy builds](https://docs.blazium.games/docs/deploy): Upload builds and symbols from CI.
 - [Crash reporting](https://docs.blazium.games/docs/crash-reporting): Crashes and the six standard launch events from a game.
+- [Unified SDK event API](https://docs.blazium.games/docs/analytics/sdk-event-api): Typed game events, built-in fields, sessions, persistent queue, retries, consent, and shared contract tests across every Blazium SDK.
 - [Progress](https://docs.blazium.games/docs/progress): Achievements, stats, registered funnel events, and rich presence.
 - [Engines](https://docs.blazium.games/docs/engines): Godot, Unity, and Unreal bindings.
 - [Sign-in without the launcher](https://docs.blazium.games/docs/standalone-sign-in): Sign a player in from a web, mobile, console, or desktop game outside the Blazium launcher, with a link, a QR code, or a short code. One session works for the Scripted API, lobbies, ICE, chat, and your own servers. Unity, Unreal, the SDK, and plain HTTP.

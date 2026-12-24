@@ -17,7 +17,7 @@ macOS has no player build of the native library. An `sdk-*` tag publishes the fu
 | `redistributable-win64.zip` | `blazium_api64.dll` and `blazium_api64.lib` |
 | `redistributable-linux64.zip` | `libblazium_api.so` |
 
-The public drop, `game.blaze`, and launcher mode versus standalone are on [Native SDK](./sdk.md). A browser game uses [Web SDK](./web-sdk.md). Unity and Unreal copy the library out of those zips. The Godot addon does not load it. The native library's default host is BlaziumLauncher. When that library is missing and the process is not a play page, sign-in starts the connect session (`wss://login.blazium.online/api/v1/connect`, or the HTTPS poll when the process cannot open a socket) instead of failing closed. A play page keeps using the host and does not put a login JWT in the game.
+The public drop, `game.blaze`, and launcher mode versus standalone are on [Native SDK](./sdk.md). A browser game uses [Web SDK](./web-sdk.md). The Unity package and the Unreal plugin include the library since 2.3.0, so you do not add it by hand. The Godot addon does not load it. On Linux the library needs x86-64 with glibc 2.28 or newer, for example Ubuntu 20.04 or Debian 10. The one in Unity 2.3.0 and 2.3.1 and in Unreal 2.3.0 needs glibc 2.38. The native library's default host is BlaziumLauncher. When that library is missing and the process is not a play page, sign-in starts the connect session (`wss://login.blazium.online/api/v1/connect`, or the HTTPS poll when the process cannot open a socket) instead of failing closed. A play page keeps using the host and does not put a login JWT in the game.
 
 ## Blazium Engine
 
@@ -47,7 +47,7 @@ Inside a Discord activity, the addon proxies login, lobby, API, and Scripted API
 
 Setup for the package and for `blazium_api64.dll` is on [Unity and the native library](./unity.md). The package is [blazium-games/games_unity](https://github.com/blazium-games/games_unity). The package name is `com.blazium.games`. Download `com.blazium.games-<version>.tgz` and install it with Package Manager (**Add package from tarball**), or copy the package into the project as `Packages/com.blazium.games`. Package Manager can import the Client and Dedicated server samples.
 
-Put `blazium_api64.dll` or `libblazium_api.so` from the redistributable zip in `Assets/Plugins/x86_64`. Put `game.blaze` beside the built player. Add a `BlaziumTick` component to one object. It calls `RunCallbacks` from `Update`. Do not also call `RunCallbacks` every frame.
+The package includes `blazium_api64.dll` and `libblazium_api.so`, and Unity copies the right one into the build. Remove a copy that you added to `Assets/Plugins` for an older version. Put `game.blaze` beside the built player. Add a `BlaziumTick` component to one object. It calls `RunCallbacks` from `Update`. Do not also call `RunCallbacks` every frame.
 
 Do not call `BlaziumApi.Init` and `BlaziumGameServer.Init` in the same process.
 
@@ -57,7 +57,7 @@ The public `ReportBug` method always sends the in-game report. An empty build id
 
 The plugin is [blazium-games/games_unreal](https://github.com/blazium-games/games_unreal). Copy the `BlaziumGames` folder from `BlaziumGames-<version>.zip` to `Plugins/BlaziumGames` and enable Blazium Games. Windows (`Win64`) and Linux are the targets for the native library. The player session (`UBlaziumPlayerSession`) needs no native library, so the module also loads on Mac, Android, and iOS, and on a console once you add its platform name to `PlatformAllowList` in `BlaziumGames.uplugin`. See [Sign-in without the launcher](./standalone-sign-in.md).
 
-Put `blazium_api64.dll` or `libblazium_api.so` from the redistributable zip, and `game.blaze`, beside the game executable. `UBlaziumSubsystem` calls `RunCallbacks` while a session is open. Do not also call it every frame. Blueprint nodes are in the Blazium category.
+The plugin includes `blazium_api64.dll` and `libblazium_api.so`, and packaging a game copies the right one. Put `game.blaze` beside the game executable. `UBlaziumSubsystem` calls `RunCallbacks` while a session is open. Do not also call it every frame. Blueprint nodes are in the Blazium category.
 
 Do not call client init and dedicated-server init in the same process.
 
@@ -97,7 +97,7 @@ A screenshot path has to stay under the game user directory (`user://` on Godot)
 
 ## Shared calls
 
-Godot, Unity, and Unreal share ownership, achievement unlocks, stat writes, funnel events, a progress read of unlocks and stat values, `SetPresence` when the client may write presence, and the patch-note pull described in [Deploy builds](./deploy.md).
+Godot, Unity, and Unreal share ownership, achievement unlocks, stat writes, funnel events, a progress read of unlocks and stat values, `SetPresence` when the client may write presence, and the patch-note pull described in [Deploy builds](./deploy.md). For the shared typed event API, built-in fields, sessions, queue rules, and consent across every engine, see [Unified SDK event API](./analytics/sdk-event-api.md).
 
 The Godot addon also transfers an item. Unity and Unreal export the item calls and the server progress read. All three call the Scripted API: the SDK asks the host for a short-lived token for the game (`RequestToken` in the native library), and the Unity and Unreal clients send that token, never the login token. A browser build asks the play origin instead. See [Scripted API](./scripted-api.md#tokens). `record_standard_events` on all three is one batch with zero times, the same kind of call the native library makes.
 

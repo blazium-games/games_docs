@@ -1,15 +1,15 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
+canonical_source_sha256: 547bc5ffe862226ff3fedbb331ea419545f105901d3a26163fa229343917568a
 ---
 
 :::note
 Canonical version: https://blazium.games/privacy-policy
 :::
-
 # Privacy Policy
 
-**Effective Date: December 24, 2026**
+**Effective Date: December 25, 2026**
 
 This Privacy Policy describes how Divine Games, Inc. ("we," "us," or "our"), which operates Blazium Games, collects,
 uses, and discloses information when you use blazium.games, its game pages on
@@ -93,8 +93,12 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **MCP event subscriptions:** when your AI agent asks us to send events to a web address, we keep the event it chose, the game, the address, the signing secret it gave us (encrypted, never shown again), the agent's name, when the subscription expires, and the result of the last delivery. Each call your agent makes to read or manage events is in the MCP activity log below, with the address and secret blanked.
 - **MCP activity log:** for each tool an AI tool calls with your MCP key or token: the tool name, the game it named, whether it succeeded or why it failed, how long it took, the client's name, the server it used (developer or player), and a redacted summary of the arguments. Passwords, codes, keys, tokens, webhook URLs and email addresses are blanked, and text you typed is kept only as a length. The tool's results are not stored. We also record the API requests the tool made for you (key, game, method and path). You can read both on **Settings, AI tools**, in the game's **MCP** tab if you manage it, and in your account export, and you can download your log. Our staff can read it to find a fault, and each time they do we record who looked.
 - **Build provenance:** for each uploaded build file, which deploy key uploaded it, so a game's developers can see where a build came from.
-- **Game launch health:** if a game offers this option and you agree to it, the game creates a random identifier in its user folder. It sends that identifier with events such as starts, successful launches, play duration and crashes. Our service replaces the identifier with a keyed hash specific to the game and privacy mode before storage. This feature does not use a hardware identifier. We do not attach anonymous events to an account. We use the network address to limit how many new installations count from one network. Developers see totals including the share of installations without a crash over 30 days. Reset the identifier in the game or delete the game's local install ID file to start fresh. This leaves earlier totals in place.
-- **Crash reports:** when you agree, a game can send its version, operating system, device details, session, recent actions, performance and an optional message to its developers and our staff. Optional logs and memory dumps may contain personal information. For freezes and script errors a game can ask separately to include a small game image and scene outline. The Blazium crash reporter lets you review these choices before sending. If you separately accept launch health reporting, a native crash event can be sent on the next launch even if you choose to omit the detailed report.
+- **Telemetry choices in games:** games using Blazium's telemetry modules let you allow or decline four categories independently: **crash reports**, **script errors**, **performance metrics**, and **usage and launch health**. When consent is required, nothing is queued, written, or sent before you choose. Turning a category off stops it right away and removes unsent queued events or stored reports for that category on your device. Your choices are saved in the game's user folder and can be changed again from the game's settings.
+- **Game launch health and sessions:** if a game offers this option and you agree to it, the game creates a random installation identifier in its user folder and a fresh random session identifier for each run. It sends those identifiers with events such as session starts, successful launches, first input timing, play duration, quits, and confirmed native crashes. Our service replaces the installation identifier with a keyed hash specific to the game and privacy mode (anonymous or identified) before storage and never stores the raw identifier. This feature does not use a hardware identifier, and we do not attach anonymous events to an account. If you are signed in and also agree, the game can send a short-lived code that proves you own the game. We then keep with those launches a keyed hash of your account that is different for each game. We use it only to count each player once in the launch rating on the game's store page. Developers see how many such players there are, not who they are. We remove the hash when you delete your account. We use the network address to limit how many new installations count from one network. Developers see session and build totals, including the share of installations and sessions without a crash over 30 days. You can reset the local identifier in the game, or ask the game to export or delete the telemetry rows already stored for that installation identifier across both anonymous and identified modes. Historical aggregate totals that contain no installation identifier remain in place.
+- **Crash reports:** when you agree, a game can send its version, build, operating system, architecture, device details, random session identifier, recent sanitized actions (breadcrumbs and tags), performance summary, and an optional message to its developers and our staff. Optional logs and memory dumps may contain personal information; tokens, keys, email addresses, and local home folder paths are redacted from logs before storage. For freezes and script errors a game can ask separately to include a small game image and scene outline. The Blazium crash reporter lets you review these choices before sending. Declining crash reports stops crash capture and removes stored local crash files. If you separately accept launch health reporting, a native crash event can be sent on the next launch even if you choose to omit the detailed report.
+- **Script errors:** when you agree to error reporting, a game can record non-crashing script errors with the game version, build, operating system, architecture, scene name, sanitized breadcrumbs and tags, and—only with separate preview consent—a small game image and scene outline. Declining error reporting stops script error capture and removes stored local script error reports.
+- **Performance metrics:** when you agree to performance reporting, a game can send aggregated measurement windows—such as frame times, rendering counts, memory usage, and network latency summarized as counts, sums, minimums, maximums, and histogram buckets—tagged with the build, scene name, operating system, architecture, and coarse GPU family. Performance windows contain no hardware identifier and no player profile.
+- **School projects and child sessions:** game telemetry (usage events, performance metrics, and sessions) is turned off and refused for school class projects, paused classes, and child or unconfirmed student sessions. Crash and bug intake is also refused when a class pauses reporting or during child sessions.
 
 We do not collect sensitive personal information such as racial or ethnic origin, political opinions, or health data.
 
@@ -126,6 +130,7 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 ## 5. Retention
 
 - **Analytics data:** 1 year after the date it was gathered, we erase the IP address, user agent, and fingerprint data from visit records. Aggregate visit counts, the country, and page events are kept so developers keep their history.
+- **Game telemetry (crashes, script errors, performance metrics, sessions, and launch/usage events):** developers can read reports inside their game plan's history window (45 days on Free, 1 year on Grow, 5 years on Scale). Stored events tied to an installation identifier are deleted immediately when you request deletion by installation identifier, and remaining crash reports, events, and bug tickets are removed by automated retention after 5 years. Aggregate totals that contain no installation or account identifier remain in place.
 - **Sign-in codes:** emailed sign-in codes, unfinished linked-account sign-ins, and sign-in handoffs are removed a day after they expire.
 - **Steam game sessions:** removed 30 days after the session token expires.
 - **Chat:** channel history lasts at most a day in memory. A chat token's hash is removed when you regenerate or revoke it.
@@ -163,6 +168,7 @@ Before you ask for deletion, cash out any available earnings. A top-up can be ca
 ## 7. Your Rights
 
 - **Access and update:** sign in to view and edit your account information. Your account export includes your alpha and beta applications and the details of your keys and agent sign-ins, never the keys themselves.
+- **Export or delete game telemetry by installation ID:** even without a Blazium Games account, you can ask a game that stores a local installation identifier to export or permanently delete all stored telemetry rows linked to that identifier across both anonymous and identified modes. The raw identifier is never stored; historical aggregate totals that hold no installation identifier remain in place.
 - **Data rights:** depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, delete, or port your data. Email [privacy@blazium.games](mailto:privacy@blazium.games) to use them.
 
 We do not knowingly collect data from children under 13. If we find out we have, we will delete it.

@@ -18,7 +18,7 @@ The player never types a password into your game. The game shows a link (or a QR
 3. The player signs in with GitHub, X, Discord, Steam, or email, or creates an account. If the account has a step left (the terms, a username, an authenticator), the game is told the sign-in is pending and the website finishes it.
 4. The game receives the session. It never leaves `login.blazium.online` and `api.blazium.online` over HTTPS, and a different game cannot ask for it.
 
-The sign-in page names the game the player is signing in to. Signing in this way does not sign the player in to the blazium.games website on that device. When the account still owes a step (the terms, a username, the authenticator choice), the browser holds a website session only long enough to finish it, and the "You are signed in" page ends that session again.
+The sign-in page names the game the player is signing in to. Before the player signs in, a confirm page shows the game, the device name your game sent, the type of device, how long ago the sign-in started, and whether its network matches the player's. The player must choose Yes. Signing in this way does not sign the player in to the blazium.games website on that device. When the account still owes a step (the terms, a username, the authenticator choice), the browser holds a website session only long enough to finish it, and the "You are signed in" page ends that session again.
 
 ## Pick a client
 
@@ -105,11 +105,11 @@ Everything above is plain HTTPS, so the game can call it from its own HTTPS clie
 
 | Call | Meaning |
 | --- | --- |
-| `POST https://login.blazium.online/api/v1/session` with `{"game_uid": "..."}` | Starts a sign-in. Returns `cid`, `secret`, `login_url`, `user_code`, `verification_url`, `expires_in`. |
+| `POST https://login.blazium.online/api/v1/session` with `{"game_uid": "...", "device_name": "Living room TV"}` | Starts a sign-in. `device_name` is optional, at most 40 characters, and is shown on the confirm page. Use a name the player will recognise. Returns `cid`, `secret`, `login_url`, `user_code`, `verification_url`, `expires_in`. |
 | `GET https://login.blazium.online/api/v1/session/{cid}?wait=10&seen=waiting` with `Authorization: Bearer <secret>` | Long-polls. Returns `state`: `waiting`, `pending` (with `gate`), or `complete` (with `jwt`, `user_id`, `display_name`). A 404 means the sign-in ended. |
 | `DELETE https://login.blazium.online/api/v1/session/{cid}` with the secret | Gives the sign-in back. |
 | `POST https://api.blazium.online/api/v1/public/token/refresh` with the session | Renews the session. Do it in its last third. |
-| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`. |
+| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. |
 | `POST https://api.blazium.online/api/v1/private/logout` with the session | Ends the session. |
 
 Renewing the session ends the scoped tokens made with the old one. Ask again after a renewal. A client that caches tokens must drop the cache when the session changes; the Unity and Unreal clients do.
@@ -121,6 +121,7 @@ Renewing the session ends the scoped tokens made with the old one. Ask again aft
 | Scripted API (`sapi.blazium.online`) | The `sapi` token. See [Scripted API](./scripted-api.md#tokens). |
 | Lobbies and ICE | The `lobby` token on the lobby routes. They return the ticket slobby and ICE use. |
 | Chat (Blazium IRC) | `POST /private/irc/token` with the session returns a ten minute password. It needs a username on the account. |
+| Launch events | The `events` token on `POST /api/v1/public/events`. See [Launches that count for the store](./crash-reporting.md#launches-that-count-for-the-store). |
 | Your dedicated server or backend | The `server` token. The server calls `POST /api/v1/server/verify-player` with its server key (`X-Server-Key`). Each token works once. |
 
 A player who signed in with Steam and has no Blazium account gets the `sapi` and `lobby` tokens through the Steam session, but has no chat, because chat belongs to an account. See [Steam sign-in](./steam-auth.md).
@@ -138,7 +139,8 @@ On the game's sign-in settings (the developer MCP tool `set_sign_in_providers`, 
 ## Limits and honest notes
 
 - The sign-in pages are in English.
-- A device code works once, for the game that started it, and it ends in thirty minutes.
+- A device code works once, for the game that started it, and it ends in thirty minutes. An address that enters too many wrong codes has to wait. Show the code on screen only. Do not log it, and do not put it in a link.
+- Crash reports, analytics, and bug reports need no code and no sign-in. A code is only for signing in, or for [joining a lobby](./multiplayer.md#join-with-a-code).
 - Sign-in, email codes, and sign-up are rate limited per address and per IP. A shared address (a school, a show floor) can hit the per-IP limit; the limits are set on the service.
 - A suspended account gets no session and no tokens.
 - The Linux, macOS, and console transports of the native SDK are built on their platform's HTTP stack. Check your platform before you ship; only Windows is exercised by the SDK's own tests.

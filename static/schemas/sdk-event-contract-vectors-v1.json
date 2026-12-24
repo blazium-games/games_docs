@@ -1,0 +1,1347 @@
+{
+  "schema_version": "1.0.0",
+  "id": "https://docs.blazium.games/schemas/sdk-event-contract-vectors-v1.json",
+  "spec": "https://docs.blazium.games/schemas/sdk-event-api-v1.json",
+  "description": "Shared JSON input-to-HTTP-request-to-response contract test vectors for every Blazium Games SDK implementation.",
+  "defaults": {
+    "endpoint": "https://api.blazium.online/api/v1/public/events",
+    "app_id": "550e8400-e29b-41d4-a716-446655440000",
+    "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+    "now_unix": 1798070400,
+    "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "session_id": "11223344556677889900aabbccddeeff",
+    "envelope": {
+      "app_version": "1.2.0",
+      "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+      "platform": "windows",
+      "os": "windows",
+      "arch": "x86_64",
+      "channel": "stable",
+      "os_version": "Windows 11 24H2",
+      "sdk_name": "blazium-engine",
+      "sdk_version": "1.0.0",
+      "engine_version": "Blazium 4.8",
+      "language": "en-US"
+    }
+  },
+  "cases": [
+    {
+      "id": "level_complete_with_global_precedence",
+      "category": "typed_events",
+      "description": "level_complete attaches device-side attempt count and merges global fields without letting global fields overwrite the event's own fields.",
+      "preconditions": {
+        "require_user_consent": true,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "global_fields": { "difficulty": "hard", "score": 999999 },
+        "device_counters": { "level_attempts": { "w1-3": 2 }, "session_count": 4, "total_playtime_seconds": 900 }
+      },
+      "input": {
+        "call": "level_complete",
+        "args": { "level": "w1-3", "fields": { "world": "forest", "score": 120, "seconds": 48 } }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_complete",
+              "event_id": "000102030405060708090a0b0c0d0e0f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "difficulty": "hard",
+              "level": "w1-3",
+              "world": "forest",
+              "score": 120,
+              "attempt": 2,
+              "seconds": 48
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "warnings": [],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "purchase_cents_iso_currency",
+      "category": "typed_events",
+      "description": "purchase encodes ISO 4217 currency and integer cents without floating-point rounding.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "purchase",
+        "args": {
+          "currency": "USD",
+          "amount_cents": 499,
+          "item_id": "starter_pack",
+          "fields": { "item_type": "bundle", "place": "shop_banner", "store": "blazium" }
+        }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "purchase",
+              "event_id": "101112131415161718191a1b1c1d1e1f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "currency": "USD",
+              "amount": 499,
+              "item_id": "starter_pack",
+              "item_type": "bundle",
+              "place": "shop_banner",
+              "store": "blazium"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "warnings": [],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "currency_spent_valid",
+      "category": "typed_events",
+      "description": "currency_spent sends positive amount and optional balance snapshot.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "currency_spent",
+        "args": {
+          "currency": "gold",
+          "amount": 250,
+          "fields": { "item_type": "weapon", "item_id": "iron_sword", "balance": 750 }
+        }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "currency_spent",
+              "event_id": "202122232425262728292a2b2c2d2e2f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "currency": "gold",
+              "amount": 250,
+              "item_type": "weapon",
+              "item_id": "iron_sword",
+              "balance": 750
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "warnings": [],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "currency_invalid_amount_or_direction",
+      "category": "validation",
+      "description": "Zero or negative currency amount or an unknown currency direction is rejected locally as an error and never coerced into currency_earned.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "currency_earned",
+        "args": { "currency": "gold", "amount": 0, "fields": {} }
+      },
+      "expected_request": null,
+      "mock_response": null,
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "http_requests_sent": 0,
+        "warnings": ["currency_earned.amount must be greater than 0"],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "ad_and_error_and_screen_typed_events",
+      "category": "typed_events",
+      "description": "ad emits ad_event, error emits error_event, and screen emits ui_action with name=screen_view and screen=<name>.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "calls": [
+          {
+            "call": "ad",
+            "args": {
+              "action": "reward_received",
+              "ad_type": "rewarded_video",
+              "fields": { "network": "example_net", "placement": "revive_popup", "revenue": 0.015, "currency": "USD", "seconds": 30 }
+            }
+          },
+          {
+            "call": "error",
+            "args": {
+              "severity": "warning",
+              "message": "Texture cache fallback used",
+              "fields": { "where": "res://scenes/dungeon.gd:84" }
+            }
+          },
+          {
+            "call": "screen",
+            "args": { "screen_name": "inventory", "fields": {} }
+          }
+        ]
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "ad_event",
+              "event_id": "303132333435363738393a3b3c3d3e3f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "action": "reward_received",
+              "ad_type": "rewarded_video",
+              "network": "example_net",
+              "placement": "revive_popup",
+              "revenue": 0.015,
+              "currency": "USD",
+              "seconds": 30
+            },
+            {
+              "event": "error_event",
+              "event_id": "404142434445464748494a4b4c4d4e4f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "severity": "warning",
+              "message": "Texture cache fallback used",
+              "where": "res://scenes/dungeon.gd:84"
+            },
+            {
+              "event": "ui_action",
+              "event_id": "505152535455565758595a5b5c5d5e5f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "name": "screen_view",
+              "screen": "inventory"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 3,
+          "inserted": 3,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "warnings": [],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "unicode_other_alphabets_and_quotes",
+      "category": "encoding",
+      "description": "UTF-8 strings with non-Latin scripts, emoji, quotes, backslashes, and literal backslash-u0000 text serialize cleanly without truncation or mojibake.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "level_complete",
+        "args": {
+          "level": "東京-Уровень-المرحلة-🏆",
+          "fields": {
+            "world": "Boss \"Alpha\" \\ Cave",
+            "reason": "literal \\u0000 text stays valid"
+          }
+        }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_complete",
+              "event_id": "606162636465666768696a6b6c6d6e6f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "ja-JP",
+              "level": "東京-Уровень-المرحلة-🏆",
+              "world": "Boss \"Alpha\" \\ Cave",
+              "reason": "literal \\u0000 text stays valid"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "warnings": [],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "decoded_nul_byte_rejected",
+      "category": "encoding",
+      "description": "A decoded NUL byte inside any key or string is rejected per row with code 4158 in partial mode without dropping valid sibling events.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "calls": [
+          { "call": "level_start", "args": { "level": "w1-1", "fields": {} } },
+          { "call": "ui_action", "args": { "name": "bad\u0000label", "fields": {} } }
+        ]
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "707172737475767778797a7b7c7d7e7f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "level": "w1-1"
+            },
+            {
+              "event": "ui_action",
+              "event_id": "808182838485868788898a8b8c8d8e8f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "name": "bad\u0000label"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": [
+            { "index": 1, "code": 4158, "message": "invalid character in event" }
+          ]
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "dropped_rejected_indices": [1],
+        "warnings": ["index 1 rejected (4158): invalid character in event"],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "oversized_event_over_4kib_rejected_per_row",
+      "category": "limits",
+      "description": "An event whose serialized JSON exceeds 4096 bytes is rejected with code 4130 while valid siblings in the same partial batch are stored.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "notes": "Test harness generates a 4200-byte string for index 1's message field."
+      },
+      "input": {
+        "calls": [
+          { "call": "level_start", "args": { "level": "w2-1", "fields": {} } },
+          { "call": "error", "args": { "severity": "error", "message_repeat": { "char": "x", "count": 4200 }, "fields": {} } }
+        ]
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "909192939495969798999a9b9c9d9e9f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "level": "w2-1"
+            },
+            {
+              "event": "error_event",
+              "event_id": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "app_version": "1.2.0",
+              "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+              "platform": "windows",
+              "os": "windows",
+              "arch": "x86_64",
+              "channel": "stable",
+              "os_version": "Windows 11 24H2",
+              "sdk_name": "blazium-engine",
+              "sdk_version": "1.0.0",
+              "engine_version": "Blazium 4.8",
+              "language": "en-US",
+              "severity": "error",
+              "message_bytes_min": 4097
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": [
+            { "index": 1, "code": 4130, "message": "larger than 4 KiB" }
+          ]
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "dropped_rejected_indices": [1],
+        "warnings": ["index 1 rejected (4130): larger than 4 KiB"],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "empty_values_wrong_types_and_unregistered_event_partial",
+      "category": "validation",
+      "description": "In partial mode, bad rows (empty event name, wrong type on seconds, out-of-window client_time, unregistered custom event) return individual rejected entries while valid rows still succeed.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "raw_batch_events": [
+          {
+            "event": "level_start",
+            "event_id": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+            "session_id": "11223344556677889900aabbccddeeff",
+            "client_time": 1798070400,
+            "anonymous": true,
+            "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+            "level": "w1-1"
+          },
+          {
+            "event": "",
+            "event_id": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+            "session_id": "11223344556677889900aabbccddeeff",
+            "client_time": 1798070400,
+            "anonymous": true
+          },
+          {
+            "event": "session_end",
+            "event_id": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+            "session_id": "11223344556677889900aabbccddeeff",
+            "client_time": 1798070400,
+            "anonymous": true,
+            "seconds": "fast"
+          },
+          {
+            "event": "boss_killed",
+            "event_id": "e0e1e2e3e4e5e6e7e8e9eaebecedeeef",
+            "session_id": "11223344556677889900aabbccddeeff",
+            "client_time": 1798070400,
+            "anonymous": true,
+            "boss": "dragon"
+          },
+          {
+            "event": "level_fail",
+            "event_id": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+            "session_id": "11223344556677889900aabbccddeeff",
+            "client_time": 1797000000,
+            "anonymous": true,
+            "level": "w1-1"
+          }
+        ]
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            },
+            {
+              "event": "",
+              "event_id": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true
+            },
+            {
+              "event": "session_end",
+              "event_id": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "seconds": "fast"
+            },
+            {
+              "event": "boss_killed",
+              "event_id": "e0e1e2e3e4e5e6e7e8e9eaebecedeeef",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "boss": "dragon"
+            },
+            {
+              "event": "level_fail",
+              "event_id": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1797000000,
+              "anonymous": true,
+              "level": "w1-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": [
+            { "index": 1, "code": 4158, "message": "expected an event object with a name" },
+            { "index": 2, "code": 4158, "message": "session_end.seconds must be a whole number from 0 to 86400" },
+            { "index": 3, "code": 4158, "message": "unknown event or invalid properties" },
+            { "index": 4, "code": 4158, "message": "client_time must be Unix seconds within seven days ago and five minutes ahead" }
+          ]
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "dropped_rejected_indices": [1, 2, 3, 4],
+        "warnings": [
+          "index 1 rejected (4158)",
+          "index 2 rejected (4158)",
+          "boss_killed rejected (4158)",
+          "index 4 rejected (4158)"
+        ],
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "retry_deduplication_same_event_id",
+      "category": "delivery",
+      "description": "Retrying after a lost reply resends the exact same event_id so the server deduplicates and returns count=1, inserted=0.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "previous_attempt": "network_timeout_after_server_commit"
+      },
+      "input": {
+        "call": "flush",
+        "args": {}
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_complete",
+              "event_id": "000102030405060708090a0b0c0d0e0f",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-3"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 0,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "event_id_unchanged_between_attempts": true,
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "http_429_respects_retry_after",
+      "category": "retry",
+      "description": "HTTP 429 keeps all queued events with unchanged event_id values and waits at least the Retry-After duration.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "level_start",
+        "args": { "level": "w3-1", "fields": {} }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "0102030405060708090a0b0c0d0e0f10",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w3-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 429,
+        "headers": { "Retry-After": "45" },
+        "body": {
+          "success": false,
+          "error": { "code": 4290, "message": "Too many analytics requests" }
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 1,
+        "event_id_unchanged_between_attempts": true,
+        "retry_scheduled": true,
+        "min_retry_delay_seconds": 45
+      }
+    },
+    {
+      "id": "http_500_keeps_queue_and_backs_off",
+      "category": "retry",
+      "description": "HTTP 500 or 503 never deletes queued events; the SDK retains them on disk with identical event_id values and backs off exponentially.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "item_used",
+        "args": { "item_id": "health_potion", "fields": { "amount": 1 } }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "item_used",
+              "event_id": "12131415161718191a1b1c1d1e1f2021",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "item_id": "health_potion",
+              "amount": 1
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 503,
+        "body": {
+          "success": false,
+          "error": { "code": 5030, "message": "Event schema unavailable" }
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 1,
+        "event_id_unchanged_between_attempts": true,
+        "retry_scheduled": true,
+        "min_retry_delay_seconds": 2
+      }
+    },
+    {
+      "id": "http_403_unknown_build_pauses_retries",
+      "category": "retry",
+      "description": "HTTP 403 code 4030 (unknown build or app) surfaces a clear developer error and pauses automatic retries for that misconfigured build.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "build_id": "wrong-build-id"
+      },
+      "input": {
+        "call": "level_start",
+        "args": { "level": "w1-1", "fields": {} }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "wrong-build-id"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "232425262728292a2b2c2d2e2f303132",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 403,
+        "body": {
+          "success": false,
+          "error": { "code": 4030, "message": "Unknown build id for this app" }
+        }
+      },
+      "expected_sdk_outcome": {
+        "retry_scheduled": false,
+        "build_paused": true,
+        "warnings": ["4030: Unknown build id for this app"]
+      }
+    },
+    {
+      "id": "http_403_reporting_paused_stops_session",
+      "category": "retry",
+      "description": "HTTP 403 code 4033 stops further event transmission for the current session.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true }
+      },
+      "input": {
+        "call": "level_start",
+        "args": { "level": "w1-1", "fields": {} }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "3435363738393a3b3c3d3e3f40414243",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 403,
+        "body": {
+          "success": false,
+          "error": { "code": 4033, "message": "Reporting is off for this project." }
+        }
+      },
+      "expected_sdk_outcome": {
+        "retry_scheduled": false,
+        "session_halted": true
+      }
+    },
+    {
+      "id": "no_consent_writes_nothing_and_sends_nothing",
+      "category": "consent",
+      "description": "When require_user_consent is true and consent has not been chosen, calls write no queue files, create no install_id, and send zero requests.",
+      "preconditions": {
+        "require_user_consent": true,
+        "consent": null
+      },
+      "input": {
+        "calls": [
+          { "call": "level_start", "args": { "level": "w1-1", "fields": {} } },
+          { "call": "flush", "args": {} }
+        ]
+      },
+      "expected_request": null,
+      "mock_response": null,
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "install_id_exists": false,
+        "disk_files_written": 0,
+        "http_requests_sent": 0
+      }
+    },
+    {
+      "id": "declining_consent_clears_queue_and_deletes_install_id",
+      "category": "consent",
+      "description": "Setting usage consent to false empties the queued usage events, deletes the persisted install_id, and sends nothing.",
+      "preconditions": {
+        "require_user_consent": true,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "queued_events_before": 3,
+        "install_id_exists_before": true
+      },
+      "input": {
+        "calls": [
+          { "call": "set_consent", "args": { "choices": { "crashes": true, "errors": false, "performance": false, "usage": false } } },
+          { "call": "flush", "args": {} }
+        ]
+      },
+      "expected_request": null,
+      "mock_response": null,
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "install_id_exists": false,
+        "consent_persisted": { "crashes": true, "errors": false, "performance": false, "usage": false },
+        "http_requests_sent": 0
+      }
+    },
+    {
+      "id": "developer_editor_and_debug_markers",
+      "category": "origin",
+      "description": "Runs inside the editor or debug builds automatically attach top-level editor, debug_build, and editor_test flags so player totals stay clean.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "runtime": { "is_editor": true, "is_debug_build": true, "test_mode": true }
+      },
+      "input": {
+        "call": "level_start",
+        "args": { "level": "sandbox", "fields": {} }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "editor": true,
+          "debug_build": true,
+          "editor_test": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "45464748494a4b4c4d4e4f5051525354",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "sandbox"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "flushed_immediately": true,
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "session_recovery_after_unclean_exit",
+      "category": "sessions",
+      "description": "When the prior process exited without sending session_end, the next start emits a recovery session_end using the prior session_id and last saved timestamp before emitting the new session_start.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "persisted_unclosed_session": {
+          "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "started_at": 1798069800,
+          "last_seen_at": 1798070100
+        }
+      },
+      "input": {
+        "call": "start_session",
+        "args": {}
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "session_end",
+              "event_id": "565758595a5b5c5d5e5f606162636465",
+              "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "client_time": 1798070100,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "seconds": 300,
+              "ending": "recovered"
+            },
+            {
+              "event": "session_start",
+              "event_id": "6768696a6b6c6d6e6f70717273747576",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "session_count": 2
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 2,
+          "inserted": 2,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "active_session_id": "11223344556677889900aabbccddeeff",
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "offline_persistence_and_eviction_priority",
+      "category": "delivery",
+      "description": "Events saved while offline survive a process restart; when the 5 MiB queue fills, free track() events evict before sessions and purchases.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "network_online": false,
+        "queue_bytes_cap": 5242880
+      },
+      "input": {
+        "scenario": "Fill queue beyond 5242880 bytes with session_start, purchase, level_complete, and custom track() events, restart process, then reconnect."
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "assertions": [
+          "persisted_events_survive_restart",
+          "free_events_evicted_before_level_events",
+          "session_and_purchase_events_preserved",
+          "no_batch_exceeds_100_events_or_262144_bytes"
+        ]
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 2,
+          "inserted": 2,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "retry_scheduled": false
+      }
+    },
+    {
+      "id": "gzip_compressed_batch",
+      "category": "compression",
+      "description": "SDK may send Content-Encoding: gzip while keeping the unpacked JSON batch within 256 KiB (service unpacked cap: 512 KiB).",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "compression": "gzip"
+      },
+      "input": {
+        "call": "level_complete",
+        "args": { "level": "w4-boss", "fields": { "score": 8400, "seconds": 195 } }
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "Content-Encoding": "gzip",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "unpacked_body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "partial": true,
+          "events": [
+            {
+              "event": "level_complete",
+              "event_id": "78797a7b7c7d7e7f8081828384858687",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798070400,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w4-boss",
+              "score": 8400,
+              "seconds": 195
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "unpacked_bytes_at_most": 262144,
+        "retry_scheduled": false
+      }
+    }
+  ]
+}

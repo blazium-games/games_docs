@@ -2,12 +2,12 @@
 title: Unity and the native library
 sidebar_label: Unity DLL
 sidebar_position: 8.2
-description: Install the Unity package, place the native DLL, and call init, auth, ownership, achievements, and the dedicated server.
+description: Install the Unity package, use the included native library, and call init, auth, ownership, achievements, and the dedicated server.
 ---
 
 # Unity and the native library
 
-The Unity package is [blazium-games/games_unity](https://github.com/blazium-games/games_unity). The package name is `com.blazium.games`, version 2.2.0, for Unity 2021.3. It is MIT licensed. It is a thin binding over the native library in [blazium-games/games_sdk](https://github.com/blazium-games/games_sdk). Keep the package at 2.2.0. Standalone calls need library 2.2.0 or newer; an older library answers `sdk_too_old`. `2.2.0` is that minimum, not the only published library version. The current library is the latest `sdk-*` release. See [Native SDK](./sdk.md).
+The Unity package is [blazium-games/games_unity](https://github.com/blazium-games/games_unity). The package name is `com.blazium.games`, for Unity 2021.3. It is MIT licensed. It is a thin binding over the native library in [blazium-games/games_sdk](https://github.com/blazium-games/games_sdk). Use the latest release: since 2.3.0 it includes the library. Standalone calls need library 2.2.0 or newer; an older library answers `sdk_too_old`. The current library is the latest `sdk-*` release. See [Native SDK](./sdk.md).
 
 This page is the launcher path. A game that ships outside the launcher (web, mobile, console, or its own store build) signs the player in with `BlaziumPlayerSession` or the SDK's standalone mode instead; see [Sign-in without the launcher](./standalone-sign-in.md). On the launcher path the DLL does not call `api.blazium.online`. `BlaziumAPI_Init` and `BlaziumGameServer_Init` read `game.blaze`, then connect to a running Blazium host over `\\.\pipe\blazium` on Windows, or `$XDG_RUNTIME_DIR/blazium.sock` on Linux (otherwise `/tmp/blazium.sock`). That host is `games_module`, compiled into the Windows and Linux export templates. macOS has no player build of the library. This package does not proxy a Discord activity.
 
@@ -26,9 +26,15 @@ Package Manager can import two samples:
 
 A push to `master` publishes the UPM tarball. A `templates-*` tag is the engine host, not this library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag.
 
-## Install the DLL
+## The native library
 
-| Zip | Put this file in `Assets/Plugins/x86_64` |
+The package includes `blazium_api64.dll` and `libblazium_api.so` in `Plugins/x86_64` since 2.3.0, and Unity copies the right one into the build. You do not add it by hand. If you added a copy to `Assets/Plugins/x86_64` for an older version, remove it, because Unity refuses a build with two copies.
+
+On Linux the library needs x86-64 with glibc 2.28 or newer, for example Ubuntu 20.04 or Debian 10. The library in packages 2.3.0 and 2.3.1 needs glibc 2.38.
+
+To use another version of the library, take it from an `sdk-*` release and replace the file in the package:
+
+| Zip | File |
 | --- | --- |
 | `redistributable-win64.zip` | `blazium_api64.dll` (the zip also contains `blazium_api64.lib`) |
 | `redistributable-linux64.zip` | `libblazium_api.so` |
@@ -43,7 +49,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release
 ```
 
-Binaries are not committed. Ship `blazium_api64.dll` or `libblazium_api.so` next to the game executable, with `game.blaze`. On Windows, link `blazium_api64.lib`. Include `public/` on the header path. Headers are `public/blazium/blazium_api.h` for clients and `public/blazium/blazium_gameserver.h` for dedicated servers.
+For a C++ game, ship `blazium_api64.dll` or `libblazium_api.so` next to the game executable, with `game.blaze`. On Windows, link `blazium_api64.lib`. Include `public/` on the header path. Headers are `public/blazium/blazium_api.h` for clients and `public/blazium/blazium_gameserver.h` for dedicated servers.
 
 If the DLL is missing, `BlaziumApi.Init` and `BlaziumGameServer.Init` return `FailedGeneric` and the error `blazium_api64.dll or libblazium_api.so is missing`. Linking the import library makes the operating system refuse to start the process when the DLL is missing.
 
@@ -123,6 +129,8 @@ A client init that returns `OK` still has to have a logged-on user (on the launc
 | `SetPresence(status)` | Sets presence when the client may write presence |
 
 In a WebGL build the page answers after the call has returned, so the two event calls return `TIMEOUT` even when the event is accepted. Do not send an event again because of that. The page's answer comes to `BlaziumWebHost.HostReply` as a method name and JSON, raised from `BlaziumApi.RunCallbacks`. `IsLoggedOn` and `LoginState` give the last state the page sent. Right after `Init` the page may not know yet, so ask again on a later frame.
+
+For typed game events, built-in fields, persistent queuing, and consent across Unity and native builds, see [Unified SDK event API](./analytics/sdk-event-api.md#native-sdk-unity-and-unreal).
 
 ## Bugs, patch notices, and items
 

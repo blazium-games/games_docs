@@ -34,14 +34,19 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `add_connect_host` | `uid`, `host`, optional `wildcard` | Saves an outbound hostname and returns `id`, `txt_name`, `token`, and `state`. `token` is a stable hash of the account and the domain. It does not expire, and a later list shows it again. Covered by `mcp:build.write` |
 | `verify_connect_host` | `uid`, `host_id` | Checks the TXT record. A missing or wrong record leaves the host and returns the reason. Verify can wait for DNS. Covered by `mcp:build.write` |
 | `remove_connect_host` | `uid`, `host_id` | Removes one hostname. The developer can add it again. Covered by `mcp:build.write` |
-| `set_web_player` | `uid`, optional `enabled`, `full_build_id`, `demo_build_id`, `width`, `height`, `fullscreen`, `mobile`, `click_to_play`, `hide_branding`, `start_fullscreen`, `embed_enabled`, `embed_domains`, `embed_game`, `saas_services`, `discord_enabled`, `application_id`, `public_key`, `telegram_enabled`, `telegram_bot_id`, `reddit_enabled`, `reddit_app_name`, `youtube_enabled`, `tiktok_enabled`, `tiktok_client_key`, `douyin_enabled`, `douyin_app_id`, `wechat_enabled`, `wechat_app_id`, `offer_build_id`, `for_sale`, `price_cents`, `is_demo`, `embed_supported`, `platforms`, `share_build_id`, `share_enabled` | Chooses the full build, an optional demo, the player size, launches, and one build's price or designation. Upload `designations`, `for_sale`, `price_cents`, `is_demo`, `embed_supported`, `web_pack`, and `export_targets` with the build file. Store shelves `steam`, `gog`, `epic`, and `itch` can be priced. A launch host or an embeddable build cannot. An embedded game cannot be sold. The price is not a separate checkout. Instagram is not a launch. Covered by `mcp:build.write`. `connect_domains` is up to 8 https hostnames. Connect hosts are verified hostnames. Free allows 1, Grow 5, and Scale 10. Web and Phaser packs use them too. `saas_services` turns on staff-published hosts, which do not use a slot |
-| `set_host_fetch` | `uid`, `build_id`, `enabled`, optional `rotate` | Turns on, turns off, or rotates the file URL a host uses to download one web build. TikTok, Douyin, WeChat, YouTube, Reddit, Newgrounds, CrazyGames, Poki, Meta, and GameDistribution can have one. Discord, Telegram, Steam, GOG, Epic, and itch do not. The old address fails after it is turned off or rotated. The player server does not return this URL |
+| `set_web_player` | `uid`, optional `enabled`, `full_build_id`, `demo_build_id`, `width`, `height`, `fullscreen`, `mobile`, `click_to_play`, `hide_branding`, `start_fullscreen`, `embed_enabled`, `embed_domains`, `embed_game`, `saas_services`, `discord_enabled`, `application_id`, `public_key`, `telegram_enabled`, `telegram_bot_id`, `reddit_enabled`, `reddit_app_name`, `youtube_enabled`, `tiktok_enabled`, `tiktok_client_key`, `douyin_enabled`, `douyin_app_id`, `wechat_enabled`, `wechat_app_id`, `offer_build_id`, `for_sale`, `price_cents`, `is_demo`, `embed_supported`, `platforms`, `share_build_id`, `share_enabled` | Chooses the full build, an optional demo, the player size, launches, and one build's price or designation. Upload `designations`, `for_sale`, `price_cents`, `is_demo`, `embed_supported`, `web_pack`, and `export_targets` with the build file. Store shelves `steam`, `gog`, `epic`, and `itch` can be priced. A launch host or an embeddable build cannot. An embedded game cannot be sold. The price is not a separate checkout. Instagram is not a launch. Some platforms need [Grow](../plans.md#publishing-to-other-platforms), and `platforms` in `get_web_player` says which ones this game can start. Covered by `mcp:build.write`. `connect_domains` is up to 8 https hostnames. Connect hosts are verified hostnames. Free allows 1, Grow 5, and Scale 10. Web and Phaser packs use them too. `saas_services` turns on staff-published hosts, which do not use a slot |
+| `set_host_fetch` | `uid`, `build_id`, `enabled`, optional `rotate` | Turns on, turns off, or rotates the file URL a host uses to download one web build. TikTok, Douyin, WeChat, YouTube, Reddit, Newgrounds, CrazyGames, Poki, Meta, and GameDistribution can have one. Discord, Telegram, Steam, GOG, Epic, and itch do not. The old address fails after it is turned off or rotated. A new or rotated URL needs [Grow](../plans.md#publishing-to-other-platforms). The player server does not return this URL |
 | `get_achievements` | `uid` | Achievement definitions and their writers |
 | `set_achievements` | `uid`, `achievements` | Replaces the achievement list. Covered by `mcp:catalog.write` |
 | `get_stats` | `uid` | Integer stats, their op, and their writers |
 | `set_stats` | `uid`, `stats` | Replaces the stat list. Covered by `mcp:catalog.write` |
 | `get_funnels` | `uid` | Registered analytics events and their writers |
 | `set_funnels` | `uid`, `funnels` | Replaces the funnel list. Covered by `mcp:catalog.write` |
+| `get_event_definitions` | `uid` | [Custom events](../custom-events.md), their fields, and the last ten versions of the list |
+| `set_event_definition` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations` | Adds or changes one custom event. Covered by `mcp:analytics.write` |
+| `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
+| `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
+| `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
@@ -140,7 +145,7 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 | `update_crash_group` | `uid`, `group`, `revision`, and at least one of `status`, `assignee`, `note` | `status` is `open`, `fixed` (optional `fixed_build_id`) or `ignored` (optional `ignored_until` or `ignore_events`). A `revision` that is out of date answers `409`. The change is kept in the group's history with the agent's name. Covered by `mcp:crash.write` |
 | `get_build_provenance` | `uid`, `file_uid` | Uploader, how it was uploaded (`deploy_key` with an 8-character `key_ref`, or `website`), upload time, checksum, and scan history. Never returns a secret |
 
-Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message, app version, and OS before that. A new report can take a few minutes to join a group.
+Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message and OS before that. A new report can take a few minutes to join a group.
 
 ### Performance
 
@@ -161,7 +166,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days. It counts devices, not sessions. It also has the listing's public band and what each band means. See [Launch health](../listings.md#launch-health) |
+| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds`, `band`, `verified_players` and `public_band` over the last 30 days, plus the listing's public band and what each band means. It counts devices, not sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
 | `list_build_symbols` | `uid`, `build_id` | Breakpad symbol files for a build: `module_name`, `debug_id`, `os`, `arch`, `size`, `checksum`, and the `chauffeur symbols` command to upload more |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |
@@ -286,11 +291,12 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 | `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
 | `mcp:build.write` | Builds, channels, deploy info, scan status, symbols, bundle check |
 | `mcp:crash.read` | Crash reports, crash groups, crash analysis and crash webhook settings. The signing key is never returned by a read. |
-| `mcp:crash.write` | Changing crash webhooks and refreshing the signing key. Also covers the crash read routes |
+| `mcp:crash.write` | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing the signing key. Also covers the crash read routes |
 | `mcp:bugs.read` | Listing bug tickets and reading the in-game bug reporter |
 | `mcp:bugs.write` | Updating bug tickets and changing the in-game bug reporter. Also covers the read routes |
 | `mcp:steam.manage` | Reading and changing Steam auth settings. The Web API key and ticket secret can be set and are never returned |
 | `mcp:analytics.read` | Visitor analytics and events |
+| `mcp:analytics.write` | Changing custom event definitions and funnels. Also covers the read routes |
 | `mcp:keys.manage` | Deploy keys, MCP keys, game server keys, Scripted API secrets, MCP access for admins, and project admins |
 | `mcp:money` | Pricing, editions, sales, sale and refund webhooks, game keys and gift links, wallet, purchases, library, downloads |
 | `mcp:anticheat` | Anticheat for one game. Not included in `mcp:read`, `mcp:write`, or **Full access**. See [Anticheat](#anticheat). |
