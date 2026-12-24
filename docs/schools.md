@@ -75,6 +75,29 @@ Choose **Save private template** for your own use. To share a guide with teacher
 
 To reuse a guide, select it under **Saved templates** in the destination class and choose **Copy privately to this class**. Choose **Edit a copy** to adapt the criteria without changing the source. Saving a template does not assign a grade. Record marks in your institution’s grading system.
 
+## Mark a class milestone
+
+Class marks are being introduced. If your class card has no **Marks and feedback** link, they are not open yet.
+
+1. Open **Marks and feedback** in your class and choose **Start marking** for a milestone.
+2. Choose a rubric. The marks keep their own copy, so later changes to the rubric do not change them.
+3. Choose a second marker if two teachers mark the work. They must teach this class. You can hide your mark from them until they finish theirs.
+4. Choose a level for each part of the rubric. Add feedback about the hand-in, the build or the store page. You can add a screenshot, or link a crash or bug report of that project.
+5. Use **Changes for one student** to give one member of a team another mark or a note. Teammates do not see it.
+6. Finish the mark of each team, then choose **Release to the class**.
+
+Students see nothing before the release. Everybody in the class gets the results at the same time. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
+
+A released result does not change. **Correct these results** starts a copy, and students keep the released result until you release the correction.
+
+Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records.
+
+Students open **Your results** on their class card. They see the result of their team, their own changes and the feedback. They can ask a question about it, which only the markers read.
+
+**Feedback between students** is off until you turn it on for a milestone. You choose whether teams see who wrote the feedback. You always see the names. Teams read it with the released results.
+
+When a student or teacher deletes their account, the marks stay with the school without the account name. Names typed into feedback stay. To delete the marks of a class, the school writes to [support@blazium.games](mailto:support@blazium.games).
+
 ## Control Link only sharing
 
 A class lead can change **Require owner approval for Link only** under **Project sharing** in a school class. The box starts checked. Select **Save sharing rule** to apply your choice to future changes on all linked projects. Saving the rule leaves current visibility alone. Anyone who receives a Link only address can pass it on.
