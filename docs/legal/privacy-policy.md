@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: b46b58060f9ce4817ac36a83ffe72f9b15977846064323ca3e580334c39a90c9
+canonical_source_sha256: 8f84a1028a4d29fa861a5500292c38959e70d89c566106650ba6aa162c8488ff
 ---
 
 :::note
@@ -37,7 +37,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Class hand-ins:** when you hand in written work to a class, we store the text exactly as you sent it, each version you send, the time, the class, the project and your team, and, if you give them, your statements on who made the work and how AI was used. When you hand in a build, we store which files it had. The teachers assigned to the class can read the text while the class is open and you are in it, and we record each time a teacher opens it. Other students and the public cannot read it. Staff see it only to run the Service or to carry out a request.
 - **Guest links to class projects:** students can share downloads of their team's project with people outside the class only after the teacher who leads the class turns this on. It is off for every class until then. For each link we store its label, the instructions you type, the builds in it, when it ends, how often it was opened and when it was last opened. Anyone who has the link sees the game's name, the builds, your instructions and your username, and can download the files without an account. A link can have a password. It ends after 30 days unless you choose another date, at most 365 days, and you or the teacher can end it sooner.
 - **Class showcases:** a teacher can show team projects on a public page. We store the game, the team's name, the dates, and for each member of the team whether and when they agreed or withdrew. A game appears only when every member of its team has agreed to that showcase. Anyone with the address can see the page: the showcase's title and description, the name and picture of the game, the team's name and a link to its store page, which shows the username of the project's owner. Your own name is not added. If a member withdraws or a new member joins the team, the game is hidden.
-- **Project credits and portfolio:** if somebody invites you to a credit on a team project, we store the role, its place in the list, who invited you, and when you were invited and accepted. If you make a portfolio, we store the introduction, the web addresses you add (ArtStation, showreel, CV and LinkedIn), the projects you choose and their order, and the captions you write for screenshots and trailers. We store the address of your CV, not the file. Your portfolio is private until you turn it on.
+- **Project credits and portfolio:** if somebody invites you to a credit on a team project, we store the role, its place in the list, and when you were invited and accepted. We store who invited you only until you answer. If you make a portfolio, we store the introduction, the web addresses you add (ArtStation, showreel, CV and LinkedIn), the projects you choose and their order, and the captions you write for screenshots and trailers. We store the address of your CV, not the file. Your portfolio is private until you turn it on.
 - **Reports:** when you report a game or page, we keep what you reported, the category and details you give, and, if you are not signed in, the email address you enter so we can follow up.
 - **Friends:** friend requests you send and receive, whether they were accepted, and when.
 - **Presence:** whether you are online or playing, which game and build, and when you started, while the Blazium Games app or an agent reports it. It expires on its own 10 minutes after the last report. Your friends see it and your recent play unless you turn sharing off.
@@ -186,7 +186,7 @@ Before you ask for deletion, cash out any available earnings. A top-up can be ca
 
 ## 7. Your Rights
 
-- **Access and update:** sign in to view and edit your account information. Your account export includes your alpha and beta applications and the details of your keys and agent sign-ins, never the keys themselves. It also includes your project credits, the credit invitations you sent and your portfolio. Your account export also includes the texts you handed in to classes, with their dates.
+- **Access and update:** sign in to view and edit your account information. Your account export includes your alpha and beta applications and the details of your keys and agent sign-ins, never the keys themselves. It also includes your project credits, the credit invitations you sent that nobody has answered, and your portfolio. Your account export also includes the texts you handed in to classes, with their dates.
 - **Export or delete game telemetry by installation ID:** even without a Blazium Games account, you can ask a game that stores a local installation identifier to export or permanently delete all stored telemetry rows linked to that identifier across both anonymous and identified modes. The raw identifier is never stored; historical aggregate totals that hold no installation identifier remain in place.
 - **Data rights:** depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, delete, or port your data. Email [privacy@blazium.games](mailto:privacy@blazium.games) to use them.
 
