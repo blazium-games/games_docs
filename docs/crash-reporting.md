@@ -170,7 +170,7 @@ Six event names have fixed meanings. Send them from every build and the Builds t
 
 If any standard event in a request has a missing or out-of-range field, the whole request is refused with `4158` and the message names the event's index. Other names are built in, registered as [Custom events](./custom-events.md), or steps of a [funnel](./progress.md#funnels). Unknown names are refused.
 
-A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for a health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
+A `crash` before an installation's first `boot_ok` counts as a crash on boot. A build needs 20 counted installations within 30 days for your own health band. Repeated launches from one install count once. We count up to five new installations per network address per game over 24 hours. The Builds tab shows **Limited sample** if a limit affected the result. Test with 20 isolated user folders across four test addresses in a local test service. An event from a sixth new installation on one address remains uncounted.
 
 ### Launches that count for the store
 
@@ -182,7 +182,7 @@ A launch counts for the store when the player is signed in:
 2. Send it as `Authorization: Bearer <token>` with the events.
 3. Set `anonymous` to `false`, and only do so if the player agreed to it.
 
-The player must hold the game in their library, have a confirmed account that is at least a week old, and not work on the game. One player counts once, on however many devices they play. Up to five new players per network address count for a game each day. We store a keyed hash of the account for this game, not the account itself.
+The player must hold the game in their library, have a confirmed account, and not work on the game. One player counts once, on however many devices they play. Each version needs 20 such players for a band, on all platforms together. There is no time limit: a launch counts for as long as we store it, which is five years. Until a new version has its 20 players, the store shows the band of the last stable version that had them. Up to five new players per network address count for a game each day. We store a keyed hash of the account for this game, not the account itself.
 
 The reply has `verified: true` when the events count for the store. Otherwise the events are stored as usual and `verified` is `false`. Tokens last about ten minutes, so ask for a new one before you send a queue of older events.
 

@@ -166,7 +166,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds`, `band`, `verified_players` and `public_band` over the last 30 days, plus the listing's public band and what each band means. It counts devices, not sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
+| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days, and `verified_players` and `public_band` with no time limit, plus the listing's public band and what each band means. It counts devices, not sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
 | `list_build_symbols` | `uid`, `build_id` | Breakpad symbol files for a build: `module_name`, `debug_id`, `os`, `arch`, `size`, `checksum`, and the `chauffeur symbols` command to upload more |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |

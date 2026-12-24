@@ -205,7 +205,7 @@ Open **Symbols and bundle check** under a build on the Builds tab, or use the MC
 
 ## Launch health
 
-Games that send the [standard events](./crash-reporting.md#standard-events) get a launch health band for each build, recomputed regularly from recent launches:
+Games that send the [standard events](./crash-reporting.md#standard-events) get a launch health band for each build, recomputed every hour:
 
 | Band | Store label | Rule |
 |---|---|---|
@@ -213,14 +213,12 @@ Games that send the [standard events](./crash-reporting.md#standard-events) get 
 | `healthy` | Launches well | At least 93% `boot_ok`, at most 3% crash on boot, at least 97% never crashed |
 | `mixed` | Mixed launch reports | At least 80% `boot_ok`, at most 10% crash on boot, at least 90% never crashed |
 | `problematic` | Launch problems reported | Below mixed |
-| `unrated` | Not enough launch data | Fewer than 20 devices in 30 days, or the build stopped reporting |
+| `unrated` | Not enough launch data | Too few launches to say, see below |
 
 There are two bands, with the same rules:
 
-- **Your band** counts every installation that sent events. Anyone can send those, so only you see it, for each build on the Builds tab.
-- **The public band** counts only [signed-in players who hold the game](./crash-reporting.md#launches-that-count-for-the-store). The store page, search and shelves use this band of the newest stable build. Until 20 such players have launched it, the game is `unrated` there. An unrated game keeps its normal place in search, and is not on the shelves that need a good band.
-
-A band goes back to `unrated` about two days after the last of a build's launches is more than 30 days old.
+- **Your band** counts every installation that sent events in the last 30 days, and needs 20 of them. Anyone can send those events, so only you see this band, for each build on the Builds tab. It goes back to `unrated` about two days after the last of a build's launches is more than 30 days old.
+- **The public band** counts only [signed-in players who hold the game](./crash-reporting.md#launches-that-count-for-the-store). The store page, search and shelves use this band. Each version needs 20 such players, on all platforms together. There is no time limit: every stored launch counts, and we store launches for five years. Until the newest stable version has its 20 players, the store keeps the band of the last stable version that had them. A game without such a version is `unrated`. A version you rolled back does not count, and deleting a version does not remove its band. An unrated game keeps its normal place in search, and is not on the shelves that need a good band.
 
 The Builds tab shows each build's band, distinct device count and the share of counted devices that had no crash in the last 30 days. **Limited sample** means a counting limit affected the result. Each game can count up to five new installations per network address in 24 hours. The MCP `get_build_health` tool also returns the raw counts, the median session length, and `public_band` with `verified_players` for each build.
 
