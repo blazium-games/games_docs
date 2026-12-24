@@ -1,7 +1,7 @@
 ---
 title: Custom events
 sidebar_position: 2.95
-description: Name your own analytics events, give them fields, choose what happens when an event does not fit, and read the results by day and build.
+description: Name your own analytics events, give them fields, choose what happens when an event does not fit, and read the results by day and build. See events arrive live, and why some were refused.
 ---
 
 # Custom events
@@ -64,6 +64,36 @@ Results count players only. Choose another sender to see testers, your own runs,
 
 When the numbers cannot be worked out, the page says so, and the API returns `complete: false` with a `reason`. That is not the same as 0.
 
+## Live events
+
+Open **Analytics**, then **Live events**, to see events a few seconds after your game sends them. The page asks for new events every five seconds while you look at it. It stops when the tab is hidden, or when you choose **Pause**.
+
+- **Your own runs** come first and are marked: runs from the editor, debug builds that say so, and setup tests with `"editor_test": true`. Testers and servers are marked too.
+- Open an event to see its fields, copy it, or show **This session only**. **Raw view** shows events as JSON.
+- Filter by event, build, platform, sender, source, session, player ID and date. An anonymous event never shows a player ID, and the page never shows an IP address. Class projects show no player IDs.
+- Events can be read as far back as [your plan](./plans.md) keeps history.
+
+Send a first event from a terminal:
+
+```bash
+curl -X POST https://api.blazium.online/api/v1/public/events \
+  -H "Content-Type: application/json" \
+  -H "X-App-Id: <game uid>" -H "X-Build-Id: <build_id>" \
+  -d '{"editor_test": true, "events": [{"event": "session_start", "anonymous": true}]}'
+```
+
+### Refused
+
+**Refused** lists what was turned away in the last seven days: the event, the build, the reason, how often, and how to fix it. For example: `boss_killed` was refused because it is not registered. Refused crash reports, bug reports and [performance metrics](./metrics.md) are in the same list.
+
+The example beside a reason is made up. What a player sent in a refused event is not kept. Up to 100 unknown names a day are listed by name. Further names, and names that look like an ID, are counted together without the name.
+
+A request with an unknown app ID cannot be listed, because it names no game. The same is true for a request over the limit of its network address. The answer to such a request has the reason.
+
+### Setup check and today
+
+**Setup check** shows whether events arrive under your app ID and from a registered build, the last event and session, how many launches share an install ID, and which SDK and engine versions sent events. **Today by the hour** compares sessions, new players and crashes with the same hours a week ago, in UTC and without your own runs.
+
 ## Change the list
 
 On the **Custom events** page you can add or change one event, or upload the whole list as a JSON file. **Download the list** gives you a file in the same form:
@@ -102,6 +132,10 @@ These routes need a developer login. Reading needs `mcp:analytics.read` and chan
 | `GET /schemas/versions` | The last ten versions |
 | `POST /schemas/versions/{uid}/restore` | Go back to a version. Takes `dry_run` |
 | `GET /events`, `GET /events/{event_name}` | Results. Takes `days`, `build` and `origin` |
+| `GET /refusals` | What was refused, with `message` and `fix`. Takes `days`, `build`, `origin` (default `all`) and `kind` (`event`, `crash`, `bug` or `metric`) |
+| `GET /today`, `GET /setup` | Today by hour, and the setup check |
+
+`GET /api/v1/private/games/{game}/events` lists single events, newest first. It takes `event`, `build`, `platform`, `origin`, `sent_via`, `session`, `player`, `from`, `to` and `limit` (at most 200). Here `origin` is `all` unless you set it. Send `next` from the answer as `before` to read older events. With `own_first=1` your own runs are in `own_runs`. Without `from`, a search by session, player, platform or `sent_via` covers the last seven days.
 
 With `expect_removed`, a list of names, `PUT /schemas` returns `409` with code `4090` when it would remove any other event, and changes nothing. Restoring a version takes it too. An empty list is refused unless `delete_all` is `true`.
 
