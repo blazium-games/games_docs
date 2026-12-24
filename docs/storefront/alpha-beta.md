@@ -46,7 +46,7 @@ The **Alpha / Beta applicants** section lists applications: username and when th
 ### Hearing about applicants
 
 - The section name and the project card on your dashboard show how many people are waiting.
-- The owner and every accepted admin get an email when someone applies, at most one a day for each person and game. Someone who joins without approval has nothing to answer, so no email is sent.
+- The owner and every accepted admin get an email when someone applies, at most one a day for each game. More people applying that day do not send another, so check the count. Someone who joins without approval has nothing to answer, so no email is sent.
 - An applicant gets an email when they are accepted or invited. Declining does not send one.
 - An agent can watch `application.created` on the [Events](../mcp/events.md) feed.
 
