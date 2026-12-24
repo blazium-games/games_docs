@@ -31,17 +31,17 @@ Each build can also have debug symbols, uploaded with the chauffeur CLI, and a c
 
 ### Launch health
 
-Launch health shows how reliably the current build starts for players, based on the last 30 days:
+Launch health shows how reliably a build starts and runs for players, based on the last 30 days:
 
 | Badge | Meaning |
 |---|---|
-| **Launches reliably** | At least 98% of launches reached the game, and at most 1% crashed on start. |
-| **Launches well** | At least 93% reached the game, and at most 3% crashed on start. |
-| **Mixed launch reports** | At least 80% reached the game, and at most 10% crashed on start. |
+| **Launches reliably** | At least 98% of launches reached the game, at most 1% crashed on start, and at least 99% of players had no crash. |
+| **Launches well** | At least 93% reached the game, at most 3% crashed on start, and at least 97% had no crash. |
+| **Mixed launch reports** | At least 80% reached the game, at most 10% crashed on start, and at least 90% had no crash. |
 | **Launch problems reported** | Many launches crashed or never reached the game. |
-| **Not enough launch data** | Fewer than 20 players launched the current build. |
+| **Not enough launch data** | Fewer than 20 players launched the build, or it stopped reporting. |
 
-Players see it on the store page, and games with launch problems are marked in Browse.
+The store page shows a badge that counts only signed-in players who have the game in their library, and games with launch problems are marked in Browse. Launch reports from anyone else only change the numbers you see for each build. See [Launches that count for the store](../crash-reporting.md#launches-that-count-for-the-store).
 
 ## Analytics
 
