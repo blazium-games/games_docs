@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: 6ff643c37514275db0cbd08e28fbd620db01ff55be08868d7a674ed2a725ebb9
+canonical_source_sha256: bd262901793c2f7cd84f06987a2a07ffda1162f659ddd59769f339aa290e650e
 ---
 
 :::note
@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/privacy-policy
 :::
 # Privacy Policy
 
-**Effective Date: December 26, 2026**
+**Effective Date: December 27, 2026**
 
 This Privacy Policy describes how Divine Games, Inc. ("we," "us," or "our"), which operates Blazium Games, collects,
 uses, and discloses information when you use blazium.games, its game pages on
@@ -33,6 +33,9 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Taste feedback:** your "more like this" or "less like this" on a game, used only to recommend games to you.
 - **Bug tickets:** the message you send about a game, the build, your operating system and architecture, and any crash dump or log you attach. A report sent from the browser player (the **Report a bug** tab while you play in your browser) also carries the game's console output, your browser and engine details and a screenshot if you tick it, and a contact email only if you type one; you can untick the log, and you can file one without an account on a game that lets you play without signing in. Tokens, keys and email addresses are removed from the log before it is stored. The game's developers see the ticket and your username; only they and our staff can download attachments. Each player can send up to the game's daily limit (10 by default) per game in 24 hours.
 - **Alpha and beta applications:** when you apply to or join a game's alpha or beta, or its team invites you, we keep which game, your status (waiting, accepted, declined or withdrawn), when you applied, and when it was decided and by whom. The game's owner and admins see your username, status and dates. When people apply, we email the owner and admins, at most once a day for each game, and the email names an applicant. We email you when you are accepted or invited.
+- **Class hand-ins:** when you hand in written work to a class, we store the text exactly as you sent it, each version you send, the time, the class, the project and your team, and, if you give them, your statements on who made the work and how AI was used. When you hand in a build, we store which files it had. The teachers assigned to the class can read the text while the class is open and you are in it, and we record each time a teacher opens it. Other students and the public cannot read it. Staff see it only to run the Service or to carry out a request.
+- **Guest links to class projects:** students can share downloads of their team's project with people outside the class only after the teacher who leads the class turns this on. It is off for every class until then. For each link we store its label, the instructions you type, the builds in it, when it ends, how often it was opened and when it was last opened. Anyone who has the link sees the game's name, the builds, your instructions and your username, and can download the files without an account. A link can have a password. It ends after 30 days unless you choose another date, at most 365 days, and you or the teacher can end it sooner.
+- **Class showcases:** a teacher can show team projects on a public page. We store the game, the team's name, the dates, and for each member of the team whether and when they agreed or withdrew. A game appears only when every member of its team has agreed to that showcase. Anyone with the address can see the page: the showcase's title and description, the name and picture of the game, the team's name and a link to its store page, which shows the username of the project's owner. Your own name is not added. If a member withdraws or a new member joins the team, the game is hidden.
 - **Reports:** when you report a game or page, we keep what you reported, the category and details you give, and, if you are not signed in, the email address you enter so we can follow up.
 - **Friends:** friend requests you send and receive, whether they were accepted, and when.
 - **Presence:** whether you are online or playing, which game and build, and when you started, while the Blazium Games app or an agent reports it. It expires on its own 10 minutes after the last report. Your friends see it and your recent play unless you turn sharing off.
@@ -138,6 +141,8 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **Steam game sessions:** removed 30 days after the session token expires.
 - **Chat:** channel history lasts at most a day in memory. A chat token's hash is removed when you regenerate or revoke it.
 - **Alpha and beta applications:** kept while your account and the game exist, and deleted with your account. You can withdraw at any time, and we keep that you did. Our audit log also records that you applied, joined or withdrew, by account ID, and is not deleted with the application.
+- **Class hand-ins:** kept as part of the school's records, with no end date, also after the class ends, after you leave it and after your account is deleted. We do not delete them on our own. To have your work deleted, ask your school. The school decides, unless the law gives you your own right to deletion; for that, write to [privacy@blazium.games](mailto:privacy@blazium.games). A school asks us from the email address of the account that owns it and names the class or the hand-in. In a class that belongs to a teacher and not to a school, the hand-ins are deleted if that teacher deletes their account.
+- **Guest links and showcases:** we keep the record of a link after it ends, and the record of a showcase and its agreements after it closes, until the account or the class is deleted.
 - **AI agent sign-ins:** the key stops working when the agent signs out, when you end it, or 48 hours after its last use. We keep the record of an ended sign-in, not a working key, so past approvals and activity can still name the agent.
 - **MCP call log:** 30 days after each call, and at most the newest 5,000 calls per account. It is deleted with your account.
 - **MCP event subscriptions:** deleted when they expire (at most 24 hours after your agent last renewed them), when you, your agent or our staff end them, when the agent's key loses access, and with your account. Events are not stored separately; they are read from the records described above.
@@ -163,6 +168,8 @@ When we delete an account:
 - your linked GitHub, X, Discord, and Steam accounts are unlinked, and their IDs and names are removed from your account. Steam game sessions are revoked and no longer name your account;
 - your sign-ins to games' own applications are revoked, and the values games stored for you in the Scripted API and lobby data stores are deleted;
 - your alpha and beta applications are deleted;
+- you are removed from your classes, and your name and email address are removed from the class lists. Work you handed in stays with the school without your name, username or email address. We do not change the text itself, so a name or other personal detail that you typed in it stays there;
+- your guest links to class projects stop working and their labels and instructions are removed, showcase entries you agreed to are hidden, and your agreements are deleted;
 - your AI agents' event subscriptions are deleted.
 
 We keep the other records of the account, such as purchases, reviews, and achievements, without your name on them. Downloaded content licenses persist.
@@ -173,7 +180,7 @@ Before you ask for deletion, cash out any available earnings. A top-up can be ca
 
 ## 7. Your Rights
 
-- **Access and update:** sign in to view and edit your account information. Your account export includes your alpha and beta applications and the details of your keys and agent sign-ins, never the keys themselves.
+- **Access and update:** sign in to view and edit your account information. Your account export includes your alpha and beta applications and the details of your keys and agent sign-ins, never the keys themselves. Your account export also includes the texts you handed in to classes, with their dates.
 - **Export or delete game telemetry by installation ID:** even without a Blazium Games account, you can ask a game that stores a local installation identifier to export or permanently delete all stored telemetry rows linked to that identifier across both anonymous and identified modes. The raw identifier is never stored; historical aggregate totals that hold no installation identifier remain in place.
 - **Data rights:** depending on where you live (for example under the GDPR or CCPA), you may have rights to access, correct, delete, or port your data. Email [privacy@blazium.games](mailto:privacy@blazium.games) to use them.
 
