@@ -99,7 +99,15 @@ Read the answer with care:
 - With `limited_by_plan` set to `true` the plan shows a shorter period than you asked for. Report the dates in the answer and the first allowed day.
 - A player is one install, or one signed-in account when the game sends no install id. The same person on two devices is two players.
 
-## 5. Summarize
+## 5. Alerts and the weekly report
+
+`get_analytics_alerts` lists the alerts of a game, which are open now, and the last starts and ends. Read it first when somebody asks what changed.
+
+To add an alert, read the list, add one rule and send the whole list with `set_analytics_alerts`. A rule that you leave out is removed. "Tell me when players drop by a third" is `{"metric": "active_players", "condition": "falls_by", "value": 33}`, against the same weekday a week before. Sales have no alerts.
+
+`set_weekly_report` turns the weekly report on or off. Turn it on only when the person asks for it.
+
+## 6. Summarize
 
 Report in a few sentences, with the period of each number:
 

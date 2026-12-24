@@ -35,6 +35,7 @@ Developer server 1.36.0, analytics questions:
 - `query_retention` says how many new players came back after 1, 3, 7, 14 or 30 days.
 - `list_analytics_metrics` and `list_analytics_dimensions` list the numbers, fields and values to use in a question. `get_analytics_coverage` says which days have numbers.
 - `get_account_analytics` adds up the store numbers of all your games.
+- `get_analytics_alerts` and `set_analytics_alerts` manage alerts about player numbers, and `set_weekly_report` turns the weekly report on or off. The event `analytics.alert` says that an alert started or ended.
 
 Developer server 1.35.0, crashes and performance:
 
