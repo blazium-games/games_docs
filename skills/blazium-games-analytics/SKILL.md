@@ -31,27 +31,27 @@ You cannot choose a date range. Each number has the fixed period shown below, so
 - **Plan history**: as far back as the game's plan keeps data. Free is 45 days, Grow is 360 days and Scale is 5 years. `sapi.since` and `lobby.since` give the exact start. These are not all-time totals.
 - **All time**: no limit.
 
-There is no weekly total. For "this week", add up the last seven days of a `daily[]` list and say which days they are. `daily[]` counts all page actions, not visitors, and no field gives visitors per day. Say so, and offer the 30-day visitor number instead.
+There is no weekly total. For "this week", add up the last seven days of a `daily[]` list and say which days they are. `daily[]` counts store page views, not visitors, and no field gives visitors per day. Say so, and offer the 30-day visitor number instead.
 
-Days are UTC, written `YYYY-MM-DD`. A day with nothing is left out of every daily list, so read a missing day as 0, unless the block is marked `truncated`. The lists can be out of order. The first and the last day are not full days.
+Days are UTC, written `YYYY-MM-DD`. `daily[]`, `downloads.daily[]` and `plays.daily[]` have every day, with 0 for an empty one. Other daily lists leave an empty day out. In a block marked `truncated`, a missing day is unknown, not 0. The lists can be out of order. The first and the last day are not full days.
 
 ## 3. Fields
 
 | Field | Period | Meaning |
 |-------|--------|---------|
-| `last_30_days.views` | 30 days | Store page views |
+| `last_30_days.views` | 30 days | Store page views, without embedded widgets |
 | `last_30_days.unique_visitors` | 30 days | Distinct browser sessions that viewed the page |
 | `last_30_days.downloads` | 30 days | Downloads that went through |
-| `last_30_days.purchases` | 30 days | Paid purchases |
+| `last_30_days.purchases` | 30 days | Paid purchases and donations |
 | `last_30_days.earnings_cents` | 30 days | What the seller earned, in US cents, after refunds |
-| `last_30_days.players_active` | 30 days | Library players who played |
-| `funnel.visits`, `funnel.downloads`, `funnel.purchases` | 30 days | Page views, then downloads, then purchases |
-| `funnel.download_rate`, `funnel.purchase_rate` | 30 days | Downloads per view, and purchases per download, as a fraction (0.25 is 25%). Left out when there is nothing to divide by |
-| `daily[].day`, `daily[].count` | 30 days | All page actions per day, not only visits |
+| `last_30_days.players_active` | 30 days | Library players who played. A person who played two of the games counts once |
+| `funnel.visits`, `funnel.downloads`, `funnel.purchases` | 30 days | Page views, downloads from the store page (each signed-in player once, without the team) and purchases without donations. Totals for the same days, not one visitor's steps |
+| `funnel.download_rate`, `funnel.purchase_rate` | 30 days | Downloads per view, and purchases per download, as a ratio. The totals are not linked, so it is not a conversion rate and can be above 1. Left out when there is nothing to divide by |
+| `daily[].day`, `daily[].count` | 30 days | Store page views per day |
 | `total_views` | Plan history | Store page views (`visited` actions) |
-| `unique_visitors` | Plan history | Distinct browser sessions with any action |
+| `unique_visitors` | Plan history | Distinct browser sessions that viewed the page |
 | `country_breakdown.countries[].country`, `country_breakdown.countries[].count`, `country_breakdown.countries[].percent` | Plan history | Sessions per country. `percent` is text, such as `"38.2"`, and leaves out sessions with no known country |
-| `actions[].action`, `actions[].count` | Plan history | Page actions by name |
+| `actions[].action`, `actions[].count` | Plan history | Page actions by name. The embed action is a view of an embedded widget on another site |
 | `per_game[].visitors` | Plan history | Page **views**, not people. It equals `total_views` for one game |
 | `per_game[].views_30d`, `per_game[].unique_30d` | 30 days | Page views and distinct sessions |
 | `downloads.total`, `downloads.unique_users`, `downloads.anonymous` | 30 days | Downloads that went through, the signed-in accounts among them, and downloads with no account |
@@ -84,7 +84,7 @@ Report in a few sentences, with the period of each number:
 
 - Views and unique visitors in the last 30 days
 - Top three countries with percentages (plan history)
-- The funnel: downloads compared with views, and purchases compared with downloads
+- The funnel: store page downloads and purchases beside views. Do not call the ratios conversion rates
 - Downloads by source, and refusals worth fixing (many `payment_required` or `sign_in_required` attempts, for example). The answer does not say where refused attempts came from
 - One suggestion, such as improving the tagline if views are high but downloads are low
 

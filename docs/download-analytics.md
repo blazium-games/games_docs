@@ -25,8 +25,8 @@ Game and account analytics include a `downloads` object:
 | `by_client` | `[{ "client", "count" }]`: the program that downloaded. |
 | `by_outcome` | `[{ "outcome", "count" }]`: every attempt, including refusals. |
 | `by_country` | `[{ "country", "count" }]`: two-letter country codes, where known. |
-| `daily` | `[{ "day", "count" }]`: downloads that went through, per UTC day. A day with none is left out. |
-| `truncated` | `true` when there were more attempts than one report reads (200,000). Only the newest are counted, so the numbers can be too low. Left out otherwise. |
+| `daily` | `[{ "day", "count" }]`: downloads that went through, for every UTC day of the last 30 days. A day with none is `0`. |
+| `truncated` | `true` when there were more attempts than one report reads (200,000). Only the newest are counted, so the numbers can be too low. Left out otherwise. `daily` then starts at the oldest day that was read. |
 
 Each entry in `per_game` on the account page also has `downloads`, the 30-day total for that project.
 
@@ -94,6 +94,27 @@ A signed-in download on the website is requested by the site's own server for th
 ## Through MCP
 
 `get_game_analytics` and the `blazium-games://games/{uid}/analytics` resource return the same payload as the project's analytics page, including `downloads` and `plays`. A token needs `mcp:read` or `mcp:analytics.read`. See the [MCP reference](./mcp/reference.md).
+
+## Store page visits
+
+The same analytics count visits to your store page.
+
+- A **view** is one opening of the store page. An embedded widget on another site is counted apart, as an embed view.
+- A **visitor** is one browser tab session. Someone who opens three of your projects in one tab is one visitor on the account page, and one visitor for each project.
+- Every visitor is counted, also those who decline analytics cookies. For them we store no IP address and no fingerprint.
+- Totals without "30 days" beside them reach back as far as the project's plan keeps data. The page names that period. They are not all-time totals.
+
+### Visits, downloads and purchases side by side
+
+The store funnel shows three totals for the same 30 days. They are not linked to one visitor, so the page shows them per 100 visits, not as a conversion rate.
+
+- **Downloads** are from the store page. Each signed-in player counts once and each anonymous download counts once. Your team, the API, agents and the editor asset library are left out.
+- **Purchases** leave donations out.
+
+### Numbers from before 24 December 2026
+
+- Until then, a second project that someone opened in the same tab was not counted for that project. Older visits, visitors and countries can be too low, and a rise from that day can be this fix.
+- Until then, the site a visitor came from was stored as our own page address. Those older values are not repaired and are not shown anywhere. Since then it is not stored.
 
 ## Plays
 
