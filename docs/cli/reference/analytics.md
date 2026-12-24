@@ -37,9 +37,15 @@ chauffeur analytics convert --in events.yaml --mode schema --flatten
 
 Without `--out` the manifest is printed to stdout. Nothing is sent to Blazium Games by `convert`.
 
+Event names, field names and entity types are made of lowercase letters, digits, `_`, `.` and `-`, start with a letter, and have at most 64 characters. `convert` and `sync` change other names to fit, such as `playerLevel` to `player_level`, and print each change on stderr. Your game has to send the new event and field names. A name with no allowed form, or two names that become the same, stop the command.
+
 ### `chauffeur analytics sync`
 
-Syncs a manifest, or a raw JSON, YAML, CSV, TSV, INI or TOML file, to a game's analytics. It reads `BLAZIUM_BEARER_TOKEN` from the environment. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+Syncs a manifest, or a raw JSON, YAML, CSV, TSV, INI or TOML file, to a game's analytics. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+
+**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:write` scope.
+
+References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list. An API key can send at most 8 KB in one request, so a larger schema file needs a login token.
 
 ```bash
 chauffeur analytics sync --in items_manifest.json --game <game_uid> --dry-run
@@ -58,7 +64,7 @@ chauffeur analytics sync --in items.csv --game <game_uid> --entity-type item
 | `--image-field` | text | `image_url` | Column or key that holds `image_url` |
 | `--category-field` | text | `category` | Column or key that holds the category |
 | `--flatten` | flag | off | Flatten nested objects deeper than depth 2 |
-| `--api-url` | URL | `https://api.blazium.online/api/v1` | Blazium Games API base URL |
+| `--api-url` | URL | `--url` | Older name of `--url` |
 | `--dry-run` | flag | off | Check the data against the plan's limits without writing |
 
 Global flags `--access`, `--secret`, `--secret-stdin`, `--url`, `--upload` and `--json` apply as described in the [command reference](./index.md). `--dry-run` writes nothing, so run it first.

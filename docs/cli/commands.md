@@ -51,7 +51,7 @@ Every command also takes the [global flags](./index.md#global-flags) (`--access`
 
 ## Progress
 
-`chauffeur progress apply` and `progress show` upload and read a game's achievement, stat, funnel and presence lists. See [Progress](./reference/progress.md) and the [progress guide](../progress.md).
+`chauffeur progress show` reads a game's achievement, stat, funnel and presence lists with the deploy key. `chauffeur progress apply` replaces them with a [developer login](./authentication.md#developer-login). See [Progress](./reference/progress.md) and the [progress guide](../progress.md).
 
 ## Items and mint keys
 

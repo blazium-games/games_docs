@@ -43,14 +43,17 @@ chauffeur progress apply --file progress.yml [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--file` | text |  | Required. Path to progress.yml |
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Required. The game to change |
 
 ```bash
-chauffeur progress apply --file progress.yml
-chauffeur progress apply --file progress.yml --json
+chauffeur progress apply --game <game_uid> --file progress.yml
+chauffeur progress apply --game <game_uid> --file progress.yml --json
 ```
 
-**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
+**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:catalog.write` scope, and name the game with `--game` or `BLAZIUM_GAME_UID`. Achievements, stats and funnels need the Grow plan.
 
-**Fails when.** The file does not start with `spec: progress` or a section is invalid (exit 1, nothing sent).
+**Output.** `Saved` and the sections it saved. With `--json`, the saved lists.
+
+**Fails when.** The file does not start with `spec: progress`, or the login or the game is missing (exit 1, nothing sent). The service refuses the login, the plan or a section (exit 2). Sections are saved one at a time, and the error names the ones already saved. Fix the file and run the command again.
 
 Each section the file includes replaces what the game has. A section the file does not include is left as it is.
