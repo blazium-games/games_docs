@@ -35,11 +35,30 @@ Use [Connectors](../connectors.md) for client-specific steps, install links, and
 Call `initialize` with no token. `tools/list`, `prompts/list`, `prompts/get`, `resources/list`, and `resources/templates/list` are readable with no token. Then follow one prompt:
 
 - `setup_account` for a new person. Call `create_account`, then `confirm_account` with the email code.
-- `sign_in` for a person who already has an account. Call `login`, then `confirm_account` when the answer is `otp_required`.
+- `sign_in` for a person who already has an account. Call `login`. When the answer is `otp_required`, call `confirm_account` with the email code. When it is `totp_required`, the account has an authenticator: its 6-digit code or a recovery code goes to `login`, never to `confirm_account`.
 
-`create_account` shows Continue or Generate only when the call has no password. Generate shows a 20-character password. `login` never offers Generate. A password already on either call skips the form. The checkbox "Do not return this password. I will copy it." keeps it out of the agent result. Do not invent a password. When `create_account` or `set_timezone` has no timezone, the person gets Enter a timezone or Use this machine. A timezone already on the call skips that form. Use this machine is the only time the agent may send the machine's IANA zone. If the account still has none after sign-in, call `set_timezone` before `create_game`.
+`create_account` shows Continue or Generate only when the call has no password. Generate makes a 20-character password that is never shown or returned. `login` never offers Generate. A password already on either call skips the form. Do not invent a password. When `create_account` or `set_timezone` has no timezone, the person gets Enter a timezone or Use this machine. A timezone already on the call skips that form. Use this machine is the only time the agent may send the machine's IANA zone. If the account still has none after sign-in, call `set_timezone` before `create_game`.
 
-Send `accept_legal` and `accept_developer_terms` only when the human agrees or told you to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise `4115`). The new account keeps that delegation for its first key. On this server both turn developer mode on. An existing address gets the same answer and is not revealed. The connection becomes logged in only after sign-in succeeds. A wrong password, a code still required, or a rejected code leaves it logged out. `confirm_account` elevates once the code is accepted and returns this server's first `bgames_mcp_` key once. It does not return the website session. A later call does not rotate a key that already exists. A later connection calls `elevate_session`. Do not set Authorization and do not call the server with Python. An authenticator challenge, and setting up, replacing or turning off an authenticator, stay on the website. When the human asked, `skip_authenticator` records the choice to skip.
+Send `accept_legal` and `accept_developer_terms` only when the human agrees or told you to handle their account, with `on_behalf_of_user` and `agent_assumes_responsibility`, both true (otherwise `4115`). The new account keeps that delegation for its first key. On this server both turn developer mode on. An existing address gets the same answer and is not revealed. The connection becomes logged in only after sign-in succeeds. A wrong password, a code still required, or a rejected code leaves it logged out. `confirm_account` elevates once the code is accepted and returns this server's first `bgames_mcp_` key once. It does not return the website session. A later call does not rotate a key that already exists. A later connection calls `elevate_session`. Do not set Authorization and do not call the server with Python. Setting up, replacing or turning off an authenticator stays on the website. When the human asked, `skip_authenticator` records the choice to skip.
+
+### Sign in with an authenticator
+
+An authenticator code and an emailed code are different, and each goes to one tool:
+
+| `login` answers | The person reads the code from | Send it to |
+|---|---|---|
+| `otp_required` | their email | `confirm_account` |
+| `totp_required` | their authenticator app, or a recovery code | `login`, as `code` |
+
+A client that can show a form asks for the authenticator code itself. A client that cannot gets `totp_required`: ask the person for the code, then call `login` once more with the same `email` and `password` and that `code`. Codes change every 30 seconds and each works once, so ask for it last. If sign-in takes too long, it starts again and asks for a new code.
+
+If a client still cannot finish, use browser sign-in (OAuth), or put a key from [blazium.games/settings/mcp](https://blazium.games/settings/mcp) in the client's settings. Neither asks for a code in the chat.
+
+### When a sign-in ends
+
+An expired or revoked token gets `401` with `error="invalid_token"`, and the client signs in again. Error `-32051` means the sign-in could not be checked for a moment and was kept: try again in 30 seconds.
+
+### On the website
 
 Website signup at [blazium.games/signup](https://blazium.games/signup) still works. OAuth consent, below, still works when the client opens the website.
 

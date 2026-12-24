@@ -39,9 +39,18 @@ On the project's Settings tab, set the status to **Alpha** or **Beta**. Each cha
 - **Allow people to apply** is on for a new game. Off, together with sell off, makes that channel invite only. Apply then returns `4272`.
 - **Join without approval** grants a seat as soon as someone joins, and only while applications are on. Turning it on does not accept people who are already waiting.
 
-The **Alpha / Beta** section has **Invite by username**. An invite writes an accepted application and a preview seat. It is not ownership, and it does not unlock the other channel.
+The **Alpha / Beta applicants** section has **Invite by username**. An invite writes an accepted application and a preview seat. It is not ownership, and it does not unlock the other channel.
 
-The **Alpha / Beta** section lists applications: username and when they applied, and whether they hold a preview seat or now own the game. It does not show an email. The owner or an accepted admin can **Accept**, **Decline**, **Remove**, or **Give ownership** for one person. Accept grants the seat. Decline and Remove take it away.
+The **Alpha / Beta applicants** section lists applications: username and when they applied, and whether they hold a preview seat or now own the game. People who are waiting come first. It does not show an email. The owner or an accepted admin can **Accept**, **Decline**, **Remove**, or **Give ownership** for one person. Accept grants the seat. Decline and Remove take it away.
+
+### Hearing about applicants
+
+- The section name and the project card on your dashboard show how many people are waiting.
+- The owner and every accepted admin get an email when someone applies, at most one a day for each person and game. Someone who joins without approval has nothing to answer, so no email is sent.
+- An applicant gets an email when they are accepted or invited. Declining does not send one.
+- An agent can watch `application.created` on the [Events](../mcp/events.md) feed.
+
+If the list is empty, the section says whether applications are on and links the store page.
 
 **Give ownership to everyone in the alpha** or **beta** covers people who hold a seat now. Pending, declined, and withdrawn applications are left alone. Someone who already owns the game is skipped. The button asks you to confirm and names the count. On a priced game, those people own it without paying. Do this before you change the status away: leaving both stages drops every preview seat and does not create ownership. Giving ownership does not undo itself when you leave the stage. Running it again gives ownership to nobody new.
 

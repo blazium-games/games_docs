@@ -34,6 +34,16 @@ Developer and player servers 1.33.0, buyer service fee:
 - `quote_purchase` returns `service_fee_cents`, the 8% + $0.25 the buyer pays on top of the price, and `total_cents` includes it. `buy_post` expects the same total in `confirm_total_cents`.
 - `list_game_sales` returns `service_fee_cents`. `sale_fee_cents` is what came out of the price, which is 0 for new sales, so `seller_net_cents` equals the price.
 
+Developer and player servers 1.33.0, sign-in fixes:
+
+- An expired or revoked token gets `401` with `error="invalid_token"` instead of an anonymous connection, so clients sign in again. `-32051` means the sign-in could not be checked and was kept.
+- `login` accepts the authenticator or recovery `code` with the `email` and `password` in one call, and keeps working when the client opens a new connection. See [Sign in with an authenticator](./index.md#sign-in-with-an-authenticator).
+- A generated password is never shown or returned.
+
+Developer server 1.33.0, alpha and beta applicants:
+
+- New event `application.created`. `list_preview_applications` returns `pending`, the number of people waiting.
+
 Developer server 1.33.0:
 
 - New tool `schedule_release` sets the date and time a listing goes public by itself, cancels it, or reads it. See [Schedule a release](../listings.md#schedule-a-release).

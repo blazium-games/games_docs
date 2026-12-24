@@ -48,6 +48,10 @@ Over MCP, rotating an account or deploy key, deleting a deploy key, creating mor
 
 Before rotating, find every place the old key is used (MCP client configs, CI secrets) so you can update them right away.
 
+## Expired and revoked access
+
+An expired or revoked key or token gets `401` with `error="invalid_token"`. A client that used browser sign-in signs in again. A client with a key in its settings needs a new key there. A connection with no token at all is still accepted, and tools that need an account ask for sign-in.
+
 ## Event subscriptions
 
 A webhook subscription made with `events/subscribe` belongs to the key or OAuth grant that made it. Revoking that key or grant, removing its scope, or losing access to the game ends the subscription: the receiver gets a signed `terminated` message and nothing more is sent. [blazium.games/settings/mcp](https://blazium.games/settings/mcp) and the project's MCP tab list each subscription with its callback host and agent, and can revoke one. See [Events](./events.md).
