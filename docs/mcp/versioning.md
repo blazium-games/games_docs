@@ -32,6 +32,8 @@ Write clients that ignore fields they don't know.
 Developer server 1.38.0, more analytics questions:
 
 - `query_cohorts` follows groups of players from their start, for example the new players of two builds, and shows for each later day or week who came back, or the sessions, playtime, revenue or one event for each player.
+- `list_saved_analytics`, `get_analytics_view` and `get_analytics_dashboard` read [saved charts and dashboards](../analytics/explore.md). `query_analytics_histogram` shows how a number is spread.
+- `set_analytics_view`, `set_analytics_dashboard`, `delete_analytics_view`, `delete_analytics_dashboard` and `revoke_analytics_public_link` change them, with the scope `mcp:analytics.write`.
 
 Developer server 1.37.0, script errors:
 
