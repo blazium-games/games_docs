@@ -86,15 +86,17 @@ Analytics are aggregate. Individual visitors are not identifiable through the MC
 2. Call `list_analytics_dimensions` with `uid` for the fields that split or filter, and with `name` for the values of one field, such as a build or an event name.
 3. Call `query_analytics` with the dates. The end day is the first day that is not counted. Take the step "total" for one number over the whole period.
 
-For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. For all games together, call `get_account_analytics`. When a number is missing, `get_analytics_coverage` says which days have numbers.
+For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. To compare groups of players over time, such as the new players of two builds, call `query_cohorts`. For all games together, call `get_account_analytics`. When a number is missing, `get_analytics_coverage` says which days have numbers.
 
 "New players and day 1 retention by country, December against November" is one call: the metrics `new_players` and `retention_day_1`, the dates 2026-12-01 to 2027-01-01, the step "total", split by `country`, compared with 2026-11-01..2026-12-01.
+
+"Did build 1.3 keep new players better than 1.2?" is one call of `query_cohorts` with `group_by` "first_build". Compare the two rows in the same column, such as day 7, and say how many players each group has. A small difference between small groups can be chance.
 
 Read the answer with care:
 
 - `notes` says what to tell the person. Pass it on.
 - An answer has at most 200 rows. When it has `next`, call again with the same arguments and `next` before you add anything up.
-- A value of `null` is not known. It is never 0. With `enough_data` set to `false` there were too few players for a ratio.
+- A value of `null` is not known. It is never 0. With `enough_data` set to `false` there were too few players for a ratio. In a cohort table `state` says it: `too_few_players`, `too_few_active` or `not_happened`. Do not work a hidden number out from other questions.
 - With `complete` set to `false` a part is still missing. Report `reason` when it is there.
 - With `limited_by_plan` set to `true` the plan shows a shorter period than you asked for. Report the dates in the answer and the first allowed day.
 - A player is one install, or one signed-in account when the game sends no install id. The same person on two devices is two players.

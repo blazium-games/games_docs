@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.38.0, more analytics questions:
+
+- `query_cohorts` follows groups of players from their start, for example the new players of two builds, and shows for each later day or week who came back, or the sessions, playtime, revenue or one event for each player.
+
 Developer server 1.37.0, script errors:
 
 - New tool `list_script_errors` lists [script errors](../script-errors.md) that did not end the game. They are not part of any crash number.
