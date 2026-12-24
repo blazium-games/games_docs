@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: 547bc5ffe862226ff3fedbb331ea419545f105901d3a26163fa229343917568a
+canonical_source_sha256: d62165ea31d9479e78e46b42d36bc0e997cd1825c4740ab4962f4d625ea48d0d
 ---
 
 :::note
@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/privacy-policy
 :::
 # Privacy Policy
 
-**Effective Date: December 25, 2026**
+**Effective Date: December 26, 2026**
 
 This Privacy Policy describes how Divine Games, Inc. ("we," "us," or "our"), which operates Blazium Games, collects,
 uses, and discloses information when you use blazium.games, its game pages on
@@ -68,7 +68,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - If the service is already linked, you enter your password, then an authenticator code if you set one up, or an emailed code if you did not. If you have an authenticator, you can also use a recovery code or ask for an emailed code instead. You can send another emailed code 30 seconds after the last one.
 - If it is not linked and that verified email matches an account, you enter that account's password, then your second step (authenticator, recovery, or emailed code). The account is linked only after both match. Otherwise you choose a username, email, and password, accept the Terms and this Policy, and confirm a code sent to that inbox. The new account is created only after the inbox code matches; you then set up an authenticator app, or skip it (we record that you skipped) and confirm another emailed code.
 - You can also link Steam. Steam is not used to log in. Steam confirms your Steam ID, and we keep it with your public Steam name. Games that use Steam auth verification (below) can then tell their servers which Blazium Games account you are.
-- You can unlink an account at any time, and linked accounts are removed when you delete your account. See [Permissions & Scopes](./permissions.md) for the exact scopes.
+- You can unlink an account at any time, and your linked accounts are unlinked when you delete your account, as described in [Deleting Your Account](#6-deleting-your-account). See [Permissions & Scopes](./permissions.md) for the exact scopes.
 - What we read from each service and the commitments we make about it: [GitHub API disclosure](./github-api-disclosure.md), [X API disclosure](./x-api-disclosure.md), [Discord API disclosure](./discord-api-disclosure.md), [Steam API disclosure](./steam-api-disclosure.md).
 
 ### Steam games that check sign-ins through us
@@ -88,6 +88,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Visit analytics on game pages:** a visit session ID, the page path without the query string, clicks and scrolls, whether the device is touch-capable, your browser's user agent, and the country derived from your IP address.
 - **Only if you accept analytics cookies:** your IP address, a browser fingerprint (hashes of canvas, font, feature, WebGL, network, and battery characteristics, which involves a request to Google's STUN server), your time zone and language, and Google Analytics.
 - If you decline, visits are counted by session only. We do not store your IP address or a fingerprint.
+- When you open a store page, we record the name of the website that sent you and any campaign tags in the link, so developers can see where visitors come from. We do not keep the full address.
 - **Request logs:** our servers log requests, including IP address and user agent, to run and secure the Service.
 - **AI agent sign-ins:** when an AI agent signs in to your account with your email and password, we make a key for that one connection. We keep a hash of the key, its first characters, what it may do, when it was made and last used, and when it ends. We never show it, and we do not store the key itself. You can see and end these sign-ins on **Settings, AI tools**.
 - **MCP event subscriptions:** when your AI agent asks us to send events to a web address, we keep the event it chose, the game, the address, the signing secret it gave us (encrypted, never shown again), the agent's name, when the subscription expires, and the result of the last delivery. Each call your agent makes to read or manage events is in the MCP activity log below, with the address and secret blanked.
@@ -144,8 +145,8 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **Game data stores:** kept until the game removes them or they reach the expiry the game set, and deleted with your account.
 - **Developer webhooks:** a notice waiting to be sent is kept until it is delivered or has failed 8 times. For each address we keep only the result of the last delivery, not the notice.
 - **Copyright notices:** unfinished notices are removed a day after they expire. Filed notices and counter-statements are kept as a record of the claim.
-- **Anticheat records, progress, items and patron memberships:** kept while your account and the game exist, unless the game's staff or we delete them.
-- **Account data:** kept while your account exists.
+- **Anticheat records, progress, items and patron memberships:** kept while the game exists, also after your account is deleted, unless the game's staff or we delete them.
+- **Account data:** kept while your account exists, and afterward as described in [Deleting Your Account](#6-deleting-your-account).
 - **Agreement acceptances:** kept while your account exists, and afterward for as long as we need proof of what you agreed to.
 - **Payment records:** purchases, refunds, the balance ledger, top-ups, and cash-outs are kept for as long as tax, accounting, and anti-fraud laws require, including after your account is deleted.
 
@@ -155,14 +156,17 @@ Email [privacy@blazium.games](mailto:privacy@blazium.games) from the address on 
 
 When we delete an account:
 - the account is deactivated and removed from the Service, and signing in, MCP keys, deploy keys, and tokens stop working;
-- your email address is erased from the account, so you can sign up again with it;
+- we remove from your account your email address, username, display name, picture, bio, profile links, time zone, password, and the payout details saved in your settings. You can sign up again with the same email address;
 - game pages you own are taken down, and your admin access to other games is removed;
-- your linked GitHub, X, Discord, and Steam accounts are unlinked, and Steam game sessions are revoked and no longer name your account;
+- your linked GitHub, X, Discord, and Steam accounts are unlinked, and their IDs and names are removed from your account. Steam game sessions are revoked and no longer name your account;
 - your sign-ins to games' own applications are revoked, and the values games stored for you in the Scripted API and lobby data stores are deleted;
 - your alpha and beta applications are deleted;
 - your AI agents' event subscriptions are deleted.
 
-Some records may be kept in a deactivated state for a limited time, for example so we can restore an account at your request or meet legal obligations. Downloaded content licenses persist.
+We keep the other records of the account, such as purchases, reviews, and achievements, without your name on them. Downloaded content licenses persist.
+
+When we keep your verified email address or the IDs of your linked accounts after that, we keep them on the account only as one-way hashes, made with a secret key that only we hold. We use these hashes for two things only: to restore your deleted account when you ask, and to connect your old information to a new account that you make. We do not use them for anything else.
+
 Before you ask for deletion, cash out any available earnings. A top-up can be cashed out, and the cash-out fee for the best plan on the account applies: 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale. A refund of a purchase stays account credit that cannot be cashed out. Payment records are kept as described in [Retention](#5-retention).
 
 ## 7. Your Rights
