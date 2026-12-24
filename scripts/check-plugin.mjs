@@ -159,7 +159,7 @@ function checkDocCounts(dev, player) {
   }
   for (const file of walk(join(root, 'docs', 'mcp'), '.md')) {
     const text = readFileSync(file, 'utf8');
-    const next = refreshCounts(text, counts);
+    const next = refreshCounts(text, counts, rel(file));
     if (text === next) continue;
     if (write) writeFileSync(file, next);
     else fail(rel(file) + ': server counts are stale. Run npm run refresh:counts.');

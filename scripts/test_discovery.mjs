@@ -209,3 +209,15 @@ test("published MCP counts come from both server cards and preserve unrelated nu
   assert.throws(() => serverCounts(card(["same", "same"]), player));
   assert.throws(() => serverCounts(developer, {...player,serverInfo:{version:"1.5.0"}}));
 });
+
+test("a count refresh preserves the tool totals recorded in release history", async () => {
+  const { refreshCounts } = await import("./lib/server-counts.mjs");
+  const counts = { version: "1.34.0", developer: 282, player: 113, remaining: 282 };
+  const history = "Developer and player servers 1.33.0\r\n\r\n- The cards list 281 developer tools and 112 player tools.\r\n";
+  assert.equal(refreshCounts(history, counts, "docs/mcp/versioning.md"), history);
+
+  const current = "Version 1.33.0 has 281 developer tools and 112 player tools.";
+  const updated = refreshCounts(current, counts, "docs/mcp/index.md");
+  assert.equal(updated, "Version 1.34.0 has 282 developer tools and 113 player tools.");
+  assert.equal(refreshCounts(updated, counts, "docs/mcp/index.md"), updated);
+});
