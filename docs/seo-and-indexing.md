@@ -41,7 +41,7 @@ Sitemaps list listings whose owner has a verified email and a finished account. 
 
 ## Search
 
-Agents search a host at `https://{host}/.well-known/search?q={query}` (`GET`, Markdown). The store and a developer site answer that URL. The docs host answers `https://docs.blazium.games/.well-known/search?q={query}`. Guides link `/guides/{slug}.md`. A blog post links its Markdown file when the article has one. Each docs page links a `.md` twin. The human search box stays `https://blazium.games/browse?search={search_term_string}`. Details are on [Discovery files](./discovery.md).
+Agents search a host at `https://{host}/.well-known/search?q={query}` (`GET`, Markdown). The store and a developer site answer that URL. To search the documentation, use `https://blazium.games/.well-known/docs-search?q={query}`. Guides link `/guides/{slug}.md`. A blog post links its Markdown file when the article has one. Each docs page links a `.md` twin. The human search box stays `https://blazium.games/browse?search={search_term_string}`. Details are on [Discovery files](./discovery.md).
 
 ## Structured data
 

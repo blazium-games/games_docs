@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { checkPublished } from "./lib/published.mjs";
+import { checkPublished, docMarkdown } from "./lib/published.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const build = join(root, "build");
@@ -150,4 +150,17 @@ test("short readings have complete guides, source links and reachable local targ
       }
     }
   }
+});
+
+test("missing or misdirected discovery tags fail the release check", () => {
+  const home = readFileSync(join(build, "index.html"), "utf8");
+  const origin = "https://docs.blazium.games/";
+  const query = "https://blazium.games/.well-known/docs-search?q={query}";
+  const skills = "https://blazium.games/.well-known/agent-skills/index.json";
+  const bad = "https://docs.blazium.games/.well-known/search?q={query}";
+  assert.equal(home.split(query).length - 1, 2);
+  assert.throws(() => docMarkdown(home.replace(query, bad), origin), /docs search/);
+  const last = home.lastIndexOf(query);
+  assert.throws(() => docMarkdown(home.slice(0, last) + bad + home.slice(last + query.length), origin), /docs search/);
+  assert.throws(() => docMarkdown(home.replace(skills, "/.well-known/agent-skills/index.json"), origin), /skills index/);
 });

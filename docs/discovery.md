@@ -46,7 +46,7 @@ Also published:
 These files are maps. They do not replace `robots.txt` or the sitemaps.
 
 - `https://blazium.games/llms.txt` describes the platform, its APIs, the blog, its agent skills, and its MCP servers. The same connect and sign-in steps are at `https://mcp.blazium.games/llms.txt` and [https://docs.blazium.games/llms.txt](https://docs.blazium.games/llms.txt). The full guides are `https://blazium.games/llms-full.txt`, `https://mcp.blazium.games/llms-full.txt`, and [https://docs.blazium.games/llms-full.txt](https://docs.blazium.games/llms-full.txt). The blog is `https://blazium.games/blog`, the articles API is `https://api.blazium.online/api/v1/public/articles`, and the feed is `https://cdn.blazium.online/articles/rss.xml`.
-- `https://blazium.games/skill.md` tells an agent which Blazium Games skill to load for which job. `https://blazium.games/.well-known/agent-skills/index.json` lists each skill with its URL and a sha256 digest of the file served there, and each skill is at `https://blazium.games/.well-known/agent-skills/<name>/SKILL.md`. They are served on the root site only. A developer site answers 404 for them. The sources are the [skills](https://github.com/blazium-games/games_docs/tree/master/skills) in this repository.
+- The [skill guide](https://blazium.games/skill.md) explains which skill to use. The [Blazium Games skills index](https://blazium.games/.well-known/agent-skills/index.json) lists each skill, its URL and the SHA-256 digest of the published file. Resolve each URL against `https://blazium.games`. The docs and developer sites have no local copy. Keeping one [source for the skills](https://github.com/blazium-games/games_docs/tree/master/skills) gives all clients the same files and digests.
 - `https://<you>.blazium.games/llms.txt` lists that developer's indexable listings.
 - `https://<you>.blazium.games/<game>/llms.txt` summarizes one indexable listing.
 - [https://docs.blazium.games/llms.txt](https://docs.blazium.games/llms.txt) is a short map of these docs, starting with the MCP steps.
@@ -60,13 +60,17 @@ Guides, blog posts, and docs pages have a Markdown URL. The store does not conve
 Public HTML on `blazium.games`, on a developer site, and on `docs.blazium.games` advertises the same four tags:
 
 - `agent:instructions` says to search with keywords or a question instead of crawling pages. Results are Markdown.
-- `agent:endpoint` is `https://{host}/.well-known/search?q={query}` for that host.
+- `agent:endpoint` is `https://{host}/.well-known/search?q={query}` for the store and developer sites. The documentation uses `https://blazium.games/.well-known/docs-search?q={query}`.
 - `agent:method` is `GET`.
 - `agent:documentation` is this page.
 
 The same URL is also `<link rel="search" type="text/markdown">`. `GET` and `HEAD` read `q`. `QUERY` accepts a `text/plain` body or JSON `{"q":"..."}`. An empty query, or one longer than 500 characters, is 400. The response is `text/markdown`, at most 10 sections, each with a heading, a score from 0 to 1, a canonical URL, and a short excerpt. A query with no hits is 200 and says that nothing matched. `OPTIONS` answers 204.
 
-`https://blazium.games/.well-known/search` searches the guides, the public articles, and public games. A developer host searches that developer's indexable listings and the same guides. `https://docs.blazium.games/.well-known/search` searches doc sections and the skill pages. The docs index is built from `docs/**/*.md` and the skills, and it does not include `llms-full.txt`. Each doc page also has a Markdown twin (`/docs/cli` and `/docs/cli.md`) that starts with the same `agent:` block. A guide's `.md` URL starts with that block too. A blog post links its CDN Markdown file when the article has one.
+`https://blazium.games/.well-known/search` searches the guides, the public articles, and public games. A developer host searches that developer's indexable listings and the same guides.
+
+[Search the documentation for Chauffeur](https://blazium.games/.well-known/docs-search?q=chauffeur) to see results from the manual and skill pages. The documentation host serves the [public index](https://docs.blazium.games/.well-known/search-index.json). The main site runs the query. The docs index is built from `docs/**/*.md` and the skills, and it does not include `llms-full.txt`.
+
+Each doc page also has a Markdown twin (`/docs/cli` and `/docs/cli/index.md`) that starts with the same `agent:` block. A guide's `.md` URL starts with that block too. A blog post links its CDN Markdown file when the article has one.
 
 The human search box stays `https://blazium.games/browse?search={search_term_string}`. Catalog search for people stays `GET /api/v1/public/search`. The search URL is not in the sitemaps.
 
@@ -89,7 +93,7 @@ The root site's `llms.txt`, `llms-full.txt`, `skill.md`, and agent skills index,
 - OAuth protected-resource metadata (RFC 9728) for [the developer server](https://mcp.blazium.games/.well-known/oauth-protected-resource/mcp) and [the player server](https://mcp.blazium.games/.well-known/oauth-protected-resource/player)
 - The public API's OpenAPI 3.1 description, as the `service-desc` of `https://api.blazium.online/api/v1/public/`: [JSON](https://api.blazium.online/api/v1/public/openapi.json) and [YAML](https://api.blazium.online/api/v1/public/openapi.yaml). Its `service-doc` is the [public API reference](./api-reference.md).
 - The [editor asset library](./editor-asset-library.md) repository URL: `https://api.blazium.online/api/v1/public/asset-library`
-- Agent search (`text/markdown`): [https://blazium.games/.well-known/search](https://blazium.games/.well-known/search) with `?q=`
+- Agent search (`text/markdown`): [example store search](https://blazium.games/.well-known/search?q=chauffeur) and [example documentation search](https://blazium.games/.well-known/docs-search?q=chauffeur)
 - Public JSON: [search](https://api.blazium.online/api/v1/public/search), [articles](https://api.blazium.online/api/v1/public/articles), and [sitemap](https://api.blazium.online/api/v1/public/sitemap)
 - Blog RSS: [https://cdn.blazium.online/articles/rss.xml](https://cdn.blazium.online/articles/rss.xml)
 

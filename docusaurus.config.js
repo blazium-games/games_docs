@@ -6,10 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import {themes as prismThemes} from 'prism-react-renderer';
-import {writeDocsArtifacts} from './scripts/lib/docs-corpus.mjs';
-
-const AGENT_INSTRUCTIONS = 'Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.';
-const DOCS_SEARCH = 'https://docs.blazium.games/.well-known/search?q={query}';
+import {AGENT_INSTRUCTIONS, DOCS_SEARCH, SKILLS_INDEX, writeDocsArtifacts} from './scripts/lib/docs-corpus.mjs';
 
 function agentDocs() {
   return {
@@ -65,6 +62,7 @@ const config = {
     {tagName: 'meta', attributes: {name: 'agent:documentation', content: 'https://docs.blazium.games/docs/discovery'}},
     {tagName: 'link', attributes: {rel: 'search', type: 'text/markdown', href: DOCS_SEARCH}},
     {tagName: 'link', attributes: {rel: 'mcp', href: 'https://mcp.blazium.games/developer/server-card'}},
+    {tagName: 'link', attributes: {rel: 'describedby', type: 'application/json', href: SKILLS_INDEX, title: 'Blazium Games skills index'}},
     {tagName: 'link', attributes: {rel: 'ai-catalog', type: 'application/ai-catalog+json', href: 'https://blazium.games/.well-known/ai-catalog.json'}},
     {tagName: 'link', attributes: {rel: 'alternate', type: 'application/mcp-server-card+json', href: 'https://mcp.blazium.games/developer/server-card', title: 'Blazium Games MCP server'}},
     {tagName: 'link', attributes: {rel: 'alternate', type: 'application/mcp-server-card+json', href: 'https://mcp.blazium.games/player/server-card', title: 'Blazium Games player MCP server'}},

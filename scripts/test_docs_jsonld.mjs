@@ -44,5 +44,6 @@ test("a doc page graph is a TechArticle with breadcrumbs and one organization", 
   assert.ok(theme.includes('rel="alternate"'));
   const config = readFileSync(join(root, "docusaurus.config.js"), "utf8");
   assert.ok(config.includes("agent:endpoint"));
-  assert.ok(config.includes("https://docs.blazium.games/.well-known/search?q={query}"));
+  assert.ok(config.includes("rel: 'search'"));
+  assert.ok(config.includes("rel: 'describedby'"));
 });
