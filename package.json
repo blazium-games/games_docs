@@ -20,7 +20,8 @@
     "discovery": "node scripts/discovery.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:cli-docs": "node scripts/check-cli-docs.mjs",
-    "test": "node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs"
+    "sync:privacy-policy": "node scripts/sync-privacy-policy.mjs",
+    "test": "node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs scripts/test_privacy_policy_sync.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
