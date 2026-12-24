@@ -83,12 +83,7 @@ Every plan has lobbies. The limits grow with the plan so a game that is succeedi
 | Grow | 128 | 16 | 4 | 16 KiB | Yes |
 | Scale | 1,024 | 32 | 8 | 64 KiB | Yes |
 
-By default, the lobby service only counts requests that go over the open lobby and player limits of a plan. It does not refuse them yet. Until it does, the same fixed limits apply to every plan:
-
-- 64 players in a lobby.
-- 32 open relay lobbies for a game, and 4 for a host. Scripted lobbies have no such limit.
-
-A request over a fixed limit is refused. Lobbies that are already open are never closed by a downgrade. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a limit, and how many would be with the limits of your plan.
+A request over a limit can be refused. When the plan's limit is the reason, the message names it and the plan that raises it, if there is one. Some requests over a limit may still succeed, so do not build a game that depends on that. Lobbies that are already open are never closed by a downgrade. Keys per lobby follow the data limits in the [Scripted API](./scripted-api.md) and lobby data store. The Lobby tab on your game's edit page shows your limits and how close the game is to them, and `chauffeur lobby analytics` or the `get_lobby_analytics` MCP tool shows how many lobbies were turned away at a limit.
 
 ## Scriptable call limits
 
