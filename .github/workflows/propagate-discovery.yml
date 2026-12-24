@@ -37,7 +37,7 @@ jobs:
           - repo: games_nginx
             flag: --site
             dir: public
-            paths: public docs-ref
+            paths: public server/connectors.json docs-ref
           - repo: games_mcp
             flag: --mcp
             dir: .
@@ -75,6 +75,12 @@ jobs:
         working-directory: svc
         run: |
           node ../docs/scripts/discovery.mjs ${{ matrix.flag }} ${{ matrix.dir }}
+          if [ "${{ matrix.repo }}" = games_nginx ]; then
+            # Generate from the same docs checkout before deciding whether to move the pin.
+            test ! -L server
+            node ../docs/scripts/connectors.mjs --site-profiles > "$RUNNER_TEMP/site-profiles.json"
+            mv -T "$RUNNER_TEMP/site-profiles.json" server/connectors.json
+          fi
           # A change that leaves the generated files alone does not need a PR; the pin can stay behind.
           if [ -z "$(git status --porcelain)" ]; then
             echo "Generated files already match"
