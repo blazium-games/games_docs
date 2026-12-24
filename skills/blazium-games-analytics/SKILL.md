@@ -28,7 +28,7 @@ You cannot choose a date range. Each number has the fixed period shown below, so
 ## 2. Periods
 
 - **30 days**: the last 30 days, up to now.
-- **Plan history**: as far back as the game's plan keeps data. Free is 45 days, Grow is 360 days and Scale is 5 years. `sapi.since` and `lobby.since` give the exact start. These are not all-time totals.
+- **Plan history**: as far back as the game's plan keeps data. Free is 45 days, Grow is 1 year and Scale is 5 years. `sapi.since` and `lobby.since` give the exact start. These are not all-time totals.
 - **All time**: no limit.
 
 There is no weekly total. For "this week", add up the last seven days of a `daily[]` list and say which days they are. `daily[]` counts all page actions, not visitors, and no field gives visitors per day. Say so, and offer the 30-day visitor number instead.
