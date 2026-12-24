@@ -3,6 +3,14 @@
 > Blazium Games is a game publishing platform, with an infrastructure focus.
 > Full documentation for language models: https://docs.blazium.games/llms-full.txt
 
+For a shorter reading, choose a topic.
+
+- [Teaching, enrollment and campus networks](https://docs.blazium.games/llms/teaching.txt)
+- [Finding, downloading and playing games](https://docs.blazium.games/llms/players.txt)
+- [Publishing a store page](https://docs.blazium.games/llms/publishing.txt)
+- [Uploading builds and images with chauffeur](https://docs.blazium.games/llms/uploads.txt)
+- [Browser games and embeds](https://docs.blazium.games/llms/browser.txt)
+
 ## Start here
 
 Other indexes: https://blazium.games/llms.txt and https://mcp.blazium.games/llms.txt.
