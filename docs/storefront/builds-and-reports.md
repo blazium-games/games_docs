@@ -49,6 +49,8 @@ Open **Analytics** from the project's Dashboard card or the bar at the top of th
 
 The downloads section splits downloads by where they came from, how players had access, which client they used, and why downloads were refused. See [Download analytics](../download-analytics.md).
 
+**Look up a player** shows one player's sessions, events and purchases, and exports or deletes their analytics. See [Look up one player](../player-data.md).
+
 **All analytics** on the Dashboard adds up every project.
 
 ## Crashes
