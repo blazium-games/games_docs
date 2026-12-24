@@ -33,6 +33,15 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `set_event_definitions` | `uid`, `definitions`, `confirm_remove` | mcp:analytics.write | Replaces the list. Refuses to remove an event that `confirm_remove` does not name |
 | `restore_event_definitions` | `uid`, `version_uid`, `confirm` | mcp:analytics.write | Shows what an earlier version changes. `confirm` restores it |
 | `get_event_results` | `uid`, `event_name`, `days`, `build`, `origin` | mcp:analytics.read | Counts by day and build, numbers of each field, and events that did not fit |
+| `list_event_schemas` | `uid` | mcp:analytics.read | Custom event schemas, built-in event catalog (`builtin_events`), field types, aggregations, and storage usage |
+| `list_event_references` | `uid`, optional `entity_type` | mcp:analytics.read | Registered reference entities (items, levels, enemies) and storage usage |
+| `upsert_event_schema` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations`, `confirm` | mcp:analytics.write | Safely adds or updates one schema; `confirm: false` runs a dry-run preview first, `confirm: true` saves |
+| `delete_event_schema` | `uid`, `event_name`, optional `confirm` | mcp:analytics.write | Safely removes one schema; `confirm: false` runs a dry-run preview first, `confirm: true` deletes |
+| `set_event_references` | `uid`, `references`, optional `dry_run` | mcp:analytics.write | Upserts up to 500 reference entities with names, categories, optional https `image_url`, and attributes |
+| `list_recent_events` | `uid`, optional `event`, `build`, `platform`, `session`, `origin`, `test_only`, `own_first`, `sent_via`, `from`, `to`, `limit`, `before` | mcp:analytics.read | Newest stored analytics events, filtered by event, build, session, or test runs |
+| `get_event_refusals` | `uid`, optional `days`, `build`, `origin`, `kind` | mcp:analytics.read | Refused events and telemetry batches with reasons, typo suggestions, and fixes |
+| `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | mcp:analytics.read | Dry-run checks 1 to 100 sample events without saving or counting refusals |
+| `check_analytics_setup` | `uid` | mcp:analytics.read | App id, builds, last event/session/test run, SDK version, refusals, and `missing_steps` |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |
@@ -139,7 +148,7 @@ The same feed as `events/list`, `events/poll`, `events/stream`, `events/subscrib
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
 | `list_event_subscriptions` | optional `uid` | | This account's webhook subscriptions: event, game, callback host, agent, last delivery, active. Never a callback URL or secret |
-| `list_game_events` | `uid`, optional `event` (`bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`), `cursor` | the event's read scope | The `events/poll` answer for one game. No cursor starts from now; pass the returned `cursor` next time |
+| `list_game_events` | `uid`, optional `event` (`analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`), `cursor` | the event's read scope | The `events/poll` answer for one game. No cursor starts from now; pass the returned `cursor` next time |
 | `revoke_event_subscription` | `sub_id` | | Stops one webhook subscription. `events/subscribe` makes a new one |
 
 ## Tools, mods and press
