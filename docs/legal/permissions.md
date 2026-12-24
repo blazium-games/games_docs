@@ -120,7 +120,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | `mcp:catalog.write` | Developer | Changing game pages (text, taxonomy, similar titles, dependencies, engine compatibility, license kind, images, admins) and replying to player reviews. Reads of your profile and games are always included. |
 | `mcp:build.write` | Developer | Managing builds and release channels, and reading deploy info and scan status. |
 | `mcp:crash.read` | Developer | Reading crash reports and crash groups, running crash analysis, and reading the crash webhook setting. The signing key is never shown back. |
-| `mcp:crash.write` | Developer | Changing crash webhooks and refreshing that game's signing key, which is shown once. Also covers the crash read routes. |
+| `mcp:crash.write` | Developer | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing that game's signing key, which is shown once. Also covers the crash read routes. |
 | `mcp:bugs.read` | Developer | Reading player bug tickets and the in-game bug reporter settings. The signing key is never shown back. |
 | `mcp:bugs.write` | Developer | Updating bug tickets and changing the in-game bug reporter. |
 | `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, turning Steam auth on or off, syncing the Steam item schema, and turning on inventory and transfers. The Web API key and ticket secret can be replaced but are never shown back. |

@@ -307,6 +307,31 @@ export function isFromBlazium(header, rawBody, signingKey) {
 
 An agent connected over MCP can watch `crash.created` (optionally for one `build_id`) from the [Events](./mcp/events.md) feed. It needs `mcp:crash.read` and sends no file URLs; read the crash with `get_crash`. A deploy key can read the same event with `chauffeur events tail --event crash.created`. These crash webhooks and their signing key are separate from event subscriptions.
 
+## Crashes on the website
+
+Open your game, then **Crashes and bugs**. The page has three views:
+
+- **Problems** lists crash groups: reports with the same cause. Filter by status, build, system, time and sender, and sort by the newest report, the newest problem or the most reports.
+- **Single reports** lists every report, newest first, with its files.
+- **Builds** shows how many devices ran each build without a crash, how many reached the game, how many crashed on start, and the median session. It uses launch events from the last 30 days. A build with fewer than 20 devices shows "Not enough data".
+
+Open a problem to read the stack of the crashed thread, the player's message, all its reports, and its history. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+
+Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
+
+### Status of a problem
+
+| Status | Meaning |
+|---|---|
+| Open | Nobody has dealt with it yet. |
+| Fixed | Fixed in a build you chose, or in the next version you release. |
+| Came back | It was fixed, and a report arrived from a later release. |
+| Ignored | Hidden from the open list until you open it, until a time, or until a number of new reports. Then it opens again by itself. |
+
+Releases are ordered by when they were uploaded or promoted to a channel, not by version number. Reports from the fixed version or an older one do not bring a problem back.
+
+The owner and accepted project managers can change the status, assign a problem to somebody on the team, and write a note. Every change is kept in the history.
+
 ## Reading crashes
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
@@ -323,7 +348,7 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 
 `list_game_crashes` takes `group`, `build_id`, `origin`, `since` and `limit` (1 to 100), and returns a `next` cursor for the following page.
 
-Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message, app version, and OS. A new report can take a few minutes to join a group.
+Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message and OS, so the same crash in two versions is one group. A new report can take a few minutes to join a group.
 
 In a [connected client](./connectors.md), the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
 
