@@ -60,6 +60,8 @@ A server has no player install, so do not send `boot_ok` or `crash` launch event
 
 A backend that already sends `X-Ingest-Secret` keeps working. Use a server key for anything new.
 
+If a project changes owner through a [project ownership handover](./storefront/team-and-keys.md#project-ownership-handover), all active server keys are revoked, the older `X-Ingest-Secret` is cleared, and crash notification webhooks are removed and disabled immediately. The new owner generates fresh server keys and re-adds webhooks after accepting.
+
 ## Official apps
 
 For a crash in the [Blazium Editor](https://blazium.app/download), Blazium Hub or Blazium Games Launcher, open the standalone crash reporter. It lists the reports waiting on this computer.

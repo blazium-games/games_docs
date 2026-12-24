@@ -43,6 +43,22 @@ Invites appear at the top of your Dashboard under **Admin invites**, as "Name in
 
 On the **Admins** tab, click **Remove** next to their name and confirm. This also revokes their MCP key for the project and any deploy key they created, and cancels their open deploy key requests.
 
+## Project ownership handover
+
+The owner can transfer a project to another verified Blazium Games account from **Edit -> Team**. The owner offers the handover on the website, and nothing changes until the recipient accepts on their **Dashboard** within 14 days. Agents, MCP keys, and deploy keys cannot initiate or accept a handover.
+
+### What happens to keys and webhooks
+
+Because server keys, mint keys, upload keys, the crash ingest secret, and webhooks belong to the project rather than a single person, accepting a handover revokes and removes all of them immediately in the same step as the ownership change:
+
+- **Game server keys** are revoked immediately (servers stop writing progress, calling the Scripted API, and sending reports).
+- **Item mint keys** are revoked immediately.
+- **Upload and deploy keys** (including personal upload devices), **anticheat server keys**, and **project MCP keys** are revoked immediately.
+- **Crash ingest secret** (`X-Ingest-Secret`) is cleared immediately.
+- **Webhooks and signing keys** for bug reports, crash notifications, sales, reviews, and MCP event subscriptions are removed and disabled, and queued webhook retries are dropped.
+
+Both the outgoing owner and the incoming owner are shown a pre-handover warning with exact counts of active keys and webhooks on the website and by email before anything changes. Plan a brief window for live game servers, upload pipelines, and webhook receivers so the new owner can create fresh keys in **Server keys**, **Upload keys**, and **Webhooks** right after accepting.
+
 ## Deploy keys
 
 A deploy key is two values for one project: an access token and a secret. chauffeur and CI need both.

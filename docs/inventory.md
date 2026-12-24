@@ -35,7 +35,7 @@ Give takes one item and one quantity, for one handle or email or a list. An unkn
 
 ## Mint keys
 
-A mint key is 128 characters, named, and shown once. The stored value is a hash. It can mint, set instance stats, socket, unsocket, and use items for players of that game. It cannot edit definitions, sync or transfer to Steam, list, or sell, and it is not a progress key. A player session cannot do those things. The game owner or an accepted admin can, on routes that name the player.
+A mint key is 128 characters, named, and shown once. The stored value is a hash. It can mint, set instance stats, socket, unsocket, and use items for players of that game. It cannot edit definitions, sync or transfer to Steam, list, or sell, and it is not a progress key. A player session cannot do those things. The game owner or an accepted admin can, on routes that name the player. If the project changes owner through a [project ownership handover](./storefront/team-and-keys.md#project-ownership-handover), all active mint keys are revoked immediately so the new owner can create fresh ones.
 
 ## Market
 
