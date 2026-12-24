@@ -6,7 +6,7 @@ description: Get one message when a player number of your game changes and one w
 
 # Alerts and weekly report
 
-Open **Edit -> Analytics -> Alerts** to set them. Every plan has all alerts and the weekly report. A plan only decides [how far back](./plans.md) your numbers go. School projects have neither.
+Open your game's **Analytics** page and choose **Alerts** to set them. Every plan has all alerts and the weekly report. A plan only decides [how far back](./plans.md) your numbers go. School projects have neither.
 
 ## Built-in alerts
 

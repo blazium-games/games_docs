@@ -34,13 +34,12 @@ Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-
 - funnels that follow a player through steps in order
 - A/B tests
 - remote configs, so changing values without a new build
-- reports by email
 - checking the receipt of a purchase
 - an SDK for Unity or Unreal that keeps events and tries again. You send them with [an HTTP request](./first-event.md#unity)
 
 If you need one of these every week, keep GameAnalytics for it.
 
-Retention, [cohort tables](../cohorts.md) and [player groups](./player-groups.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md).
+Retention, [cohort tables](../cohorts.md) and [player groups](./player-groups.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md), and get [a weekly report by email](../analytics-alerts.md#weekly-report).
 
 ## What you get here
 
