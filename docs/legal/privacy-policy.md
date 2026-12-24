@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: a912db7f7cae5d2de1e2b6a861d5e1226f0e9dccc68ab855d4898759268d9947
+canonical_source_sha256: c12affcf0ef14d24a49d1868d3334a11a0653052238a3a2ce6b7cbe0dda90654
 ---
 
 :::note
@@ -24,7 +24,7 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 - **Account information:** username, email address, password (stored as a hash), display name, avatar, and bio.
 - **Uploaded content:** game pages, descriptions, images, builds, and changelogs you publish.
 - **Communications:** messages you send to our email addresses or through support.
-- **Support tickets:** when you send a ticket from the [Support](https://blazium.games/support) page or from a class page, we keep the topic, the subject, your message, the best plan of your games or that you teach, and when you sent it. We post the topic, the subject and a short part of your message to a private Discord channel that only our staff can read. We do not add your name, email address or IP address to that post.
+- **Support tickets:** when you send a ticket from the [Support](https://blazium.games/support) page or from a class page, we keep the topic, the subject, your message, the best plan of your games or that you teach, and when you sent it. We post the topic, the subject and a short part of your message to a private Discord channel that only our staff can read. We do not add your name, email address or IP address to that post. When a staff member opens your ticket, Discord shows that person your full message, your account ID and, for a class, the class ID. We hide email addresses in the text and do not show yours. When a staff member answers, we store the answer in your ticket with the time and the Discord ID of the staff member, and our mail system sends it to the email address of your account. If you answer that email from the same address, we add your answer to the ticket.
 - **Email verification:** when you verify your email, we record the time it was verified.
 - **Authenticator app:** if you set one up, we keep its secret encrypted, a hash of each unused recovery code, and the last time step a code was accepted for, so a code cannot be used twice. If you choose to skip it, we record when you skipped.
 - **Legal acceptance:** which version of the Terms of Service and this Policy you accepted, and when.
@@ -152,7 +152,7 @@ The full list, with lifetimes, is on the [Permissions & Scopes](./permissions.md
 - **MCP event subscriptions:** deleted when they expire (at most 24 hours after your agent last renewed them), when you, your agent or our staff end them, when the agent's key loses access, and with your account. Events are not stored separately; they are read from the records described above.
 - **Mail delivery records:** for each email we send you (the address, the kind of email, and when it was asked for, sent, and accepted by the receiving server), kept for 30 days so we can find delivery problems.
 - **Inbound mail:** messages sent to Blazium support mailboxes, such as support@blazium.games and privacy@blazium.games, are stored for 30 days, and our staff can read them, subject to our staff mail policy.
-- **Support tickets:** kept with no end date, also after your account is deleted. When we delete your account, we remove the link between the ticket and your account. We do not change what you wrote, so a name or other personal detail that you typed stays in the ticket and in the Discord post. Your rights in [Your Rights](#7-your-rights) still apply.
+- **Support tickets:** kept with no end date, also after your account is deleted. Answers from staff and your answers by email are part of the ticket. When we delete your account, we remove the link between the ticket and your account. We do not change what you wrote, so a name or other personal detail that you typed stays in the ticket and in the Discord post. Your rights in [Your Rights](#7-your-rights) still apply.
 - **Bug tickets:** a ticket marked fixed or closed is deleted, with its attachments, 90 days later.
 - **Game data stores:** kept until the game removes them or they reach the expiry the game set, and deleted with your account.
 - **Developer webhooks:** a notice waiting to be sent is kept until it is delivered or has failed 8 times. For each address we keep only the result of the last delivery, not the notice.
