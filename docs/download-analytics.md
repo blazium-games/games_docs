@@ -114,7 +114,40 @@ The store funnel shows three totals for the same 30 days. They are not linked to
 ### Numbers from before 24 December 2026
 
 - Until then, a second project that someone opened in the same tab was not counted for that project. Older visits, visitors and countries can be too low, and a rise from that day can be this fix.
-- Until then, the site a visitor came from was stored as our own page address. Those older values are not repaired and are not shown anywhere. Since then it is not stored.
+- Until then, the site a visitor came from was stored as our own page address. Those older values are not repaired and are not shown anywhere.
+
+## Where players come from
+
+Your project's **Analytics** page links to **Where players come from**. It shows which websites and campaigns led to visits of your store page. The report is free on every plan. How far back it goes follows [your plan](https://blazium.games/pricing): 45 days on Free, 1 year on Grow, 5 years on Scale.
+
+While the page says "Sources are not collected yet", nothing about sources is stored. You can already make links.
+
+Which source led to a download, first launch, browser play, follow or purchase is not collected yet. Those columns say "Not collected yet" instead of 0.
+
+### What is kept
+
+For each visit of your store page:
+
+- The host name of the website the visitor came from, for example `reddit.com`. The rest of the address is not kept.
+- Four tags from the link to your page: `utm_source`, `utm_medium`, `utm_campaign` and `utm_content`. Nothing else in the link is kept.
+
+Tags are stored in lower case, with at most 100 characters. A tag that looks like an email address, a phone number, a long number, a link or a key is dropped. A person's name can't be recognized, so don't put one in a tag.
+
+This is the same for visitors who decline analytics cookies. It adds no visitor ID and stores nothing new on their device.
+
+### How results are counted
+
+- **Visits** are the times your store page was opened from that source.
+- **Visitors** are the browser tabs those visits came from.
+- **Back on day 7** is not available yet. The page says so instead of showing 0.
+
+### Make a link
+
+At the bottom of the page, fill in a source, and a medium, campaign or content if you want them. You get a short link such as `https://blazium.games/l/dmqwk7rz` and a QR code to download. A short link always leads to your own store page. A project can have 200 links.
+
+When you delete a link, it and its QR code stop working. Its numbers stay in the report.
+
+You can also add the tags to your store page address yourself, for example `?utm_source=reddit&utm_campaign=demo-week`.
 
 ## Plays
 
