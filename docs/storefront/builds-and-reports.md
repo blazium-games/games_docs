@@ -53,7 +53,7 @@ The downloads section splits downloads by where they came from, how players had 
 
 ## Crashes
 
-**Crashes** lists reports from builds that include the crash reporter, with the severity, platform, version and message. **Dump**, **Log** and **Stack trace** download the files; each link works for an hour. See [Crash reporting](../crash-reporting.md).
+**Crashes** lists reports from builds that include the crash reporter, with the platform, version, build and message. **Dump**, **Log** and **Stack trace** download the files; each link works for an hour. See [Crash reporting](../crash-reporting.md).
 
 ## Sales
 
