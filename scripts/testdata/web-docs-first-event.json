@@ -1,0 +1,39 @@
+{
+ "sdk": "web-docs-first-event",
+ "repository": "games_docs",
+ "version": "scripts/testdata/web-docs-first-event.json",
+ "recorded": "node with a made-up page, running the browser sample of docs.blazium.games/docs/analytics/first-event with web/blazium-sdk.js 1.2.0 of games_sdk c48ef4c.",
+ "requests": [
+  {
+   "id": "first-event-browser",
+   "path": "/api/v1/public/events",
+   "headers": {
+    "x-app-id": "11111111-1111-4111-8111-111111111111",
+    "x-build-id": "22222222-2222-4222-8222-222222222222"
+   },
+   "body": {
+    "partial": true,
+    "editor_test": true,
+    "events": [
+     {
+      "event": "level_complete",
+      "event_id": "ade600d2d589a2b12c7f0fe06a63562b",
+      "session_id": "91effedd1bd2923bad0b61f7a4dc570e",
+      "client_time": 1798104318,
+      "anonymous": true,
+      "platform": "web",
+      "sdk_version": "blazium-web/1.2.0",
+      "language": "en-US",
+      "score": 120,
+      "level": "1-1",
+      "attempt": 1
+     }
+    ]
+   },
+   "want": {
+    "status": 202,
+    "count": 1
+   }
+  }
+ ]
+}

@@ -143,13 +143,25 @@ export function outputs(data) {
   return {"docs/connectors.md":parts.join("\n\n") + "\n", "README.md":README, "static/llms.txt":llms};
 }
 
-if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const data = JSON.parse(read("connectors.json"));
-  validate(data);
-  const check = process.argv.includes("--check");
+// Match games_nginx/scripts/sync-connectors.mjs without running downstream
+// code in the refresh job. Keep local editor fields out of the website copy.
+export function siteProfiles(catalog) {
+  const agents = catalog.agents.map(({ id, name, docs, checked, status, oauth, setup, limits, hostedCommand, checkedWith }) =>
+    ({ id, name, docs, checked, status, oauth, setup, limits, hostedCommand, checkedWith: checkedWith || "" }));
+  return JSON.stringify({ servers: catalog.servers, agents, packs: catalog.packs }, null, 2) + "\n";
+}
+
+function guides(data, check) {
   for (const [path, body] of Object.entries(outputs(data))) {
     if (check) assert.ok(read(path) === body, path + " is stale. Run npm run connectors.");
     else writeFileSync(resolve(root, path), body);
   }
   console.log((check ? "Checked" : "Generated") + " setup instructions for " + data.agents.length + " clients.");
+}
+
+if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const data = JSON.parse(read("connectors.json"));
+  validate(data);
+  if (process.argv.includes("--site-profiles")) process.stdout.write(siteProfiles(data));
+  else guides(data, process.argv.includes("--check"));
 }

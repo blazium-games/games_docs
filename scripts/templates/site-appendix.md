@@ -40,7 +40,7 @@ Quoted from [Plans](https://docs.blazium.games/docs/plans) (`docs/plans.md` as o
 - A new game is Free. The Free price is $0. An owner or admin can read 45 days of history.
 - On every plan, a sale costs the developer nothing: the buyer pays a service fee of 8% + $0.25 on top of the price. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Buyers pay card processing.
 - Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for compatible clients, plus the CLI. Free publishes to the Blazium store, the web player, BlaziumLauncher, Steam, Itch.io, Epic, Google Play, the Apple App Store, and Discord Activities. Other platforms need Grow. Free also includes lobbies (relay, or scripted with Luau).
-- Free lobby limits: 32 open lobbies per game, 4 players per lobby, 2 open lobbies per host, and 4 KiB of lobby data per lobby. STUN/TURN relay is not on Free.
+- Free lobby limits: 4 players in each lobby, 32 open lobbies per game (4 × 32 = 128 players in total), 2 open lobbies per host, and 4 KiB of lobby data per lobby. STUN/TURN relay is not on Free.
 - Grow is $29 per game per month and Scale is $99 per game per month. Paid yearly, Grow is $278.40 and Scale is $950.40 per game.
 
 ## Guides

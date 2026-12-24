@@ -12,6 +12,11 @@ The weekly check rejects expired profiles, missing client entries, stale generat
 
 ## Release checks
 
+The discovery refresh PR for games_nginx includes the public connector profiles.
+Review `server/connectors.json` alongside `docs-ref`, even when the public files
+are unchanged. Run `node scripts/connectors.mjs --site-profiles` in the pinned
+docs checkout to reproduce the website copy on standard output.
+
 When a server release changes its public tools, run `npm run refresh:counts`.
 This reads both public server cards and updates the documented version and tool counts.
 Review the Markdown diff before publishing. The normal plugin check compares the same

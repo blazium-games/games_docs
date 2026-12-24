@@ -216,7 +216,7 @@ A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and 
 
 ### Room, runtime, and execution limits
 
-- **Room capacity**: see [Lobby limits](../plans.md#lobby-limits) (`Free`: 32 lobbies, 4 players/lobby, 2 per host, 4 KiB data, no TURN; `Grow`: 128 lobbies, 16 players, 4 per host, 16 KiB, TURN; `Scale`: 1,024 lobbies, 32 players, 8 per host, 64 KiB, TURN).
+- **Room capacity**: see [Lobby limits](../plans.md#lobby-limits) (`Free`: 4 players in each lobby, 32 open lobbies, 2 per host, 4 KiB of data per lobby, no TURN; `Grow`: 16 players in each, 128 open, 4 per host, 16 KiB, TURN; `Scale`: 32 players in each, 1,024 open, 8 per host, 64 KiB, TURN).
 - **Execution budgets**: general callbacks run with a 1M instruction / `1 s` / `8 MiB` sandbox ceiling; `_on_lobby_tick`, `sapi.*` async callbacks, `system.http_request` callbacks, and backend callbacks have a `20 ms` budget; `lobby.rpc.register` handlers have a `50 ms` budget.
 - **Persistent store**: uses the same per-plan key/value/scope/data-ops ceilings as the Scripted API (`16` / `64` / `128` data ops per callback).
 
