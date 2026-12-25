@@ -122,7 +122,7 @@ Open your project's **Analytics** page and choose **Sources** for **Where player
 
 While the page says "Sources are not collected yet", nothing about sources is stored. You can already make links.
 
-Which source led to a download, first launch, browser play, follow or purchase is not collected yet. Those columns say "Not collected yet" instead of 0.
+The report also shows the downloads, first launches, browser plays, follows, purchases and earnings that each source led to. Sources are collected from 24 December 2026. Purchases and earnings are only for the owner and the managers of the project.
 
 ### What is kept
 
@@ -139,7 +139,7 @@ This is the same for visitors who decline analytics cookies. It adds no visitor 
 
 - **Visits** are the times your store page was opened from that source.
 - **Visitors** are the browser tabs those visits came from.
-- **Back on day 7** is not available yet. The page says so instead of showing 0.
+- **Back on day 7** is the share of new players who played again 7 days after their first day, and how many players that is about. It only counts signed-in players who first played on or after the download or browser play from that source, in a game that sends [analytics events](./analytics/index.md). They count once those 7 days are over. Until then the page says "No players to count yet" instead of 0.
 
 ### Make a link
 

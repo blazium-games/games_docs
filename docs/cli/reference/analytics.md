@@ -1,16 +1,16 @@
 ---
 title: Analytics
 sidebar_position: 40
-description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, and convert and sync event schemas and references."
+description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, follow events as they arrive, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
 ---
 
 # Analytics
 
 :::note
-`query`, `export` and `metrics` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
+`query`, `export`, `metrics` and `live` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
 :::
 
-`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
+`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `live` prints events as they arrive. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
 
@@ -78,6 +78,73 @@ Lists every number with its meaning, and the names each one can be split and fil
 chauffeur analytics metrics
 ```
 
+### `chauffeur analytics live`
+
+Prints the last events that a game sent and then each new one, until you press Ctrl+C. It asks every five seconds, like the **Live events** page of the website. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+
+**Needs.** The same login as [`analytics query`](#chauffeur-analytics-query). A deploy key cannot do this.
+
+```bash
+# Follow your own test run
+chauffeur analytics live --game <game_uid>
+
+# Keep the level_end events of players in a file, one JSON line for each event
+chauffeur analytics live --game <game_uid> --event level_end --origin players --json > level_end.jsonl
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--event` | name | all | Only this event |
+| `--build` | build ID | all | Only this build |
+| `--platform` | `windows`, `linux`, `macos`, `android`, `ios`, `web` | all | Only builds for this platform |
+| `--origin` | `players`, `all`, `player`, `tester`, `developer`, `test`, `server` | `all` | Who sent it |
+| `--sent-via` | `app`, `web_player`, `server_key`, `ingest_secret`, `code`, `account` | all | How it came |
+| `--session` | session ID | all | Only this session |
+| `--show` | 0 to 50 | 10 | Earlier events to print first |
+| `--once` | flag | off | Print the earlier events and stop |
+
+A line has the time in UTC, the event, who sent it, the build and the fields. `yours` means that the event came from you or a tester and does not count as a player. `does not fit` says why an event does not match its definition. Refused events are not in this list. The **Live events** page shows them with the reason.
+
+After a busy moment `live` reads up to 250 events back. If there are more, it says that some are left out. A game that sends many events is easier to follow with `--event` or `--build`.
+
+### `chauffeur analytics check`
+
+Scans local project scripts (`.gd`, `.cs`, `.cpp`, `.h`, `.ts`, `.js`, `.luau` and `.lua`) for analytics event calls and compares each event name against Blazium Games' built-in events and local schema definitions. Nothing is sent over the network: your project code and events stay on your machine.
+
+When an event name is not built-in or listed in the local schemas, `check` prints `file:line` and the closest matching name, then exits with code `1` so CI stops before a build is pushed.
+
+```bash
+chauffeur analytics check --dir .
+chauffeur analytics check --dir . --schemas analytics.json --json
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--dir` | path | `.` | Project directory to scan locally |
+| `--schemas` | paths | auto-detects local schema files such as `analytics.json` | One or more local JSON or YAML event schema files |
+| `--no-builtins` | flag | off | Disallow built-in game events unless they are also listed in `--schemas` |
+| `--strict-dynamic` | flag | off | Fail when an analytics call passes a variable or expression instead of a literal event name |
+
+### `chauffeur analytics codegen`
+
+Generates strongly-typed event name constants and helper functions from Blazium Games' 14 built-in game events and an optional local schema file. Runs completely offline and never sends project files over the network.
+
+```bash
+chauffeur analytics codegen --lang gdscript --out scripts/analytics_events.gd
+chauffeur analytics codegen --lang csharp --in analytics.json --namespace MyGame.Analytics --out AnalyticsEvents.cs
+chauffeur analytics codegen --lang cpp --in analytics.json --out analytics_events.hpp
+chauffeur analytics codegen --lang ts --in analytics.json --out src/analyticsEvents.ts
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--lang` | `gdscript`, `csharp`, `cpp`, `ts` | none (required) | Target language for generated wrappers |
+| `--in` | path | none | Optional local JSON or YAML schema definitions file |
+| `--out` | path | stdout | Output file path |
+| `--class` | name | `BlaziumAnalyticsEvents` | Generated class name for GDScript or C# |
+| `--namespace` | name | none | Generated namespace for C# or C++ |
+| `--include-builtins` | boolean | `true` | Include the 14 built-in game events alongside custom definitions |
+
 ### `chauffeur analytics convert`
 
 Converts a file into a manifest, either as references (one entity per row, such as an item) or as an event schema.
@@ -111,7 +178,7 @@ Syncs a manifest, or a raw JSON, YAML, CSV, TSV, INI or TOML file, to a game's a
 
 **Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:write` scope.
 
-References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list, so the command first prints which events would be added, changed and removed. It removes nothing unless you pass `--allow-remove`. A file without events is refused, and so is a record without an `event` key. An API key can send at most 8 KB in one request, so a larger schema file needs a login token.
+References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list, so the command first prints which events would be added, changed and removed. It removes nothing unless you pass `--allow-remove`. A file without events is refused, and so is a record without an `event` key. One request can have at most 2 MB.
 
 ```bash
 chauffeur analytics sync --in items_manifest.json --game <game_uid> --dry-run

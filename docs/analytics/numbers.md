@@ -72,7 +72,7 @@ The game ID and the build ID are public, so someone else could send events with 
 | Downloads | Download attempts that went through. Refused attempts are listed apart |
 | Browser plays | Plays in the browser player. They are not in the downloads |
 
-The store funnel, under **Fixed totals**, shows visits, downloads and purchases of the same 30 days. They are three separate totals. They do not follow one visitor from the visit to the purchase. The page shows them for each 100 visits.
+The store funnel, under **Fixed totals**, shows visits, downloads and purchases of the same 30 days. They are three separate totals. They do not follow one visitor from the visit to the purchase. The page shows them for each 100 visits. Only the owner and the managers of the project see purchases and earnings. For other team members the page says that they are hidden.
 
 The exact rules, and who is left out, are in [Download analytics](../download-analytics.md).
 

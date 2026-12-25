@@ -29,7 +29,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `list_preview_applications` | `uid`, optional `before` | Applicants for an alpha or beta, newest first. Username and seat, never an email. `pending` counts everyone waiting. `next_before` is the next page |
 | `decide_preview_application` | `uid`, `user_uid`, `username` (invite), `action` (`accept`, `decline`, `remove`, `grant`, or `invite`), optional `idempotency_key` | Accept grants a preview seat. Decline and remove revoke it. `invite` grants a seat by username. `grant` gives that person ownership and waits for the account owner. A seat does not unlock the other sold channel. Write |
 | `grant_preview_ownership` | `uid`, `confirm` (must be true), optional `idempotency_key` | Gives ownership to every current preview holder. Skips people who already own the game. Waits for the account owner. Write |
-| `get_game_analytics` | `uid`, optional `build` | Store page views and visitors, the 30-day `downloads` and `plays` blocks, the store funnel, sign-ins and connections, registered funnel events, stable build health, and Scripted API and lobby use. The periods are fixed: 30 days, or the [plan's history](../plans.md). Days are UTC. `build` limits only the registered events. `truncated` marks a block that hit its row limit. `failed_blocks` names each of `events`, `sapi` and `lobby` that could not be loaded. Their numbers are unknown, even where they read 0. See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
+| `get_game_analytics` | `uid`, optional `build` | Store page views and visitors, the 30-day `downloads` and `plays` blocks, the store funnel, sign-ins and connections, registered funnel events, stable build health, and Scripted API and lobby use. The periods are fixed: 30 days, or the [plan's history](../plans.md). Days are UTC. `build` limits only the registered events. `truncated` marks a block that hit its row limit. `failed_blocks` names each of `events`, `sapi` and `lobby` that could not be loaded. Their numbers are unknown, even where they read 0. Purchases and earnings are only for the owner and the managers, and a key needs `mcp:read` or `mcp:money`. For others they are null, `sales_visible` is false and `sales_hidden_reason` says why. See [Download analytics](../download-analytics.md) and [Progress](../progress.md) |
 | `query_analytics` | `uid`, `metrics`, optional `more_games`, `from`, `to`, `step`, `group_by`, `filters`, `compare_to`, `sort`, `limit`, `next` | Numbers over dates you choose: players (active, new, returning, retention, playtime), store visits, downloads, browser plays, sales and custom events. Split them by up to two fields, filter them and compare them with another period. `to` is the first day that is not counted. An answer has at most 200 rows. When there are more, it has `next`: send it back with the same arguments to read on. `notes` says what to tell the person, such as rows left out, too few players, or days the [plan's history](../plans.md) does not show. A value of `null` is not known, and is not 0. Player numbers are `null`, with a `reason`, until the daily player numbers are worked out. Sales need the owner or a manager of the game. A key needs `mcp:read` or `mcp:analytics.read` |
 | `query_retention` | `uid`, optional `days` (1, 3, 7, 14, 30), `rolling`, `cohort` (`total`, `day`, `week`, `month`), `from`, `to`, `group_by`, `filters`, `compare_to`, `next` | How many new players came back 1, 3, 7, 14 or 30 days after their first day. With `rolling` a later day counts too. With fewer than 20 players there is no share, and `notes` says so |
 | `list_analytics_metrics` | | The numbers `query_analytics` can answer, with their meaning, unit and the fields that split them |
@@ -53,6 +53,16 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
 | `restore_event_definitions` | `uid`, `version_uid`, optional `confirm` | Says what an earlier version would change. With `confirm` it goes back to that version. Covered by `mcp:analytics.write` |
 | `get_event_results` | `uid`, optional `event_name`, `days`, `build`, `origin` | Counts by day and build, and events that did not fit. With `event_name` also the numbers of each field. `complete: false` means the numbers could not be worked out |
+| `list_event_schemas` | `uid` | Custom event schemas alongside Blazium's built-in event catalog (`builtin_events`), allowed field types, aggregations, and metadata storage usage. Covered by `mcp:analytics.read` |
+| `list_event_references` | `uid`, optional `entity_type` | Registered reference entities (items, levels, enemies, characters) with names, categories, image URLs, attributes, and storage usage. Covered by `mcp:analytics.read` |
+| `upsert_event_schema` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations`, `confirm` | Safely adds or updates one custom event schema without touching others. Leave `confirm` false first for a dry-run preview; pass `confirm: true` to save. Covered by `mcp:analytics.write` |
+| `delete_event_schema` | `uid`, `event_name`, optional `confirm` | Safely removes one custom event schema without touching others. Leave `confirm` false first for a dry-run preview; pass `confirm: true` to delete. Covered by `mcp:analytics.write` |
+| `set_event_references` | `uid`, `references`, optional `dry_run` | Upserts up to 500 reference entities with human-readable names, categories, optional public https `image_url`, and attributes. Pass `dry_run: true` to preview bytes first. Covered by `mcp:analytics.write` |
+| `list_recent_events` | `uid`, optional `event`, `build`, `platform`, `session`, `origin`, `test_only`, `own_first`, `sent_via`, `from`, `to`, `limit`, `before` | Newest stored analytics events, filterable by event name, build, session, or developer/test runs (`test_only` or `own_first`). Follow `next` via `before`. Covered by `mcp:analytics.read` |
+| `get_event_refusals` | `uid`, optional `days`, `build`, `origin`, `kind` | Refused analytics events and telemetry batches with counts, reasons, closest-name typo suggestions, and fixes. Covered by `mcp:analytics.read` |
+| `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | Dry-run validates 1 to 100 sample events against built-in specs, custom schemas, funnel writers, and references without saving anything or counting refusals. Covered by `mcp:analytics.read` |
+| `check_analytics_setup` | `uid` | Checks `app_id`, registered builds, last event, last session, last test run, SDK/engine versions, recent refusals, and `missing_steps`. Covered by `mcp:analytics.read` |
+| `get_level_report` | `uid`, optional `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | Per-level progression report from `level_start`, `level_complete` and `level_fail`: started, completed, failed, stopped, win share (percentages hidden below 20 players), average attempts to win (SDK or computed server-side), time to win, score spread, largest drop-off highlights, reference names/images, and side-by-side two-build comparison (`mcp:analytics.read`) |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
@@ -77,8 +87,8 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `request_crash_download` | `uid`, `crash_id`, `kind` | Private download URL for `dump`, `log`, or `stack`, valid for 1 hour. Covered by `mcp:crash.read` |
 | `request_symbol_download` | `uid`, `build_id`, `symbol_uid` | Private download URL for one Breakpad symbol file of a build (`symbol_uid` from `list_build_symbols`), valid for 1 hour. `chauffeur builds symbols pull` downloads every file of a build |
 | `request_build_file_download` | `uid`, `build_id`, `file_uid` | Short-lived private download URL for one scanned file of a build you manage (`file_uid` from `list_game_builds`), valid for 5 minutes. Web builds are not downloaded, and a file that is still being scanned or was rejected answers an error. `chauffeur builds files pull` downloads every file of a build |
-| `get_crash_reporter` | `uid` | Reads crash webhooks: enabled, webhook URLs, and last delivery status. The signing key is never returned (refresh it with `set_crash_reporter`). The key is not the bug reporter key. Covered by `mcp:crash.read` |
-| `set_crash_reporter` | `uid`, optional `enabled`, `webhooks`, `refresh_signing_key` | Turns crash webhooks on, replaces up to five https URLs, or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:crash.write` |
+| `get_crash_reporter` | `uid` | Reads crash webhooks (enabled, webhook URLs, last delivery status) and `web_errors`, which says whether the browser player [asks players for error reports](../script-errors.md#errors-in-the-browser-player). The signing key is never returned (refresh it with `set_crash_reporter`). The key is not the bug reporter key. Covered by `mcp:crash.read` |
+| `set_crash_reporter` | `uid`, optional `enabled`, `web_errors`, `webhooks`, `refresh_signing_key` | Turns crash webhooks on, replaces up to five https URLs, turns error reports of browser players on or off (`web_errors`), or refreshes the signing key. A refresh returns only the new key. Covered by `mcp:crash.write` |
 | `list_mcp_keys` | none | Account key prefixes only. Account only |
 | `get_setup` | none | Account, games, public URLs, latest `build_id`. No secrets. Account only |
 | `get_deploy_info` | `uid` | Upload, crash, and page URLs, and the build list. get_deploy_info lists the short code only. It does not include the access token or the secret |
@@ -121,6 +131,17 @@ See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sap
 | `enable_sapi_feature` | `uid`, `feature`, `with_dependencies` | Turns one feature on for a game you own. Needs feature management on (`manage_sapi_features`). A feature that needs others is refused unless `with_dependencies` is true. A sensitive feature (economy, items, inbox, lobby) returns `approval_required`: approve it with `approve_request`, then retry with the same `idempotency_key`. The owner is emailed. Owner only: an admin or a deploy key cannot |
 | `disable_sapi_feature` | `uid`, `feature`, optional `cascade` | Turns one feature off. Refused while an enabled feature needs it, unless `cascade` is true. Covered by `mcp:catalog.write` |
 
+### Remote config
+
+Remote config builds on Scripted API public config so games can change typed settings without shipping a new build. Clients fetch evaluated values without signing in via `GET /api/v1/public/config` (with `ETag` / `If-None-Match` caching), and analytics events can attach the active `config_version`.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `get_remote_config` | `uid`, optional `include_history`, `limit` (1-50, default 20) | Reads the game's remote config draft, live snapshot, version metadata, and optionally recent published versions |
+| `set_remote_config` | `uid`, `settings`, optional `dry_run`, `confirm`, `publish`, `note` | Validates and updates the remote config draft (typed `string`, `number`, `bool`, or `json` settings, rules targeting `builds`, `platforms`, `countries`, `languages`, `new_player`, `rollout_percent`, or `segment_id`, and UTC schedules). Run with `dry_run=true` first to preview the diff, then pass `dry_run=false` and `confirm=true` to save (and optionally `publish=true`). Values that look like API keys, tokens, or passwords are refused. Covered by `mcp:catalog.write` |
+| `publish_remote_config` | `uid`, optional `dry_run`, `confirm`, `note` | Publishes the saved remote config draft into a new live version for players. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to publish. Covered by `mcp:catalog.write` |
+| `rollback_remote_config` | `uid`, optional `target_version`, `dry_run`, `confirm`, `note` | Rolls back live remote config in one step to the previous version (`target_version` omitted or `0`) or a chosen historical version. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to roll back. Covered by `mcp:catalog.write` |
+
 ### Lobby data
 
 See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the Scripted API's data, with the same shape. It works on every plan; Grow and Scale raise the quota.
@@ -143,12 +164,13 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `list_channels` | `uid` | Each channel's build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
-| `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
-| `rollback_channel` | `uid`, `channel` | Moves the channel back to the build it pointed at before. Nothing is deleted. Write |
+| `list_channels` | `uid` | Each app's channels with their build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
+| `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel of the build's app at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
+| `rollback_channel` | `uid`, `channel`, `app` | Moves one app's channel back to the build it pointed at before. Nothing is deleted. `app` is needed when other apps are on this channel: `main` for the main app, or the app id from `list_channels`. Rolling back `stable` needs the human's approval. Write |
 | `list_crash_groups` | `uid`, optional `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | Crash groups, most recently seen first, up to 100 a page (`next_page`), with `status`, `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash`. `sort` is `last_seen`, `first_seen` or `count` |
 | `get_crash_group` | `uid`, `group` | One crash group with its frames, counts per build, assignee, note, `history` and `revision`. Covered by `mcp:crash.read` |
 | `update_crash_group` | `uid`, `group`, `revision`, and at least one of `status`, `assignee`, `note` | `status` is `open`, `fixed` (optional `fixed_build_id`) or `ignored` (optional `ignored_until` or `ignore_events`). A `revision` that is out of date answers `409`. The change is kept in the group's history with the agent's name. Covered by `mcp:crash.write` |
+| `list_script_errors` | `uid`, optional `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | [Script errors](../script-errors.md) that did not end the game, [grouped](../script-errors.md#how-errors-are-grouped) by type, files and functions, with file, line, stack, `count`, `runs` and counts per build. They are not part of any crash number. Release exports [leave some errors out](../script-errors.md#what-a-release-export-reports). Covered by `mcp:crash.read` |
 | `get_build_provenance` | `uid`, `file_uid` | Uploader, how it was uploaded (`deploy_key` with an 8-character `key_ref`, or `website`), upload time, checksum, and scan history. Never returns a secret |
 
 Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message and OS before that. A new report can take a few minutes to join a group.
@@ -222,7 +244,7 @@ The same feed as the `events/*` methods (see [Events](./events.md)), for agents 
 | Tool | Inputs | Notes |
 |------|--------|-------|
 | `list_event_subscriptions` | optional `uid` | This account's webhook subscriptions: event, game, callback host, agent, last delivery, and whether delivery is active. Never returns a callback URL or a secret |
-| `list_game_events` | `uid`, optional `event` (`bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`; default `bug.created`), `cursor` | The `events/poll` answer for one game. The first call starts from now; pass the returned `cursor` next time |
+| `list_game_events` | `uid`, optional `event` (`analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, `build.scanned`; default `bug.created`), `cursor` | The `events/poll` answer for one game. The first call starts from now; pass the returned `cursor` next time |
 | `revoke_event_subscription` | `sub_id` | Stops one subscription at once. `events/subscribe` makes a new one |
 
 ### Copyright notices
@@ -294,7 +316,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 
 | Scope | Covers |
 |-------|--------|
-| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
+| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, remote config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
 | `mcp:build.write` | Builds, channels, deploy info, scan status, symbols, bundle check |
 | `mcp:crash.read` | Crash reports, crash groups, crash analysis and crash webhook settings. The signing key is never returned by a read. |
 | `mcp:crash.write` | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing the signing key. Also covers the crash read routes |
@@ -448,6 +470,7 @@ Field values:
 | `bootstrap_game` | `pitch`, `uid` (optional) | Create or update the store page and rotate deploy keys so an agent can ship a build |
 | `setup_oauth_app` | `uid` | Call `list_oauth_apps`, then create one sign-in application. If the owner must approve, the action is not done and no secret was issued. The person opens `confirm_url`. Call `get_approval`, then retry with the same `idempotency_key` |
 | `review_oauth_apps` | `uid` | Report each sign-in application. Do not create, rotate, or delete on its own |
+| `instrument_game` | `uid`, optional `engine` | Read the game project, propose a concise privacy-safe event plan (confirming before any personal or free-text fields), register schemas with dry runs, validate samples, add tracking code, and verify test events arrive |
 | `watch_game_events` | `uid`, optional `events` and `delivery` (`poll`, `stream`, or `webhook`) | Choose events for a game and a delivery mode, then set it up. See [Events](./events.md) |
 
 ## Resources
@@ -529,6 +552,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4073` | The token's scopes don't cover this tool |
 | `4074` | The file isn't on a channel you can see (for example a beta build when you haven't joined the beta) |
 | `4075` | The channel has no earlier build to roll back to |
+| `4294` | Several apps are on this channel, so the rollback needs `app`. Nothing moved. `data.apps` lists each app with its version (HTTP 422) |
 | `4226` | Invalid channel name or `expires_in_hours` out of range (HTTP 422) |
 | `4034` | Buying and top-ups are only on the player server; a developer token gets this code |
 | `4076` | Reviews and bug reports need a copy of the game (bought, or downloaded if it's free) |
@@ -565,6 +589,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4055` | `idempotency_key` is required (up to 100 characters) |
 | `4056` | Top-up amount out of range |
 | `4080` | The project owner turned off MCP access for admins |
+| `4086` | The class setting blocks AI tools for this project, or lets them only read crash groups, stack traces, bug tickets and logs |
 | `4081` | Agent spending limits and MCP access settings can only be changed on the website |
 | `4082` | Agents pay from the balance, not by card; or only the owner can change MCP access for admins |
 | `4090` | Already done: you already own the game, or the crash has no dump, log, or stackwalk to download |

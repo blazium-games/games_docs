@@ -58,11 +58,14 @@ Visits and downloads are separate totals. An agent that says "3% of visitors dow
 
 ## Which level do players quit?
 
-The agent cannot answer this from `level_complete` alone, because results are not split by the level. Send [one name for each level](./what-to-track.md#count-each-level-on-its-own) first.
+> Which level has the biggest drop-off, and did build 1.2.0 make it easier than 1.1.0?
+
+The agent calls `get_level_report` (with `build` and `compare_build` for side-by-side comparison). It returns each level in progression order, highlights the levels with the largest player drop-off, and shows win share, average attempts to win, time to win, and score spread from `level_start`, `level_complete`, and `level_fail`. See [Level report](./levels.md).
 
 ## Check what the agent tells you
 
 - `complete: false` means the number could not be worked out. It does not mean 0.
+- `sales_visible: false` means you or the key may not see purchases and earnings. They are null, and that does not mean 0. Sales are for the owner and the managers of the project, and the key needs `mcp:read` or `mcp:money`.
 - Days are UTC, and today is not over yet.
 - Your own runs and tests are left out unless you ask for them.
 - Ask "which tool and which filters did you use?" when a number looks odd.

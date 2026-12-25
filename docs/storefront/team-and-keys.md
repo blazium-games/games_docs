@@ -6,6 +6,32 @@ description: Invite admins to help run a project, create deploy keys for uploads
 
 # Team and keys
 
+## Who can do what
+
+Besides admins, an owner can invite people with a smaller role under **Testers, reviewers and contributors**. These three roles work while the project is a **Draft** or **Team only**. The role ends on its end date, when the owner removes the person or when they leave.
+
+In a [class](../schools.md), the class lead and staff have the rights of a reviewer in the projects of the class. Students have the rights of a contributor in the project of their own team. They have none in the projects of other teams.
+
+| | Tester | Reviewer | Contributor | Admin | Owner |
+| --- | --- | --- | --- | --- | --- |
+| **Website** | | | | | |
+| Play the browser build, send feedback | Yes | Yes | Yes | Yes | Yes |
+| Read bug reports, crash reports and analytics | No | Yes | Yes | Yes | Yes |
+| Edit name, tagline and description of a private project | No | No | Yes | Yes | Yes |
+| Edit everything else, change bug and crash tickets | No | No | No | Yes | Yes |
+| Publish, create a deploy key, delete a build | No | No | No | [After approval](#when-the-owner-has-to-approve) | Yes |
+| Invite people in the three smaller roles, delete the project | No | No | No | No | Yes |
+| **Command line** | | | | | |
+| Upload to `dev` and `beta` with a personal upload key | No | No | Yes | No | No |
+| Upload with a [deploy key](#deploy-keys) | No | No | No | Yes | Yes |
+| **AI tools (MCP)** | Same as on the website | Same as on the website | Same as on the website | Same as on the website, unless the owner turns it off | Same as on the website |
+| **Project chat** | Take part | Take part | Take part | Moderate | Moderate |
+| **Multiplayer and Scripted API** | Play | Play | Play | Play and manage | Play and manage |
+
+- An AI tool never gets more rights than the person it works for, and [some actions always need a person](../mcp/approvals.md).
+- Projects of a class have no project chat.
+- No limited role sees keys, prices, payouts or the raw memory file of a crash.
+
 ## Admins
 
 Admins can edit the project, upload builds and manage keys. They can open the store page before it is public, at the owner's address (`owner.blazium.games/game`). Only the owner can delete the project or change who may use MCP.
@@ -42,6 +68,22 @@ Invites appear at the top of your Dashboard under **Admin invites**, as "Name in
 ### Remove an admin
 
 On the **Admins** tab, click **Remove** next to their name and confirm. This also revokes their MCP key for the project and any deploy key they created, and cancels their open deploy key requests.
+
+## Project ownership handover
+
+The owner can transfer a project to another verified Blazium Games account from **Edit -> Team**. The owner offers the handover on the website, and nothing changes until the recipient accepts on their **Dashboard** within 14 days. Agents, MCP keys, and deploy keys cannot initiate or accept a handover.
+
+### What happens to keys and webhooks
+
+Because server keys, mint keys, upload keys, the crash ingest secret, and webhooks belong to the project rather than a single person, accepting a handover revokes and removes all of them immediately in the same step as the ownership change:
+
+- **Game server keys** are revoked immediately (servers stop writing progress, calling the Scripted API, and sending reports).
+- **Item mint keys** are revoked immediately.
+- **Upload and deploy keys** (including personal upload devices), **anticheat server keys**, and **project MCP keys** are revoked immediately.
+- **Crash ingest secret** (`X-Ingest-Secret`) is cleared immediately.
+- **Webhooks and signing keys** for bug reports, crash notifications, sales, reviews, and MCP event subscriptions are removed and disabled, and queued webhook retries are dropped.
+
+Both the outgoing owner and the incoming owner are shown a pre-handover warning with exact counts of active keys and webhooks on the website and by email before anything changes. Plan a brief window for live game servers, upload pipelines, and webhook receivers so the new owner can create fresh keys in **Server keys**, **Upload keys**, and **Webhooks** right after accepting.
 
 ## Deploy keys
 
