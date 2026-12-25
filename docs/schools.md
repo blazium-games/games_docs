@@ -59,7 +59,9 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 ### Download the builds of a class
 
-`chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
+On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
+
+`chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
 ### Ask your AI tool about a class
 
