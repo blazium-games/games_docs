@@ -26,8 +26,12 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
 | `get_stats` | `uid` | | Integer stats, op, and writers |
 | `set_stats` | `uid`, `stats` | mcp:catalog.write | Replaces the stat list |
-| `get_funnels` | `uid` | | Registered analytics events and writers |
-| `set_funnels` | `uid`, `funnels` | mcp:catalog.write | Replaces the funnel list |
+| `get_funnels` | `uid` | | Legacy name for allowed custom events and writers |
+| `set_funnels` | `uid`, `funnels` | mcp:catalog.write | Legacy name for replacing allowed custom events (works on Free plan too) |
+| `list_funnels` | `uid` | mcp:analytics.read | Lists built-in (`builtin:first_session`, `builtin:store_to_play`) and saved multi-step ordered conversion funnels |
+| `query_funnel` | `uid`, `funnel_uid` or `steps`, optional `order_mode`, `window_seconds`, `count_unit`, `from`, `to`, `origin`, `build`, `country`, `platform`, `first_build`, `breakdown`, `compare_builds` | mcp:analytics.read | Runs an ordered funnel query with exact numerator/denominator rates, drop-off, time between steps, breakdowns, and build comparison |
+| `create_funnel` | `uid`, `name`, `steps`, optional `description`, `order_mode`, `window_seconds`, `count_unit` | mcp:analytics.write | Saves a custom ordered conversion funnel (2 to 10 steps) |
+| `delete_funnel` | `uid`, `funnel_uid`, `confirm` | mcp:analytics.write | Deletes a saved custom funnel definition |
 | `get_event_definitions` | `uid` | mcp:analytics.read | Custom analytics events, their fields and the last ten versions |
 | `set_event_definition` | `uid`, `event_name`, `fields`, `warn_only`, `aggregations` | mcp:analytics.write | Adds or changes one event |
 | `set_event_definitions` | `uid`, `definitions`, `confirm_remove` | mcp:analytics.write | Replaces the list. Refuses to remove an event that `confirm_remove` does not name |
@@ -43,6 +47,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | mcp:analytics.read | Dry-run checks 1 to 100 sample events without saving or counting refusals |
 | `check_analytics_setup` | `uid` | mcp:analytics.read | App id, builds, last event/session/test run, SDK version, refusals, and `missing_steps` |
 | `get_level_report` | `uid`, `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | mcp:analytics.read | Per-level completions, fails, drop-offs, win share, attempts, time to win, score spread, and two-build comparison |
+| `get_ad_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `network`, `ad_type`, `placement`, `origin`, `source` | mcp:analytics.read | Ad impressions, fill share, CTR, reward share, failure reasons, and separate estimated ad revenue by network, format, placement, and platform |
 | `get_economy_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `currency`, `source`, `origin` | mcp:analytics.read | Per-currency and item earned/spent/held totals, reference names/images, lifecycle & level splits, exploit warnings, and typo hints (informational only) |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
@@ -90,6 +95,9 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `get_crash_group` | `uid`, `group` | `mcp:crash.read` | One group: status, frames, builds, assignee, note, history and `revision` |
 | `list_script_errors` | `uid`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Script errors that did not end the game, by place, with the stack, counts per build and runs. Not part of any crash number |
 | `update_crash_group` | `uid`, `group`, `revision`, `status`, `fixed_build_id`, `ignored_until`, `ignore_events`, `assignee`, `note` | `mcp:crash.write` | Changes status (`open`, `fixed`, `ignored`), assignee or note. Only when the person asks |
+| `list_classes` | none | account | Teacher status, schools and classes, with what each class allows AI tools to read. The class tools may not be turned on yet; the answer says so |
+| `get_class_status` | `class` | account | Projects and milestones of one class by team. Needs `ai_rule` `allowed` |
+| `get_class_reports` | `class` | account | Open crash groups and bug tickets of one class. Needs `ai_rule` `diagnose` or `allowed` |
 | `list_metrics` | `uid` | `mcp:analytics.read` | Performance metrics with units, and the scenes and GPU families you can filter by |
 | `query_metrics` | `uid`, `metric`, `statistic`, `step`, `group_by`, `build`, filters, `next` | `mcp:analytics.read` | One metric over time, at most 100 points a page |
 | `compare_builds` | `uid`, `build_a`, `build_b`, `metrics`, filters | `mcp:analytics.read` | Launch health, metrics and new crash groups of two builds |
@@ -265,6 +273,18 @@ Full reference: [Scripted API](../../../docs/scripted-api.md). MCP never uploads
 | `disable_sapi_feature` | `uid`, `feature`, optional `cascade` | | Turns one feature off. Refused while an enabled feature needs it, unless `cascade` is true. Covered by `mcp:catalog.write` |
 | `get_sapi_analytics` | `uid` | | Calls, errors, refusals (storage, rate, run budget, feature off) and latency per day and per logic |
 | `get_sapi_audit` | `uid`, optional `limit`, `before` | | Every change to the Scripted API (packs, settings, features, data, config, secrets, staff stops) with who made it, newest first. Follow `next_before` for older entries |
+
+## Remote config
+
+Typed settings delivered to clients without sign-in (`GET /api/v1/public/config`), built on Scripted API public config. Write calls require a `dry_run=true` preview before calling again with `dry_run=false` and `confirm=true`, and refuse secret-like keys or values.
+
+| Tool | Inputs | Access | What it does |
+|------|--------|--------|--------------|
+| `get_remote_config` | `uid`, optional `include_history`, `limit` (1-50, default 20) | | Draft, live snapshot, version metadata, and optionally recent published versions |
+| `set_remote_config` | `uid`, `settings`, optional `dry_run`, `confirm`, `publish`, `note` | write | Validates and updates the remote config draft (typed settings, targeting rules, schedules). Preview with `dry_run=true`, then save with `dry_run=false` and `confirm=true` (and optional `publish=true`). Refuses secret-like values. Covered by `mcp:catalog.write` |
+| `publish_remote_config` | `uid`, optional `dry_run`, `confirm`, `note` | write | Publishes the saved draft into a new live version. Preview with `dry_run=true`, then pass `dry_run=false` and `confirm=true`. Covered by `mcp:catalog.write` |
+| `rollback_remote_config` | `uid`, optional `target_version`, `dry_run`, `confirm`, `note` | write | Rolls back live remote config in one step to the previous version (`target_version` omitted or `0`) or a chosen historical version. Preview with `dry_run=true`, then pass `dry_run=false` and `confirm=true`. Covered by `mcp:catalog.write` |
+
 ## Lobby data
 
 The store of games_slobby, separate from the Scripted API's data and with the same shape. Free has a small quota; Grow and Scale have more. A real `reset_lobby_data` waits for the owner's approval, as does deleting a lobby secret.

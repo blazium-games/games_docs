@@ -46,8 +46,12 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `set_achievements` | `uid`, `achievements` | Replaces the achievement list. Covered by `mcp:catalog.write` |
 | `get_stats` | `uid` | Integer stats, their op, and their writers |
 | `set_stats` | `uid`, `stats` | Replaces the stat list. Covered by `mcp:catalog.write` |
-| `get_funnels` | `uid` | Registered analytics events and their writers |
-| `set_funnels` | `uid`, `funnels` | Replaces the funnel list. Covered by `mcp:catalog.write` |
+| `get_funnels` | `uid` | Legacy name for the game's allowed custom events and their writers (see [Progress](../progress.md#funnels)) |
+| `set_funnels` | `uid`, `funnels` | Legacy name for replacing the game's allowed custom events list (works on every plan including Free). Covered by `mcp:catalog.write` |
+| `list_funnels` | `uid` | Lists built-in (`builtin:first_session`, `builtin:store_to_play`) and saved multi-step [ordered funnels](../analytics/funnels.md), plus allowed events and plan history window. Covered by `mcp:analytics.read` |
+| `query_funnel` | `uid`, `funnel_uid` or `steps`, optional `order_mode`, `window_seconds`, `count_unit`, `from`, `to`, `origin`, `build`, `country`, `platform`, `first_build`, `breakdown`, `compare_builds` | Runs a saved, built-in, or ad-hoc ordered funnel query. Returns per-step counts, numerator and denominator for every conversion and drop-off rate, median/avg time between steps, breakdowns, and side-by-side build comparison. Covered by `mcp:analytics.read` |
+| `create_funnel` | `uid`, `name`, `steps` (2 to 10), optional `description`, `order_mode`, `window_seconds`, `count_unit` | Saves a custom ordered conversion funnel (no limit on saved funnels; available on every plan). Covered by `mcp:analytics.write` |
+| `delete_funnel` | `uid`, `funnel_uid`, `confirm` | Deletes a saved custom funnel definition (stored events stay). Covered by `mcp:analytics.write` |
 | `get_event_definitions` | `uid` | [Custom events](../custom-events.md), their fields, and the last ten versions of the list |
 | `set_event_definition` | `uid`, `event_name`, `fields`, optional `description`, `enabled`, `warn_only`, `aggregations` | Adds or changes one custom event. Covered by `mcp:analytics.write` |
 | `set_event_definitions` | `uid`, `definitions`, optional `confirm_remove` | Replaces the whole list. If that would remove an event that `confirm_remove` does not name, nothing changes and the names are returned. Covered by `mcp:analytics.write` |
@@ -63,6 +67,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | Dry-run validates 1 to 100 sample events against built-in specs, custom schemas, funnel writers, and references without saving anything or counting refusals. Covered by `mcp:analytics.read` |
 | `check_analytics_setup` | `uid` | Checks `app_id`, registered builds, last event, last session, last test run, SDK/engine versions, recent refusals, and `missing_steps`. Covered by `mcp:analytics.read` |
 | `get_level_report` | `uid`, optional `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | Per-level progression report from `level_start`, `level_complete` and `level_fail`: started, completed, failed, stopped, win share (percentages hidden below 20 players), average attempts to win (SDK or computed server-side), time to win, score spread, largest drop-off highlights, reference names/images, and side-by-side two-build comparison (`mcp:analytics.read`) |
+| `get_ad_report` | `uid`, optional `from`, `to`, `days`, `build`, `country`, `platform`, `network`, `ad_type`, `placement`, `origin`, `source` | Ad report from `ad_event` across desktop, web, and mobile (school projects, paused classes, and child accounts are refused and excluded): impressions, impressions per player and per session, fill share (`loaded / request`), click share / CTR (`clicked / shown`), reward share (`reward / shown` for rewarded ads), failures by reason, breakdowns by network, format (`ad_type`), placement, and platform (percentages hidden below 20 players while exact numerators and denominators remain), and separate game-reported estimated ad revenue (`estimated: true`, never mixed into confirmed store totals). Covered by `mcp:analytics.read` |
 | `get_economy_report` | `uid`, optional `from`, `to`, `days`, `build`, `country`, `platform`, `currency`, `source`, `origin` | Virtual economy report from `currency_earned`, `currency_spent`, `item_acquired`, and `item_used`: daily earned/spent/net/balance, top sources & uses joined with reference data, splits by days since first play and level, build exploit warnings, and separate rows with spelling hints for misspelled currencies. Covered by `mcp:analytics.read`. Informational only — never use for payouts |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
@@ -132,6 +137,17 @@ See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sap
 | `enable_sapi_feature` | `uid`, `feature`, `with_dependencies` | Turns one feature on for a game you own. Needs feature management on (`manage_sapi_features`). A feature that needs others is refused unless `with_dependencies` is true. A sensitive feature (economy, items, inbox, lobby) returns `approval_required`: approve it with `approve_request`, then retry with the same `idempotency_key`. The owner is emailed. Owner only: an admin or a deploy key cannot |
 | `disable_sapi_feature` | `uid`, `feature`, optional `cascade` | Turns one feature off. Refused while an enabled feature needs it, unless `cascade` is true. Covered by `mcp:catalog.write` |
 
+### Remote config
+
+Remote config builds on Scripted API public config so games can change typed settings without shipping a new build. Clients fetch evaluated values without signing in via `GET /api/v1/public/config` (with `ETag` / `If-None-Match` caching), and analytics events can attach the active `config_version`.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `get_remote_config` | `uid`, optional `include_history`, `limit` (1-50, default 20) | Reads the game's remote config draft, live snapshot, version metadata, and optionally recent published versions |
+| `set_remote_config` | `uid`, `settings`, optional `dry_run`, `confirm`, `publish`, `note` | Validates and updates the remote config draft (typed `string`, `number`, `bool`, or `json` settings, rules targeting `builds`, `platforms`, `countries`, `languages`, `new_player`, `rollout_percent`, or `segment_id`, and UTC schedules). Run with `dry_run=true` first to preview the diff, then pass `dry_run=false` and `confirm=true` to save (and optionally `publish=true`). Values that look like API keys, tokens, or passwords are refused. Covered by `mcp:catalog.write` |
+| `publish_remote_config` | `uid`, optional `dry_run`, `confirm`, `note` | Publishes the saved remote config draft into a new live version for players. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to publish. Covered by `mcp:catalog.write` |
+| `rollback_remote_config` | `uid`, optional `target_version`, `dry_run`, `confirm`, `note` | Rolls back live remote config in one step to the previous version (`target_version` omitted or `0`) or a chosen historical version. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to roll back. Covered by `mcp:catalog.write` |
+
 ### Lobby data
 
 See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the Scripted API's data, with the same shape. It works on every plan; Grow and Scale raise the quota.
@@ -164,6 +180,22 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 | `get_build_provenance` | `uid`, `file_uid` | Uploader, how it was uploaded (`deploy_key` with an 8-character `key_ref`, or `website`), upload time, checksum, and scan history. Never returns a secret |
 
 Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message and OS before that. A new report can take a few minutes to join a group.
+
+### Classes
+
+:::note[Not turned on yet]
+The class tools are not turned on yet. Until then `list_classes` answers that they are not turned on, and the other two return no class.
+:::
+
+A teacher's AI tool can read their classes. These tools only read, and `mcp:read` covers them. They need a connection for the whole account. A key for one project does not work.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `list_classes` | none | Whether the account is a verified teacher, its schools, and its classes with `ai_rule`. `classes_with_ai_off` counts the classes that block AI tools |
+| `get_class_status` | `class` | Each project by team: last upload, channels, virus scan, crashes, open bugs. Each milestone with `on_time`, `late` or `missing` per team. Needs the class setting **Allowed** |
+| `get_class_reports` | `class` | Open crash groups of the last 30 days and open bug tickets, up to five of each per project. `details: false` means that you do not manage that project and get the numbers only. Needs the class setting **Diagnose only** or **Allowed** |
+
+The class lead chooses the setting on the website, and the school can set a stricter limit. The replies use team names. They have no names or email addresses of students, but the text of a bug report can contain what its writer typed. No tool can release marks, add or remove people, or change teacher status or school access.
 
 ### Performance
 
@@ -306,7 +338,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 
 | Scope | Covers |
 |-------|--------|
-| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
+| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, remote config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
 | `mcp:build.write` | Builds, channels, deploy info, scan status, symbols, bundle check |
 | `mcp:crash.read` | Crash reports, crash groups, crash analysis and crash webhook settings. The signing key is never returned by a read. |
 | `mcp:crash.write` | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing the signing key. Also covers the crash read routes |
@@ -579,6 +611,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4055` | `idempotency_key` is required (up to 100 characters) |
 | `4056` | Top-up amount out of range |
 | `4080` | The project owner turned off MCP access for admins |
+| `4086` | The class setting blocks AI tools for this project, or lets them only read crash groups, stack traces, bug tickets and logs |
 | `4081` | Agent spending limits and MCP access settings can only be changed on the website |
 | `4082` | Agents pay from the balance, not by card; or only the owner can change MCP access for admins |
 | `4090` | Already done: you already own the game, or the crash has no dump, log, or stackwalk to download |

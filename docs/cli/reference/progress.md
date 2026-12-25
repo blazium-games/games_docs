@@ -50,7 +50,7 @@ chauffeur progress apply --game <game_uid> --file progress.yml
 chauffeur progress apply --game <game_uid> --file progress.yml --json
 ```
 
-**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:catalog.write` scope, and name the game with `--game` or `BLAZIUM_GAME_UID`. Achievements, stats and funnels need the Grow plan.
+**Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:catalog.write` scope, and name the game with `--game` or `BLAZIUM_GAME_UID`. Achievements and stats need the Grow plan; allowed events (`funnels` section) work on every plan including Free.
 
 **Output.** `Saved` and the sections it saved. With `--json`, the saved lists.
 

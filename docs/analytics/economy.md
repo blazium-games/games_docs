@@ -38,6 +38,8 @@ Blazium Games never silently merges currency names. If a build sends `"gld"`, `"
 
 Every analytics report is available on every plan. Your plan sets how far back you can read: **45 days** on Free, **1 year** on Grow, and **5 years** on Scale. Requests that ask for earlier dates return the allowed range and note the first allowed day.
 
+One report reads up to 250,000 events. When a period has more, the report counts the newest ones, says so on the page, and sets `truncated` in the API answer.
+
 You can filter by date range (`from`, `to`, or `days`), `build`, `country`, `platform`, `currency`, `source`, and `origin` (developer and test runs are excluded by default). Click **Export CSV** on the page or send `Accept: text/csv` (or `format=csv`) to the API route to download a CSV copy.
 
 ## API, MCP, and Blazium Hub

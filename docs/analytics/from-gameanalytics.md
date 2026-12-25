@@ -31,7 +31,6 @@ A name on Blazium Games has at most 64 characters, and a game can register 200 n
 
 Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-iq/overview/) lists these. We have no page for them today:
 
-- funnels that follow a player through steps in order
 - retention and cohorts, so how many players come back
 - groups of players to compare, and A/B tests
 - remote configs, so changing values without a new build
@@ -44,6 +43,7 @@ If you need one of these every week, keep GameAnalytics for it.
 ## What you get here
 
 - Every report is free, on every plan. The plan sets [how far back](../plans.md) you can read.
+- [Ordered funnels](./funnels.md) follow players or sessions through up to 10 ordered steps with drop-off, time between steps, breakdowns, and side-by-side build comparison.
 - Your events, crashes, builds, visits and downloads are in one place, by the same build.
 - You can read the numbers through [an API](../custom-events.md#api) or from [an agent](./ask-an-agent.md).
 

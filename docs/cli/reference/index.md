@@ -21,6 +21,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | Page | Commands |
 |------|----------|
 | [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
+| [Upload login](./login.md) | `login`, `logout` |
 | [Symbols](./symbols.md) | `symbols` |
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
@@ -35,7 +36,9 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Scripted API features](./scripted-api-features.md) | `sapi features`, `sapi feature status`, `enable`, `disable`, `history` |
 | [Progress](./progress.md) | `progress apply`, `progress show` |
 | [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
-| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `convert`, `sync` |
+| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync`, `funnels list`, `funnels create`, `funnels query`, `funnels delete` |
+| [Remote config](./config.md) | `config pull`, `push`, `publish`, `rollback`, `history` |
+| [Classes](./class.md) | `class list`, `status`, `pull` |
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |
 | [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |
@@ -49,7 +52,9 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | The game's [deploy key](../authentication.md) | everything except the rows below |
 | A game server key (`BLAZIUM_SAPI_KEY` or `--sapi-key-stdin`), plus the deploy key to find the game (or `--game`) | `sapi call` |
 | The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron`, `wallet`, `payouts`, `channels`, and `pay` on Blazium APIs |
-| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
+| The signed-in account's token in `BLAZIUM_USER_TOKEN`, with no deploy key set | `class` |
+| Your own account, approved in the browser | `login`, and `addfiles --existing-test-build` with the saved key |
+| Nothing | `logout`, `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
 
 ## Global flags
 

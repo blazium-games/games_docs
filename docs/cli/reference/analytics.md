@@ -1,16 +1,16 @@
 ---
 title: Analytics
 sidebar_position: 40
-description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
+description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, follow events as they arrive, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
 ---
 
 # Analytics
 
 :::note
-`query`, `export` and `metrics` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
+`query`, `export`, `metrics` and `live` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
 :::
 
-`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
+`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `live` prints events as they arrive. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
 
@@ -77,6 +77,35 @@ Lists every number with its meaning, and the names each one can be split and fil
 ```bash
 chauffeur analytics metrics
 ```
+
+### `chauffeur analytics live`
+
+Prints the last events that a game sent and then each new one, until you press Ctrl+C. It asks every five seconds, like the **Live events** page of the website. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+
+**Needs.** The same login as [`analytics query`](#chauffeur-analytics-query). A deploy key cannot do this.
+
+```bash
+# Follow your own test run
+chauffeur analytics live --game <game_uid>
+
+# Keep the level_end events of players in a file, one JSON line for each event
+chauffeur analytics live --game <game_uid> --event level_end --origin players --json > level_end.jsonl
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--event` | name | all | Only this event |
+| `--build` | build ID | all | Only this build |
+| `--platform` | `windows`, `linux`, `macos`, `android`, `ios`, `web` | all | Only builds for this platform |
+| `--origin` | `players`, `all`, `player`, `tester`, `developer`, `test`, `server` | `all` | Who sent it |
+| `--sent-via` | `app`, `web_player`, `server_key`, `ingest_secret`, `code`, `account` | all | How it came |
+| `--session` | session ID | all | Only this session |
+| `--show` | 0 to 50 | 10 | Earlier events to print first |
+| `--once` | flag | off | Print the earlier events and stop |
+
+A line has the time in UTC, the event, who sent it, the build and the fields. `yours` means that the event came from you or a tester and does not count as a player. `does not fit` says why an event does not match its definition. Refused events are not in this list. The **Live events** page shows them with the reason.
+
+After a busy moment `live` reads up to 250 events back. If there are more, it says that some are left out. A game that sends many events is easier to follow with `--event` or `--build`.
 
 ### `chauffeur analytics check`
 
@@ -174,3 +203,85 @@ chauffeur analytics sync --in events.json --game <game_uid> --mode schema --dry-
 | `--allow-remove` | flag | off | Allow a schema sync to remove event definitions that the file leaves out |
 
 Global flags `--access`, `--secret`, `--secret-stdin`, `--url`, `--upload` and `--json` apply as described in the [command reference](./index.md). `--dry-run` writes nothing, so run it first.
+
+### `chauffeur analytics funnels`
+
+List, create, delete, and query ordered multi-step conversion funnels. See [Ordered funnels](../../analytics/funnels.md).
+
+**Needs.** Either a game [deploy key](../authentication.md) (calls `/api/v1/tool/analytics/funnels`) or a developer token in `BLAZIUM_BEARER_TOKEN` with `--game` / `BLAZIUM_GAME_UID` (calls `/api/v1/private/games/{game}/analytics/funnels`; `mcp:analytics.read` for `list`/`query`, `mcp:analytics.write` for `create`/`delete`).
+
+#### `chauffeur analytics funnels list`
+
+List built-in (`builtin:first_session`, `builtin:store_to_play`) and saved funnels for a game.
+
+```bash
+chauffeur analytics funnels list
+chauffeur analytics funnels list --json
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+
+#### `chauffeur analytics funnels create`
+
+Save a custom ordered conversion funnel (2 to 10 steps).
+
+```bash
+chauffeur analytics funnels create --name "Onboarding" --step session_start --step tutorial_step --step level_complete:world=1
+chauffeur analytics funnels create --name "Ranked path" --steps-file steps.json --order strict --window 86400 --unit players
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+| `--name` | text |  | Required. Display name for the funnel |
+| `--description` | text |  | Optional description |
+| `--step` | text |  | Ordered step `event[:field=val,field2>=10]` (repeat 2 to 10 times; supports `=`, `!=`, `~=`, `>`, `>=`, `<`, `<=`, `field?`) |
+| `--steps-file` | path |  | Optional JSON file containing an array of step objects |
+| `--order` | `strict`, `any` | `strict` | Step ordering mode |
+| `--window` | seconds | `86400` | Max conversion window from step 1 (`0` = full query range) |
+| `--unit` | `players`, `sessions` | `players` | Counting unit |
+
+#### `chauffeur analytics funnels query`
+
+Run a saved funnel, a built-in funnel (`builtin:first_session`, `builtin:store_to_play`), or an ad-hoc sequence of `--step` flags.
+
+```bash
+chauffeur analytics funnels query --funnel builtin:first_session --from 2026-12-01 --breakdown platform
+chauffeur analytics funnels query --funnel builtin:first_session --compare-builds 1.1.0,1.2.0 --csv --out funnel.csv
+chauffeur analytics funnels query --step session_start --step match_end:mode=ranked --order strict --window 3600
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+| `--funnel` | funnel UID or built-in ID |  | Saved funnel UID, `builtin:first_session`, or `builtin:store_to_play` |
+| `--step` | text |  | Ad-hoc ordered step `event[:field=val,...]` (repeat 2 to 10 times) |
+| `--steps-file` | path |  | Optional JSON file containing an array of step objects |
+| `--order` | `strict`, `any` | `strict` | Order mode override |
+| `--window` | seconds | `86400` | Conversion window override (`0` = full query range) |
+| `--unit` | `players`, `sessions` | `players` | Counting unit override |
+| `--from` | date |  | Start date (`YYYY-MM-DD` or RFC3339, UTC) |
+| `--to` | date |  | End date (`YYYY-MM-DD` or RFC3339, UTC) |
+| `--origin` | text | `players` | Event origin: `players`, `all`, `player`, `tester`, `developer`, `test`, `server` |
+| `--build` | build ID |  | Filter by build ID |
+| `--country` | country code |  | Filter by two-letter country code |
+| `--platform` | platform |  | Filter by platform (`windows`, `linux`, `macos`, `web`, ...) |
+| `--first-build` | build ID |  | Filter by player's first observed build ID |
+| `--breakdown` | dimension |  | Split results by `build`, `country`, `platform`, or `first_build` |
+| `--compare-builds` | `buildA,buildB` |  | Compare two builds side by side |
+| `--csv` | flag | off | Output raw CSV instead of formatted summary |
+| `--out` | path | stdout | Write CSV output to a file (with `--csv`) |
+
+#### `chauffeur analytics funnels delete`
+
+Delete a saved custom funnel. Stored analytics events are kept.
+
+```bash
+chauffeur analytics funnels delete fnl_0123456789abcdef0123
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |

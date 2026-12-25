@@ -121,7 +121,7 @@ Errors with the same type, and the same files and functions at the top of the st
 
 Each group has its place, stack, count, number of runs, builds, and when it was first and last seen. The line and stack are from the newest report, and `build_id` tells you its build.
 
-Filter with `build_id`, `os`, `origin`, `since` and `until`. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
+Filter with `build_id`, `scene`, `os`, `origin`, `since` and `until`. `scene` is a path such as `res://levels/harbor.tscn`, or the name of a scene file such as `harbor`. Only the scene of the newest report of a place is known. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
 
 ## Limits
 

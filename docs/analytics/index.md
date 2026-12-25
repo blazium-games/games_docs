@@ -27,6 +27,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 | [Level report](./levels.md) | You want to see which levels players fail, retry, or stop on, and compare builds |
 | [Economy report](./economy.md) | You want to see what players earn, spend, and hold, and spot currency exploits or typos |
 | [Launch events](./launch-events.md) | You want to know if a build starts and runs well |
+| [Ordered funnels](./funnels.md) | You want to follow players through ordered steps, see drop-off and timing, and compare builds |
 | [Custom events](../custom-events.md) | You need a name that is not in the event list, or fields with numbers to average |
 | [Consent and children](./consent.md) | You decide when to ask players, and what to do for children |
 | [Ask an agent](./ask-an-agent.md) | You want answers in a chat instead of on a page |
@@ -44,4 +45,4 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 | Unreal | An HTTP request from your code | No. Your code decides |
 | Anything else | An HTTP request | No. Your code decides |
 
-The Unity and Unreal SDKs also have `RecordEvent`. It is for steps of a [funnel](../progress.md#funnels) and needs a signed-in player. For the events on these pages, use the HTTP request.
+The Unity and Unreal SDKs also have `RecordEvent`. It is for an [allowed event](../progress.md#funnels) (formerly called a funnel step) and needs a signed-in player. For the events on these pages, use the HTTP request.
