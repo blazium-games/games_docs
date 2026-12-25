@@ -58,7 +58,7 @@ Kim Liu,kim@example.org,Green
 
 These addresses are fictional. Use them only to understand the format. For 30 new students in an empty class, include the header once and 30 student rows. Keep the same number of columns in every row.
 
-1. Choose **Check roster** to review the preview. Check the names, email addresses and team assignments. This step sends no invitations.
+1. Choose **Check roster** to review the preview. Check the names, email addresses and team assignments. You can [change a team later](./schools.md#make-teams-and-team-projects). This step sends no invitations.
 2. Correct any flagged rows and check the roster again after every edit.
 3. When the addresses and class are correct, check the box confirming that you reviewed the rows. Choose **Send invitations**. Check **People** for the resulting invitations.
 
@@ -66,6 +66,6 @@ These addresses are fictional. Use them only to understand the format. For 30 ne
 
 - **Wants to join** means a request needs a decision. Choose **Approve** or **Decline** for the right person.
 - **Invited** means an invitation is outstanding. Use **Send reminder** when it becomes available.
-- **Active** means the student has joined. To end class access, first agree on any project handover. Then select **Remove** and confirm **Keep work and remove**. The student keeps work on existing projects. Review separate project permissions as well.
+- **Active** means the student has joined. To end class access, first agree on any project handover. Then select **Remove** and confirm **Keep work and remove**. They lose access to the class and to the project of their team. Nothing is deleted. Review separate project permissions as well.
 
 The class lead can see student emails. Keep the roster and its preview off shared displays.
