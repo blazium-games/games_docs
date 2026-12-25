@@ -6,10 +6,6 @@ description: Get one message when a player number of your game changes and one w
 
 # Alerts and weekly report
 
-:::note[Not turned on yet]
-Alerts and the weekly report are not turned on yet. Until then the page is not in the row of your analytics, nothing is sent, and the routes and tools answer that this is not available yet.
-:::
-
 Open your game's **Analytics** page and choose **Alerts** to set them. Every plan has all alerts and the weekly report. A plan only decides [how far back](./plans.md) your numbers go. School projects have neither.
 
 ## Built-in alerts

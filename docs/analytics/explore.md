@@ -56,10 +56,6 @@ When two people change a dashboard at the same time, the second one is told and 
 
 ## Share one chart in public
 
-:::note[Not turned on yet]
-Public links are not turned on yet. Until then a saved chart does not offer one.
-:::
-
 Open a saved chart that is shared with the team and choose **Make a public link**. Everybody with the address can then see this one chart, without an account.
 
 - It is off until you turn it on, and **Take the link back** ends it at once. A new link has another address.
