@@ -14,6 +14,7 @@ These are **outbound connections from a lab computer**. HTTPS and secure WebSock
 - **Website and classes.** Open `blazium.games`. Creator pages use `username.blazium.games`. Replace `username` with the name in each class link.
 - **Accounts and library.** The API uses `api.blazium.online`. If the class uses an external sign-in provider, check that provider in the school browser too.
 - **Files.** `cdn.blazium.online` serves the [desktop app](./storefront/desktop-app.md), its update catalog and game files. A game download can redirect to a temporary signed address. Some images and files use a storage host ending in `.digitaloceanspaces.com`. Record the exact hostname, including the bucket and region. Leave out the path and query.
+- **Upload tool.** `chauffeur` comes from `cdn.blazium.online` as a zip, or from `registry.npmjs.org` with npm. You need only one of them.
 - **Help.** `docs.blazium.games` hosts these instructions. `status.blazium.games` shows service incidents.
 
 ## Uploads and browser play
@@ -21,6 +22,50 @@ These are **outbound connections from a lab computer**. HTTPS and secure WebSock
 - **Upload a build.** The [chauffeur CLI](./cli/index.md) uses the API above and `uploader.blazium.online` over HTTPS. If small requests succeed and a large upload stalls, check the [proxy settings for uploads](./cli/troubleshooting.md).
 - **Play in a browser.** The [browser player](./web-player.md) loads a separate frame from `GAME_UID.play.blazium.online` over HTTPS. Replace `GAME_UID` with the project's actual game UID. Check the frame and the game files, even when the store page opens.
 - **Game services.** A game that uses the [Scripted API](./scripted-api.md) connects to `sapi.blazium.online` over HTTPS. Ask the developer which additional services the game uses.
+
+## Install without admin rights
+
+**Browser only.** Classes, project pages and the browser player need no installation.
+
+**Upload tool.** `chauffeur` runs from a folder of the student. We tested this on Windows without admin rights. Download the zip from the [install page](./cli/index.md#install), unpack it into a folder of the user and start `chauffeur.exe` there. With Node.js on the computer, npm can also install it into a folder of the user:
+
+```powershell
+npm install --prefix "$HOME\blazium" @blazium-games/cli
+& "$HOME\blazium\node_modules\.bin\chauffeur.cmd" --version
+```
+
+If the school only allows approved programs, IT has to allow `chauffeur.exe`. The program in the zip has no Windows signature at the moment, so a rule by publisher does not match it. Use a rule by file hash or by path.
+
+**Desktop app.** The Windows installer asks for admin rights, so IT installs it. Each user then has their own library and their own copy of each game. IT can set the rules for a room in one file. The [deployment guide for IT](https://github.com/blazium-games/games_launcher/blob/main/docs/campus/DEPLOYMENT.md) lists every option.
+
+## Proxies
+
+- **chauffeur** uses a proxy only if the environment names it. Set `HTTPS_PROXY`, and `NO_PROXY` for exceptions. It does not read the proxy settings or the setup script (PAC) of Windows. A user name and password in the address work with basic authentication. NTLM and Kerberos do not.
+
+    ```powershell
+    $env:HTTPS_PROXY = "http://proxy.example.edu:8080"
+    chauffeur login --game YOUR_PROJECT_ID
+    ```
+
+- **The desktop app and Blazium games** ignore `HTTPS_PROXY`. They need a direct way out on TCP 443, or a proxy that works without a setting on the computer.
+- **The website and the browser player** follow the settings of the browser.
+
+If a proxy refuses chauffeur, the command ends with exit code 3 and names the reason, for example `Forbidden` or `Proxy Authentication Required`.
+
+## Shared computers
+
+Give each student their own account on the computer. `chauffeur login` saves its key in the folder of the signed-in Windows, macOS or Linux user. Everybody who shares that user shares the key.
+
+- Choose the shortest access time when you approve the login.
+- `chauffeur logout --game YOUR_PROJECT_ID` erases the key from the computer. A copy that somebody made before still works until the time ends.
+- **Revoke access** in **Manage upload devices** ends the key everywhere. Use it if a student forgot to sign out.
+- In the desktop app, IT can turn on the setting for shared computers. The app then keeps no library list on the disk.
+
+## Without internet
+
+- Signing in, classes, uploads, scans, browser play and installing a game need a connection.
+- An installed game starts without one, if the game itself does not need a server. On a computer with the setting for shared computers, the desktop app shows no library while it is offline.
+- For a lesson without internet, use the [offline version of the lesson kit](./lesson-kit.md#no-internet-in-the-room), or copy a game to the computers before the lesson.
 
 ## Multiplayer and chat
 

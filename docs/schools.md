@@ -7,6 +7,8 @@ description: Join a school on Blazium Games, invite teachers, keep personal clas
 
 Open [Schools](https://blazium.games/schools) from **Settings** or your dashboard. Your teacher status belongs to your account. Each school separately controls access to its own classes.
 
+New here? Go through this page in order: join a school, [check the privacy side](#prepare-the-privacy-review), set up a class, make teams and set a milestone. For a first lesson without student accounts, take the [lesson kit](./lesson-kit.md). If your course uses Unreal Engine, read [Teach with Unreal Engine](./unreal-course.md) too.
+
 Before using a computer lab, share the [campus network guide](./campus-network.md) with IT and test a class project on a student profile.
 
 ## Join a school
@@ -21,6 +23,33 @@ If an invitation is unavailable, check the account you used and ask an administr
 ## Manage your profile and classes
 
 **Your public teacher badge** shows that you teach. Leave **No school** selected to keep your affiliation private. To show a school, select its name and save. To remove the badge from your public profile, check **Hide my teacher badge** and select **Save badge**. Your teaching access stays the same.
+
+## Prepare the privacy review
+
+Do this with the person who is responsible for data protection at your institution, before you invite students. Start with a made-up project and test accounts. This checklist helps you ask the right questions. It is not an agreement, a certificate or legal advice.
+
+**Write down what you plan to do**
+
+- **Accounts.** Who needs one, and with which email address? Which profile details and badges can other people see?
+- **Teams and assessment.** Who owns each project? Who can open the page, play a build or edit the text? Keep grades, student numbers, accommodations and private letters in the system your institution approved. Use neutral team and project names.
+- **The game itself.** Does it use sign-in, chat, multiplayer or reports? A screenshot, a log or a free text can contain a name. Game telemetry is refused for class projects, and a class can also pause crash and bug reports.
+- **Publishing.** Who approves a wider audience? Who owns the rights to each picture, sound and font?
+- **End of the course.** What must the institution keep? Who removes access, and who answers a question after the teacher has left?
+
+**Check who can see a project**
+
+1. Leave a test project on **Draft** or **Team only**. Open its address while signed out, and again with an account that has nothing to do with the class. Neither should show the page.
+2. Open it as a student of the team and as a teacher of the class. Compare what you see with **Who can see your class work** on the student's class card.
+3. Look at the choices for bug reports, crash reports and browser play. Check which connections the game itself makes. A setting in the class cannot tell you what a game sends elsewhere.
+4. **Link only** is not private. Anyone who gets the address can pass it on. Offer students a way to hand in work without it.
+
+**Give the reviewer the documents**
+
+- The [Privacy Policy](https://blazium.games/privacy-policy). It says what we collect, that data is stored primarily in the United States, how long we keep it, and how to ask for access or deletion.
+- The [Terms of Service](https://blazium.games/terms-of-service), the [list of subprocessors](./legal/subprocessors.md) and the [permissions](./legal/permissions.md) that connected apps can ask for.
+- Your answers from above, the age group of the students, and the date of each document you used.
+
+At a university in the UK or the EU, ask your data protection officer about each flow of data: who is responsible, which agreement is needed, transfers to other countries, contacts for an incident, requests from students, how long records are kept, and whether an impact or accessibility assessment is needed. Get written answers before you rely on them. Questions about our side go to [privacy@blazium.games](mailto:privacy@blazium.games). Do not put student records, passwords or crash dumps in the first message.
 
 ## Set up a class for a new term
 
@@ -44,6 +73,8 @@ The class lead can do this under **Teams** in an active class. Each team gets on
 2. Under **Address starts with**, enter a short word such as the module code. Select **Show the list** and check the project names and addresses. A line that says why it can't be created leaves the others alone.
 3. Confirm the list and create the projects. They start with the [class settings](#set-up-a-class-for-a-new-term). If something interrupts this, show the list again. It only contains what is still missing.
 
+![A class with two teams. Below them is the form that creates team projects.](/img/classroom/teams.png)
+
 What to know before you start:
 
 - The school owner owns the projects. In a personal class you own them. The owner needs a verified email address and [developer mode](./developer-mode.md).
@@ -56,6 +87,20 @@ What to know before you start:
 The owner can also give an existing private project to a team with **Link to team**. Remove its admins and other members first.
 
 If you change the class settings later, the page asks whether to update the projects that differ. Public, **Link only** and locked projects stay as they are.
+
+### Let the class play a browser build
+
+The owner of the project decides which build people play. This is the same for a team project.
+
+1. Open the project, choose **Edit project**, then **Builds**. Wait until the build shows **Scan: Clean**.
+2. Under **Channels**, promote the build to **Stable**. The project stays private. This only selects the version.
+3. Open **Browser player**, turn on **Enable the browser player**, choose the build and save.
+
+The team and the teachers of the class now see **Play in browser** on the project page. They need a verified email address.
+
+![A private project page with a game running in the browser player.](/img/classroom/play-in-browser.png)
+
+A desktop build has no **Play in browser**. See [who can get a desktop build](./unreal-course.md#play-and-mark-a-desktop-build).
 
 ## Set a class milestone
 
@@ -192,6 +237,12 @@ School administrators can see members, roles, join dates, recent teaching activi
 - Choose **Send invites**. Each school can send 25 invitations per rolling 24 hours, including resends. Correct an unknown username before resubmitting the list. An email invitation does not disclose whether the recipient has an account.
 - Use **Resend** to replace a link or **Cancel** to withdraw an invitation.
 - Choose **Make admin** only for a teacher authorized to manage the roster. A school needs an administrator. Ask support to transfer ownership before the owner leaves.
+
+## Finish a course
+
+1. Compare the list of projects with your records. Tell students to [keep their own copy](./class-enrollment.md#keep-your-work) before their access ends.
+2. Save the records your institution must keep in its own system.
+3. Remove project admins, guest links and upload keys that are no longer needed. Archiving a class leaves the project pages where they are, so check the audience of each page.
 
 ## Hand over classes and leave
 

@@ -280,6 +280,22 @@ A URL is included only for a file that is already stored. `dump_url`, `log_url`,
 
 A report with no dump and no log is delivered as soon as it is accepted. A report with a dump is delivered once its stack is stored. A report with only a log is not delivered yet, so read those on the dashboard. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
 
+### Crash and build alerts
+
+:::note[Not turned on yet]
+These alerts are not turned on yet. Until then crash messages are sent as described above and nothing else is sent.
+:::
+
+An alert is one message when a problem starts and one when it ends, not one for every report. They go to the webhooks above and to the [MCP events](./mcp/events.md). Emails to the owner are off until the owner or a manager turns them on. Set the limits, quiet hours and values on **Edit -> Webhooks**.
+
+- **`crash_group.created`**: a crash that the game did not have before.
+- **`crash_group.regressed`**: a crash that you marked as fixed is back on a newer build. The message links to the builds, where you can go back to an older one. Blazium never does that on its own.
+- **`error_group.created`**: a [script error](./script-errors.md) that the game did not have before.
+- **`launch_health.dropped`** and **`crash_free.dropped`**: fewer starts of a build work, or more devices crash. They end when the build is better.
+- **`performance.regressed`**: a build is slower, stutters more or uses more memory than the stable build before it, in the same scene on the same kind of graphics card and system. It needs enough devices to be more than chance.
+
+With alerts turned on, a crash message waits until the files of the crash have arrived and its stack is read, at most two minutes. It then has the event name `crash.ready`, and a report with only a log is sent too. Reports from before alerts were turned on are not sent again.
+
 ### Check a webhook signature
 
 Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. A Discord webhook is not signed. Bug report webhooks use the same header with the bug reporter's own key.

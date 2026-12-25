@@ -104,7 +104,9 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 - [Set up a class](https://docs.blazium.games/docs/schools#set-up-a-class-for-a-new-term) walks teachers through term dates, staff roles and inviting students.
 - [Join as a student](https://docs.blazium.games/docs/class-enrollment#join-as-a-student) covers joining by code or link, checking deadlines and preparing for graduation.
-- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check.
+- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check, installs without admin rights, proxies and shared computers.
+- [Teach with Unreal Engine](https://docs.blazium.games/docs/unreal-course) follows a packaged desktop build from the student's upload to the person who marks it.
+- [Lesson kit](https://docs.blazium.games/docs/lesson-kit) is a free lesson of 50 minutes with a plan, slides, a student sheet, a starter game and a version without internet.
 
 ## Desktop launcher
 
@@ -144,6 +146,10 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 - [Send your first event](https://docs.blazium.games/docs/analytics/first-event): Samples for Godot, Unity, Unreal, a browser game and curl.
 - [Event list](https://docs.blazium.games/docs/analytics/events): Every built-in event name with its fields and samples.
 - [What each number means](https://docs.blazium.games/docs/analytics/numbers): Formulas, UTC days, delays and limits.
+- [Cohort tables](https://docs.blazium.games/docs/cohorts): Follow players from the day, week or build they started with, and compare how many came back.
+- [Explore and dashboards](https://docs.blazium.games/docs/analytics/explore): Your own charts, saved views, and dashboards for a team.
+- [Player groups](https://docs.blazium.games/docs/analytics/player-groups): Not turned on yet. Save a group of players by rules, use it as a filter on reports, and why small groups stay hidden.
+- [Alerts and weekly report](https://docs.blazium.games/docs/analytics-alerts): Not turned on yet. One message when a player number changes and one when it is back, and a weekly report by email or Discord.
 - [Unified SDK event API](https://docs.blazium.games/docs/analytics/sdk-event-api): Typed game events, built-in fields, sessions, persistent queue, retries, consent, and shared contract tests across every Blazium SDK.
 - [Progress](https://docs.blazium.games/docs/progress): Achievements, stats, registered funnel events, and rich presence.
 - [Engines](https://docs.blazium.games/docs/engines): Godot, Unity, and Unreal bindings.

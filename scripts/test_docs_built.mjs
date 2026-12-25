@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { lessonKit } from "./lesson-kit.mjs";
 import { checkPublished, docMarkdown } from "./lib/published.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,12 +51,13 @@ test("every sitemap page has valid structured data and links to a real Markdown 
   assert.ok(result.markdown > 100);
 });
 
-test("teaching links lead to the current headings and keep all three guides in the sidebar", () => {
+test("teaching links lead to the current headings and keep every guide in the sidebar", () => {
   const page = path => readFileSync(join(build, path), "utf8");
   const guides = [
     ["schools", "set-up-a-class-for-a-new-term", "Set up a class"],
     ["class-enrollment", "join-as-a-student", "Join as a student"],
     ["campus-network", "", "Campus network guide"],
+    ["lesson-kit", "", "Lesson kit"],
   ];
   for (const [slug, section, label] of guides) {
     const href = "/docs/" + slug + (section ? "#" + section : "");
@@ -73,6 +75,10 @@ test("teaching links lead to the current headings and keep all three guides in t
     for (const [other] of guides) assert.ok(sidebar.includes("/docs/" + other), slug + " to " + other);
     assert.ok(page("llms.txt").includes("](https://docs.blazium.games" + href + ")"), href);
   }
+});
+
+test("the lesson kit download matches its folder", () => {
+  assert.ok(lessonKit().equals(readFileSync(join(build, "lesson-kit.zip"))), "run node scripts/lesson-kit.mjs");
 });
 
 test("legacy and short connector links point to the canonical guide", () => {
@@ -163,4 +169,13 @@ test("missing or misdirected discovery tags fail the release check", () => {
   const last = home.lastIndexOf(query);
   assert.throws(() => docMarkdown(home.slice(0, last) + bad + home.slice(last + query.length), origin), /docs search/);
   assert.throws(() => docMarkdown(home.replace(skills, "/.well-known/agent-skills/index.json"), origin), /skills index/);
+});
+
+// A marker such as [DAY OF RELEASE] stands for a fact that is known only at the release.
+test("no legal page has an open marker left", () => {
+  const legal = join(root, "docs", "legal");
+  for (const name of readdirSync(legal).filter(name => name.endsWith(".md"))) {
+    const text = readFileSync(join(legal, name), "utf8");
+    assert.deepEqual(text.match(/\[[A-Z]{2,}(?: [A-Z]+)+\]/g) ?? [], [], `${name}: fill in the marker`);
+  }
 });

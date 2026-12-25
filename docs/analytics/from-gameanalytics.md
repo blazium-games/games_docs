@@ -15,8 +15,8 @@ The names on the left are from their [Unity](https://docs.gameanalytics.com/even
 | GameAnalytics | Blazium Games | What changes |
 |---|---|---|
 | Business event: `NewBusinessEvent`, `addBusinessEvent` | `purchase` | Amounts are in cents in both. `itemType` becomes `item_type`, `itemId` becomes `item_id` and `cartType` becomes `place`. We do not check receipts |
-| Resource event, source | `currency_earned` | You do not set up currencies and item types first |
-| Resource event, sink | `currency_spent` | The same |
+| Resource event, source | `currency_earned` | You do not set up currencies and item types first; see the [Economy report](./economy.md) |
+| Resource event, sink | `currency_spent` | The same; misspelled currencies stay separate with a hint |
 | Progression event with start, complete or fail | `level_start`, `level_complete`, `level_fail` | With one part, put it in `level`. With three parts, use `world`, `level` and `stage` |
 | Design event: `NewDesignEvent`, `addDesignEvent` | A [custom event](../custom-events.md), or a built-in name such as `tutorial_step` or `ui_action` | Names have no `:`. `boss:dragon:killed` can become `boss_dragon_killed`. Register the name once. Put the value in a number field |
 | Error event | `error_event` | The five severities are the same |
@@ -31,14 +31,14 @@ A name on Blazium Games has at most 64 characters, and a game can register 200 n
 
 Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-iq/overview/) lists these. We have no page for them today:
 
-- retention and cohorts, so how many players come back
 - groups of players to compare, and A/B tests
-- remote configs, so changing values without a new build
-- your own dashboards, and reports by email
+- reports by email
 - checking the receipt of a purchase
 - an SDK for Unity or Unreal that keeps events and tries again. You send them with [an HTTP request](./first-event.md#unity)
 
 If you need one of these every week, keep GameAnalytics for it.
+
+Retention and [cohort tables](../cohorts.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md).
 
 ## What you get here
 
