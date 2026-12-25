@@ -26,6 +26,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
 | [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
+| [Health and performance](./health-and-performance.md) | `health`, `errors`, `metrics`, `metrics query`, `compare`, `worst` |
 | [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
 | [Connect hosts](./hosts.md) | `hosts list`, `add`, `verify`, `remove`, `saas` |
