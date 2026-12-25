@@ -1,19 +1,20 @@
 ---
 title: Upload to other stores
 sidebar_position: 4.1
-description: Upload a build with blazium-cli to Steam, itch.io, Google Play, the App Store, the Microsoft Store and other stores, and see which stores take builds by hand.
+description: Upload a build with blazium-cli to Steam, itch.io, Epic, Google Play, the App Store, the Microsoft Store and other stores, and see which stores take builds by hand.
 ---
 
 # Upload to other stores
 
 `blazium-cli deploy` sends a finished build to other stores. It runs on your computer or in CI, with your own store accounts. Builds for Blazium Games go up with [chauffeur](./deploy.md) instead.
 
-You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.46 or newer.
+You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.47 or newer.
 
 | Store | Command | What you need first |
 |---|---|---|
 | Steam | `deploy steam upload` | A Steamworks app and a builder account |
 | itch.io | `deploy itch push` | An itch.io project and an API key |
+| Epic Games Store | `deploy epic upload` | The product in Epic's Developer Portal, and Epic's BuildPatch Tool |
 | Google Play | `deploy google-play upload` | The first bundle uploaded by hand in Play Console, and a service account that may release the app |
 | App Store, Mac App Store | `deploy app-store upload` | The app and an API key in App Store Connect, and a build signed on a Mac |
 | Microsoft Store | `deploy microsoft-store upload` | The first submission made by hand, an MSIX package, and Microsoft's [msstore](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) |
@@ -33,6 +34,18 @@ Every command in this list has `--dry-run`. It shows the plan and uploads nothin
 ```bash
 blazium-cli deploy google-play upload game.aab --package com.example.game --dry-run
 ```
+
+## Epic Games Store
+
+```bash
+blazium-cli deploy epic upload ./build --version 1.2.0-windows --launch game.exe
+```
+
+1. In the [Developer Portal](https://dev.epicgames.com/portal), open your product, then **Epic Games Store > Artifacts and Binaries**. Download the BuildPatch Tool there. If it is not on `PATH`, put its path into `BLAZIUM_EPIC_BUILDPATCHTOOL`.
+2. Copy the BPT client id and secret from **Product Settings > BPT credentials** into `BLAZIUM_EPIC_CLIENT_ID` and `BLAZIUM_EPIC_CLIENT_SECRET`.
+3. Name your product with `--organization`, `--product` and `--artifact`, or keep the ids [in a file](#keep-the-settings-in-a-file).
+4. Run the command. Every upload needs a new version name, also for another platform.
+5. Attach the build to the artifact in the portal and send it to review.
 
 ## Google Play
 
@@ -154,14 +167,9 @@ The setup for both is in the [blazium-cli README](https://github.com/blazium-gam
 
 ## Stores where you upload by hand
 
-**Epic Games Store.** Epic has its own upload tool:
-
-1. In the [Developer Portal](https://dev.epicgames.com/portal), open your product, then **Epic Games Store > Artifacts and Binaries**. Download the BuildPatch Tool there.
-2. Copy the BPT client id and secret from **Product Settings > BPT credentials**.
-3. Upload the folder of your export as Epic's [instructions](https://dev.epicgames.com/docs/epic-games-store/publishing-tools/uploading-binaries/bpt-instructions-180#how-to-upload-a-binary) show. Every upload needs a new version name, also for another platform.
-4. Attach the build to the artifact in the portal and send it to review.
-
 **Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
+
+**VIVERSE.** Export for Web and publish the folder with the [VIVERSE CLI](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
 
 **Any other store.** Export with the preset of its platform and upload the file on the page of the store.
 
@@ -170,6 +178,13 @@ The setup for both is in the [blazium-cli README](https://github.com/blazium-gam
 Put a `blazium-deploy.yml` next to your game, so the commands need fewer flags. Secrets stay in environment variables:
 
 ```yaml
+epic:
+  organization_id: o-example
+  product_id: example-product
+  artifact_id: example-artifact
+  client_id: ${BLAZIUM_EPIC_CLIENT_ID}
+  client_secret: ${BLAZIUM_EPIC_CLIENT_SECRET}
+
 google_play:
   package: com.example.game
   service_account: ${BLAZIUM_GOOGLE_PLAY_SERVICE_ACCOUNT}
