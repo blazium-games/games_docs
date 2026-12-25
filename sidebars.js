@@ -99,6 +99,7 @@ const sidebars = {
               link: { type: 'doc', id: 'cli/reference/index' },
               items: [
                 'cli/reference/builds-and-files',
+                'cli/reference/login',
                 'cli/reference/symbols',
                 'cli/reference/media',
                 'cli/reference/game-info',
