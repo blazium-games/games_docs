@@ -50,7 +50,12 @@ If you are leaving a school, review project ownership with your colleagues befor
 
 ## Terms versions
 
-The current developer terms are version `2026-09-30`. The version you accepted is stored with your account. When the terms change, Settings asks you to accept the new version with **Accept the new terms**. Turning developer mode on without accepting the current version returns `4106`.
+The current developer terms are version `2026-12-27`. They add your responsibility for exported events and the rules for anonymous benchmarks. The version you accepted is stored with your account. When the terms change, Settings asks you to accept the new version with **Accept the new terms**. Turning developer mode on without accepting the current version returns `4106`.
+
+If you accepted version `2026-09-30`, your projects, class projects, approved computers and guest links keep working. These features need version `2026-12-27`, and answer `4106` until it is accepted:
+
+- [Exporting events](./analytics/index.md) and saving a daily copy to your own storage. You and the owner of the game both need to accept. A daily copy that is already set up waits, and goes on after the owner accepts.
+- Anonymous benchmarks. The public games of owners who have not accepted are not counted.
 
 ## API
 
