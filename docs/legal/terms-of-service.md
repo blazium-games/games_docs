@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: December 27, 2026**
+**Effective Date: December 21, 2026**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -88,7 +88,6 @@ sublicensable license to host, reproduce, transcode, cache, display, distribute,
 - You are solely responsible for providing support for your Content, if any.
 - **Storage.** We host your files as-is. We do not promise a particular uptime, region, or retention period, so keep your own copies.
 - **Unlisting.** You can unlist or remove your Content at any time. Unlisting stops new sales but does not revoke licenses already granted (section 7).
-- We may use the play statistics of your public games in anonymous benchmarks that show developers what is usual for similar games. A benchmark covers at least 30 games from at least 20 developers, never names a game or a developer, and never includes class projects or private games. You can take your games out at any time on the analytics page.
 
 ## 7. User Licenses
 
