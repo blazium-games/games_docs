@@ -25,7 +25,6 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
 | [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
-| [Classes](./class.md) | `class list`, `status`, `pull`, `submit` |
 | [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
 | [Connect hosts](./hosts.md) | `hosts list`, `add`, `verify`, `remove`, `saas` |
@@ -36,7 +35,9 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Scripted API features](./scripted-api-features.md) | `sapi features`, `sapi feature status`, `enable`, `disable`, `history` |
 | [Progress](./progress.md) | `progress apply`, `progress show` |
 | [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
-| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `convert`, `sync` |
+| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync`, `funnels list`, `funnels create`, `funnels query`, `funnels delete` |
+| [Remote config](./config.md) | `config pull`, `push`, `publish`, `rollback`, `history` |
+| [Classes](./class.md) | `class list`, `status`, `pull` |
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |
 | [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |

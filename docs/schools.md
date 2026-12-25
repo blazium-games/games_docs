@@ -36,6 +36,27 @@ A school administrator who leads a school class can link a game they own using *
 
 [Join a class or invite students](./class-enrollment.md) to use a class code, check a roster or review a request.
 
+## Make teams and team projects
+
+The class lead can do this under **Teams** in an active class. Each team gets one private project. Its students can play the browser build, send feedback, read the reports, edit the private listing text and upload test builds.
+
+1. Put students in teams. Under **Students**, select **Choose team** beside a name. This also works for students who joined with a code. To let the site do it, enter a number under **Students in each team** and select **Make teams**. It uses students without a team only. Enter 1 to give every student an own project.
+2. Under **Address starts with**, enter a short word such as the module code. Select **Show the list** and check the project names and addresses. A line that says why it can't be created leaves the others alone.
+3. Confirm the list and create the projects. They start with the [class settings](#set-up-a-class-for-a-new-term). If something interrupts this, show the list again. It only contains what is still missing.
+
+What to know before you start:
+
+- The school owner owns the projects. In a personal class you own them. The owner needs a verified email address and [developer mode](./developer-mode.md).
+- You can create a project once at least one student of the team has joined. A class can have at most as many team projects as students who ever joined it.
+- **Change team** ends access to the old project and its upload keys at once. Work that was handed in stays with the old team.
+- **Rename** keeps the access of the students. A team that has handed in work or takes part in a showcase keeps its name.
+- A team without students keeps its project. Add a student to open it again.
+- One student has one team in each class.
+
+The owner can also give an existing private project to a team with **Link to team**. Remove its admins and other members first.
+
+If you change the class settings later, the page asks whether to update the projects that differ. Public, **Link only** and locked projects stay as they are.
+
 ## Set a class milestone
 
 Open **Your classes** and find the class you lead. If the class is read-only or archived, you cannot add a milestone.
@@ -59,11 +80,19 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 ### Download the builds of a class
 
+:::note[Not turned on yet]
+You cannot download the builds of a whole class yet, on the website or with `chauffeur`.
+:::
+
 On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
 
 `chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
 ### Ask your AI tool about a class
+
+:::note[Not turned on yet]
+AI tools cannot read a class yet.
+:::
 
 With your own [MCP connection](./mcp/reference.md#classes), your AI tool can say which teams have handed in and what crashes in a class. It follows the class setting for AI tools and the limit of the school. It gets team names, not the names of students. It cannot change anything in the class.
 

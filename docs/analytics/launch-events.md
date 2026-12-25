@@ -56,6 +56,7 @@ const ID_PATH := "user://launch_install_id"
 var _install_id := ""
 var _started_ms := 0
 var _input_sent := false
+var _open_requests := 0
 
 func start_after_consent() -> void:
 	if not _install_id.is_empty():
@@ -88,6 +89,10 @@ func _notification(what: int) -> void:
 func quit_game() -> void:
 	_send("quit")
 	_send("session_end", {"seconds": _session_seconds()})
+	# Wait until the requests are done, but never keep the player longer than 2 seconds.
+	var until := Time.get_ticks_msec() + 2000
+	while _open_requests > 0 and Time.get_ticks_msec() < until:
+		await get_tree().process_frame
 	get_tree().quit()
 
 func _elapsed_ms() -> int:
@@ -118,14 +123,18 @@ func _send(name: String, fields := {}) -> void:
 	ev.merge(fields)
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.request_completed.connect(func(_r, _c, _h, _b): http.queue_free())
+	http.request_completed.connect(func(_r, _c, _h, _b):
+		_open_requests -= 1
+		http.queue_free())
 	var err := http.request(ENDPOINT, ["Content-Type: application/json", "X-App-Id: " + APP_ID, "X-Build-Id: " + BUILD_ID],
 		HTTPClient.METHOD_POST, JSON.stringify({"events": [ev]}))
-	if err != OK:
+	if err == OK:
+		_open_requests += 1
+	else:
 		http.queue_free()
 ```
 
-Set `APP_ID` and the registered `BUILD_ID` for each export (see [CI](../cli/ci.md#crash-reporter-ids)). This example stores the random ID in `user://launch_install_id`. Requests sent while the window closes may not finish. If your game needs a final session event, set `get_tree().auto_accept_quit = false` and quit after the request completes or times out.
+Set `APP_ID` and the registered `BUILD_ID` for each export (see [CI](../cli/ci.md#crash-reporter-ids)). This example stores the random ID in `user://launch_install_id`. Quit your game with `quit_game()`: it waits up to 2 seconds until the last events are sent. A request that starts while the player closes the window may not finish. To get those too, set `get_tree().auto_accept_quit = false` and call `quit_game()` when you receive `NOTIFICATION_WM_CLOSE_REQUEST`, instead of the `_notification` function above.
 
 ## Other engines
 

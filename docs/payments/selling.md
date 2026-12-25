@@ -84,7 +84,7 @@ The top of the Sales page shows a report for the days you choose. You can pick a
 - A sale counts on the day it was paid. A refund or a dispute takes it off that day, so an older day can change.
 - Donations are left out unless you include them. Memberships are paid to you and not to a game, so they are not here.
 - Paid Scripted API calls and your part of item trades between players are included.
-- The country of a sale is not recorded yet, so sales show as **Not recorded**. A country with fewer than 5 buyers in these days is never named.
+- The country is known only for newer sales. Older sales show as **Not recorded**. A country with fewer than 5 buyers in these days is never named.
 
 Revenue for each player, the share of players who pay, and the total for each player by day show **Not available yet** until daily player numbers are collected. Sales in other shops, such as Steam, are not counted.
 

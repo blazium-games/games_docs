@@ -58,7 +58,9 @@ Visits and downloads are separate totals. An agent that says "3% of visitors dow
 
 ## Which level do players quit?
 
-The agent cannot answer this from `level_complete` alone, because results are not split by the level. Send [one name for each level](./what-to-track.md#count-each-level-on-its-own) first.
+> Which level has the biggest drop-off, and did build 1.2.0 make it easier than 1.1.0?
+
+The agent calls `get_level_report` (with `build` and `compare_build` for side-by-side comparison). It returns each level in progression order, highlights the levels with the largest player drop-off, and shows win share, average attempts to win, time to win, and score spread from `level_start`, `level_complete`, and `level_fail`. See [Level report](./levels.md).
 
 ## Check what the agent tells you
 
