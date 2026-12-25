@@ -121,6 +121,8 @@ School administrators can see members, roles, join dates, recent teaching activi
 
 Select **Leave this school**, or choose **Remove** beside a member if you administer the school. If the departing teacher leads classes, select an active teacher at the same school to take them over. Check the selection, then confirm.
 
+To give team projects to the students who made them, see [Hand a class project to a student](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
+
 Access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
 
 A suspended school is read-only. Invitations and class changes pause until the school resumes. Closure stops school access and cancels pending invitations while preserving existing work. If teaching access is revoked across your account, contact support before trying to join another school.
