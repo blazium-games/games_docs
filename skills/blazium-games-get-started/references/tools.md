@@ -209,7 +209,7 @@ MCP never uploads files: builds, symbols and store images go through the chauffe
 
 ## Account and payments
 
-Amounts are integer US cents. Agents pay only from the stored balance, and only after the human approves the quoted total. Workflow: [blazium-games-purchases](../../blazium-games-purchases/SKILL.md).
+Amounts are integer US cents. Agents pay only from the stored balance, and only after the human approves the quoted total. Workflow: `blazium-games-purchases`.
 
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
@@ -262,7 +262,7 @@ Payout tools need `mcp:write` or `mcp:money`.
 
 ## Scripted API
 
-Full reference: [Scripted API](../../../docs/scripted-api.md). MCP never uploads a pack; `chauffeur sapi publish` does, with the game's deploy key. Turning it on, activating a pack, deleting a secret, and a real `reset_sapi_data` wait for the owner's approval.
+Full reference: [Scripted API](https://docs.blazium.games/docs/scripted-api). MCP never uploads a pack; `chauffeur sapi publish` does, with the game's deploy key. Turning it on, activating a pack, deleting a secret, and a real `reset_sapi_data` wait for the owner's approval.
 
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
@@ -283,7 +283,7 @@ Full reference: [Scripted API](../../../docs/scripted-api.md). MCP never uploads
 | `list_sapi_schedules` | `uid` | | Scheduled logic, its cron and channel, and recent runs |
 | `get_sapi_pack_files` | `uid`, optional `checksum` (64 characters, `active` or `latest`), `channel` | | The files of a stored pack with sizes and which are tests. Read-only |
 | `get_sapi_file` | `uid`, `path`, optional `checksum`, `channel` | | The source of one file in a stored pack, so you can inspect the live scripts. Edit locally with `chauffeur sapi pull`, then `chauffeur sapi publish` |
-| `get_sapi_features` | `uid` | | Each [feature and capability](../../../docs/scripted-api-features.md): enabled or not, what it needs, its plan, whether it is sensitive, and the link where the owner turns one on |
+| `get_sapi_features` | `uid` | | Each [feature and capability](https://docs.blazium.games/docs/scripted-api-features): enabled or not, what it needs, its plan, whether it is sensitive, and the link where the owner turns one on |
 | `get_sapi_feature_history` | `uid` | | Who turned features on or off, and from where (dashboard, CLI, MCP, staff or migration) |
 | `enable_sapi_feature` | `uid`, `feature`, `with_dependencies` | | Turns one feature on for a game you own. Needs feature management on (`manage_sapi_features`). A feature that needs others is refused unless `with_dependencies` is true. A sensitive feature (economy, items, inbox, lobby) returns `approval_required`: approve it with `approve_request`, then retry with the same `idempotency_key`. The owner is emailed. Owner only: an admin or a deploy key cannot |
 | `manage_sapi_features` | `uid`, `dry_run` | | Turns on feature management for a game that still runs every feature. What it already uses stays on; `dry_run` lists it. Owner only |
