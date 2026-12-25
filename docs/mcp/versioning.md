@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.46.0, ad report:
+
+- New read tool `get_ad_report` (`mcp:analytics.read`) reads `GET /api/v1/private/games/{game_id}/analytics/ads`, returning `ad_event` impressions, impressions per player and per session, fill share, click share (CTR), reward share, failure reasons, daily trends, breakdowns by network, format (`ad_type`), placement, and platform across desktop, web, and mobile (school projects, paused classes, and child accounts are refused and excluded), and game-reported estimated ad revenue kept separate from confirmed Blazium store revenue.
+
 Developer server 1.44.0, remote config:
 
 - New read tool `get_remote_config` reads a game's remote config draft, live snapshot, version metadata, and optional version history (`include_history`, `limit`).
