@@ -6,7 +6,7 @@ description: Watch bug tickets, crashes, sales, refunds, reviews, build scans an
 
 # Events
 
-Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`.
+Both MCP servers implement the [Events extension](https://modelcontextprotocol.io/extensions/events/overview) (`io.modelcontextprotocol/events`). An agent can learn that something happened without asking the same tool over and over. The server lists the extension under `capabilities.extensions` only while events are turned on. When they are off, `events/list`, `events/poll`, and `events/subscribe` are not registered and return method not found. `list_game_events`, `list_event_subscriptions`, and `revoke_event_subscription` are the tools that answer that MCP events are not turned on yet. `events/poll` requires `name`. Developer names are `analytics.first_event`, `bug.created`, `crash.created`, `sale.completed`, `refund.created`, `review.created`, `application.created`, and `build.scanned`. The names of the [alerts](../crash-reporting.md#crash-and-build-alerts) are listed only once alerts are turned on: `crash.ready`, `crash_group.created`, `crash_group.regressed`, `launch_health.dropped`, `crash_free.dropped`, `performance.regressed`, `error_group.created` and `analytics.alert`.
 
 Events carry ids and a few triage fields, never text a player wrote. Read the details with the tool named in each event's description, for example `get_bug_ticket` for `bug.created`.
 
@@ -19,6 +19,14 @@ Events carry ids and a few triage fields, never text a player wrote. Read the de
 | `analytics.first_event` | developer | `game_uid`, optional `build_id` | `mcp:analytics.read` | `list_recent_events` |
 | `bug.created` | developer | `game_uid` | `mcp:bugs.read` | `get_bug_ticket` |
 | `crash.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`, or `chauffeur crashes pull <crash_id>` |
+| `crash.ready` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash`. The files of a crash arrived, or two minutes passed. Needs alerts |
+| `crash_group.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash_group`. Needs alerts |
+| `crash_group.regressed` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_crash_group`. Needs alerts |
+| `launch_health.dropped` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_build_health`. Needs alerts |
+| `crash_free.dropped` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `get_build_health`. Needs alerts |
+| `performance.regressed` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `compare_builds`. Needs alerts |
+| `error_group.created` | developer | `game_uid`, optional `build_id` | `mcp:crash.read` | `list_script_errors`. Needs alerts |
+| `analytics.alert` | developer | `game_uid` | `mcp:analytics.read` | `get_analytics_alerts`. An [alert about player numbers](../analytics-alerts.md) started or ended. Needs alerts |
 | `sale.completed` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `refund.created` | developer | `game_uid` | the `list_game_sales` scope | `list_game_sales` |
 | `review.created` | developer | `game_uid` | `mcp:read` | `list_reviews` |

@@ -137,6 +137,7 @@ Changing a page to `public` runs the listing check. If anything in the errors co
 | A tagline of at least 50 characters | all | error |
 | A description of at least 50 characters | all | error |
 | Similar titles | all | warning |
+| A minimum of 1 player when the page has the `singleplayer` tag | games and ROMs | warning |
 
 Run it any time from the Listing tab, with `GET /api/v1/private/games/{uid}/lint`, or with the `validate_listing` tool.
 
