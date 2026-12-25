@@ -38,6 +38,22 @@ Over MCP, rotating an account or deploy key, deleting a deploy key, creating mor
 - The project owner can turn off MCP access for admins from the project's MCP tab. That immediately revokes the admins' keys for that project and blocks all of their MCP access to it: account keys, project keys, and OAuth. Admins keep normal website access, and the owner's own access is not affected. The switch can only be changed from the website.
 - Every MCP call is audit-logged with the user, the key or OAuth grant, and the project.
 
+## Projects of a class
+
+From January 1, 2027 (00:00 UTC), a project that belongs to a class follows the class setting for AI tools. Before that day the setting is saved, and AI tools work as in any other project. `list_games` shows it as `school_mcp_mode`. We check it on every call, for account keys, project keys and sign-ins, so a change counts from the next call.
+
+| Setting | What the MCP server allows |
+|---|---|
+| Off | Nothing. The project is not in `list_games` |
+| Diagnose only (default) | Read crash groups, stack traces, bug tickets and logs. No changes |
+| Allowed | What your role on the project allows |
+
+- A class without a saved setting has Diagnose only. The class lead changes it under **Edit class settings** on [Schools](https://blazium.games/schools).
+- A school can set the most that its classes may allow. A class can be stricter.
+- A person always decides about going public, promoting to `stable`, adding project admins and preview access. `approve_request` and saved choices do not count.
+- A blocked call returns code `4086`. Do not try again. Only a teacher of the class can change the setting.
+- The setting does not cover AI tools that work without our MCP server, the website, chat, deploy keys or upload keys. Answers about the whole account, such as the library, can still name the project.
+
 ## Keys and rotation
 
 - Rotating on [blazium.games/settings/mcp](https://blazium.games/settings/mcp), or calling `request_mcp_key`, issues a new account key and revokes all previous account keys. Project keys are not affected.

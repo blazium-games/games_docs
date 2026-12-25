@@ -19,6 +19,16 @@ Go from "players are crashing" to a root cause and a fix in the user's code.
 - The `blazium-games` MCP server is connected (read access is enough)
 - The game's source code is open in the workspace (for step 4, Map to code)
 
+## Class projects
+
+`list_games` shows `school_mcp_mode` for a project that belongs to a class. The class decides what you may do, not the person you work for.
+
+- `diagnose`: explain only. Read crash groups, stack traces, bug tickets and logs, and say what went wrong and where to look. Do not propose a fix, write code or change files. Other calls for this project are refused.
+- `off`: do not use these tools for the project. It is not in the list.
+- `allowed`: work as described here. A person decides about going public, promoting to stable and adding people.
+
+If a call is refused with code 4086, do not try again or look for another way. Tell the person that the class setting blocks it.
+
 ## 1. Find the crash
 
 1. Call `list_crash_groups` with the game `uid`. Each group is one cause (top stack frames, or the crash message and platform before a stackwalk), most recently seen first (up to 100 a page, follow `next_page`), with its `status`, counts per build and a `sample_crash_id`. Pass `status` `open` or `regressed` to leave out the fixed and ignored ones, and `sort` `count` for the largest first. `total` and `counts` cover every page. Counts are reports, not players.
