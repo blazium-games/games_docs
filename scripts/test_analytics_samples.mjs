@@ -60,7 +60,10 @@ test("the terminal samples send the checked requests", () => {
 });
 
 test("the Unity and Unreal samples send the same event as the terminal sample", () => {
-  const [cs] = blocks(section(firstEvent, "Unity"), "csharp");
+  const [unity, cs] = blocks(section(firstEvent, "Unity"), "csharp");
+  const [, level, fields] = unity.match(/LevelComplete\(("[^"]+"), ("(?:\\.|[^"\\])*")\)/);
+  const [event] = docs["first-event"].body.events;
+  assert.deepEqual({ level: JSON.parse(level), ...JSON.parse(JSON.parse(fields)) }, event.properties);
   const [, name, properties] = cs.match(/Send\(("[^"]+"), ("(?:\\.|[^"\\])*")\)/);
   const parts = [...cs.match(/string body = (.*);/)[1].matchAll(/"(?:\\.|[^"\\])*"|name|properties/g)].map(m => m[0]);
   const values = { name: JSON.parse(name), properties: JSON.parse(properties) };

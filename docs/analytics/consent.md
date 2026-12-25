@@ -14,7 +14,10 @@ This page says what our SDKs and our service do. It is not legal advice. Which r
 |---|---|---|
 | Godot addon 1.3.0 | Sends events without an install ID. With the consent setting on, it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Browser games | Sends events, and saves an install ID in the browser. When the browser blocks storage, it sends without one. With `require_consent: true` it sends nothing and saves no install ID | Sends nothing. Deletes the waiting events and the install ID in the browser |
-| Unity, Unreal, your own code | Your code decides. The SDKs have no consent window and no setting for it | Your code decides |
+| Unity 2.6.0 on Android, iOS, tvOS and macOS | Sends and saves nothing, unless you turn off **Require Consent** | Sends nothing. Deletes the waiting events and the install ID on the device |
+| Unity and Unreal 2.5.0 on Windows and Linux | Sends events. With `"require_consent": true` in `game.blaze` it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
+| Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games |
+| Your own code | Your code decides | Your code decides |
 
 **The setting is off when you start.** If you want to ask first, turn it on as shown below.
 
@@ -45,6 +48,21 @@ func ask() -> void:
 ```
 
 `usage` covers all events except `error_event`, which needs `errors`. The addon saves the choice, so you ask only once. `set_consent(false)` turns everything off.
+
+## Ask the player in Unity
+
+Call `BlaziumAnalytics.SetConsent` with the player's answer. The **Analytics** sample of the package has a small question that keeps the answer in `PlayerPrefs`.
+
+```csharp
+void Choose(bool allowed)
+{
+    PlayerPrefs.SetInt("analytics_allowed", allowed ? 1 : 0);
+    PlayerPrefs.Save();
+    BlaziumAnalytics.SetConsent(allowed ? "{\"usage\":true,\"errors\":true}" : "false");
+}
+```
+
+Call it again with the saved answer at each start, because a browser build keeps a refusal of errors only for the run. On Windows and Linux, also set `"require_consent": true` in `game.blaze`.
 
 ## Ask the player in a browser game
 

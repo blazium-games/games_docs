@@ -73,7 +73,28 @@ The Output panel shows `Accepted: 1`.
 
 ### Unity
 
-Add this script to an object in your scene and press Play. It needs no package.
+1. Install the [Unity package](../unity.md) 2.6.0 or newer.
+2. Add **Blazium > Analytics Session** to an object in your first scene. Enter your game ID and build ID.
+3. Add this script to the same object and press Play.
+
+```csharp
+using Blazium.Games;
+using UnityEngine;
+
+public class FirstEvent : MonoBehaviour
+{
+    void Start()
+    {
+        // Ask the player first. See "Consent and children".
+        BlaziumAnalytics.SetConsent("{\"usage\":true}");
+        BlaziumAnalytics.LevelComplete("1-1", "{\"score\":120}");
+    }
+}
+```
+
+In the editor the event goes out at once as a test, and the Console shows `[Blazium test] level_complete: accepted.` In a build the package keeps events on the device and sends them every 30 seconds, when 50 wait, or when the player leaves the app. On Windows and Linux, call `BlaziumApi.Init` first.
+
+**Without the package,** send an HTTP request:
 
 ```csharp
 using System.Collections;
@@ -204,7 +225,7 @@ If you get something else:
 
 - Remove the test setting: `analytics_test_mode` or `editor_test`.
 - Decide [when to ask players](./consent.md), and send nothing for a player who said no.
-- In Unity, Unreal and your own code, send several events in one request. One request holds up to 100 events, and one network address can send 300 requests a minute.
+- In your own code, send several events in one request. One request holds up to 100 events, and one network address can send 300 requests a minute.
 - Use the build ID of the build you release. Each platform has its own.
 
 Next: [choose what to track](./what-to-track.md).

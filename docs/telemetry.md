@@ -116,8 +116,8 @@ For player-submitted bug tickets with an optional log and screenshot, call `Blaz
 ### Unity
 
 1. Install `com.blazium.games` (see [Unity](./unity.md)).
-2. Prompt for the four telemetry categories on first start and save the player's choices in `Application.persistentDataPath`.
-3. Only call `BlaziumUser.RecordStandardEvents(buildId, deviceUid)` or `BlaziumUser.RecordEvent(...)` when `usage` is accepted. Use a random per-game 32-character lowercase hex install ID—never `SystemInfo.deviceUniqueIdentifier` or another hardware ID—and delete it if the player declines `usage`.
+2. Prompt for the four telemetry categories on first start and save the player's choices, for example in `PlayerPrefs`.
+3. Add **Blazium > Analytics Session** to your first scene and pass the choices to `BlaziumAnalytics.SetConsent(crashes, errors, performance, usage)`. The package makes the random install ID, starts and ends the session, and deletes the ID when the player declines `usage`. See [Consent and children](./analytics/consent.md#ask-the-player-in-unity).
 4. Only post crash reports to `POST https://api.blazium.online/api/v1/public/crashes` when `crashes` is accepted.
 5. Call `BlaziumUser.ReportBug(...)` when the player chooses to file a bug report.
 
