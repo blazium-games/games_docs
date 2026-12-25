@@ -9,7 +9,7 @@ Canonical version: https://blazium.games/subprocessors
 
 # Subprocessors
 
-**Effective Date: December 3, 2026**
+**Effective Date: December 27, 2026**
 
 These are the third-party services that process data on behalf of Divine Games, Inc., which operates Blazium Games.
 We will update this page before adding a new subprocessor.
@@ -25,7 +25,7 @@ We will update this page before adding a new subprocessor.
 | Coinbase (Developer Platform) | Checks and settles USDC payments made with `x402` (`x402 V2` on Base and Solana). | The signed payment from your wallet, including your public wallet address, the amount, transaction signature, and the network. | United States |
 | Solana / Tempo RPC Providers | Verifies on-chain HTTP 402 (`MPP` / `x402`) transactions, payment channel openings/settlements, and dispatches or confirms direct Solana USDC payouts. | Public wallet addresses, payment channel PDAs, transaction signatures, and token mints. | United States |
 | Valve (Steam Web API) | Checks Steam session tickets and game ownership for games that turn on Steam auth verification, confirms the Steam sign-in when you link Steam, and supplies the public store page when a developer imports a game. | The Steam session ticket a game sends, Steam IDs, the app ID, and the developer's Steamworks Web API key. | United States |
-| Discord | Internal team communication and operational notifications. | Limited details from support messages, crash reports, and account or payment events. | United States |
+| Discord | Internal team communication and operational notifications. | Support tickets and emails that our staff open, including their full text, with email addresses hidden, and limited details from crash reports and account or payment events. | United States |
 
 ## What we run ourselves
 
