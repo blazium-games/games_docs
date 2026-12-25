@@ -35,13 +35,12 @@ into the generated file. Do not put the opening summary here: it is SITE_HEADER.
 
 ## What's free
 
-Quoted from [Plans](https://docs.blazium.games/docs/plans) (`docs/plans.md` as of 2026-11-30).
+Prices, fees and limits are on [Pricing](https://blazium.games/pricing) and in [Plans](https://docs.blazium.games/docs/plans). Read them there before you quote a number.
 
-- A new game is Free. The Free price is $0. An owner or admin can read 45 days of history.
-- On every plan, a sale costs the developer nothing: the buyer pays a service fee of 8% + $0.25 on top of the price. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Buyers pay card processing.
+- A new game is on the Free plan, which costs nothing.
+- On every plan, a sale costs the developer nothing: the buyer pays a service fee on top of the price. The developer pays a fee only when cashing out. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Buyers pay card processing.
 - Free includes a store page (`draft`, `owner` / private, `invisible` / link-only, or `public`), selling (editions, bundles, donations, keys, and patron tiers), builds on `stable`, `alpha`, `beta`, and `dev` with virus scanning and rollback, the browser player and Discord Activities, crash reports tied to each build, the in-game bug reporter when you turn it on, analytics and funnels, and MCP for compatible clients, plus the CLI. Free publishes to the Blazium store, the web player, BlaziumLauncher, Steam, Itch.io, Epic, Google Play, the Apple App Store, and Discord Activities. Other platforms need Grow. Free also includes lobbies (relay, or scripted with Luau).
-- Free lobby limits: 4 players in each lobby, 32 open lobbies per game (4 × 32 = 128 players in total), 2 open lobbies per host, and 4 KiB of lobby data per lobby. STUN/TURN relay is not on Free.
-- Grow is $29 per game per month and Scale is $99 per game per month. Paid yearly, Grow is $278.40 and Scale is $950.40 per game.
+- The paid plans Grow and Scale are per game. They raise the lobby limits and add STUN/TURN relay.
 
 ## Guides
 
@@ -50,7 +49,7 @@ Quoted from [Plans](https://docs.blazium.games/docs/plans) (`docs/plans.md` as o
 
 ## What Blazium Games is
 
-Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. Developers publish and sell games, and a pack the browser player hosts can play in the browser. The same account gives crash reports, analytics, keys, and a Scripted API. Plan prices are in What's free above (`docs/plans.md` as of 2026-11-30). The platform is separate from the Blazium game engine at https://blazium.app.
+Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal, Phaser, and Blazium Engine games. Developers publish and sell games, and a pack the browser player hosts can play in the browser. The same account gives crash reports, analytics, keys, and a Scripted API. Plan prices are on https://blazium.games/pricing. The platform is separate from the Blazium game engine at https://blazium.app.
 
 ## BlaziumLauncher
 
@@ -95,7 +94,7 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 
 ## Plans, publishing, and education
 
-- [Pricing](https://blazium.games/pricing): Free to start. As of `docs/plans.md` on 2026-11-30, Grow is $29 and Scale is $99 per game per month, or $278.40 and $950.40 per game per year (see What's free). Buyers pay a service fee of 8% + $0.25 on top of the price, and developers pay nothing per sale. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, and 6% + $0.25 on Scale. The page also has the quote form for the conversion add-on: Blazium converts your game and sets up hosting, crash reports, and distribution for a one-time fee starting at $24.99, and you keep ownership and your own store accounts. Plans: https://docs.blazium.games/docs/plans.
+- [Pricing](https://blazium.games/pricing): Free to start. The current prices of Free, Grow and Scale, the buyer's service fee and the cash-out fees. The page also has the quote form for the conversion add-on: Blazium converts your game and sets up hosting, crash reports, and distribution for a one-time fee, and you keep ownership and your own store accounts. Plans: https://docs.blazium.games/docs/plans.
 - [Publishing](https://blazium.games/publishing): Apply with your game. Blazium reviews every title and builds a launch plan around it. Blazium hosts the store page, launcher builds, and the browser player. Other stores stay as links on the page. Blazium does not submit the pack.
 - [Education](https://blazium.games/education): Programs for schools and students who make and ship a game.
 
@@ -112,7 +111,7 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 
 - [Documentation](https://docs.blazium.games/): Guides for store pages, the MCP servers, deploying builds with the chauffeur CLI, crash reporting, and payments. Short map: https://docs.blazium.games/llms.txt. Full text: https://docs.blazium.games/llms-full.txt.
 - [Editions](https://docs.blazium.games/docs/payments/selling): Selling several editions of a game (standard, deluxe, beta access, bundles); owners upgrade by paying the difference.
-- [Payments](https://docs.blazium.games/docs/payments): Paid games and donations (the buyer pays a service fee of 8% + $0.25 on top; the developer gets the full price), buying, balance top-ups by card or x402 USDC, cash-outs from $25 through Stripe USD (weekdays from 8:00am to 5:00pm Pacific), PayPal (up to 14 business days), or Stripe Crypto and Direct Solana USDC (up to 45 business days). A cash-out waits 64 business hours before it is sent. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. A USDC cash-out also takes the network estimate out of the amount sent. AI agents can set up payouts and cash out on the developer server, and refunds (a buyer asks from the library or at support@blazium.games for a purchase within 7 days and under 2 hours of play, staff accept or decline, and a refund goes to the account balance as credit that cannot be cashed out and is never sent back to a card; donations are not refundable).
+- [Payments](https://docs.blazium.games/docs/payments): Paid games and donations (the buyer pays a service fee on top; the developer gets the full price), buying, balance top-ups by card or x402 USDC, cash-outs from $25 through Stripe USD (weekdays from 8:00am to 5:00pm Pacific), PayPal (up to 14 business days), or Stripe Crypto and Direct Solana USDC (up to 45 business days). A cash-out waits 64 business hours before it is sent. The cash-out fee depends on the best plan the account owns, see [Pricing](https://blazium.games/pricing). A USDC cash-out also takes the network estimate out of the amount sent. AI agents can set up payouts and cash out on the developer server, and refunds (a buyer asks from the library or at support@blazium.games for a purchase within 7 days and under 2 hours of play, staff accept or decline, and a refund goes to the account balance as credit that cannot be cashed out and is never sent back to a card; donations are not refundable).
 - [Usernames](https://docs.blazium.games/docs/account-security): Names that match a platform address, a brand word, or a look-alike of one cannot be chosen at signup or when renaming; an existing account keeps signing in.
 
 ## Legal

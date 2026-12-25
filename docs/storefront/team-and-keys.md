@@ -124,7 +124,9 @@ To remove a key, click **Delete** next to it. Uploads that used it stop working.
 
 ## Game keys and gift links
 
-Game keys give the game to someone for free, for press, bundles or giveaways. Each code works once.
+A game key adds the game to the library of a player without a payment on Blazium Games. Use keys for press, bundles or giveaways. You may also sell keys for your own games on other platforms, at a price you choose. It can differ from your price here. Each code works once.
+
+Only the developer of a game may sell its keys. Everyone else may not sell or trade them.
 
 1. Open the **Game keys** tab.
 2. Create a pool: enter a name such as "Press", optionally a campaign, and click **New pool**.

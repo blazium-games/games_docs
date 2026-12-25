@@ -35,6 +35,7 @@ const sidebars = {
         'plans',
         'storefront/create-a-project',
         'listings',
+        'mods',
         'graphical_assets_guidelines',
         'content-rules',
         'press-kit',
