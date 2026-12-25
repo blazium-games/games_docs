@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson plan: change a game, publish a game</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<h1>Lesson plan: change a game, publish a game</h1>
+<p>One lesson of 50 minutes. Students change a small browser game, see how a build gets onto Blazium Games, write the text for its page and test each other’s games. You do not have to know how to program or make games.</p>
+<p class="box">Students need no account for this lesson. Only you sign in. Upload work only with the permission of the people who made it, and follow the rules of your school.</p>
+
+<h2>What students learn</h2>
+<ul>
+<li>A game is a set of files. Changing one line changes the game.</li>
+<li>A build is a copy of those files with a version number. It is checked for viruses before anybody can get it.</li>
+<li>A good game page says what you do in the game, not how it was made.</li>
+<li>A useful note says what happened and where. “It is bad” helps nobody.</li>
+</ul>
+
+<h2>What you need</h2>
+<ul>
+<li>One computer for each team of two or three, with a browser and a text editor such as Notepad. Nothing has to be installed on it.</li>
+<li>The folder <code>starter</code> from this kit on every computer.</li>
+<li>One printed <a href="student-handout.html">student sheet</a> for each student.</li>
+<li>A projector with the <a href="slides.html">slides</a>.</li>
+<li>For the upload: your own computer with a Blazium Games account, one project and the upload tool. No internet in the room? Use the <a href="#offline">version without internet</a>.</li>
+</ul>
+
+<h2>The day before (about 30 minutes)</h2>
+<ol>
+<li>Open <code>starter/index.html</code> in a browser and play it once. Open <code>starter/level.js</code> in a text editor, change <code>PLAYER_COLOR</code> to <code>"orange"</code>, save, and reload the page. That is all your students will do.</li>
+<li>Try the same on a student computer. Some schools block opening files from a USB stick or a shared folder. If so, copy the folder to the desktop first.</li>
+<li>Sign in at <a href="https://blazium.games">blazium.games</a>, turn on developer mode and create one project. Leave it on <b>Draft</b>.</li>
+<li>Install the upload tool <code>chauffeur</code> and get the deploy key of the project. The guide is at <a href="https://docs.blazium.games/docs/deploy">docs.blazium.games/docs/deploy</a>. Keep the key off the projector and out of the project folder.</li>
+<li>Upload the unchanged starter once with the commands below. This shows you what the class will see, and that your network allows it.</li>
+</ol>
+<pre>chauffeur setfiles --files ./starter --os web --arch wasm32 --channel dev --version 0.1.0
+chauffeur addfiles --asset addfiles.yml --web-engine web --web-version 1 --web-variant custom</pre>
+<p>Use a new version number for each upload, for example <code>0.2.0</code> in class. To play the build on the project page, promote it to <b>Stable</b> under <b>Builds</b> and select it under <b>Browser player</b>. The project stays private.</p>
+
+<h2 class="page">The lesson</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Minutes</th><th scope="col">What happens</th><th scope="col">What you say or do</th></tr></thead>
+<tbody>
+<tr><td>0–5</td><td>The goal</td><td>Play the starter on the projector for one minute. “By the end of this lesson each team has its own version, and one of them is on Blazium Games.”</td></tr>
+<tr><td>5–20</td><td>One change</td><td>Teams open <code>level.js</code> and do steps 1 to 3 of the sheet. Ask them to save and reload after <em>every</em> change. Walk around with the help table below.</td></tr>
+<tr><td>20–30</td><td>The upload</td><td>Copy the folder of one team to your computer. Ask the class what could be in the folder that should not be public. Then run the two commands on the projector and open the <b>Builds</b> tab. Wait until the scan says <b>Clean</b>.</td></tr>
+<tr><td>30–40</td><td>The page text</td><td>Teams write a tagline and a description on the sheet. Read two aloud. “Do I know what I do in this game?” Enter one of them on the project page.</td></tr>
+<tr><td>40–50</td><td>Play and leave a note</td><td>Teams move one computer to the right, play, and write one note. Everybody reads the note they got. Close with the exit question.</td></tr>
+</tbody></table></div>
+<p><b>Exit question:</b> “What is the next thing you would change, and which note made you think of it?”</p>
+
+<h2>When something goes wrong</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>The game did not change</td><td>Save the file, then reload the page. Check that both windows show the same folder.</td></tr>
+<tr><td>A red box about the map</td><td>It says which row is wrong. Every row needs the same number of characters, one <code>S</code> and one <code>E</code>.</td></tr>
+<tr><td>The page is empty</td><td>Usually a missing quotation mark, comma or semicolon in <code>level.js</code>. Undo the last change with Ctrl+Z, save and reload. If that does not help, take a fresh copy.</td></tr>
+<tr><td>The lantern cannot be reached</td><td>That is a real design mistake. Ask a teammate to find the wall that has to go.</td></tr>
+<tr><td>The upload fails</td><td>Read the last line aloud. A version that is already there needs a new number. If the network blocks it, show the build from the day before.</td></tr>
+</tbody></table></div>
+
+<h2>If a team is faster or slower</h2>
+<ul>
+<li><b>Slower:</b> only colors and the winning text. That is a complete result.</li>
+<li><b>Faster:</b> a new map of their own, then a time limit that a new player just manages.</li>
+<li><b>Cannot use the mouse or see the colors well:</b> the game works with the arrow keys and with buttons, and the text says how many lanterns are lit. The <a href="paper-version.html">paper version</a> has the same task without a computer.</li>
+</ul>
+
+<h2>How to tell that it worked</h2>
+<p>There is no need for a grade. If you want one, look for three things.</p>
+<ul>
+<li>The team can name the line they changed and what it did.</li>
+<li>Somebody who has not seen the game knows what to do after reading the page text.</li>
+<li>The note to the other team says where something happened.</li>
+</ul>
+
+<h2 class="page" id="offline">The version without internet</h2>
+<p>The starter, the slides and the sheets work from a USB stick. Only the upload needs a connection.</p>
+<ul>
+<li><b>20–30, instead of the upload:</b> use the slide “What happens to a build”. Let four students play the computer, the upload service, the virus scan and the project page. The “computer” hands over a sheet of paper with a version number. The “scan” may refuse it. The “page” only shows what the scan passed.</li>
+<li><b>30–40:</b> write the page text on the sheet as before. You enter it later.</li>
+<li><b>After the lesson:</b> upload one game from a place with internet, and show the page at the start of the next lesson.</li>
+<li><b>No computers at all:</b> use the <a href="paper-version.html">paper version</a> for the whole lesson.</li>
+</ul>
+
+<h2>After the lesson</h2>
+<ul>
+<li>Check the page text for names and other personal details before you change who can see the page.</li>
+<li>Delete the copies on shared computers, sign out of Blazium Games and remove the deploy key from your terminal.</li>
+<li>Next step for a course: set up a class at <a href="https://docs.blazium.games/docs/schools">docs.blazium.games/docs/schools</a>.</li>
+</ul>
+<p>This kit has the MIT license, see <code>LICENSE.txt</code>. You may change it, translate it and pass it on.</p>
+</body>
+</html>

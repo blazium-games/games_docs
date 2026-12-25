@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides: change a game, publish a game</title>
+<style>
+  :root { color-scheme: dark; scroll-snap-type: y mandatory; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1020; color: #f3f4fb; font: clamp(1.1rem, 2.6vw, 2.1rem)/1.4 system-ui, sans-serif; }
+  section { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 5vh 7vw; border-bottom: 1px solid #39426b; scroll-snap-align: start; }
+  h1, h2 { margin: 0 0 .6em; font-size: 1.8em; line-height: 1.15; color: #ffc145; }
+  p, li { max-width: 34em; margin: .3em 0; }
+  code { font-family: ui-monospace, Consolas, monospace; color: #7ee0c3; overflow-wrap: anywhere; }
+  .time { margin: 0 0 1em; color: #b8c0e6; font-size: .7em; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: .6em; padding: 0; list-style: none; }
+  .steps li { padding: .6em; border: 2px solid #7f8bc4; border-radius: .4em; font-size: .8em; }
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    body { font-size: 20pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    section { min-height: 0; height: 100vh; break-after: page; border: 0; }
+  }
+</style>
+</head>
+<body>
+<section><p class="time">Press Page Down for the next slide</p><h1>Change a game. Publish a game.</h1><p>Today you change a real game. At the end, somebody else plays your version.</p></section>
+<section><p class="time">0–5 minutes</p><h2>A game is a set of files</h2><ul><li><code>index.html</code> is the page</li><li><code>game.js</code> has the rules</li><li><code>level.js</code> has the colors, texts and the map</li></ul><p>You change <code>level.js</code>.</p></section>
+<section><p class="time">5–20 minutes</p><h2>Change, save, reload</h2><ol><li>Change one line</li><li>Save the file</li><li>Reload the page</li><li>Look: did it do what you expected?</li></ol><p>One change at a time. Then you always know what broke it.</p></section>
+<section><p class="time">5–20 minutes</p><h2>The map</h2><p><code>#</code> wall &nbsp; <code>.</code> floor &nbsp; <code>S</code> start &nbsp; <code>L</code> lantern &nbsp; <code>E</code> door</p><p>Every row has the same length. One <code>S</code>, one <code>E</code>.</p><p>Can you still finish your level?</p></section>
+<section><p class="time">20–30 minutes</p><h2>What happens to a build</h2><ol class="steps"><li><b>Your computer</b><br>The files get a version number</li><li><b>Upload</b><br>They go to Blazium Games</li><li><b>Virus scan</b><br>A bad file stops here</li><li><b>Project page</b><br>The owner decides who can see it</li></ol><p>What in your folder should <em>not</em> be public?</p></section>
+<section><p class="time">30–40 minutes</p><h2>Tell people what they do</h2><p>“A game I made in class.” Would you click on it?</p><p>“Light every lantern before the door locks for good.” What about this one?</p><p>Write one sentence. Start with what the player does.</p></section>
+<section><p class="time">40–50 minutes</p><h2>Play another team’s game</h2><p>Write one note. Say <b>where</b> you were and <b>what</b> happened.</p><p>“I could not get to the lantern at the top right” helps. “Too hard” does not.</p></section>
+<section><p class="time">Last question</p><h2>What would you change next?</h2><p>Which note made you think of it?</p></section>
+</body>
+</html>
