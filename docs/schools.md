@@ -75,6 +75,25 @@ Choose **Save private template** for your own use. To share a guide with teacher
 
 To reuse a guide, select it under **Saved templates** in the destination class and choose **Copy privately to this class**. Choose **Edit a copy** to adapt the criteria without changing the source. Saving a template does not assign a grade. Record marks in your institution’s grading system.
 
+## Run a class playtest
+
+A playtest opens the private projects of your teams to the whole class for a set time. Students play in the browser, answer your questions and report bugs. Any teacher of the class can start one.
+
+1. Open **Schools and teaching** and find the class.
+2. Open **Playtests** and enter a title, a start and a length of up to 14 days.
+3. Choose the projects. The list shows which project has no browser build yet, or has its bug form turned off.
+4. Choose how many projects each student gets first. They are spread evenly, and nobody gets the project of their own team. The other projects stay open to everybody.
+5. Write up to 10 questions: a scale from 1 to 5, one choice from a list, or a text.
+6. Create the playtest, open its live view and share the link with the class. Students can use the same link at home.
+
+The live view shows counts for each project: plays, play time, answers, bug reports and crashes. It never shows who played. Answers and the bug reports of testers are stored without an account. Lobbies, cloud saves and other online features of a game are off for testers, because they would show the game who is playing.
+
+Students can play the current browser build of a project. They can't download files, and access ends with the playtest. Choose **End now** to stop earlier. An ended playtest can't be opened again.
+
+After the end, you see the results of every project, and each team sees the results of its own project. Answers appear only when a project has at least 3 sets of them, because fewer could show who wrote them. Each student can answer once for each project.
+
+A class often shares one network address, so the usual limits for bug and crash reports from one address are higher for the projects of a running playtest.
+
 ## Control Link only sharing
 
 A class lead can change **Require owner approval for Link only** under **Project sharing** in a school class. The box starts checked. Select **Save sharing rule** to apply your choice to future changes on all linked projects. Saving the rule leaves current visibility alone. Anyone who receives a Link only address can pass it on.
