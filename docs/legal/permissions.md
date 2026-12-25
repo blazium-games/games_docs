@@ -125,7 +125,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | `mcp:bugs.write` | Developer | Updating bug tickets and changing the in-game bug reporter. |
 | `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, turning Steam auth on or off, syncing the Steam item schema, and turning on inventory and transfers. The Web API key and ticket secret can be replaced but are never shown back. |
 | `mcp:analytics.read` | Developer | Reading visitor analytics and custom events. |
-| `mcp:analytics.write` | Developer | Changing analytics event definitions, reference data, and funnels. |
+| `mcp:analytics.write` | Developer | Changing how a game's analytics are set up: event definitions, reference data, funnels, player groups, alerts, saved charts and dashboards. It also starts and ends A/B tests and makes export files of a game's events. |
 | `mcp:keys.manage` | Developer | Listing and rotating deploy keys and MCP keys. |
 | `mcp:money` | Developer | Pricing, sales, game keys and gift links, wallet, library, and downloads. |
 | `mcp:anticheat` | Developer | Requesting anticheat for a game you own, and, after an NDA and a contract are signed, reading that game's anticheat reports and managing its server keys. Not included in `mcp:read` or `mcp:write`. |

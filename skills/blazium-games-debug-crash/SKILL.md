@@ -31,7 +31,7 @@ If a call is refused with code 4086, do not try again or look for another way. T
 
 ## 1. Find the crash
 
-1. Call `list_crash_groups` with the game `uid`. Each group is one cause (top stack frames, or the crash message and platform before a stackwalk), most recently seen first (up to 100 a page, follow `next_page`), with its `status`, counts per build and a `sample_crash_id`. Pass `status` `open` or `regressed` to leave out the fixed and ignored ones, and `sort` `count` for the largest first. `total` and `counts` cover every page. Counts are reports, not players.
+1. Call `list_crash_groups` with the game `uid`. Each group is one cause (top stack frames, or the crash message and platform before a stackwalk), most recently seen first (up to 100 a page, follow `next_page`), with its `status`, counts per build and a `sample_crash_id`. Pass `status` `open` or `regressed` to leave out the fixed and ignored ones, and `sort` `count` for the largest first. `total` and `counts` cover every page. `player_count` and `internal_count` split a group into reports from players and from testing and servers. Pass `origin` `player` to see only what players hit. Counts are reports, not players.
 2. A group with reports only from the newest build may be new in that build, or that build may simply be the one people play. `compare_builds` lists the groups that only the newer of two builds has. `regressed` means it was marked fixed and came back in a later release.
 3. Pick the crash the user named, or the `sample_crash_id` of the group with the highest count. `list_game_crashes` lists individual reports when you need more than the sample.
 4. If the game keeps running and there is no crash, call `list_script_errors`. It lists the places in scripts that failed, with the stack and counts per build. Release exports made with the official templates leave most script errors out, so an empty list does not prove there were none.
@@ -80,7 +80,7 @@ Give the user:
 - The builds and platforms affected, and how many reports
 - A proposed fix, and a test or reproduction step
 - If the build is live on `stable` and crashing badly, offer `rollback_channel` (needs write access). In a project with several apps, pass `app` from `list_channels`, or `main` for the main app. Players go back to the previous build and nothing is deleted
-- Once a fix ships, offer to mark the crash group. Call `get_crash_group` for its `revision` and `releases`, then `update_crash_group` with `status` `fixed` and `fixed_build_id` (needs `mcp:crash.write`). Only do this when the user says yes. A `409` means somebody changed the group: read it again
+- Once a fix ships, offer to mark the crash group. Call `get_crash_group` for its `revision` and `releases`, then `update_crash_group` with `status` `fixed` and `fixed_build_id` (needs `mcp:crash.write`). If the reports came from the developer's own testing but are counted as players, `origin` `developer` corrects them. Only do this when the user says yes. A `409` means somebody changed the group: read it again
 - Once a fix ships, offer to mark the matching bug tickets with `update_bug_ticket` (`status` `fixed`, or `closed` if it won't be fixed). `open` reopens one
 
 If the dump has no symbols, say so and suggest exporting with debug symbols for the next build.

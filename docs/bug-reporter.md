@@ -29,7 +29,7 @@ The first time the reporter is turned on, that game gets its own signing key. It
 | `message` | required, 4000 characters |
 | `client_version`, `os`, `arch`, `build_id` | optional. `build_id` is the fallback when `X-Build-Id` is absent |
 | `session_id` | optional. The 32-character id of the game's analytics session. The ticket then lists the crashes and errors of the same session |
-| `log` | The last 512 KiB are kept. The service redacts a SteamID64, `discord_id`, a bearer token, an API key, an email address, and a session cookie before the log is stored. The text is stored with the ticket and is not put in the webhook |
+| `log` | The last 512 KiB are kept. The service redacts a SteamID64, `discord_id`, a bearer token, an API key, an email address, a session cookie, and the name of the player's home folder before the log is stored. The text is stored with the ticket and is not put in the webhook |
 | `screenshot` | one PNG, JPEG, or WebP, up to 32 MiB, stored at the size the game sent |
 
 Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest uses. `X-App-Id` is the game uid and must match the path. `X-Build-Id` is that game's build uid or its registered version. A build the service does not know does not refuse the report: the ticket is kept, and `unknown_build` shows you what the game sent. The signed webhook JSON and the Discord embed include `app_id` and `build_id` next to the version.

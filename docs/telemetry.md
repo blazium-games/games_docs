@@ -165,6 +165,12 @@ Content-Type: application/json
 
 The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
 
+Crash reports that carry the installation stay, so that the number of reports of a problem does not change. They lose the installation, the play session, the country, the memory dump, the log and the picture. Games do not send the installation with a crash report yet, so for now this finds no reports. An answer with status `500` means that a file could not be deleted: send the same request again.
+
+### When a player deletes the account
+
+The reports that the player sent while signed in lose the account, the contact email and their files. The game keeps the report itself. If the account is restored, it does not get its reports back.
+
 > **Aggregate totals:** Historical aggregate totals (such as 30-day build launch-health counts and daily event totals) carry no installation identifier and remain in place after an install reset or deletion.
 >
 > **Copies that you exported:** you are responsible for every [copy that you make](./analytics/exports.md). When a player asks for deletion, delete their events there too.
