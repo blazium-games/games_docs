@@ -35,7 +35,8 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Scripted API features](./scripted-api-features.md) | `sapi features`, `sapi feature status`, `enable`, `disable`, `history` |
 | [Progress](./progress.md) | `progress apply`, `progress show` |
 | [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
-| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync` |
+| [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync`, `funnels list`, `funnels create`, `funnels query`, `funnels delete` |
+| [Remote config](./config.md) | `config pull`, `push`, `publish`, `rollback`, `history` |
 | [Classes](./class.md) | `class list`, `status` |
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |

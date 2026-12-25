@@ -26,8 +26,12 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
 | `get_stats` | `uid` | | Integer stats, op, and writers |
 | `set_stats` | `uid`, `stats` | mcp:catalog.write | Replaces the stat list |
-| `get_funnels` | `uid` | | Registered analytics events and writers |
-| `set_funnels` | `uid`, `funnels` | mcp:catalog.write | Replaces the funnel list |
+| `get_funnels` | `uid` | | Legacy name for allowed custom events and writers |
+| `set_funnels` | `uid`, `funnels` | mcp:catalog.write | Legacy name for replacing allowed custom events (works on Free plan too) |
+| `list_funnels` | `uid` | mcp:analytics.read | Lists built-in (`builtin:first_session`, `builtin:store_to_play`) and saved multi-step ordered conversion funnels |
+| `query_funnel` | `uid`, `funnel_uid` or `steps`, optional `order_mode`, `window_seconds`, `count_unit`, `from`, `to`, `origin`, `build`, `country`, `platform`, `first_build`, `breakdown`, `compare_builds` | mcp:analytics.read | Runs an ordered funnel query with exact numerator/denominator rates, drop-off, time between steps, breakdowns, and build comparison |
+| `create_funnel` | `uid`, `name`, `steps`, optional `description`, `order_mode`, `window_seconds`, `count_unit` | mcp:analytics.write | Saves a custom ordered conversion funnel (2 to 10 steps) |
+| `delete_funnel` | `uid`, `funnel_uid`, `confirm` | mcp:analytics.write | Deletes a saved custom funnel definition |
 | `get_event_definitions` | `uid` | mcp:analytics.read | Custom analytics events, their fields and the last ten versions |
 | `set_event_definition` | `uid`, `event_name`, `fields`, `warn_only`, `aggregations` | mcp:analytics.write | Adds or changes one event |
 | `set_event_definitions` | `uid`, `definitions`, `confirm_remove` | mcp:analytics.write | Replaces the list. Refuses to remove an event that `confirm_remove` does not name |
@@ -43,6 +47,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | mcp:analytics.read | Dry-run checks 1 to 100 sample events without saving or counting refusals |
 | `check_analytics_setup` | `uid` | mcp:analytics.read | App id, builds, last event/session/test run, SDK version, refusals, and `missing_steps` |
 | `get_level_report` | `uid`, `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | mcp:analytics.read | Per-level completions, fails, drop-offs, win share, attempts, time to win, score spread, and two-build comparison |
+| `get_ad_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `network`, `ad_type`, `placement`, `origin`, `source` | mcp:analytics.read | Ad impressions, fill share, CTR, reward share, failure reasons, and separate estimated ad revenue by network, format, placement, and platform |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |

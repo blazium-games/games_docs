@@ -72,6 +72,7 @@ const sidebars = {
             'analytics/what-to-track',
             'analytics/numbers',
             'analytics/levels',
+            'analytics/funnels',
             'analytics/from-your-server',
             'analytics/launch-events',
             'analytics/consent',
