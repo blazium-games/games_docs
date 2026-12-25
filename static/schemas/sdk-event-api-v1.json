@@ -71,6 +71,20 @@
     "session_seconds_min": 0,
     "session_seconds_max": 86400
   },
+  "batch_fields": [
+    {
+      "name": "partial",
+      "type": "bool",
+      "required": true,
+      "description": "Always true. Valid events are stored even when others in the batch are refused."
+    },
+    {
+      "name": "sent_at",
+      "type": "int",
+      "required": false,
+      "description": "Unix seconds on the sender's own clock when this request is sent, set again for each retry. When it differs from the service's clock by more than 300 seconds, the service moves every client_time in the batch by the difference before it checks the limits."
+    }
+  ],
   "field_types": [
     "string",
     "int",

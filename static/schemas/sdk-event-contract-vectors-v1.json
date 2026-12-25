@@ -1285,6 +1285,72 @@
       }
     },
     {
+      "id": "wrong_clock_batch_carries_sent_at",
+      "category": "delivery",
+      "description": "The player's clock is one day ahead. The batch carries sent_at from that same clock, so the service moves both client_time values back by a day and stores the events. A retry sends the same events with a new sent_at.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "service_time": 1798070460,
+        "device_time": 1798156860
+      },
+      "input": {
+        "call": "flush",
+        "args": {}
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "sent_at": 1798156860,
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "0a1a2a3a4a5a6a7a8a9aaabacadaeafa",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798156800,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            },
+            {
+              "event": "level_start",
+              "event_id": "0b1b2b3b4b5b6b7b8b9babbbcbdbebfb",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798156820,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 2,
+          "inserted": 2,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "retry_scheduled": false
+      }
+    },
+    {
       "id": "gzip_compressed_batch",
       "category": "compression",
       "description": "SDK may send Content-Encoding: gzip while keeping the unpacked JSON batch within 256 KiB (service unpacked cap: 512 KiB).",

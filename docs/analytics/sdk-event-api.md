@@ -131,7 +131,7 @@ Every SDK attaches these envelope fields to every queued event:
 | `event` | `string` | Yes | Lowercase identifier (`^[a-z][a-z0-9_.-]{0,63}$`). |
 | `event_id` | `string` | Yes | Fresh random 32-char lowercase hex (`^[0-9a-f]{32}$`), non-zero, distinct from `install_id` and `session_id`. Preserved unchanged across retries. |
 | `session_id` | `string` | Yes | Random 32-char lowercase hex (`^[0-9a-f]{32}$`), non-zero, distinct from `install_id`, shared with crash and bug reports. |
-| `client_time` | `int` | Yes | Whole Unix timestamp in seconds when the event occurred. Accepted within 7 days in the past and 5 minutes ahead. |
+| `client_time` | `int` | Yes | Whole Unix timestamp in seconds when the event occurred. Accepted within 7 days in the past and 5 minutes ahead, after the correction with [`sent_at`](#a-wrong-clock). |
 | `anonymous` | `bool` | Yes | Always sent explicitly (`true` when no signed-in account is attached). |
 | `install_id` | `string` | When consented | Random 32-char lowercase hex (`^[0-9a-f]{32}$`), non-zero, generated per game only after usage consent. Hashed server-side per game and privacy mode; never persisted raw. |
 | `app_version` | `string` | Yes | Game release version string (max 64 chars). |
@@ -195,6 +195,16 @@ When adding a new event would exceed 5 MiB, evict oldest events in strict priori
 2. **Drop second (Tier 2):** Built-in gameplay, economy, ad, and error events (`level_*`, `currency_*`, `item_*`, `match_*`, `tutorial_step`, `ad_event`, `error_event`).
 3. **Drop last (Tier 3):** Session lifecycle and launch health events (`session_start`, `boot_ok`, `first_input`, `session_end`, `quit`, `crash`) and `purchase` events.
 
+### A wrong clock
+
+Some computers have a wrong date. Put `sent_at` in the batch, next to `partial`: the Unix time in whole seconds on the player's own clock when the request is sent. Set it again for each retry.
+
+- When `sent_at` and the service's clock differ by more than 5 minutes, the service moves every `client_time` in the batch by that difference. The order of the events and the time between them stay the same.
+- The limits for `client_time` are checked after that. An event that is still too old is refused with `4158`.
+- Without `sent_at`, or with a value that is not a number above 0, nothing is corrected. Then every event of a computer whose clock is a day ahead is refused.
+- Do not correct the clock in the SDK as well. `client_time` and `sent_at` must come from the same clock.
+- Keep the age of waiting events with a clock that cannot jump, so that a changed date does not delete them.
+
 ### Partial batches, idempotency, and retry behavior
 
 Always set `"partial": true` on the batch envelope and assign a stable random `event_id` to every event when it is queued.
@@ -204,6 +214,7 @@ Always set `"partial": true` on the batch envelope and assign a stable random `e
   "os": "windows",
   "arch": "x86_64",
   "channel": "stable",
+  "sent_at": 1798070412,
   "partial": true,
   "events": [
     {
