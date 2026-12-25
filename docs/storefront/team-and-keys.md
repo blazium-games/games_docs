@@ -6,6 +6,32 @@ description: Invite admins to help run a project, create deploy keys for uploads
 
 # Team and keys
 
+## Who can do what
+
+Besides admins, an owner can invite people with a smaller role under **Testers, reviewers and contributors**. These three roles work while the project is a **Draft** or **Team only**. The role ends on its end date, when the owner removes the person or when they leave.
+
+In a [class](../schools.md), the class lead and staff have the rights of a reviewer in the projects of the class. Students have the rights of a contributor in the project of their own team. They have none in the projects of other teams.
+
+| | Tester | Reviewer | Contributor | Admin | Owner |
+| --- | --- | --- | --- | --- | --- |
+| **Website** | | | | | |
+| Play the browser build, send feedback | Yes | Yes | Yes | Yes | Yes |
+| Read bug reports, crash reports and analytics | No | Yes | Yes | Yes | Yes |
+| Edit name, tagline and description of a private project | No | No | Yes | Yes | Yes |
+| Edit everything else, change bug and crash tickets | No | No | No | Yes | Yes |
+| Publish, create a deploy key, delete a build | No | No | No | [After approval](#when-the-owner-has-to-approve) | Yes |
+| Invite people in the three smaller roles, delete the project | No | No | No | No | Yes |
+| **Command line** | | | | | |
+| Upload to `dev` and `beta` with a personal upload key | No | No | Yes | No | No |
+| Upload with a [deploy key](#deploy-keys) | No | No | No | Yes | Yes |
+| **AI tools (MCP)** | Same as on the website | Same as on the website | Same as on the website | Same as on the website, unless the owner turns it off | Same as on the website |
+| **Project chat** | Take part | Take part | Take part | Moderate | Moderate |
+| **Multiplayer and Scripted API** | Play | Play | Play | Play and manage | Play and manage |
+
+- An AI tool never gets more rights than the person it works for, and [some actions always need a person](../mcp/approvals.md).
+- Projects of a class have no project chat.
+- No limited role sees keys, prices, payouts or the raw memory file of a crash.
+
 ## Admins
 
 Admins can edit the project, upload builds and manage keys. They can open the store page before it is public, at the owner's address (`owner.blazium.games/game`). Only the owner can delete the project or change who may use MCP.
