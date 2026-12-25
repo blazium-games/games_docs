@@ -123,7 +123,7 @@ export function agentFrontMatter() {
 // Keep each guide complete and in reading order. The source file is also the
 // base for its local links, including those in nested index.md pages.
 const readings = {
-  teaching: ["schools", "class-enrollment", "campus-network"],
+  teaching: ["schools", "class-enrollment", "campus-network", "unreal-course", "lesson-kit"],
   players: ["storefront/find-a-game", "storefront/buy-and-download", "storefront/library", "storefront/desktop-app", "storefront/get-help"],
   publishing: ["storefront/create-a-project", "listings", "graphical_assets_guidelines", "press-kit", "anonymous-downloads"],
   uploads: ["cli/index", "cli/configuration", "cli/uploads", "cli/media", "cli/troubleshooting"],

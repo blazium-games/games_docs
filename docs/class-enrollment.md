@@ -28,6 +28,73 @@ Choose **Download calendar (.ics)** and import the file into a private calendar.
 
 For deadlines more than an hour away, the file asks your calendar app to remind you one hour before the deadline. Check that your app allows alerts. With an hour or less left, the file still includes the deadline without a reminder. Once all deadlines have passed, you can still read the list but there is no file to download.
 
+## Work on your team project
+
+Your teacher creates the project of your team. You find it on your [dashboard](https://blazium.games/dashboard) under **Shared projects**, and on your class card on [Schools](https://blazium.games/schools). There you can test the browser build, send feedback, read crash and bug reports and edit the private text of the page. You cannot publish the project or change who sees it.
+
+### Upload a test build
+
+You do not need the deploy key of the project, and you should never get one. Your own upload login is enough.
+
+1. [Install chauffeur](./cli/index.md#install). On a school computer, see [install without admin rights](./campus-network.md#install-without-admin-rights).
+2. On [Schools](https://blazium.games/schools), choose **Manage upload devices** under your team project. The page shows a login command with the ID of the project. Run it on the computer that has your build.
+
+    ```bash
+    chauffeur login --game YOUR_PROJECT_ID --name "Lab laptop"
+    ```
+
+3. Chauffeur shows a code. Enter it on the page that opens, check the project and the device, and choose **Dev**. On a shared computer, choose access for one hour.
+4. Back in **Manage upload devices**, prepare a test build. Enter a new version such as `0.1.0` and choose the platform. The page then shows the upload command.
+5. List the files of your build. Use the same version, platform and channel as on the page.
+
+    ```bash
+    chauffeur setfiles --files ./export --os windows --arch x86_64 --channel dev --version 0.1.0
+    ```
+
+    This writes `addfiles.yml` with every file of the folder, so you do not have to type the list. Open it and look for files that must stay private, such as notes, keys or the source project.
+6. Run the upload command from the page.
+
+    ```bash
+    chauffeur addfiles --existing-test-build --game YOUR_PROJECT_ID --asset addfiles.yml --channel dev
+    ```
+
+![The page after a test build was prepared, with the file list and the upload command.](/img/classroom/prepared-build.png)
+
+Each file goes through a virus scan before anybody can use it. If the scan rejects a file, chauffeur names it. Remove it, prepare a new version and upload again. If you think the scan is wrong, give the name, the signature and the SHA-256 value to your teacher.
+
+A web build cannot be made by renaming a Windows program. Export your game for the web first. The project owner then [selects the build that people play](./schools.md#let-the-class-play-a-browser-build).
+
+### Read a crash
+
+Open the project under **Shared projects** and look at **Project reports**. If you cannot see them, ask your teacher for the part you need.
+
+1. **Find the build.** Compare the version and the platform with your own build. You may have fixed this crash already.
+2. **Find the first useful line.** Read the error message, then the first line of the stack that belongs to your own code. If you only see addresses, the [debug symbols](./crash-reporting.md#symbols) of that build are missing.
+3. **Make it happen again.** Look for the shortest way. For example, if the pause menu fails after a restart, open it once before and once after the restart, and write down the difference.
+4. **Change one thing and test again.** Upload a new version, repeat the same steps, and note both versions with the result.
+
+Logs, dumps and screenshots can contain names and folder names of your computer. Do not post them in public. [Reading crashes](./crash-reporting.md#reading-crashes) explains every field.
+
+### Hand in
+
+Uploading a build does not hand in your work. Use the place your teacher named and include:
+
+- the address of the project page and the build ID
+- the version, the platform and the steps to start the game
+- one thing that does not work yet, and what you changed after testing
+
+Leave out keys, passwords and grades. Keep the receipt.
+
+### Keep your work
+
+An uploaded build cannot bring back your project. Before you lose access, save the source project, the original pictures and sounds, their licenses, the credits, the exported game and your test notes. Open the copy in another folder or on another computer to check it.
+
+When you leave a shared computer, erase the upload login there. If you cannot get back to the computer, choose **Revoke access** in **Manage upload devices**. That works from any browser.
+
+```bash
+chauffeur logout --game YOUR_PROJECT_ID
+```
+
 ## Before your school inbox closes
 
 Under **Classes you take**, expand **Graduating or losing access to your school email?** and select **Check your account email**. If you use a school address, ask [account support](https://blazium.games/support#account-and-payments) about switching to a personal address while you can still receive mail.

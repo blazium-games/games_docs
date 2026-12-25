@@ -42,6 +42,8 @@ const sidebars = {
         'schools',
         'class-enrollment',
         'campus-network',
+        'unreal-course',
+        'lesson-kit',
         {
           type: 'category',
           label: 'Payments',
