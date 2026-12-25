@@ -82,6 +82,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `delete_analytics_view` | `uid`, `view_uid`, `confirm` | Deletes a saved chart, also from every dashboard, and ends its public link. Covered by `mcp:analytics.write` |
 | `delete_analytics_dashboard` | `uid`, `dashboard_uid`, `confirm` | Deletes a dashboard. Its charts stay saved. Covered by `mcp:analytics.write` |
 | `revoke_analytics_public_link` | `uid`, `view_uid` | Takes back the public link of a chart. A person makes one on the website. Covered by `mcp:analytics.write` |
+| `get_economy_report` | `uid`, optional `from`, `to`, `days`, `build`, `country`, `platform`, `currency`, `source`, `origin` | Virtual economy report from `currency_earned`, `currency_spent`, `item_acquired`, and `item_used`: daily earned/spent/net/balance, top sources & uses joined with reference data, splits by days since first play and level, build exploit warnings, and separate rows with spelling hints for misspelled currencies. Covered by `mcp:analytics.read`. Informational only: never use for payouts |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |

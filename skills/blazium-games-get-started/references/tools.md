@@ -62,6 +62,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `delete_analytics_view` | `uid`, `view_uid`, `confirm` | mcp:analytics.write | Deletes a saved chart, also from every dashboard, and ends its public link |
 | `delete_analytics_dashboard` | `uid`, `dashboard_uid`, `confirm` | mcp:analytics.write | Deletes a dashboard. Its charts stay saved |
 | `revoke_analytics_public_link` | `uid`, `view_uid` | mcp:analytics.write | Takes back the public link of a chart. A person makes one on the website |
+| `get_economy_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `currency`, `source`, `origin` | mcp:analytics.read | Per-currency and item earned/spent/held totals, reference names/images, lifecycle & level splits, exploit warnings, and typo hints (informational only) |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |

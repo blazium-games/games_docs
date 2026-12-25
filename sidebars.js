@@ -70,6 +70,7 @@ const sidebars = {
             'analytics/first-event',
             'analytics/events',
             'analytics/what-to-track',
+            'analytics/economy',
             'analytics/numbers',
             'analytics/levels',
             'analytics/funnels',
