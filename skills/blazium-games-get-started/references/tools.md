@@ -264,6 +264,18 @@ Full reference: [Scripted API](../../../docs/scripted-api.md). MCP never uploads
 | `disable_sapi_feature` | `uid`, `feature`, optional `cascade` | | Turns one feature off. Refused while an enabled feature needs it, unless `cascade` is true. Covered by `mcp:catalog.write` |
 | `get_sapi_analytics` | `uid` | | Calls, errors, refusals (storage, rate, run budget, feature off) and latency per day and per logic |
 | `get_sapi_audit` | `uid`, optional `limit`, `before` | | Every change to the Scripted API (packs, settings, features, data, config, secrets, staff stops) with who made it, newest first. Follow `next_before` for older entries |
+
+## Remote config
+
+Typed settings delivered to clients without sign-in (`GET /api/v1/public/config`), built on Scripted API public config. Write calls require a `dry_run=true` preview before calling again with `dry_run=false` and `confirm=true`, and refuse secret-like keys or values.
+
+| Tool | Inputs | Access | What it does |
+|------|--------|--------|--------------|
+| `get_remote_config` | `uid`, optional `include_history`, `limit` (1-50, default 20) | | Draft, live snapshot, version metadata, and optionally recent published versions |
+| `set_remote_config` | `uid`, `settings`, optional `dry_run`, `confirm`, `publish`, `note` | write | Validates and updates the remote config draft (typed settings, targeting rules, schedules). Preview with `dry_run=true`, then save with `dry_run=false` and `confirm=true` (and optional `publish=true`). Refuses secret-like values. Covered by `mcp:catalog.write` |
+| `publish_remote_config` | `uid`, optional `dry_run`, `confirm`, `note` | write | Publishes the saved draft into a new live version. Preview with `dry_run=true`, then pass `dry_run=false` and `confirm=true`. Covered by `mcp:catalog.write` |
+| `rollback_remote_config` | `uid`, optional `target_version`, `dry_run`, `confirm`, `note` | write | Rolls back live remote config in one step to the previous version (`target_version` omitted or `0`) or a chosen historical version. Preview with `dry_run=true`, then pass `dry_run=false` and `confirm=true`. Covered by `mcp:catalog.write` |
+
 ## Lobby data
 
 The store of games_slobby, separate from the Scripted API's data and with the same shape. Free has a small quota; Grow and Scale have more. A real `reset_lobby_data` waits for the owner's approval, as does deleting a lobby secret.

@@ -131,6 +131,17 @@ See [Scripted API](../scripted-api.md). MCP never uploads a pack; `chauffeur sap
 | `enable_sapi_feature` | `uid`, `feature`, `with_dependencies` | Turns one feature on for a game you own. Needs feature management on (`manage_sapi_features`). A feature that needs others is refused unless `with_dependencies` is true. A sensitive feature (economy, items, inbox, lobby) returns `approval_required`: approve it with `approve_request`, then retry with the same `idempotency_key`. The owner is emailed. Owner only: an admin or a deploy key cannot |
 | `disable_sapi_feature` | `uid`, `feature`, optional `cascade` | Turns one feature off. Refused while an enabled feature needs it, unless `cascade` is true. Covered by `mcp:catalog.write` |
 
+### Remote config
+
+Remote config builds on Scripted API public config so games can change typed settings without shipping a new build. Clients fetch evaluated values without signing in via `GET /api/v1/public/config` (with `ETag` / `If-None-Match` caching), and analytics events can attach the active `config_version`.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `get_remote_config` | `uid`, optional `include_history`, `limit` (1-50, default 20) | Reads the game's remote config draft, live snapshot, version metadata, and optionally recent published versions |
+| `set_remote_config` | `uid`, `settings`, optional `dry_run`, `confirm`, `publish`, `note` | Validates and updates the remote config draft (typed `string`, `number`, `bool`, or `json` settings, rules targeting `builds`, `platforms`, `countries`, `languages`, `new_player`, `rollout_percent`, or `segment_id`, and UTC schedules). Run with `dry_run=true` first to preview the diff, then pass `dry_run=false` and `confirm=true` to save (and optionally `publish=true`). Values that look like API keys, tokens, or passwords are refused. Covered by `mcp:catalog.write` |
+| `publish_remote_config` | `uid`, optional `dry_run`, `confirm`, `note` | Publishes the saved remote config draft into a new live version for players. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to publish. Covered by `mcp:catalog.write` |
+| `rollback_remote_config` | `uid`, optional `target_version`, `dry_run`, `confirm`, `note` | Rolls back live remote config in one step to the previous version (`target_version` omitted or `0`) or a chosen historical version. Run with `dry_run=true` first, then pass `dry_run=false` and `confirm=true` to roll back. Covered by `mcp:catalog.write` |
+
 ### Lobby data
 
 See [Lobby data](../multiplayer.md#lobby-data). It is a separate store from the Scripted API's data, with the same shape. It works on every plan; Grow and Scale raise the quota.
@@ -305,7 +316,7 @@ When the client negotiated MCP protocol `2026-07-28` or later and advertises the
 
 | Scope | Covers |
 |-------|--------|
-| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
+| `mcp:catalog.write` | Game pages, taxonomy, similar titles, lobby settings, Scripted API settings, packs, data and config, remote config, achievements, stats, funnels, presence writers, dependencies, engine compatibility, license kind, media, review replies, new-review webhooks, mod settings, press kits, community tags |
 | `mcp:build.write` | Builds, channels, deploy info, scan status, symbols, bundle check |
 | `mcp:crash.read` | Crash reports, crash groups, crash analysis and crash webhook settings. The signing key is never returned by a read. |
 | `mcp:crash.write` | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing the signing key. Also covers the crash read routes |

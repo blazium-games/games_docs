@@ -29,6 +29,11 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.44.0, remote config:
+
+- New read tool `get_remote_config` reads a game's remote config draft, live snapshot, version metadata, and optional version history (`include_history`, `limit`).
+- New write tools `set_remote_config`, `publish_remote_config`, and `rollback_remote_config` manage typed settings (`string`, `number`, `bool`, `json`), targeting rules (`builds`, `platforms`, `countries`, `languages`, `new_player`, `rollout_percent`, `segment_id`), UTC schedules, and one-step rollback, all covered by `mcp:catalog.write`. Each write requires a `dry_run=true` preview before applying with `dry_run=false` and `confirm=true`, and refuses values that look like API keys, tokens, or passwords.
+
 Developer server 1.42.0, script errors:
 
 - New tool `list_script_errors` lists [script errors](../script-errors.md) that did not end the game. They are not part of any crash number.
