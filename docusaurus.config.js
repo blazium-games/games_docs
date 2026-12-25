@@ -162,6 +162,7 @@ const config = {
               {label: 'Set up a class', to: '/docs/schools#set-up-a-class-for-a-new-term'},
               {label: 'Join as a student', to: '/docs/class-enrollment#join-as-a-student'},
               {label: 'Campus network guide', to: '/docs/campus-network'},
+              {label: 'Lesson kit', to: '/docs/lesson-kit'},
             ],
           },
           {

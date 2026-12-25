@@ -104,7 +104,9 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 - [Set up a class](https://docs.blazium.games/docs/schools#set-up-a-class-for-a-new-term) walks teachers through term dates, staff roles and inviting students.
 - [Join as a student](https://docs.blazium.games/docs/class-enrollment#join-as-a-student) covers joining by code or link, checking deadlines and preparing for graduation.
-- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check.
+- [Campus network guide](https://docs.blazium.games/docs/campus-network) lists outbound destinations and ports by classroom activity, with a managed computer check, installs without admin rights, proxies and shared computers.
+- [Teach with Unreal Engine](https://docs.blazium.games/docs/unreal-course) follows a packaged desktop build from the student's upload to the person who marks it.
+- [Lesson kit](https://docs.blazium.games/docs/lesson-kit) is a free lesson of 50 minutes with a plan, slides, a student sheet, a starter game and a version without internet.
 
 ## Desktop launcher
 
