@@ -16,11 +16,13 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `decide_preview_application` | `uid`, `user_uid`, `username` (invite), `action` (`accept`, `decline`, `remove`, `grant`, or `invite`), optional `idempotency_key` | write | Accept grants a preview seat. Decline and remove revoke it. `invite` grants a seat by username. `grant` gives that person ownership and waits for the account owner. A seat does not unlock the other sold channel |
 | `grant_preview_ownership` | `uid`, `confirm` (must be true), optional `idempotency_key` | write | Give ownership to every current preview holder. Skips people who already own it. Waits for the account owner |
 | `get_game_analytics` | `uid`, optional `build` | | Store page views, visitors, downloads, browser plays, purchases, sign-ins, registered events, stable build health, Scripted API and lobby use. The periods are fixed (30 days, or the plan's history) and days are UTC. `build` limits only the registered events |
-| `query_analytics` | `uid`, `metrics`, optional `more_games`, `from`, `to`, `step`, `group_by`, `filters`, `compare_to`, `sort`, `limit`, `next` | | Numbers over dates you choose: players, retention, playtime, store visits, downloads, browser plays, sales and custom events. At most 200 rows, `next` reads on |
-| `query_retention` | `uid`, optional `days`, `rolling`, `cohort`, `from`, `to`, `group_by`, `filters`, `compare_to`, `next` | | How many new players came back 1, 3, 7, 14 or 30 days later |
+| `query_analytics` | `uid`, `metrics`, optional `more_games`, `from`, `to`, `step`, `group_by`, `filters`, `segment`, `compare_to`, `sort`, `limit`, `next` | | Numbers over dates you choose: players, retention, playtime, store visits, downloads, browser plays, sales and custom events. At most 200 rows, `next` reads on |
+| `query_retention` | `uid`, optional `days`, `rolling`, `cohort`, `from`, `to`, `group_by`, `filters`, `segment`, `compare_to`, `next` | | How many new players came back 1, 3, 7, 14 or 30 days later |
+| `query_cohorts` | `uid`, optional `from`, `to`, `group_by`, `column`, `last_column`, `value`, `event`, `start_event`, `return_event`, `view`, `filters`, `segment`, `limit`, `offset` | | Follow groups of players from their start, by date, first build, country, platform or source: who came back, sessions, playtime, revenue or an event for each player |
 | `list_analytics_metrics` | | | The numbers `query_analytics` can answer |
 | `list_analytics_dimensions` | `uid`, optional `name`, `source`, `event`, `search`, `from`, `to`, `limit`, `offset` | | The fields that split or filter the numbers. With `name` the values of that field, most used first |
 | `get_analytics_coverage` | `uid` | | Which days have numbers, and how far back the plan shows |
+| `compare_games` | optional `from`, `to`, `limit`, `offset` | | All your games side by side, with the change since the period before |
 | `get_account_analytics` | optional `offset` | | Store numbers of all your games together, and per game |
 | `get_achievements` | `uid` | | Achievement definitions and writers |
 | `set_achievements` | `uid`, `achievements` | mcp:catalog.write | Replaces the achievement list |
@@ -48,6 +50,18 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `check_analytics_setup` | `uid` | mcp:analytics.read | App id, builds, last event/session/test run, SDK version, refusals, and `missing_steps` |
 | `get_level_report` | `uid`, `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | mcp:analytics.read | Per-level completions, fails, drop-offs, win share, attempts, time to win, score spread, and two-build comparison |
 | `get_ad_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `network`, `ad_type`, `placement`, `origin`, `source` | mcp:analytics.read | Ad impressions, fill share, CTR, reward share, failure reasons, and separate estimated ad revenue by network, format, placement, and platform |
+| `query_analytics_histogram` | `uid`, `of` (`playtime`, `sessions`, `earnings` or `event_field`), optional `event`, `field`, `from`, `to`, `filters` | mcp:analytics.read | How a number is spread over players, buyers or events, with the average, the middle value and the share of the top tenth. Earnings need the owner or a manager |
+| `list_player_groups` | `uid` | mcp:analytics.read | Not turned on yet, and the answer says so. The ready-made and saved groups of players, with rules, size and time. Send the uid of one as `segment` to `query_analytics`, `query_retention` or `query_cohorts` |
+| `set_player_group` | `uid`, optional `group_uid`, `name`, `rules` | mcp:analytics.write | Saves a group of players by rules, or changes one |
+| `delete_player_group` | `uid`, `group_uid`, `confirm` | mcp:analytics.write | Deletes a saved group for everybody. Ask first |
+| `list_saved_analytics` | `uid` | mcp:analytics.read | The saved charts and dashboards you may see, and the four ready-made dashboards |
+| `get_analytics_view` | `uid`, `view_uid`, optional `from`, `to` | mcp:analytics.read | The numbers of a saved chart now. At most 200 rows. `notes` says what to tell the person |
+| `get_analytics_dashboard` | `uid`, `dashboard_uid` | mcp:analytics.read | The charts of a dashboard in their order, with size and question, and its `revision` |
+| `set_analytics_view` | `uid`, optional `view_uid`, `name`, `chart`, `shared`, `metrics` or `histogram`, `days` or `from` and `to`, `step`, `group_by`, `filters`, `segment`, `compare_to`, `limit` | mcp:analytics.write | Saves a chart, or changes one with `view_uid`. What is left out stays, but `metrics` or `histogram` replaces the whole question |
+| `set_analytics_dashboard` | `uid`, `name`, `shared`, `items`, optional `dashboard_uid` with `revision` | mcp:analytics.write | Makes a dashboard, or replaces the name, charts and order of one. An old `revision` is refused |
+| `delete_analytics_view` | `uid`, `view_uid`, `confirm` | mcp:analytics.write | Deletes a saved chart, also from every dashboard, and ends its public link |
+| `delete_analytics_dashboard` | `uid`, `dashboard_uid`, `confirm` | mcp:analytics.write | Deletes a dashboard. Its charts stay saved |
+| `revoke_analytics_public_link` | `uid`, `view_uid` | mcp:analytics.write | Takes back the public link of a chart. A person makes one on the website |
 | `get_presence_writers` | `uid` | | Who may set the short presence status |
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |
