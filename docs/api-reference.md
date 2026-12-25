@@ -10,14 +10,14 @@ Blazium Games is a game publishing platform, with an infrastructure focus. The p
 
 ## OpenAPI description
 
-The public endpoints are described in OpenAPI 3.1:
+The public endpoints, and the routes for a game's analytics, are described in OpenAPI 3.1:
 
 - JSON: [https://api.blazium.online/api/v1/public/openapi.json](https://api.blazium.online/api/v1/public/openapi.json)
 - YAML: [https://api.blazium.online/api/v1/public/openapi.yaml](https://api.blazium.online/api/v1/public/openapi.yaml)
 
 Load either into Swagger UI, Redocly, Postman, or a client generator. The document is also linked from the [API catalog](./discovery.md#developer-discovery) as `service-desc`.
 
-Signed-in account routes (`/api/v1/private/...`) are used by the website and the MCP servers and are not part of it. Agents should use the [developer](./mcp/index.md) or [player](./mcp/player.md) MCP server instead.
+The analytics routes (`/api/v1/private/analytics` and `/api/v1/private/games/{game_id}/analytics`) take a developer sign-in or a developer key with `mcp:analytics.read`. Saving, changing or deleting a funnel needs `mcp:analytics.write`. A deploy key cannot use them. Most other signed-in account routes (`/api/v1/private/...`) are used by the website and the MCP servers and are not part of the document. Agents should use the [developer](./mcp/index.md) or [player](./mcp/player.md) MCP server instead.
 
 Game chat isn't part of this API either. It is IRC at `irc.blazium.online`; see [Chat](./chat/index.md). Chat tokens are managed in Settings > Chat or with the player MCP chat tools, and the [client developer reference](./chat/client-developers.md) covers sign-in, capabilities, tags, and numerics.
 
