@@ -195,10 +195,11 @@ If you get something else:
 ## 3. See it on Blazium Games
 
 1. Open your game's **Analytics** page.
-2. Choose **Events**.
-3. Set **Sent by** to **Everyone** and apply it.
+2. Choose **Live events**.
 
-`level_complete` is in the list with a count of 1. Reload the page if you sent the event after you opened it. With **Players** the test event is hidden, so your tests never mix with real players.
+`level_complete` appears a few seconds after you sent it. Open it to see its fields. If it is not there, look under **Refused** on the same page: it names the reason and the fix. See [Live events](../custom-events.md#live-events).
+
+To see how often an event was sent, choose **Events** and set **Sent by** to **Everyone**. With **Players** the test event is hidden, so your tests never mix with real players.
 
 ## Before you release
 

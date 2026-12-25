@@ -18,12 +18,15 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 2. [Choose what to track](./what-to-track.md) for your kind of game.
 3. Look up a name and its fields in the [event list](./events.md).
 4. Read [what each number means](./numbers.md).
-5. Ask your own questions and save the charts with [Explore and dashboards](./explore.md).
+5. Watch events arrive, and see why some were refused, under [Live](../custom-events.md#live-events).
+6. Ask your own questions and save the charts with [Explore and dashboards](./explore.md).
 
 ## More
 
 | Page | Use it when |
 |---|---|
+| [Alerts and weekly report](../analytics-alerts.md) | You want a message when a number changes |
+| [Compare your games](../storefront/builds-and-reports.md#compare-your-games) | You have more than one game |
 | [Send events from your server](./from-your-server.md) | You run a dedicated server or a backend |
 | [Level report](./levels.md) | You want to see which levels players fail, retry, or stop on, and compare builds |
 | [Economy report](./economy.md) | You want to see what players earn, spend, and hold, and spot currency exploits or typos |
@@ -42,7 +45,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 
 | Engine or language | How it sends events | Keeps unsent events and tries again |
 |---|---|---|
-| Godot 4.3 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 | Yes, on disk |
+| Godot 4.3 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 or newer | Yes, on disk |
 | Browser games | `window.Blazium`, which is already in the page of a game on Blazium Games | Yes, unless the browser blocks storage |
 | Unity | An HTTP request from your code | No. Your code decides |
 | Unreal | An HTTP request from your code | No. Your code decides |
