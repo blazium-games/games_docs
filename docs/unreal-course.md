@@ -37,18 +37,32 @@ The project owner opens **Edit project → Builds**. A build that passed shows *
 
 ## Play and mark a desktop build
 
-This is what each person can do **today**:
+This is what each person can do:
 
 | Person | Project page, feedback and reports | Desktop build |
 |---|---|---|
 | Owner of the project (for a team project, the owner of the school) | Yes | Can download it, and can make a guest link |
-| Teacher or assistant of the class, invited reviewer | Yes | No own download yet. Needs a guest link |
+| Teacher or assistant of the class | Yes | **Newest builds** on the class card, or the page of the project |
+| Invited reviewer | Yes | The newest build, on the page of the project |
+| Outside marker with an account | Yes | The newest build, on the page of the project |
 | Student of the team | Yes | Has the package they uploaded. No download on the website |
 | Examiner without an account | No | Needs a guest link |
 
 **Play in browser** needs a web build. A package for Windows does not give you one.
 
-### Give a marker a guest link
+### Download the newest build
+
+A teacher opens **Newest builds** on the class card and chooses **Download** beside the file. To fetch the builds of all teams at once, use [`chauffeur class pull`](./cli/reference/class.md#chauffeur-class-pull).
+
+A reviewer or an outside marker opens the project from **Shared projects** on the dashboard and downloads the build there. The class lead invites an outside marker until a set date. The marker signs in with their own account and accepts the invitation first. They do not see the class list or marks.
+
+- Only a build with **Scan: Clean** can be downloaded.
+- Reviewers and markers always get the **newest** clean build for each platform, also after somebody set a channel back to an older version. If they should mark an older version, upload it again with a new version number.
+- We record who downloads which build, and when.
+
+A [playtest](./schools.md) in class needs a browser build. For a desktop build, students bring their package or use the computer of the other team.
+
+### Give somebody without an account a guest link
 
 A guest link lets one person download chosen files without an account and without seeing your other builds. Only the owner of the project can make it.
 
@@ -62,7 +76,7 @@ A guest link lets one person download chosen files without an account and withou
 
 Guests can see the public user name of the owner, the files and your notes. Leave names of students out of the label and the notes. Note the version and the build ID in your marking sheet, so that everybody marks the same build.
 
-If the owner of the school does not teach the class, agree early who makes the links. For a large group, collecting the packages through the submission system of your school can be quicker.
+Use a guest link only for people without an account. Teachers, reviewers and outside markers do not need one.
 
 ## Crash and bug reports
 
@@ -75,6 +89,6 @@ Without the plugin, students can still write what happened under **Feedback for 
 - [ ] Package a small project with the version of Unreal Engine that the lab uses.
 - [ ] Start the package on a computer without Unreal Engine.
 - [ ] Upload it with a student account from the lab. Write down how long it takes.
-- [ ] Make a guest link and open it on the computer of the person who marks.
+- [ ] Download the build with the account of the person who marks, on their own computer.
 - [ ] Check that the free space in the lab is enough for the project, the package and the zip.
 - [ ] Agree what happens if a scan is still running at the deadline.
