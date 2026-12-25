@@ -43,6 +43,7 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | `4096` | The game owner's email isn't verified | Verify it at [blazium.games/settings/verify](https://blazium.games/settings/verify) |
 | `4035` | A web build's files are hosted by Blazium and cannot be downloaded | Pull a native build's files instead |
 | `4090` | A crash's dump or log is not uploaded yet | Run `chauffeur crashes pull` again later; it keeps what it has |
+| `4098` | The build was handed in to a class, so its files cannot change | Upload it with a new version |
 | `4099` | A build file is still being virus scanned | Wait a minute and run `builds files pull` again |
 | `4150` to `4154` | Store image problems | See [Store images](./media.md#errors) |
 | `4166` | A `builds list` filter is invalid | Use the values in [platform values](./configuration.md#platform-values) |

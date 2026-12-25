@@ -75,6 +75,8 @@ The class lead can do this under **Teams** in an active class. Each team gets on
 
 ![A class with two teams. Below them is the form that creates team projects.](/img/classroom/teams.png)
 
+To let students choose, open **Let students choose their team**, enter **Most students in each team** and select **Let students choose**. Each student then joins or starts a team on their own class card. They see team names and free places, not who is in a team. Once a team has a project, only you can move its students.
+
 What to know before you start:
 
 - The school owner owns the projects. In a personal class you own them. The owner needs a verified email address and [developer mode](./developer-mode.md).
@@ -238,6 +240,18 @@ School administrators can see members, roles, join dates, recent teaching activi
 - Use **Resend** to replace a link or **Cancel** to withdraw an invitation.
 - Choose **Make admin** only for a teacher authorized to manage the roster. A school needs an administrator. Ask support to transfer ownership before the owner leaves.
 
+## Read a report of your course
+
+Reports show how a project changed during the course. Every teacher of a class can open **Report of** your class on its class card, and from there each project. Students see the report of their own project under **Course report**. School administrators find **Report of** the school on the school card.
+
+- **A project** shows builds, crashes, fixed crashes, bug reports and playtest answers for each week of the course. Under **Compare two weeks** you can put two weeks side by side.
+- **A class** shows the same numbers for each project, sorted by team name.
+- **A school** shows only totals: classes, students, projects, builds and showcases. With fewer than 5 students we show no numbers.
+
+Choose the days with **First day** and **Last day**. **Download CSV** saves the numbers. **Print or save as PDF** opens the print window of your browser.
+
+The reports name no student. The numbers describe activity and are not a mark. **No data** means that the game never sent such a report. It does not mean that nothing went wrong. We store no usage data about the players of a class project, so there is no funnel. The plan of the project decides how far back crashes and bugs go, and the report says when it had to start later.
+
 ## Finish a course
 
 1. Compare the list of projects with your records. Tell students to [keep their own copy](./class-enrollment.md#keep-your-work) before their access ends.
@@ -247,6 +261,8 @@ School administrators can see members, roles, join dates, recent teaching activi
 ## Hand over classes and leave
 
 Select **Leave this school**, or choose **Remove** beside a member if you administer the school. If the departing teacher leads classes, select an active teacher at the same school to take them over. Check the selection, then confirm.
+
+Before you delete your account, hand over the class projects you own. **Delete account** in your settings shows how many there are. If nobody takes them over, your students lose access to them.
 
 ## Give a project to a student
 
