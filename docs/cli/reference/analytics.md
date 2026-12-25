@@ -149,7 +149,7 @@ Syncs a manifest, or a raw JSON, YAML, CSV, TSV, INI or TOML file, to a game's a
 
 **Needs.** A [developer login](../authentication.md#developer-login), not a deploy key. Set `BLAZIUM_BEARER_TOKEN` to a login token or to an API key with the `mcp:write` scope.
 
-References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list, so the command first prints which events would be added, changed and removed. It removes nothing unless you pass `--allow-remove`. A file without events is refused, and so is a record without an `event` key. An API key can send at most 8 KB in one request, so a larger schema file needs a login token.
+References are added, or updated when the game already has that `entity_type` and `entity_id`. A long list is sent in several requests. Every request is checked before the first one is saved. If the connection fails later, run the command again. Schemas replace the game's whole list, so the command first prints which events would be added, changed and removed. It removes nothing unless you pass `--allow-remove`. A file without events is refused, and so is a record without an `event` key. One request can have at most 2 MB.
 
 ```bash
 chauffeur analytics sync --in items_manifest.json --game <game_uid> --dry-run
