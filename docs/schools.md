@@ -80,21 +80,39 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 ### Download the builds of a class
 
-:::note[Not turned on yet]
-You cannot download the builds of a whole class yet, on the website or with `chauffeur`.
-:::
-
 On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
 
 `chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
 ### Ask your AI tool about a class
 
-:::note[Not turned on yet]
-AI tools cannot read a class yet.
-:::
-
 With your own [MCP connection](./mcp/reference.md#classes), your AI tool can say which teams have handed in and what crashes in a class. It follows the class setting for AI tools and the limit of the school. It gets team names, not the names of students. It cannot change anything in the class.
+
+### Send notices to your school's system
+
+If you lead a class of a school, open **Notices to a school system** on its class card and enter a web address of your school. It must start with `https://` and be open to the internet. We send a notice when a team hands in work (`class.handin_received`) and when a build fails its virus scan (`class.scan_failed`). **Send a test** sends `class.test`.
+
+```json
+{
+  "id": "6f0c1c0e-6d0e-4b55-9a3c-0f7f6f1f7a10",
+  "event": "class.handin_received",
+  "created_at": "2027-02-01T10:00:05Z",
+  "class": { "uid": "CLASS_ID", "name": "Studio one" },
+  "project": { "uid": "GAME_ID", "name": "City garden" },
+  "team": "Blue",
+  "milestone": { "uid": "12", "name": "First build" },
+  "receipt": "RECEIPT_ID",
+  "submitted_at": "2027-02-01T10:00:00Z",
+  "late": false
+}
+```
+
+- A notice about a failed scan has `version` and `channel` instead of the milestone, receipt, time and `late`.
+- We do not add usernames or email addresses of students. Names of projects and teams are sent as they are.
+- Copy the signing key when you save the address, because we show it only once. Your system [checks the signature](./crash-reporting.md#check-a-webhook-signature) with it.
+- Answer with a 2xx code. We do not follow redirects. If your system does not answer, we try again for about a day. The same notice can arrive twice, so use `id` to skip a repeat.
+- The page lists what became of the last 20 notices. We keep that list for 30 days.
+- Notices stop when the class ends or somebody else becomes its lead. You can remove the address at any time.
 
 ## Extend a deadline
 
@@ -113,6 +131,46 @@ In **Rubric templates**, choose **New rubric**. Give it a title and choose **Poi
 Choose **Save private template** for your own use. To share a guide with teachers at the same school, check **Share this template with teachers at this school** and choose **Save and share template**. Leave names and marks out of templates.
 
 To reuse a guide, select it under **Saved templates** in the destination class and choose **Copy privately to this class**. Choose **Edit a copy** to adapt the criteria without changing the source. Saving a template does not assign a grade. Record marks in your institution’s grading system.
+
+## Mark a class milestone
+
+1. Open **Marks and feedback** in your class and choose **Start marking** for a milestone.
+2. Choose a rubric. The marks keep their own copy, so later changes to the rubric do not change them.
+3. Choose a second marker if two teachers mark the work. They must teach this class. You can hide your mark from them until they finish theirs.
+4. Choose a level for each part of the rubric. Add feedback about the hand-in, the build or the store page. You can add a screenshot, or link a crash or bug report of that project.
+5. Use **Changes for one student** to give one member of a team another mark or a note. Teammates do not see it.
+6. Finish the mark of each team, then choose **Release to the class**.
+
+Students see nothing before the release. Everybody in the class gets the results at the same time. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
+
+A released result does not change. **Correct these results** starts a copy, and students keep the released result until you release the correction.
+
+Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records.
+
+Students open **Your results** on their class card. They see the result of their team, their own changes and the feedback. They can ask a question about it, which only the markers read.
+
+**Feedback between students** is off until you turn it on for a milestone. You choose whether teams see who wrote the feedback. You always see the names. Teams read it with the released results.
+
+When a student or teacher deletes their account, the marks stay with the school without the account name. Names typed into feedback stay. To delete the marks of a class, the school writes to [support@blazium.games](mailto:support@blazium.games).
+
+## Run a class playtest
+
+A playtest opens the private projects of your teams to the whole class for a set time. Students play in the browser, answer your questions and report bugs. Any teacher of the class can start one.
+
+1. Open **Schools and teaching** and find the class.
+2. Open **Playtests** and enter a title, a start and a length of up to 14 days.
+3. Choose the projects. The list shows which project has no browser build yet, or has its bug form turned off.
+4. Choose how many projects each student gets first. They are spread evenly, and nobody gets the project of their own team. The other projects stay open to everybody.
+5. Write up to 10 questions: a scale from 1 to 5, one choice from a list, or a text.
+6. Create the playtest, open its live view and share the link with the class. Students can use the same link at home.
+
+The live view shows counts for each project: plays, play time, answers, bug reports and crashes. It never shows who played. Answers and the bug reports of testers are stored without an account. Lobbies, cloud saves and other online features of a game are off for testers, because they would show the game who is playing.
+
+Students can play the current browser build of a project. They can't download files, and access ends with the playtest. Choose **End now** to stop earlier. An ended playtest can't be opened again.
+
+After the end, you see the results of every project, and each team sees the results of its own project. Answers appear only when a project has at least 3 sets of them, because fewer could show who wrote them. Each student can answer once for each project.
+
+A class often shares one network address, so the usual limits for bug and crash reports from one address are higher for the projects of a running playtest.
 
 ## Control Link only sharing
 
@@ -138,6 +196,10 @@ School administrators can see members, roles, join dates, recent teaching activi
 ## Hand over classes and leave
 
 Select **Leave this school**, or choose **Remove** beside a member if you administer the school. If the departing teacher leads classes, select an active teacher at the same school to take them over. Check the selection, then confirm.
+
+## Give a project to a student
+
+To give team projects to the students who made them, see [Hand a class project to a student](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
 
 Access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
 
