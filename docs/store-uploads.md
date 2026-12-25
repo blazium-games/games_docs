@@ -1,20 +1,25 @@
 ---
 title: Upload to other stores
 sidebar_position: 4.1
-description: Upload a build to Steam, itch.io, Google Play, the Meta Horizon Store and Poki with blazium-cli, and tell SideQuest about a new version.
+description: Upload a build with blazium-cli to Steam, itch.io, Google Play, the App Store, the Microsoft Store and other stores, and see which stores take builds by hand.
 ---
 
 # Upload to other stores
 
 `blazium-cli deploy` sends a finished build to other stores. It runs on your computer or in CI, with your own store accounts. Builds for Blazium Games go up with [chauffeur](./deploy.md) instead.
 
-You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.44 or newer. Steam and itch.io also work in older versions.
+You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.46 or newer.
 
 | Store | Command | What you need first |
 |---|---|---|
 | Steam | `deploy steam upload` | A Steamworks app and a builder account |
 | itch.io | `deploy itch push` | An itch.io project and an API key |
 | Google Play | `deploy google-play upload` | The first bundle uploaded by hand in Play Console, and a service account that may release the app |
+| App Store, Mac App Store | `deploy app-store upload` | The app and an API key in App Store Connect, and a build signed on a Mac |
+| Microsoft Store | `deploy microsoft-store upload` | The first submission made by hand, an MSIX package, and Microsoft's [msstore](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) |
+| Samsung Galaxy Store | `deploy galaxy-store upload` | The app and a service account in Seller Portal |
+| Huawei AppGallery | `deploy appgallery upload` | The app and a service account in AppGallery Connect |
+| Amazon Appstore | `deploy amazon upload` | An app that is live, and a security profile |
 | Meta Horizon Store | `deploy meta upload` | The app in Meta's dashboard, and Meta's [ovr-platform-util](https://developers.meta.com/vr/resources/publish-reference-platform-command-line-utility/) |
 | Poki | `deploy poki upload` | A game that Poki accepted, and Node.js 20.7 or newer |
 | SideQuest | `deploy sidequest notify` | A listing, and the APK at an `https` address |
@@ -23,7 +28,7 @@ Which plan covers which platform is on [Plans](./plans.md#publishing-to-other-pl
 
 ## Try it first
 
-Every command in this list has `--dry-run`. It shows the plan and uploads nothing. For Google Play, Meta, Poki and SideQuest it also contacts nobody and starts no tool.
+Every command in this list has `--dry-run`. It shows the plan and uploads nothing. Except for Steam and itch.io, it also contacts nobody and starts no tool.
 
 ```bash
 blazium-cli deploy google-play upload game.aab --package com.example.game --dry-run
@@ -43,6 +48,63 @@ blazium-cli deploy google-play upload game.aab --package com.example.game --rele
 - If the last step gets no clear answer, look in Play Console before you try again.
 
 Put the JSON key of the service account, or the path of its file, into `BLAZIUM_GOOGLE_PLAY_SERVICE_ACCOUNT`.
+
+## App Store and Mac App Store
+
+```bash
+blazium-cli deploy app-store upload game.ipa --app-id 1234567890 --wait
+blazium-cli deploy app-store upload game.pkg --app-id 1234567890 --version 1.2.0 --build 34
+```
+
+- `--app-id` is the Apple ID of the app, a number from **App Information**.
+- The command runs on every system. Only signing the build needs a Mac.
+- The build appears in TestFlight. You send the version to review in App Store Connect.
+- `--wait` waits until Apple has processed the build, and shows Apple's message if it is refused.
+
+Create an API key in App Store Connect. Put the text of its `.p8` file, or the path, into `BLAZIUM_APP_STORE_KEY`, and its id into `BLAZIUM_APP_STORE_KEY_ID`. A team key also needs `BLAZIUM_APP_STORE_ISSUER_ID`.
+
+## Microsoft Store
+
+A Windows export is not an MSIX package. Pack it first, then:
+
+```bash
+msstore reconfigure
+blazium-cli deploy microsoft-store upload game.msix --app-id 9NBLGGH4R315
+```
+
+`msstore reconfigure` signs in, once for each computer. The update stays a draft until you add `--submit`. It **replaces** a draft that is already open. If `msstore` is not on `PATH`, put its path into `BLAZIUM_MSSTORE_CLI`.
+
+## Samsung Galaxy Store
+
+```bash
+blazium-cli deploy galaxy-store upload game.apk --content-id 000012345678
+```
+
+The build joins the update of your app and goes to the same devices as the newest build. Put the id of the service account into `BLAZIUM_GALAXY_STORE_ACCOUNT`, and its private key or the path into `BLAZIUM_GALAXY_STORE_KEY`.
+
+## Huawei AppGallery
+
+```bash
+blazium-cli deploy appgallery upload game.aab --app-id 123456789
+```
+
+Set the countries of the app in AppGallery Connect first. `--mainland-china` also distributes the package on the Chinese mainland. Put the JSON of the service account, or the path of its file, into `BLAZIUM_APPGALLERY_SERVICE_ACCOUNT`.
+
+## Amazon Appstore
+
+```bash
+blazium-cli deploy amazon upload game.apk --app-id com.example.game
+```
+
+- Amazon takes an APK here, no AAB.
+- The command opens an upcoming version. If one is open already, it stops. `--use-open` puts the build into it.
+- When the app has several APKs, choose the one to replace with `--apk`.
+
+Put the client id and secret of the security profile into `BLAZIUM_AMAZON_CLIENT_ID` and `BLAZIUM_AMAZON_CLIENT_SECRET`.
+
+## Drafts and reviews
+
+The Microsoft, Samsung, Huawei and Amazon commands leave a draft. Add `--submit` to send it to review. When an error starts with `outcome_unknown:`, the store gave no clear answer. Look there before you try again.
 
 ## Meta Horizon Store
 
@@ -90,6 +152,19 @@ blazium-cli deploy itch push ./build --target user/game:windows
 
 The setup for both is in the [blazium-cli README](https://github.com/blazium-games/blazium-cli#deploy-stores).
 
+## Stores where you upload by hand
+
+**Epic Games Store.** Epic has its own upload tool:
+
+1. In the [Developer Portal](https://dev.epicgames.com/portal), open your product, then **Epic Games Store > Artifacts and Binaries**. Download the BuildPatch Tool there.
+2. Copy the BPT client id and secret from **Product Settings > BPT credentials**.
+3. Upload the folder of your export as Epic's [instructions](https://dev.epicgames.com/docs/epic-games-store/publishing-tools/uploading-binaries/bpt-instructions-180#how-to-upload-a-binary) show. Every upload needs a new version name, also for another platform.
+4. Attach the build to the artifact in the portal and send it to review.
+
+**Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
+
+**Any other store.** Export with the preset of its platform and upload the file on the page of the store.
+
 ## Keep the settings in a file
 
 Put a `blazium-deploy.yml` next to your game, so the commands need fewer flags. Secrets stay in environment variables:
@@ -99,6 +174,29 @@ google_play:
   package: com.example.game
   service_account: ${BLAZIUM_GOOGLE_PLAY_SERVICE_ACCOUNT}
   track: internal
+
+app_store:
+  app_id: "1234567890"
+  key: ${BLAZIUM_APP_STORE_KEY}
+  key_id: ${BLAZIUM_APP_STORE_KEY_ID}
+  issuer_id: ${BLAZIUM_APP_STORE_ISSUER_ID}
+
+microsoft_store:
+  app_id: 9NBLGGH4R315
+
+galaxy_store:
+  content_id: "000012345678"
+  account: ${BLAZIUM_GALAXY_STORE_ACCOUNT}
+  key: ${BLAZIUM_GALAXY_STORE_KEY}
+
+appgallery:
+  app_id: "123456789"
+  service_account: ${BLAZIUM_APPGALLERY_SERVICE_ACCOUNT}
+
+amazon:
+  app_id: com.example.game
+  client_id: ${BLAZIUM_AMAZON_CLIENT_ID}
+  client_secret: ${BLAZIUM_AMAZON_CLIENT_SECRET}
 
 meta:
   app_id: "1234567890"
