@@ -100,13 +100,15 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--embed-supported` | yes/no |  | Allow this web build to be embedded on other sites |
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
 | `--existing-test-build` |  | `false` | Upload with a personal upload key to a native dev or beta build that the project owner already created. The app, version, type, OS, architecture and channel must match. It creates and changes no builds |
+| `--export-targets` | text |  | Sites that a browser pack is checked for, separated by commas: playables, devvit, itch, newgrounds, yandex, crazygames, poki, meta, gamedistribution. Only for os=web. Some need [Grow](../../plans.md#publishing-to-other-platforms) |
 | `--external-id` | text |  | The commit or release version your app reports in its telemetry for this build. 1 to 64 letters, digits, `.`, `_`, `+` or `-`, starting with a letter or digit |
 | `--follow-symlinks` | yes/no |  | Upload symlink targets listed in the spec. Off by default. Without it a listed symlink is an error, so a link cannot pull in a file outside the folder by accident. `setfiles` needs the same flag to record the link. |
 | `--for-sale` | yes/no |  | Sell this build on its own (needs --price-cents) |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any |
 | `--price-cents` | number |  | Price of this build in cents |
 | `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip |
-| `--web-engine` | text |  | Web player engine for an os=web upload. Published engines: blazium, godot, phaser, unreal, web. |
+| `--web-engine` | text |  | Web player engine for an os=web upload. Published engines: blazium, godot, phaser, unity, unreal, web. |
+| `--web-pack` | text | `browser` | What the web pack is made for: browser, tiktok, douyin or wechat. Only for os=web. A mini-game pack (tiktok, douyin, wechat) can't have export targets |
 | `--web-variant` | text |  | Published variant of that web engine. A plain HTML page uses custom. Phaser uses browser. |
 | `--web-version` | text |  | Published version of that web engine. A catalog version of * matches the version you ship. A plain HTML page uses "1". |
 

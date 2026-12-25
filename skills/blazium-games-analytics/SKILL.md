@@ -87,20 +87,33 @@ Analytics are aggregate. Individual visitors are not identifiable through the MC
 2. Call `list_analytics_dimensions` with `uid` for the fields that split or filter, and with `name` for the values of one field, such as a build or an event name.
 3. Call `query_analytics` with the dates. The end day is the first day that is not counted. Take the step "total" for one number over the whole period.
 
-For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. For all games together, call `get_account_analytics`. When a number is missing, `get_analytics_coverage` says which days have numbers.
+For "how many players come back", call `query_retention`. Split it by `platform` to compare Windows with Linux. To compare groups of players over time, such as the new players of two builds, call `query_cohorts`. For all games together, call `get_account_analytics`. For "which of my games does best" or "how do my games compare", call `compare_games`: one call has every game with the change since the period before. When a value is `null`, report its `reason`. When a number is missing, `get_analytics_coverage` says which days have numbers.
 
 "New players and day 1 retention by country, December against November" is one call: the metrics `new_players` and `retention_day_1`, the dates 2026-12-01 to 2027-01-01, the step "total", split by `country`, compared with 2026-11-01..2026-12-01.
+
+"Did build 1.3 keep new players better than 1.2?" is one call of `query_cohorts` with `group_by` "first_build". Compare the two rows in the same column, such as day 7, and say how many players each group has. A small difference between small groups can be chance.
+
+Player groups are not turned on yet: `list_player_groups` says so. Once they are, for "only players who did X" call `list_player_groups` and send the uid of the group as `segment`. If no group fits, propose rules and save one with `set_player_group` when the person agrees. A hidden number is not 0. Never work it out from other answers.
 
 Read the answer with care:
 
 - `notes` says what to tell the person. Pass it on.
 - An answer has at most 200 rows. When it has `next`, call again with the same arguments and `next` before you add anything up.
-- A value of `null` is not known. It is never 0. With `enough_data` set to `false` there were too few players for a ratio.
+- Player numbers, retention, cohort tables and player groups are empty until the daily player numbers of the game are worked out. `get_analytics_coverage` says through which day they are. Say so, and do not read it as no players.
+- A value of `null` is not known. It is never 0. With `enough_data` set to `false` there were too few players for a ratio. In a cohort table `state` says it: `too_few_players`, `too_few_active` or `not_happened`. Do not work a hidden number out from other questions.
 - With `complete` set to `false` a part is still missing. Report `reason` when it is there.
 - With `limited_by_plan` set to `true` the plan shows a shorter period than you asked for. Report the dates in the answer and the first allowed day.
 - A player is one install, or one signed-in account when the game sends no install id. The same person on two devices is two players.
 
-## 5. Summarize
+## 5. Alerts and the weekly report
+
+Alerts and the weekly report are not turned on yet, and the tools say so. Once they are, `get_analytics_alerts` lists the alerts of a game, which are open now, and the last starts and ends. Read it first when somebody asks what changed.
+
+To add an alert, read the list, add one rule and send the whole list with `set_analytics_alerts`. A rule that you leave out is removed. "Tell me when players drop by a third" is `{"metric": "active_players", "condition": "falls_by", "value": 33}`, against the same weekday a week before. Sales have no alerts.
+
+`set_weekly_report` turns the weekly report on or off. Turn it on only when the person asks for it.
+
+## 6. Summarize
 
 Report in a few sentences, with the period of each number:
 
@@ -110,7 +123,7 @@ Report in a few sentences, with the period of each number:
 - Downloads by source, and refusals worth fixing (many `payment_required` or `sign_in_required` attempts, for example). The answer does not say where refused attempts came from
 - One suggestion, such as improving the tagline if views are high but downloads are low
 
-For setting up, validating, and verifying custom or built-in analytics events end to end, use the `instrument_game` prompt with `check_analytics_setup`, `list_event_schemas`, `upsert_event_schema`, `set_event_references`, `validate_events`, `list_recent_events`, `get_event_refusals`, and the `analytics.first_event` event feed. For crash trends, use `blazium-games-debug-crash` instead. For performance numbers or to compare two builds, use `blazium-games-performance`. To be told about each new crash or bug report as it arrives rather than reading totals, subscribe to `crash.created` and `bug.created` (see `blazium-games-crash-reporting`).
+For setting up, validating, and verifying custom or built-in analytics events end to end, use the `instrument_game` prompt with `check_analytics_setup`, `list_event_schemas`, `upsert_event_schema`, `set_event_references`, `validate_events`, `list_recent_events`, `get_event_refusals`, and the `analytics.first_event` event feed. For virtual currency and item earned/spent/held reports, exploit warnings, and misspelled currency hints, call `get_economy_report` (informational only: never use those figures for payouts). For crash trends, use `blazium-games-debug-crash` instead. For performance numbers or to compare two builds, use `blazium-games-performance`. To be told about each new crash or bug report as it arrives rather than reading totals, subscribe to `crash.created` and `bug.created` (see `blazium-games-crash-reporting`).
 
 ## Docs
 
