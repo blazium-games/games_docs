@@ -122,7 +122,7 @@ Open your project's **Analytics** page and choose **Sources** for **Where player
 
 While the page says "Sources are not collected yet", nothing about sources is stored. You can already make links.
 
-Which source led to a download, first launch, browser play, follow or purchase is not collected yet. Those columns say "Not collected yet" instead of 0.
+The report also shows the downloads, first launches, browser plays, follows, purchases and earnings that each source led to. Sources are collected from 24 December 2026. Purchases and earnings are only for the owner and the managers of the project.
 
 ### What is kept
 
