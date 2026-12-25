@@ -23,7 +23,7 @@ A clean upload moves alpha, beta, dev, and custom channels forward. Stable waits
 To change what a channel offers:
 
 - **Promote**: pick a build, a channel and how many hours until it expires (0 means never), then click **Promote**.
-- **Roll back**: returns a channel to its previous build. Players stop seeing the current one, but it isn't deleted.
+- **Roll back**: returns a channel to its previous build. Players stop seeing the current one, but it isn't deleted. If your project has several apps, each one is rolled back on its own.
 
 **Delete** removes a build's files, so players can no longer download it.
 

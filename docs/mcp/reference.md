@@ -152,9 +152,9 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `list_channels` | `uid` | Each channel's build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
-| `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
-| `rollback_channel` | `uid`, `channel` | Moves the channel back to the build it pointed at before. Nothing is deleted. Write |
+| `list_channels` | `uid` | Each app's channels with their build, expiry, beta subscriber count, and the last 50 promote, rollback, and upload events |
+| `promote_build` | `uid`, `channel`, `build_id`, `expires_in_hours` (0-2160), `idempotency_key` | Points a channel of the build's app at a build whose files passed the virus scan. `expires_in_hours` hides the channel from players after that. Promoting to `stable` needs the human's approval. Write |
+| `rollback_channel` | `uid`, `channel`, `app` | Moves one app's channel back to the build it pointed at before. Nothing is deleted. `app` is needed when other apps are on this channel: `main` for the main app, or the app id from `list_channels`. Rolling back `stable` needs the human's approval. Write |
 | `list_crash_groups` | `uid`, optional `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | Crash groups, most recently seen first, up to 100 a page (`next_page`), with `status`, `first_seen`, `last_seen`, counts per build, and a `sample_crash_id` for `get_crash`. `sort` is `last_seen`, `first_seen` or `count` |
 | `get_crash_group` | `uid`, `group` | One crash group with its frames, counts per build, assignee, note, `history` and `revision`. Covered by `mcp:crash.read` |
 | `update_crash_group` | `uid`, `group`, `revision`, and at least one of `status`, `assignee`, `note` | `status` is `open`, `fixed` (optional `fixed_build_id`) or `ignored` (optional `ignored_until` or `ignore_events`). A `revision` that is out of date answers `409`. The change is kept in the group's history with the agent's name. Covered by `mcp:crash.write` |
@@ -540,6 +540,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4073` | The token's scopes don't cover this tool |
 | `4074` | The file isn't on a channel you can see (for example a beta build when you haven't joined the beta) |
 | `4075` | The channel has no earlier build to roll back to |
+| `4294` | Several apps are on this channel, so the rollback needs `app`. Nothing moved. `data.apps` lists each app with its version (HTTP 422) |
 | `4226` | Invalid channel name or `expires_in_hours` out of range (HTTP 422) |
 | `4034` | Buying and top-ups are only on the player server; a developer token gets this code |
 | `4076` | Reviews and bug reports need a copy of the game (bought, or downloaded if it's free) |
