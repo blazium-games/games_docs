@@ -29,6 +29,12 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.42.0, script errors:
+
+- New tool `list_script_errors` lists [script errors](../script-errors.md) that did not end the game. They are not part of any crash number.
+- `get_crash_reporter` returns `web_errors`, and `set_crash_reporter` takes it. It lets the browser player ask players for error reports, and is off by default.
+- `percentiles_estimated` in `get_sapi_analytics` says when `p50_ms` and `p95_ms` are estimates.
+
 Developer server 1.40.0, analytics setup and event testing:
 
 - New read tools `list_event_schemas` (custom definitions plus Blazium's built-in event catalog), `list_event_references`, `list_recent_events`, `get_event_refusals`, `validate_events` (dry-run validation that saves nothing), and `check_analytics_setup` (app id, builds, last session, SDK version, and `missing_steps`), all covered by `mcp:analytics.read` and `mcp:read`.
