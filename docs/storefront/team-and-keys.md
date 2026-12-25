@@ -85,6 +85,31 @@ Because server keys, mint keys, upload keys, the crash ingest secret, and webhoo
 
 Both the outgoing owner and the incoming owner are shown a pre-handover warning with exact counts of active keys and webhooks on the website and by email before anything changes. Plan a brief window for live game servers, upload pipelines, and webhook receivers so the new owner can create fresh keys in **Server keys**, **Upload keys**, and **Webhooks** right after accepting.
 
+### Project links
+
+The address of a project contains the username of its owner. After a handover, links and printed QR codes with the previous address open the project at its new address.
+
+### Hand a class project to a student
+
+At the end of a course, a team project can go to one student of the team. The person who owns the projects makes the offers. In a school, that is the owner of the school. In a personal class, it is the class lead.
+
+1. Finish marking first. A project leaves the project table of the class when it is handed over.
+2. Open **Schools**, find the class, and open **Hand over projects to students**. The list shows what blocks a project, such as a paid plan, unsettled sales or a copyright claim.
+3. Choose a new owner for each project, then click **Check the offers** and **Send offers**.
+4. Every other member of the team opens their **Dashboard** and chooses **I agree** or **I don't agree**. One objection ends the offer. You see how many have agreed, not who is missing.
+5. When everyone has agreed, the student accepts on their **Dashboard**. An offer ends after 14 days.
+
+The members who agreed stay on the project as administrators and keep their credit. The keys and webhooks of the project stop working.
+
+With the handover the project leaves the class:
+
+- The rules for class projects end, such as no selling and the class rule for AI tools. Teachers can no longer open the project, unless it is public.
+- Usage data about players is stored from then on, like for any other project. Class projects don't store it.
+- The project no longer uses the school plan. Showcase entries of the class and links for guests end.
+- The school keeps the hand-ins, receipts and marks of the class.
+
+Protections for children's accounts follow the person. They stay the same in every project.
+
 ## Deploy keys
 
 A deploy key is two values for one project: an access token and a secret. chauffeur and CI need both.
