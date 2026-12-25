@@ -17,6 +17,8 @@ Godot uses [games_plugin](https://github.com/blazium-games/games_plugin) and doe
 
 Download `com.blazium.games-<version>.tgz` from a [release](https://github.com/blazium-games/games_unity/releases) and install it with Package Manager (**Add package from tarball**), or copy the package into the project as `Packages/com.blazium.games`.
 
+**For a browser game, use 2.6.0 or newer.** Versions 2.5.0 and 2.5.1 do not compile for WebGL. 2.6.0 repairs it.
+
 Package Manager can import these samples:
 
 | Sample | What it does |
