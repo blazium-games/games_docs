@@ -21,6 +21,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | Page | Commands |
 |------|----------|
 | [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
+| [Upload login](./login.md) | `login`, `logout` |
 | [Symbols](./symbols.md) | `symbols` |
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
@@ -52,7 +53,8 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | A game server key (`BLAZIUM_SAPI_KEY` or `--sapi-key-stdin`), plus the deploy key to find the game (or `--game`) | `sapi call` |
 | The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron`, `wallet`, `payouts`, `channels`, and `pay` on Blazium APIs |
 | The signed-in account's token in `BLAZIUM_USER_TOKEN`, with no deploy key set | `class` |
-| Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
+| Your own account, approved in the browser | `login`, and `addfiles --existing-test-build` with the saved key |
+| Nothing | `logout`, `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
 
 ## Global flags
 
