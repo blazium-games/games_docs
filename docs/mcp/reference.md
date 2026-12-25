@@ -62,6 +62,7 @@ When `update_game` changes an existing listing to `public`, or a call sets or mo
 | `get_event_refusals` | `uid`, optional `days`, `build`, `origin`, `kind` | Refused analytics events and telemetry batches with counts, reasons, closest-name typo suggestions, and fixes. Covered by `mcp:analytics.read` |
 | `validate_events` | `uid`, `events`, optional `build_id`, `writer`, `partial` | Dry-run validates 1 to 100 sample events against built-in specs, custom schemas, funnel writers, and references without saving anything or counting refusals. Covered by `mcp:analytics.read` |
 | `check_analytics_setup` | `uid` | Checks `app_id`, registered builds, last event, last session, last test run, SDK/engine versions, recent refusals, and `missing_steps`. Covered by `mcp:analytics.read` |
+| `get_level_report` | `uid`, optional `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | Per-level progression report from `level_start`, `level_complete` and `level_fail`: started, completed, failed, stopped, win share (percentages hidden below 20 players), average attempts to win (SDK or computed server-side), time to win, score spread, largest drop-off highlights, reference names/images, and side-by-side two-build comparison (`mcp:analytics.read`) |
 | `get_presence_writers` | `uid` | Who may set the short presence status |
 | `get_presence` | none | This account's presence. A developer token can call this route |
 | `set_presence_writers` | `uid`, `writers` | Replaces that list. Covered by `mcp:catalog.write` |
