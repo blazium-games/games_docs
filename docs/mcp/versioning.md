@@ -43,7 +43,7 @@ Developer server 1.48.0, more analytics questions:
 
 Developer server 1.47.0, classes:
 
-- New read tools `list_classes`, `get_class_status` and `get_class_reports` for [teachers](./reference.md#classes). They are not turned on yet and say so when you call them.
+- New read tools `list_classes`, `get_class_status` and `get_class_reports` for [teachers](./reference.md#classes).
 
 Developer server 1.46.0, ad report:
 

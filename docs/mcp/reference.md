@@ -200,10 +200,6 @@ Crash groups use the top stack frames once a minidump has been stackwalked, and 
 
 ### Classes
 
-:::note[Not turned on yet]
-The class tools are not turned on yet. Until then `list_classes` answers that they are not turned on, and the other two return no class.
-:::
-
 A teacher's AI tool can read their classes. These tools only read, and `mcp:read` covers them. They need a connection for the whole account. A key for one project does not work.
 
 | Tool | Inputs | Notes |
