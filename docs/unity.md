@@ -17,11 +17,12 @@ Godot uses [games_plugin](https://github.com/blazium-games/games_plugin) and doe
 
 Download `com.blazium.games-<version>.tgz` from a [release](https://github.com/blazium-games/games_unity/releases) and install it with Package Manager (**Add package from tarball**), or copy the package into the project as `Packages/com.blazium.games`.
 
-Package Manager can import two samples:
+Package Manager can import these samples:
 
 | Sample | What it does |
 | --- | --- |
 | Client | Calls `BlaziumApi.Init`, reads the logged-on user, creates a lobby with type `public`, sends one bug report, and shuts down. A shipping scene does not shut down in `Start`. |
+| Analytics | Asks the player for consent, runs a session and sends level events. Works on every platform. See [Send your first event](./analytics/first-event.md#unity). |
 | Dedicated server | Calls `BlaziumGameServer.Init(27015, "1.0.0")`, `LogOn`, reads the server id and one progress row, and shuts down. |
 
 A push to `master` publishes the UPM tarball. A `templates-*` tag is the engine host, not this library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag.

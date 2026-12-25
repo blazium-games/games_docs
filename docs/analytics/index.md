@@ -44,8 +44,8 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 |---|---|---|
 | Godot 4.3 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 | Yes, on disk |
 | Browser games | `window.Blazium`, which is already in the page of a game on Blazium Games | Yes, unless the browser blocks storage |
-| Unity | An HTTP request from your code | No. Your code decides |
-| Unreal | An HTTP request from your code | No. Your code decides |
+| Unity | [`BlaziumAnalytics`](./first-event.md#unity) in the Unity package 2.6.0 or newer, on every platform | Yes, on disk. In a browser game the page does it |
+| Unreal | `FBlaziumApi` in the plugin 2.5.0 or newer, on Windows, Linux and in browser games. On other platforms an HTTP request from your code | Yes, on Windows and Linux and in browser games |
 | Anything else | An HTTP request | No. Your code decides |
 
-The Unity and Unreal SDKs also have `RecordEvent`. It is for an [allowed event](../progress.md#funnels) (formerly called a funnel step) and needs a signed-in player. For the events on these pages, use the HTTP request.
+The Unity and Unreal SDKs also have `RecordEvent`. It is for an [allowed event](../progress.md#funnels) (formerly called a funnel step) and needs a signed-in player. For the events on these pages, use the calls in the table.

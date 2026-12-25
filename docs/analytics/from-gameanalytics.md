@@ -34,7 +34,7 @@ Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-
 - groups of players to compare, and A/B tests
 - reports by email
 - checking the receipt of a purchase
-- an SDK for Unity or Unreal that keeps events and tries again. You send them with [an HTTP request](./first-event.md#unity)
+- an SDK for Unreal on phones and macOS. You send events there with [an HTTP request](./first-event.md#unreal)
 
 If you need one of these every week, keep GameAnalytics for it.
 

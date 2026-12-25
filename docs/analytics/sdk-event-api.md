@@ -396,11 +396,11 @@ The native C/C++ library ([Native SDK](../sdk.md)), Unity package ([Unity](../un
 - **Native C/C++ (`blazium_api_flat.h`):** Appends `BlaziumAPI_TrackEvent(name, fields_json)`, the typed event exports (`BlaziumAPI_LevelStart`, `BlaziumAPI_LevelComplete`, `BlaziumAPI_LevelFail`, `BlaziumAPI_CurrencyEarned`, `BlaziumAPI_CurrencySpent`, `BlaziumAPI_ItemAcquired`, `BlaziumAPI_ItemUsed`, `BlaziumAPI_Purchase`, `BlaziumAPI_AdEvent`, `BlaziumAPI_ErrorEvent`, `BlaziumAPI_Screen`), `BlaziumAPI_SetGlobalFields`, `BlaziumAPI_SetPlayerGroup`, `BlaziumAPI_StartSession`, `BlaziumAPI_EndSession`, `BlaziumAPI_SetConsent`, `BlaziumAPI_FlushEvents`, `BlaziumAPI_ResetInstallId`, and `BlaziumAPI_DeleteMyData` at the end of the flat export table while keeping `BlaziumAPI_RecordEvent` and `BlaziumAPI_RecordStandardEvents` intact.
 - **No static default device IDs:** Never send placeholder IDs such as `"sdk"`, `"launcher"`, or `"unity"`. Generate a random 32-char lowercase hex `install_id` per game after usage consent.
 - **Launcher and standalone parity:** Standalone games without BlaziumLauncher send directly to `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. With the launcher running, the launcher sends under the game's own app ID and build ID and preserves the queue if the game closes.
-- **Unity (`BlaziumAnalytics`):** Exposes `PascalCase` methods taking `IDictionary<string, object>` and typed enums, paired with a lifecycle component that hooks startup, application pause, and quit across desktop, WebGL, Android, iOS, and macOS.
+- **Unity (`BlaziumAnalytics`):** Exposes `PascalCase` methods that take the extra fields as a JSON object. The `BlaziumAnalyticsSession` component handles start, pause and quit. On Android, iOS, tvOS and macOS, where there is no native library, the package itself sends the events from 2.6.0.
 
 ```csharp
-BlaziumAnalytics.SetConsent(new BlaziumConsent { Crashes = true, Errors = true, Performance = true, Usage = true });
-BlaziumAnalytics.LevelComplete("w1-3", new Dictionary<string, object> { ["score"] = 120, ["seconds"] = 48 });
+BlaziumAnalytics.SetConsent(crashes: true, errors: true, performance: true, usage: true);
+BlaziumAnalytics.LevelComplete("w1-3", "{\"score\":120,\"seconds\":48}");
 BlaziumAnalytics.Purchase("USD", 499, "starter_pack");
 ```
 
