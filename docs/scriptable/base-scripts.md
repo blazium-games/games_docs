@@ -95,6 +95,7 @@ Every base feature runs its full core loop on **Free**, while **Grow** and **Sca
 ### `leaderboards`
 
 - **Routes**: `GET top`, `GET around`, `GET profile`, `GET daily_seed`, `POST start_run`, `POST submit` (server-only via `guard.server`).
+- **Daily seed**: `GET daily_seed` answers with `day`, `seed` and `resets_in` (seconds). Every player of the game gets the same seed, and it changes at 00:00 UTC. The time zone of the player or the developer does not change it.
 - **Behavior**: Uses `board(name)` alongside single-use `run_ticket` anti-cheat validation in `lb:state` (`user` scope) and per-board metadata in `lb_meta:{board}:{user}` (`channel` scope, details clamped by `details_bytes`).
 - **Config (`leaderboards_config`)**: `boards` (`{ [name] = { mode, max_score, min_run_sec, require_ticket } }`), `ticket_ttl_sec`.
 

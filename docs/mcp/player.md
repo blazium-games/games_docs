@@ -66,7 +66,7 @@ A route outside this list returns `4033` ("Player tokens cannot use this route")
 
 ## Spending limits and approval
 
-Purchases always come from your stored balance. Set a limit per agent at [blazium.games/settings/mcp](https://blazium.games/settings/mcp): ask every time, unlimited, monthly, yearly, or a one-time budget. Anything beyond the limit waits for you to approve it by email link or code, or by one prompt in your AI client when it supports MCP `2026-07-28` and `elicitation`. Always yes never skips the limit. See [Approvals](./approvals.md) and [Agent purchases](../payments/agent-purchases.md).
+Purchases always come from your stored balance. Set a limit per agent at [blazium.games/settings/mcp](https://blazium.games/settings/mcp): ask every time, unlimited, or a monthly, yearly or one-time budget of up to $1,000. Anything beyond the limit waits for you to approve it by email link or code, or by one prompt in your AI client when it supports MCP `2026-07-28` and `elicitation`. Always yes never skips the limit. See [Approvals](./approvals.md) and [Agent purchases](../payments/agent-purchases.md).
 
 ## Payouts and earnings
 

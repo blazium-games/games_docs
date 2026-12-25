@@ -65,6 +65,14 @@ In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `T
 
 `ReportBug` always sends the in-game report. An empty build id and an empty screenshot path omit those parts. The screenshot path check lives in the engine host, not in the plugin. This plugin does not proxy a Discord activity.
 
+## Defold
+
+The Defold support is part of the engine, in our build of Defold ([blazium-games/defold](https://github.com/blazium-games/defold), branch `blazium`), with the library in [blazium-games/games_defold](https://github.com/blazium-games/games_defold). It is not a native extension that you add to a project, and there is no packaged release yet, so you build the engine yourself.
+
+The Lua modules are `blazium.games`, `blazium.lobby`, `blazium.ice`, `blazium.sapi` and `blazium.service`. A desktop build loads `blazium_api64.dll` or `libblazium_api.so` when the file is next to the engine. An HTML5 build talks to the page of the browser player instead.
+
+A game made with standard Defold needs none of this to be sold, downloaded or played in the browser. Upload its HTML5 bundle as a [plain web build](./web-player.md) with `web_variant: defold`.
+
 ## game.blaze
 
 UTF-8 JSON beside the player executable. Unity and Unreal do not write this file. The Godot addon uses the project setting instead.
