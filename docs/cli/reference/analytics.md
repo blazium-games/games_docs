@@ -1,16 +1,16 @@
 ---
 title: Analytics
 sidebar_position: 40
-description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
+description: "Reference for chauffeur analytics: ask for numbers of a game, save them as a CSV, follow events as they arrive, check scripts for misspelled events, generate typed helpers, and convert and sync event schemas and references."
 ---
 
 # Analytics
 
 :::note
-`query`, `export` and `metrics` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
+`query`, `export`, `metrics` and `live` need a chauffeur that lists them in `chauffeur analytics --help`. If yours does not, install the newest version.
 :::
 
-`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
+`analytics` asks for numbers of a game and prepares what its events mean. `query` prints the numbers and `export` saves them as a CSV. `live` prints events as they arrive. `check` scans local project scripts for unregistered or misspelled event names, and `codegen` generates typed event helpers for GDScript, C#, C++ or TypeScript. `convert` turns a data file (JSON, YAML, CSV, TSV, INI or TOML) into a manifest of event schemas or references, and `sync` sends it to the game.
 
 ## `chauffeur analytics`
 
@@ -77,6 +77,35 @@ Lists every number with its meaning, and the names each one can be split and fil
 ```bash
 chauffeur analytics metrics
 ```
+
+### `chauffeur analytics live`
+
+Prints the last events that a game sent and then each new one, until you press Ctrl+C. It asks every five seconds, like the **Live events** page of the website. The game is set with `--game` or `BLAZIUM_GAME_UID`.
+
+**Needs.** The same login as [`analytics query`](#chauffeur-analytics-query). A deploy key cannot do this.
+
+```bash
+# Follow your own test run
+chauffeur analytics live --game <game_uid>
+
+# Keep the level_end events of players in a file, one JSON line for each event
+chauffeur analytics live --game <game_uid> --event level_end --origin players --json > level_end.jsonl
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--event` | name | all | Only this event |
+| `--build` | build ID | all | Only this build |
+| `--platform` | `windows`, `linux`, `macos`, `android`, `ios`, `web` | all | Only builds for this platform |
+| `--origin` | `players`, `all`, `player`, `tester`, `developer`, `test`, `server` | `all` | Who sent it |
+| `--sent-via` | `app`, `web_player`, `server_key`, `ingest_secret`, `code`, `account` | all | How it came |
+| `--session` | session ID | all | Only this session |
+| `--show` | 0 to 50 | 10 | Earlier events to print first |
+| `--once` | flag | off | Print the earlier events and stop |
+
+A line has the time in UTC, the event, who sent it, the build and the fields. `yours` means that the event came from you or a tester and does not count as a player. `does not fit` says why an event does not match its definition. Refused events are not in this list. The **Live events** page shows them with the reason.
+
+After a busy moment `live` reads up to 250 events back. If there are more, it says that some are left out. A game that sends many events is easier to follow with `--event` or `--build`.
 
 ### `chauffeur analytics check`
 
