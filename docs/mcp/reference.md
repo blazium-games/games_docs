@@ -532,6 +532,7 @@ Field values:
 | `ui://blazium-games/analytics.html` | Analytics: number tiles, daily line charts and tables |
 | `ui://blazium-games/sales.html` | Sales, and a price form that saves when you click |
 | `ui://blazium-games/crashes.html` | Crash reports and a private download link |
+| `ui://blazium-games/performance.html` | Performance: two builds side by side, the worst scenes and moments, and one metric over time |
 | `ui://blazium-games/bugs.html` | Bug tickets, with buttons to mark one fixed, unidentified, closed, or open, and the log |
 | `ui://blazium-games/builds.html` | Builds, virus scans, build health, and the browser player choice |
 | `ui://blazium-games/reviews.html` | Player reviews and a public reply that saves when you click |

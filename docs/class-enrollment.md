@@ -28,6 +28,10 @@ Choose **Download calendar (.ics)** and import the file into a private calendar.
 
 For deadlines more than an hour away, the file asks your calendar app to remind you one hour before the deadline. Check that your app allows alerts. With an hour or less left, the file still includes the deadline without a reminder. Once all deadlines have passed, you can still read the list but there is no file to download.
 
+## Choose your team
+
+If your teacher allows it, your class card on [Schools](https://blazium.games/schools) shows **Choose your team**. Select **Join** beside a team with free places, or enter a **New team name** and select **Start a team**. Everyone in the class can see the team name, so do not use your real name. You can change your team until it gets a project. After that, ask your teacher.
+
 ## Work on your team project
 
 Your teacher creates the project of your team. You find it on your [dashboard](https://blazium.games/dashboard) under **Shared projects**, and on your class card on [Schools](https://blazium.games/schools). There you can test the browser build, send feedback, read crash and bug reports and edit the private text of the page. You cannot publish the project or change who sees it.
@@ -84,6 +88,12 @@ Uploading a build does not hand in your work. Use the place your teacher named a
 - one thing that does not work yet, and what you changed after testing
 
 Leave out keys, passwords and grades. Keep the receipt.
+
+The files of a build that you handed in cannot change any more. To fix something, upload a new version.
+
+### Show your build to somebody outside
+
+A guest link lets a person without an account download or play the builds you choose, for example for your portfolio. Your teacher must allow guest links for the class first. On [Schools](https://blazium.games/schools), open **Share team downloads or manage your guest links** and select **Load team projects**. **Select what was handed in for** a milestone chooses exactly the builds you handed in. Check the list, then choose **Preview access**.
 
 ### Keep your work
 
