@@ -54,9 +54,16 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `get_level_report` | `uid`, `from`, `to`, `days`, `build`, `compare_build`, `country`, `platform`, `world`, `origin` | mcp:analytics.read | Per-level completions, fails, drop-offs, win share, attempts, time to win, score spread, and two-build comparison |
 | `get_ad_report` | `uid`, `from`, `to`, `days`, `build`, `country`, `platform`, `network`, `ad_type`, `placement`, `origin`, `source` | mcp:analytics.read | Ad impressions, fill share, CTR, reward share, failure reasons, and separate estimated ad revenue by network, format, placement, and platform |
 | `query_analytics_histogram` | `uid`, `of` (`playtime`, `sessions`, `earnings` or `event_field`), optional `event`, `field`, `from`, `to`, `filters` | mcp:analytics.read | How a number is spread over players, buyers or events, with the average, the middle value and the share of the top tenth. Earnings need the owner or a manager |
-| `list_player_groups` | `uid` | mcp:analytics.read | Not turned on yet, and the answer says so. The ready-made and saved groups of players, with rules, size and time. Send the uid of one as `segment` to `query_analytics`, `query_retention` or `query_cohorts` |
+| `list_player_groups` | `uid` | mcp:analytics.read | The ready-made and saved groups of players, with rules, size and time. Send the uid of one as `segment` to `query_analytics`, `query_retention` or `query_cohorts` |
 | `set_player_group` | `uid`, optional `group_uid`, `name`, `rules` | mcp:analytics.write | Saves a group of players by rules, or changes one |
 | `delete_player_group` | `uid`, `group_uid`, `confirm` | mcp:analytics.write | Deletes a saved group for everybody. Ask first |
+| `start_analytics_export` | `uid`, optional `from`, `to`, `format`, `event`, `build_id`, `origin` | mcp:analytics.write | Makes a file with every event of the days you choose. The events never appear in the answer |
+| `get_analytics_export_status` | `uid`, `export_uid` | mcp:analytics.read | State and size of an export, and once it is done a private download link that works for 15 minutes |
+| `list_analytics_exports` | `uid` | mcp:analytics.read | The latest exports, and a warning when old events will soon be deleted |
+| `list_experiments` | `uid`, optional `status` | mcp:analytics.read | The A/B tests of a game with goal, versions and state |
+| `get_experiment_results` | `uid`, `experiment_uid` | mcp:analytics.read | Players and goal for each version, the difference from the normal version with its certainty, and how many players are still missing |
+| `create_experiment` | `uid`, `name`, `goal_metric`, `variants`, and optional limits and dates | mcp:analytics.write | Saves a test, and starts it with `start_now`. Send `dry_run: true` first, then `confirm: true`. A test on prices is refused |
+| `promote_experiment_winner` | `uid`, `experiment_uid`, `winning_variant`, optional `note` | mcp:analytics.write | Ends a test and makes a version the normal setting for everybody. Send `dry_run: true` first, then `confirm: true` |
 | `list_saved_analytics` | `uid` | mcp:analytics.read | The saved charts and dashboards you may see, and the four ready-made dashboards |
 | `get_analytics_view` | `uid`, `view_uid`, optional `from`, `to` | mcp:analytics.read | The numbers of a saved chart now. At most 200 rows. `notes` says what to tell the person |
 | `get_analytics_dashboard` | `uid`, `dashboard_uid` | mcp:analytics.read | The charts of a dashboard in their order, with size and question, and its `revision` |

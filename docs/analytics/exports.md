@@ -13,7 +13,7 @@ You can take the numbers of your game with you. All of them are on every plan, a
 |---|---|---|
 | CSV | One table or chart, for a spreadsheet | **Download CSV** next to the table |
 | Raw export | One file with every single event of the days you choose | **Analytics -> Raw exports** |
-| Daily copy | One file for each day, in storage that you own | Not turned on yet |
+| Daily copy | One file for each day, in storage that you own | **Analytics -> Raw exports**, under **Daily copy to your own storage** |
 
 :::caution[You are responsible for your copies]
 Every copy that you make is yours to look after. When a player asks for deletion, delete their events there too. Deleting a player's data on Blazium Games does not reach your copies.
@@ -64,10 +64,6 @@ An export never holds an IP address, an account or a device fingerprint. Fields 
 
 ## Get a copy every day
 
-:::note[Not turned on yet]
-Daily copies are not turned on yet. Until then the page does not offer them, and the routes answer that they are not turned on. You can already make a file of events yourself.
-:::
-
 A daily copy writes one file with the events of the day before to your own storage. It works with every storage that speaks S3, such as AWS S3, Cloudflare R2, DigitalOcean Spaces or Backblaze B2. Only the owner and managers of the game can set it up.
 
 1. Make a key that may only write, for AWS that is `s3:PutObject`, and only for the bucket or folder you want to use.
@@ -110,5 +106,5 @@ Send the requests with your developer sign-in. All paths start with `/api/v1/pri
 | `GET /exports` | The latest exports, and a warning when events will soon be deleted |
 | `GET /exports/{export_uid}` | The state, and a download link once it is `done` |
 | `GET /exports/{export_uid}/download` | The file |
-| `GET`, `PUT`, `DELETE /export-schedule` | The daily copy. Not turned on yet |
+| `GET`, `PUT`, `DELETE /export-schedule` | The daily copy. Only for the owner and managers |
 | `GET`, `PUT /export-permissions` | Who may export. Only for the owner |

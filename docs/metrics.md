@@ -143,7 +143,7 @@ A game can use 64 metric names, 8 attribute names, 32 values for each attribute,
 New windows appear within an hour. Use one of these:
 
 - **A developer login or MCP token** with `mcp:analytics.read`: `GET /api/v1/private/games/{game_id}/metrics`
-- **A deploy key**, for CI: `GET /api/v1/tool/metrics`, which always reads the key's own game
+- **A deploy key**, for CI: `GET /api/v1/tool/metrics`, which always reads the key's own game. [`chauffeur metrics`](./cli/reference/health-and-performance.md) reads the same
 
 Add the rest of the path to either one.
 
