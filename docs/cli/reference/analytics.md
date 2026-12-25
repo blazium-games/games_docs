@@ -203,3 +203,85 @@ chauffeur analytics sync --in events.json --game <game_uid> --mode schema --dry-
 | `--allow-remove` | flag | off | Allow a schema sync to remove event definitions that the file leaves out |
 
 Global flags `--access`, `--secret`, `--secret-stdin`, `--url`, `--upload` and `--json` apply as described in the [command reference](./index.md). `--dry-run` writes nothing, so run it first.
+
+### `chauffeur analytics funnels`
+
+List, create, delete, and query ordered multi-step conversion funnels. See [Ordered funnels](../../analytics/funnels.md).
+
+**Needs.** Either a game [deploy key](../authentication.md) (calls `/api/v1/tool/analytics/funnels`) or a developer token in `BLAZIUM_BEARER_TOKEN` with `--game` / `BLAZIUM_GAME_UID` (calls `/api/v1/private/games/{game}/analytics/funnels`; `mcp:analytics.read` for `list`/`query`, `mcp:analytics.write` for `create`/`delete`).
+
+#### `chauffeur analytics funnels list`
+
+List built-in (`builtin:first_session`, `builtin:store_to_play`) and saved funnels for a game.
+
+```bash
+chauffeur analytics funnels list
+chauffeur analytics funnels list --json
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+
+#### `chauffeur analytics funnels create`
+
+Save a custom ordered conversion funnel (2 to 10 steps).
+
+```bash
+chauffeur analytics funnels create --name "Onboarding" --step session_start --step tutorial_step --step level_complete:world=1
+chauffeur analytics funnels create --name "Ranked path" --steps-file steps.json --order strict --window 86400 --unit players
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+| `--name` | text |  | Required. Display name for the funnel |
+| `--description` | text |  | Optional description |
+| `--step` | text |  | Ordered step `event[:field=val,field2>=10]` (repeat 2 to 10 times; supports `=`, `!=`, `~=`, `>`, `>=`, `<`, `<=`, `field?`) |
+| `--steps-file` | path |  | Optional JSON file containing an array of step objects |
+| `--order` | `strict`, `any` | `strict` | Step ordering mode |
+| `--window` | seconds | `86400` | Max conversion window from step 1 (`0` = full query range) |
+| `--unit` | `players`, `sessions` | `players` | Counting unit |
+
+#### `chauffeur analytics funnels query`
+
+Run a saved funnel, a built-in funnel (`builtin:first_session`, `builtin:store_to_play`), or an ad-hoc sequence of `--step` flags.
+
+```bash
+chauffeur analytics funnels query --funnel builtin:first_session --from 2026-12-01 --breakdown platform
+chauffeur analytics funnels query --funnel builtin:first_session --compare-builds 1.1.0,1.2.0 --csv --out funnel.csv
+chauffeur analytics funnels query --step session_start --step match_end:mode=ranked --order strict --window 3600
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
+| `--funnel` | funnel UID or built-in ID |  | Saved funnel UID, `builtin:first_session`, or `builtin:store_to_play` |
+| `--step` | text |  | Ad-hoc ordered step `event[:field=val,...]` (repeat 2 to 10 times) |
+| `--steps-file` | path |  | Optional JSON file containing an array of step objects |
+| `--order` | `strict`, `any` | `strict` | Order mode override |
+| `--window` | seconds | `86400` | Conversion window override (`0` = full query range) |
+| `--unit` | `players`, `sessions` | `players` | Counting unit override |
+| `--from` | date |  | Start date (`YYYY-MM-DD` or RFC3339, UTC) |
+| `--to` | date |  | End date (`YYYY-MM-DD` or RFC3339, UTC) |
+| `--origin` | text | `players` | Event origin: `players`, `all`, `player`, `tester`, `developer`, `test`, `server` |
+| `--build` | build ID |  | Filter by build ID |
+| `--country` | country code |  | Filter by two-letter country code |
+| `--platform` | platform |  | Filter by platform (`windows`, `linux`, `macos`, `web`, ...) |
+| `--first-build` | build ID |  | Filter by player's first observed build ID |
+| `--breakdown` | dimension |  | Split results by `build`, `country`, `platform`, or `first_build` |
+| `--compare-builds` | `buildA,buildB` |  | Compare two builds side by side |
+| `--csv` | flag | off | Output raw CSV instead of formatted summary |
+| `--out` | path | stdout | Write CSV output to a file (with `--csv`) |
+
+#### `chauffeur analytics funnels delete`
+
+Delete a saved custom funnel. Stored analytics events are kept.
+
+```bash
+chauffeur analytics funnels delete fnl_0123456789abcdef0123
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--game` | game UID | `BLAZIUM_GAME_UID` | Game UID when authenticating with `BLAZIUM_BEARER_TOKEN` |
