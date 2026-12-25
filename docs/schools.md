@@ -80,19 +80,11 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 ### Download the builds of a class
 
-:::note[Not turned on yet]
-You cannot download the builds of a whole class yet, on the website or with `chauffeur`.
-:::
-
 On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
 
 `chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
 ### Ask your AI tool about a class
-
-:::note[Not turned on yet]
-AI tools cannot read a class yet.
-:::
 
 With your own [MCP connection](./mcp/reference.md#classes), your AI tool can say which teams have handed in and what crashes in a class. It follows the class setting for AI tools and the limit of the school. It gets team names, not the names of students. It cannot change anything in the class.
 

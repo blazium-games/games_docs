@@ -35,10 +35,6 @@ Only projects that are linked to the class count. A late hand-in is also in the 
 
 ### `chauffeur class pull`
 
-:::note[Not turned on yet]
-Downloads for classes are not turned on yet. Until then the command says that the class is unavailable and saves nothing.
-:::
-
 Saves the newest build of every team. With `--milestone`, it saves the build that each team handed in for that milestone.
 
 ```bash
