@@ -25,6 +25,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
 | [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
+| [Classes](./class.md) | `class list`, `status`, `pull`, `submit` |
 | [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
 | [Connect hosts](./hosts.md) | `hosts list`, `add`, `verify`, `remove`, `saas` |
@@ -49,6 +50,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | The game's [deploy key](../authentication.md) | everything except the rows below |
 | A game server key (`BLAZIUM_SAPI_KEY` or `--sapi-key-stdin`), plus the deploy key to find the game (or `--game`) | `sapi call` |
 | The signed-in account's token (`BLAZIUM_USER_TOKEN` or `--user-token`) | `patron`, `wallet`, `payouts`, `channels`, and `pay` on Blazium APIs |
+| The signed-in account's token in `BLAZIUM_USER_TOKEN`, with no deploy key set | `class` |
 | Nothing | `blog`, `genbuild`, `addchangelog`, `setfiles`, `sapi init`, `sapi feature add`, `sapi logic add`, `sapi logics`, `solana`, `completion`, `gendocs`, and `sapi validate` and `sapi test` (they run a `games_sapi` binary you already have) |
 
 ## Global flags

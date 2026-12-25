@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.43.0, classes:
+
+- New read tools `list_classes`, `get_class_status` and `get_class_reports` for [teachers](./reference.md#classes).
+
 Developer server 1.42.0, script errors:
 
 - New tool `list_script_errors` lists [script errors](../script-errors.md) that did not end the game. They are not part of any crash number.

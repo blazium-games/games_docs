@@ -57,6 +57,14 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 **Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Check the milestone title before comparing a receipt with a table row. Submission times use UTC.
 
+### Download the builds of a class
+
+`chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
+
+### Ask your AI tool about a class
+
+With your own [MCP connection](./mcp/reference.md#classes), your AI tool can say which teams have handed in and what crashes in a class. It follows the class setting for AI tools and the limit of the school. It gets team names, not the names of students. It cannot change anything in the class.
+
 ## Extend a deadline
 
 If you lead a class with a dated milestone, open **Deadline extensions** and choose that milestone. Under **Student or project team**, check who the change affects. Enter the new date in **Extend through**, choose **Review extension**, then check the recipient, date and class time zone before choosing **Confirm extension**.

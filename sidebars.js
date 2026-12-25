@@ -101,6 +101,7 @@ const sidebars = {
                 'cli/reference/media',
                 'cli/reference/game-info',
                 'cli/reference/crashes',
+                'cli/reference/class',
                 'cli/reference/bugs-and-events',
                 'cli/reference/lobby',
                 'cli/reference/lobby-data',
