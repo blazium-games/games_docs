@@ -63,6 +63,7 @@ const sidebars = {
         'storefront/embed',
         'storefront/builds-and-reports',
         'deploy',
+        'store-uploads',
         'download-analytics',
         {
           type: 'category',

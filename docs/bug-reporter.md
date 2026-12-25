@@ -36,6 +36,10 @@ Send `X-App-Id` and `X-Build-Id` with the report, the same headers crash ingest 
 
 Over the daily cap returns code `4291`.
 
+### Several reports of the same bug
+
+Each report is its own ticket. The service does not group or merge tickets, so ten players who report the same bug make ten tickets. Close the extra ones yourself. [Crashes](./crash-reporting.md) are different: they are grouped by their stack.
+
 ### Send a report again
 
 Send an `Idempotency-Key` header of 16 to 128 letters, digits, `.`, `_`, `:` or `-`, and use the same key when you try the same report again. The service keeps one ticket: the second answer is `200` with the same `bug_uid`. The key also works on the two routes below. A key in another form returns code `4055`.

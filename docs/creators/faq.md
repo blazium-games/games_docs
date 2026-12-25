@@ -18,6 +18,10 @@ Stripe Tax is added for the buyer where Blazium Games is registered. Payout deta
 
 You keep ownership of what you upload. The [terms](https://blazium.games/terms-of-service) are the agreement for using the platform.
 
+## Do I have to sell only here?
+
+No. The [Terms of Service](../legal/terms-of-service.md#6-creator-content-and-ownership) give us a non-exclusive license to host and distribute your files, so you can offer the same game in other stores. Check the terms of the other store too: some ask for a time in which the game is only there.
+
 ## Are my files changed before download?
 
 Files are served as uploaded. Upload them with [chauffeur](../cli/index.md). The site does not accept build uploads in the browser.
