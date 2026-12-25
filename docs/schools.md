@@ -65,6 +65,32 @@ In [Schools](https://blazium.games/schools), find your class under **Your classe
 
 With your own [MCP connection](./mcp/reference.md#classes), your AI tool can say which teams have handed in and what crashes in a class. It follows the class setting for AI tools and the limit of the school. It gets team names, not the names of students. It cannot change anything in the class.
 
+### Send notices to your school's system
+
+If you lead a class of a school, open **Notices to a school system** on its class card and enter a web address of your school. It must start with `https://` and be open to the internet. We send a notice when a team hands in work (`class.handin_received`) and when a build fails its virus scan (`class.scan_failed`). **Send a test** sends `class.test`.
+
+```json
+{
+  "id": "6f0c1c0e-6d0e-4b55-9a3c-0f7f6f1f7a10",
+  "event": "class.handin_received",
+  "created_at": "2027-02-01T10:00:05Z",
+  "class": { "uid": "CLASS_ID", "name": "Studio one" },
+  "project": { "uid": "GAME_ID", "name": "City garden" },
+  "team": "Blue",
+  "milestone": { "uid": "12", "name": "First build" },
+  "receipt": "RECEIPT_ID",
+  "submitted_at": "2027-02-01T10:00:00Z",
+  "late": false
+}
+```
+
+- A notice about a failed scan has `version` and `channel` instead of the milestone, receipt, time and `late`.
+- We do not add usernames or email addresses of students. Names of projects and teams are sent as they are.
+- Copy the signing key when you save the address, because we show it only once. Your system [checks the signature](./crash-reporting.md#check-a-webhook-signature) with it.
+- Answer with a 2xx code. We do not follow redirects. If your system does not answer, we try again for about a day. The same notice can arrive twice, so use `id` to skip a repeat.
+- The page lists what became of the last 20 notices. We keep that list for 30 days.
+- Notices stop when the class ends or somebody else becomes its lead. You can remove the address at any time.
+
 ## Extend a deadline
 
 If you lead a class with a dated milestone, open **Deadline extensions** and choose that milestone. Under **Student or project team**, check who the change affects. Enter the new date in **Extend through**, choose **Review extension**, then check the recipient, date and class time zone before choosing **Confirm extension**.
