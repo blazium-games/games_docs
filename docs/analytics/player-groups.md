@@ -6,10 +6,6 @@ description: Save a group of players by what they did, use it as a filter on you
 
 # Player groups
 
-:::note[Not turned on yet]
-Player groups are not turned on yet. Until then the page is not in the row of your analytics, and the routes and tools answer that this is not available yet.
-:::
-
 Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events** and **Explore**.
 
 Open your game's **Analytics** page and choose **Player groups**. The link in the row at the top appears when the daily player numbers of your game are worked out. Until then no group has players. Groups are on every [plan](../plans.md), with no limit that you pay to raise. The plan only decides how many days the rules look at.

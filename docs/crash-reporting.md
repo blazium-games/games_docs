@@ -262,6 +262,7 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 {
   "game_uid": "game uid",
   "game_name": "My Game",
+  "event": "crash.ready",
   "crash_id": "report id",
   "build_id": "build uid",
   "app_version": "1.0.0",
@@ -271,6 +272,7 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
   "has_log": true,
   "has_stack": false,
   "expires": 1760000000,
+  "settings_url": "https://blazium.games/edit/<game uid>/webhooks#telemetry-alerts",
   "dump_url": "https://api.blazium.online/api/v1/games/<game uid>/crashes/<crash id>/dump?Expires=1760000000&Signature=...",
   "log_url": "https://api.blazium.online/api/v1/games/<game uid>/crashes/<crash id>/log?Expires=1760000000&Signature=..."
 }
@@ -278,13 +280,9 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 
 A URL is included only for a file that is already stored. `dump_url`, `log_url`, and `stack_url` use the same signature as a private object: base64 HMAC-SHA1 of `GET\n\n\n{expires}\n/{path}`, with `path` like `games/<game uid>/crashes/<crash id>/log`. `GET` that URL to download the file. A bad or expired signature is rejected. If the file is not stored yet, the response is not found.
 
-A report with no dump and no log is delivered as soon as it is accepted. A report with a dump is delivered once its stack is stored. A report with only a log is not delivered yet, so read those on the dashboard. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+A report with no files is delivered as soon as it is accepted. A report with files is delivered once they have arrived and its stack is read, at most two minutes later. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
 
 ### Crash and build alerts
-
-:::note[Not turned on yet]
-These alerts are not turned on yet. Until then crash messages are sent as described above and nothing else is sent.
-:::
 
 An alert is one message when a problem starts and one when it ends, not one for every report. They go to the webhooks above and to the [MCP events](./mcp/events.md). Emails to the owner are off until the owner or a manager turns them on. Set the limits, quiet hours and values on **Edit -> Webhooks**.
 
@@ -294,7 +292,17 @@ An alert is one message when a problem starts and one when it ends, not one for 
 - **`launch_health.dropped`** and **`crash_free.dropped`**: fewer starts of a build work, or more devices crash. They end when the build is better.
 - **`performance.regressed`**: a build is slower, stutters more or uses more memory than the stable build before it, in the same scene on the same kind of graphics card and system. It needs enough devices to be more than chance.
 
-With alerts turned on, a crash message waits until the files of the crash have arrived and its stack is read, at most two minutes. It then has the event name `crash.ready`, and a report with only a log is sent too. Reports from before alerts were turned on are not sent again.
+Problems that were already there when alerts were turned on give no message. You get one when they end and come back.
+
+#### What changed for your webhooks
+
+In December 2026 alerts were turned on for every game. If a script of yours reads the messages, check these points:
+
+- The same addresses now also get the alerts above and [`analytics.alert`](./analytics-alerts.md). Read the field `event` to tell them from a crash, and ignore names you do not know. `transition` is `opened`, `reopened` or `resolved`.
+- A crash message now has `"event": "crash.ready"`, a `settings_url`, and details of its crash group when it has one. It comes once the files are there, so up to two minutes later than before.
+- A crash with only a log is sent too.
+
+To get crashes only, turn the alerts off on **Edit -> Webhooks**.
 
 ### Check a webhook signature
 

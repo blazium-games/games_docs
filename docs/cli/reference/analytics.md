@@ -58,17 +58,38 @@ Your [project plan](../../plans.md) decides how far back the numbers go: 45 days
 
 ### `chauffeur analytics export`
 
-Asks the same as `analytics query` and saves the answer as a CSV with one row for each game, group and step. `--metrics`, `--from`, `--to`, `--step`, `--by`, `--filter`, `--compare-to`, `--sort`, `--limit`, `--offset` and `--in` work as they do for [`analytics query`](#chauffeur-analytics-query).
+Exports analytics data in two modes:
+
+1. **Query CSV mode (`--metrics` or `--in`, plus `--out`):** asks the same as `analytics query` and saves the answer as a CSV with one row for each game, group and step. `--metrics`, `--from`, `--to`, `--step`, `--by`, `--filter`, `--compare-to`, `--sort`, `--limit`, `--offset` and `--in` work as they do for [`analytics query`](#chauffeur-analytics-query).
+2. **Raw events mode (`--raw`, `--format`, `--event`, `--build`, `--origin`, `--wait`, `--job`, or `--list`):** queues an asynchronous PII-scrubbed raw event archive (`.jsonl.gz` or `.parquet`) over chosen UTC dates within your plan's history (45 days Free, 1 year Grow, 5 years Scale), checks job status, lists jobs, or waits and downloads the archive. IP addresses, device fingerprints, and account IDs are removed; the per-game `install_hash` stays. See [Export data](../../analytics/exports.md).
 
 ```bash
+# Query CSV mode
 chauffeur analytics export --game <game_uid> --metrics active_players,new_players --by country --out players.csv
+
+# Raw events archive mode
+chauffeur analytics export --game <game_uid> --from 2026-12-01 --to 2026-12-23 --format jsonl.gz --wait --out events.jsonl.gz
+chauffeur analytics export --game <game_uid> --format parquet --event level_complete
+chauffeur analytics export --game <game_uid> --list
+chauffeur analytics export --game <game_uid> --job aex_123 --out events.jsonl.gz
 ```
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
-| `--out` | path or `-` | none | CSV file to write. An existing file is replaced. `-` prints the CSV |
+| `--out` | path or `-` | none | Output file path (CSV for `--metrics`, or `.jsonl.gz`/`.parquet` for raw exports). An existing file is replaced. `-` prints CSV |
+| `--raw` | flag | off | Export PII-scrubbed raw analytics events as an async archive job |
+| `--format` | `jsonl.gz`, `parquet` | `jsonl.gz` | Raw event archive format |
+| `--event` | event name | none | Optional raw export event name filter |
+| `--build` | build ID | none | Optional raw export build ID filter |
+| `--origin` | `players`, `all`, `player`, `tester`, `developer`, `test`, `server` | none | Optional raw export event origin filter |
+| `--wait` | flag | off | Poll until the raw export job completes (implied when `--out` is set in raw mode) |
+| `--job` | export UID | none | Inspect status of or download an existing raw export job instead of starting a new one |
+| `--list` | flag | off | List recent raw export jobs and plan-history warnings |
+| `--timeout` | duration | `10m` | Maximum time to wait when polling a raw export job |
 
-Without `--limit` the file has every group. A number without a value is empty. The columns `complete` and `limited_by_plan` say if a number can still change and if the plan shows fewer days than you asked for. `--compare-to` needs `--step total`. A name that a spreadsheet would run as a formula starts with an apostrophe.
+Without `--limit` a CSV query export has every group. A number without a value is empty. The columns `complete` and `limited_by_plan` say if a number can still change and if the plan shows fewer days than you asked for. `--compare-to` needs `--step total`. A name that a spreadsheet would run as a formula starts with an apostrophe.
+
+For raw exports, report-only team members must be explicitly granted export access by the project owner. Once downloaded, **you are responsible for exported copies, including handling player deletion requests** in those files.
 
 ### `chauffeur analytics metrics`
 
