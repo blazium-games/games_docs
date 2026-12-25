@@ -180,6 +180,22 @@ Every build file belongs to a channel: `stable` (the default), `alpha`, `beta`, 
 
 Crash groups use the top stack frames once a minidump has been stackwalked, and the crash message and OS before that. A new report can take a few minutes to join a group.
 
+### Classes
+
+:::note[Not turned on yet]
+The class tools are not turned on yet. Until then `list_classes` answers that they are not turned on, and the other two return no class.
+:::
+
+A teacher's AI tool can read their classes. These tools only read, and `mcp:read` covers them. They need a connection for the whole account. A key for one project does not work.
+
+| Tool | Inputs | Notes |
+|------|--------|-------|
+| `list_classes` | none | Whether the account is a verified teacher, its schools, and its classes with `ai_rule`. `classes_with_ai_off` counts the classes that block AI tools |
+| `get_class_status` | `class` | Each project by team: last upload, channels, virus scan, crashes, open bugs. Each milestone with `on_time`, `late` or `missing` per team. Needs the class setting **Allowed** |
+| `get_class_reports` | `class` | Open crash groups of the last 30 days and open bug tickets, up to five of each per project. `details: false` means that you do not manage that project and get the numbers only. Needs the class setting **Diagnose only** or **Allowed** |
+
+The class lead chooses the setting on the website, and the school can set a stricter limit. The replies use team names. They have no names or email addresses of students, but the text of a bug report can contain what its writer typed. No tool can release marks, add or remove people, or change teacher status or school access.
+
 ### Performance
 
 These tools read the performance metrics a game sends. All need `mcp:analytics.read`, which `mcp:read` covers. Below 20 devices or 50 windows an answer says `not_enough_data` or `enough_data: false`, and the number is not a result.
