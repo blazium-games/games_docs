@@ -93,6 +93,6 @@ To use the other store, a lobby script lists `"sapi"` in `uses` and calls `sapi.
 | Third-party HTTP timeout / max response | 3 s / 64 KiB | 5 s / 256 KiB | 8 s / 1 MiB |
 | Internal calls (`sapi.call`, `sapi.read`) per callback / per hour* | 16 / 20,000 | 64 / 500,000 | 256 / 5,000,000 |
 
-\* Internal calls are counted separately from third-party HTTP calls and are currently tracked in log-only mode without blocking normal games. See [Scripted Lobby Scripting](./scriptable/scripted-lobby-scripting.md#limits) for runtime budgets and manifest rules.
+\* Internal calls are counted separately from third-party HTTP calls. A call over an allowance fails with `over_plan_limit` (per callback) or `rate_limited` (per hour). See [Scripted Lobby Scripting](./scriptable/scripted-lobby-scripting.md#limits) for runtime budgets and manifest rules.
 
 Read and change lobby data from the terminal with `chauffeur lobby data`, `lobby config`, `lobby secret` and `lobby usage` (see [lobby data reference](./cli/reference/lobby-data.md)), or with `get_lobby_data`, `set_lobby_data` and the other [lobby data tools](./mcp/reference.md#lobby-data) over MCP. A reset of a whole scope needs `--confirm` with the game's id, and over MCP waits for the owner's approval.

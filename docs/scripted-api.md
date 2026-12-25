@@ -310,6 +310,6 @@ Lines are stored in the database, so they survive a restart and a move of the ga
 | Internal calls (`api.call`, `lobby.*`) per request / per hour* | 16 / 20,000 | 64 / 500,000 | 256 / 5,000,000 |
 | Log retention | 1 day | 7 days | 30 days |
 
-\* Internal calls are counted separately from third-party outbound calls and are currently tracked in log-only mode without blocking normal games. The [reference](./scripted-api-reference.md#limits) lists every limit, including per-scope data sizes and outbound calls.
+\* Internal calls are counted separately from third-party outbound calls. A call over an allowance fails with `over_plan_limit` (per request) or `rate_limited` (per hour). The [reference](./scripted-api-reference.md#limits) lists every limit, including per-scope data sizes and outbound calls.
 
 Staff can turn the Scripted API off for a game that abuses it. The tab then shows the reason, and calls return `4306`.
