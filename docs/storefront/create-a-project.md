@@ -34,7 +34,7 @@ Mods, plugins and tools pick their parent game on the edit page after you create
 |---|---|
 | **Draft (you and admins)** | You and the project's admins. |
 | **Team only (you and admins)** | You and the project's admins. |
-| **Invisible (link only)** | Anyone with the link. It isn't listed anywhere. |
+| **Invisible (link only)** | Anyone with the link. It isn't listed anywhere. The link opens the page, but a visitor has to sign in to download or play, because [anonymous downloads](../anonymous-downloads.md) work on public pages only. |
 | **Public** | Everyone. Listed in Browse and on the home page. |
 
 Draft and team-only pages show a notice at the top, so you can preview the store page before going public.
