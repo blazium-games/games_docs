@@ -321,6 +321,16 @@ Reports with a minidump are stackwalked with the Breakpad symbols uploaded for t
 
 A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. Official Windows and Linux versions have them from 0.9.125 on: so far 0.9.125 and 0.9.141. Older versions have none. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
 
+## Pause reports for one game
+
+As the project owner, open **Edit → Webhooks → Crash reports and notifications**. Select **Pause reports** and confirm. A notice on the **Crash reports** page links back to this setting. To start accepting reports again, choose **Resume reports** and confirm. A teacher can also manage reporting for a class project.
+
+- A pause blocks new crash and bug reports, script errors, events and metrics sent by the game or its server. Existing reports stay available. Sign-ins and lobby joins still count.
+- While reporting is paused, players who request configuration get the normal values without an A/B test assignment.
+- Reports submitted during a pause may be lost. Resuming keeps the player's privacy choices in place.
+
+To turn off notifications alone, clear **Send crash notifications** and save the crash webhooks. This leaves report collection unchanged.
+
 ## Crash webhooks
 
 Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. `web_errors` in the same settings is a separate switch: it lets the browser player [ask players for error reports](./script-errors.md#errors-in-the-browser-player). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
