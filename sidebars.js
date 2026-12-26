@@ -70,6 +70,7 @@ const sidebars = {
         'web-portals',
         'web-meeting-apps',
         'reddit',
+        'web-game-in-a-post',
         'download-analytics',
         {
           type: 'category',
