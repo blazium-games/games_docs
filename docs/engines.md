@@ -31,6 +31,34 @@ The editor dock Blazium Games previews Scripted API and scripted lobby packs in 
 
 **Updating from a version before 0.9.125:** a game that never asks its players for consent sends no events after the update. See [After an update of Blazium Engine](./analytics/consent.md#after-an-update-of-blazium-engine).
 
+### Android games made with 0.9.83 to 0.9.142 close at the start {/* #android-start-crash */}
+
+An Android game exported with Blazium Engine 0.9.83 to 0.9.142 installs, but closes as soon as a player opens it. The log of the device (`adb logcat`) shows:
+
+```text
+java.lang.RuntimeException: Unable to instantiate activity ComponentInfo{com.example.game/com.godot.game.app.BlaziumApp}:
+java.lang.ClassNotFoundException: Didn't find class "com.godot.game.app.BlaziumApp"
+```
+
+The export writes the wrong name of the start class into the game. A fixed engine version is coming. Until then, add one file to your project:
+
+1. In the Android export preset, turn on **Use Gradle Build**.
+2. Export once. This puts the build template into the folder `android/build` of your project.
+3. Create the file `android/build/src/main/java/com/godot/game/app/BlaziumApp.java`:
+
+   ```java
+   package com.godot.game.app;
+
+   public class BlaziumApp extends com.godot.game.BlaziumApp {
+   }
+   ```
+
+4. Export again, and start the game on a device before you publish it.
+
+We tested this with Blazium Engine 0.9.142 and an APK, on Android 16 emulators with memory pages of 4 KB and 16 KB. We have not tested it with an AAB, on a real phone, or with the versions before 0.9.142.
+
+When you update to the fixed version, delete the file.
+
 ## Godot
 
 The addon is [blazium-games/games_plugin](https://github.com/blazium-games/games_plugin). Download `blazium_games-<version>.zip` from a release, or copy `addons/blazium_games` from the repository. Enable the plugin and set the project setting `blazium/game/game_uid` to the project id.
