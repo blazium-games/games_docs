@@ -22,12 +22,15 @@ Leave out the source project, saved logs and any keys. Check for symbol files (`
 
 Open the output folder you chose in Unreal Editor. It contains the packaged game folder called `Windows`. Extract the [Windows chauffeur ZIP](./cli/index.md#install) into `tools` beside it. You should see `Windows` and `tools` side by side, with `chauffeur.exe` directly inside `tools`.
 
-Open PowerShell in that output folder. These checks do not sign you in.
+Open PowerShell in that output folder. Copy each code block as a whole. A backtick at the end of a line continues the command on the next line. These checks do not sign you in.
 
 ```powershell
-.\tools\chauffeur.exe --version
-.\tools\chauffeur.exe login --help
-.\tools\chauffeur.exe addfiles --help
+.\tools\chauffeur.exe `
+  --version
+.\tools\chauffeur.exe `
+  login --help
+.\tools\chauffeur.exe `
+  addfiles --help
 ```
 
 Check that the login help opens and that the upload help lists `--existing-test-build`. If you see **unknown command** or the option is missing, get a current copy from the install page. Typing just `chauffeur` can start an older copy installed on the lab computer. Use `.\tools\chauffeur.exe` in its place throughout the lesson, including in commands copied from the website.
@@ -38,20 +41,33 @@ Check that the login help opens and that the upload help lists `--existing-test-
 2. Stay in the output folder and run this command. It writes `addfiles.yml` in the current folder. It does not upload anything.
 
    ```powershell
-   .\tools\chauffeur.exe setfiles --files ./Windows --os windows --arch x86_64 --channel dev --version 0.1.0
+   .\tools\chauffeur.exe `
+     setfiles `
+     --files ./Windows `
+     --os windows `
+     --arch x86_64 `
+     --channel dev `
+     --version 0.1.0
    ```
 
 3. Open `addfiles.yml`. Check that the list includes the start program, `Engine` and your packaged project folder. If you see source files, private notes, logs or symbols, move them out of the package and generate the list again.
 4. Replace `YOUR_PROJECT_ID` with the ID from **Manage upload devices**. Upload to the test build you prepared.
 
    ```powershell
-   .\tools\chauffeur.exe addfiles --existing-test-build --game YOUR_PROJECT_ID --asset addfiles.yml --channel dev
+   .\tools\chauffeur.exe `
+     addfiles `
+     --existing-test-build `
+     --game YOUR_PROJECT_ID `
+     --asset addfiles.yml `
+     --channel dev
    ```
 
 Chauffeur creates one ZIP and keeps the folders. Leave space for that ZIP on the same computer. Large files travel in parts so the tool can retry a failed part. When you finish on a shared computer, sign out of the upload tool using your project ID. Sign out of the browser separately.
 
 ```powershell
-.\tools\chauffeur.exe logout --game YOUR_PROJECT_ID
+.\tools\chauffeur.exe `
+  logout `
+  --game YOUR_PROJECT_ID
 ```
 
 ## Check the scan
