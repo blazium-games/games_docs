@@ -108,7 +108,7 @@ In this fictional class, both members of Beacon see **Your team** with 10/15 and
 
 </div>
 
-If you have a question, use **Ask your teacher** below the result. Only you and the teachers who marked the work can read it.
+While the class is active, use **Ask your teacher** below the result to ask a question. Only you and the teachers who marked the work can read it. After the class is archived, you can still read your results and earlier conversations. You cannot send new questions.
 
 ### Show your build to somebody outside
 
@@ -168,7 +168,7 @@ These addresses are fictional. Use them only to understand the format. For 30 ne
 
 ## Review requests and membership
 
-- **Wants to join** means a request needs a decision. Choose **Approve** or **Decline** for the right person.
+- **Wants to join** means a request needs a decision. Choose **Approve** or **Decline** for the right person. If you decline and later want to admit the student, send them a new personal invitation. A shared class code will not let them reapply.
 - **Invited** means an invitation is outstanding. Use **Send reminder** when it becomes available.
 - **Active** means the student has joined. To end class access, first agree on any project handover. Then select **Remove** and confirm **Keep work and remove**. They lose access to the class and to the project of their team. Nothing is deleted. Review separate project permissions as well.
 

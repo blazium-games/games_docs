@@ -18,9 +18,10 @@ th, td { overflow-wrap: normal; padding: .5rem; border: 1px solid #9ea3b8; text-
 li { margin: .3rem 0; }
 @media print {
   body { max-width: none; padding: 0; font-size: 11pt; }
+  pre { font-size: .82em; letter-spacing: -.03em; padding-inline: .5em; white-space: pre-wrap; overflow: visible; }
   .noprint { display: none; }
   .page { break-before: page; }
-  h2, tr, .box { break-inside: avoid; }
+  h2, tr, pre, .box { break-inside: avoid; }
   h2 { break-after: avoid; }
   .map .wall { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
