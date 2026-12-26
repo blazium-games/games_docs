@@ -12,11 +12,11 @@ You need no plugin and no C++ code for this path. A project made only with Bluep
 ## Package the game
 
 1. In Unreal Editor, choose **Platforms → Windows**, select **Shipping** or **Development**, then **Package Project**. Choose an empty folder.
-2. Unreal creates a folder named `Windows`. It contains the start program, the `Engine` folder and the folder of your project. Keep all of it together.
+2. Unreal creates a folder named `Windows`. It contains the start program, the `Engine` folder and the folder of your project. Keep the folder intact. If two programs have the same name, start the one directly inside `Windows`. Keep the copy under `Binaries/Win64` too.
 3. Copy the `Windows` folder to another place and start the game from there, ideally on a computer without Unreal Engine. If Windows asks for Microsoft Visual C++ files, turn on **Include prerequisites installer** in the packaging settings and package again.
-4. Check the size. A small template project can already have several hundred megabytes.
+4. Check the largest file in the package as well as the size of the zip. In one local Unreal 5.9 art project a single data file took 489.4 MiB of the Launcher’s 512 MiB limit per file. Compressing the zip further leaves the expanded file the same size.
 
-Leave out the source project, saved logs and any keys. For a game made with **Development**, the folder can contain symbol files (`.pdb`). Remove them from the upload if players do not need them.
+Leave out the source project, saved logs and any keys. Check for symbol files (`.pdb`) before preparing the player download. Keep a private copy of any symbols with the matching game version and record the build ID after upload. Three Windows packages in our Unreal 5.9 tests contained no symbol files. A clean scan alone cannot tell you whether a crash report will show function names.
 
 ## Upload it as a student
 
@@ -59,6 +59,8 @@ A reviewer or an outside marker opens the project from **Shared projects** on th
 - Only a build with **Scan: Clean** can be downloaded.
 - Reviewers and markers always get the **newest** clean build for each platform, also after somebody set a channel back to an older version. If they should mark an older version, upload it again with a new version number.
 - We record who downloads which build, and when.
+
+Before marking, record the version and build ID. Check them again after a replacement upload. Allow time for a full download even after a small change. In a local Windows test, changing one material meant downloading the entire 421 MB package again.
 
 A [playtest](./schools.md) in class needs a browser build. For a desktop build, students bring their package or use the computer of the other team.
 
