@@ -12,14 +12,21 @@ This page says what our SDKs and our service do. It is not legal advice. Which r
 
 | SDK | Before a choice | After "no" |
 |---|---|---|
-| Godot addon 1.3.0 | Sends events without an install ID. With the consent setting on, it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
+| Godot addon 1.3.0 | In Godot: sends events without an install ID. In Blazium Engine 0.9.125 and newer, or with the consent setting on: sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Browser games | Sends events, and saves an install ID in the browser. When the browser blocks storage, it sends without one. With `require_consent: true` it sends nothing and saves no install ID | Sends nothing. Deletes the waiting events and the install ID in the browser |
 | Unity 2.6.0 on Android, iOS, tvOS and macOS | Sends and saves nothing, unless you turn off **Require Consent** | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Unity and Unreal 2.5.0 on Windows and Linux | Sends events. With `"require_consent": true` in `game.blaze` it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games |
 | Your own code | Your code decides | Your code decides |
 
-**The setting is off when you start.** If you want to ask first, turn it on as shown below.
+**In Godot the setting is off when you start.** If you want to ask first, turn it on as shown below. In Blazium Engine it depends on the version, see the next part.
+
+## After an update of Blazium Engine
+
+Since version 0.9.125, the project setting `application/analytics/require_user_consent` is on by default. Before that it was off. The Godot addon follows this setting too. A game that never asks its players sends no events after the update.
+
+- **To send events again,** ask the player and call `set_consent` with the answer. The sample below does both.
+- **To turn the setting off,** you need to be sure that your game may send events without asking, for all your players and their countries. Only you as the developer can decide that. Then turn off `application/analytics/require_user_consent` in **Project Settings**. If you had already turned it off yourself, it stays off.
 
 ## Ask the player in Godot
 

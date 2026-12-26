@@ -29,6 +29,8 @@ The editor dock Blazium Games previews Scripted API and scripted lobby packs in 
 
 `BlaziumGames` is also the name of the Unreal plugin. They are different bindings of the same library.
 
+**Updating from a version before 0.9.125:** a game that never asks its players for consent sends no events after the update. See [After an update of Blazium Engine](./analytics/consent.md#after-an-update-of-blazium-engine).
+
 ## Godot
 
 The addon is [blazium-games/games_plugin](https://github.com/blazium-games/games_plugin). Download `blazium_games-<version>.zip` from a release, or copy `addons/blazium_games` from the repository. Enable the plugin and set the project setting `blazium/game/game_uid` to the project id.
