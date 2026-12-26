@@ -118,9 +118,28 @@ When a ticket is marked `fixed` or `unidentified`, the player who filed it can r
 
 A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `unidentified`, or `closed`. When a report names its play session, the ticket links to the crashes of that session. A player reads their own reports, including closed ones, at `/bugs`. The player cannot change status.
 
+### Sort reports and take notes
+
+Open a report with **Sort and take notes** to write down what your team decides:
+
+| Field | What it is for |
+| --- | --- |
+| Severity | Low, medium, high or critical |
+| Assigned to | The owner or a manager of the project |
+| Tags | Up to 10 short words of your own |
+| Repeats another report | The same bug, sent twice. The first report then shows how many others are like it |
+| Crash, script error | The [crash group](./crash-reporting.md#status-of-a-problem) or [script error](./script-errors.md) behind the report |
+| Note | Up to 4000 characters for your team |
+
+The page keeps a history of who changed what. The list of reports has a filter for the severity.
+
+When you mark a crash or script error as fixed, you can mark its linked open reports as fixed in the same step. The players who sent them get the usual notice. Reports that only repeat a linked report do not change.
+
+Your team and Blazium staff see these fields, and in a class project its teachers too. The player does not see them, in the game, at `/bugs` or in their account export. They are deleted with the report.
+
 ## From MCP and chauffeur
 
-`list_bug_tickets` returns 50 tickets a page. Follow `next_page`. `origin` filters by who sent them. `get_bug_ticket` reads one. `request_bug_screenshot` returns a one-hour link, not the image. `get_bug_log` returns at most 16 KiB; call it again with `next_offset` until that field is absent.
+`list_bug_tickets` returns 50 tickets a page. Follow `next_page`. `origin` filters by who sent them. `get_bug_ticket` reads one. `update_bug_ticket` changes the status, and also the severity, assignee, tags, note and links of a report. `request_bug_screenshot` returns a one-hour link, not the image. `get_bug_log` returns at most 16 KiB; call it again with `next_offset` until that field is absent.
 
 An agent that should hear about new tickets can use the MCP [Events](./mcp/events.md) feed instead of a webhook: `bug.created` for the game, by poll, stream, or its own signed webhook. The event carries the ticket id and triage fields only, never the player's message. Hosts that support MCP Apps show the tickets in the bugs view, where a click sets the status.
 
