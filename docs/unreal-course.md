@@ -16,7 +16,7 @@ You need no plugin and no C++ code for this path. A project made only with Bluep
 3. Copy the `Windows` folder to another place and start the game from there, ideally on a computer without Unreal Engine. If Windows asks for Microsoft Visual C++ files, turn on **Include prerequisites installer** in the packaging settings and package again.
 4. Check the largest file in the package as well as the size of the zip. In one local Unreal 5.9 art project a single data file took 489.4 MiB of the Launcher’s 512 MiB limit per file. Compressing the zip further leaves the expanded file the same size.
 
-Leave out the source project, saved logs and any keys. Check for symbol files (`.pdb`) before preparing the player download. Keep a private copy of any symbols with the matching game version and record the build ID after upload. Three Windows packages in our Unreal 5.9 tests contained no symbol files. A clean scan alone cannot tell you whether a crash report will show function names.
+Leave out the source project, saved logs and any keys. Check for symbol files (`.pdb`) before preparing the player download. After uploading, record the build ID so the project owner can [match symbols to the Windows build](#match-symbols-to-a-windows-build).
 
 ## Check the upload tool on Windows
 
@@ -128,6 +128,16 @@ Use a guest link only for people without an account. Teachers, reviewers and out
 Reports from inside the game need the [Unreal plugin](./engines.md#unreal). Its download contains source code, so the project must be compiled once with the C++ tools for your version of Unreal Engine. In a course that uses only Blueprint, let one person prepare a starter project and test a packaged build of it before the first lesson.
 
 Without the plugin, students can still write what happened under **Feedback for the team** on the page of the project.
+
+## Match symbols to a Windows build
+
+**Students** can hand in the game without a symbol file. Keep any `.pdb` files out of the player download. Give the project owner the build ID and tell them which computer and build configuration you used.
+
+**Project owners** can use matching symbols to read native function names in a report. Start with the program that runs the game. In our Unreal 5.9 Blueprint example, the program at the top of the Windows folder started a second program called `UnrealGame.exe` under **Engine → Binaries → Win64**.
+
+1. Check the computer that packaged the game. Our Development package contained no symbols, but the same folder in the Unreal installation held `UnrealGame.pdb`. The Shipping file failed the match.
+2. Check the exact executable and PDB together. Both the [debug identifier and age](https://learn.microsoft.com/en-us/visualstudio/debugger/debug-interface-access/idiadatasource-loadandvalidatedatafrompdb) must match. In Visual Studio, pause the packaged game in the debugger and open [Debug → Windows → Modules](https://learn.microsoft.com/en-us/visualstudio/debugger/how-to-use-the-modules-window). Find the game program and check **Symbol Status** and the symbol file path. If you cannot verify a match, keep the original build and ask whoever packaged it for the matching file.
+3. Keep the PDB private. Follow the [symbol upload instructions](./cli/symbols.md) for that build ID. The owner runs chauffeur with the project's deploy key. Chauffeur converts the PDB locally and sends the resulting `.sym` file. Keep the key off student computers.
 
 ## Before the first lesson
 
