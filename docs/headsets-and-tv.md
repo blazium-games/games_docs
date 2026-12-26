@@ -11,7 +11,7 @@ Meta Quest, PICO and Android TV run your Android export. LG and Samsung TVs run 
 Every store here needs a developer account. You open it yourself, and a person at the store looks at the game.
 
 :::warning Blazium 0.9.83 to 0.9.142
-Android games exported with these versions close as soon as they start. Use a newer version, or [add this file](#games-of-blazium-0983-to-09142-close-at-start).
+Android games exported with these versions close as soon as they start. Use 0.9.149 or newer, or [add this file](#games-of-blazium-0983-to-09142-close-at-start).
 :::
 
 ## Check your build first
@@ -216,4 +216,4 @@ public class BlaziumApp extends com.godot.game.BlaziumApp {
 }
 ```
 
-Delete the file when you update Blazium.
+Delete the file when you update to 0.9.149 or newer.
