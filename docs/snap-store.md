@@ -113,3 +113,13 @@ snapcraft upload --release=edge my-game_1.0.0_amd64.snap
 The name belongs to one snap in the whole store. `edge` is for testers. When the snap from the store works, release it to everybody with `--release=stable`. Raise `version` for each new upload.
 
 The store checks each upload by itself and says what to correct. Read [Snapcraft's own guide](https://ubuntu.com/docs/snapcraft/stable/how-to/publishing/publish-a-snap/) before the first upload, because its rules can change.
+
+## Upload from CI
+
+Make a login that works only for this snap and the channel `edge`, and that ends on a date you choose:
+
+```bash
+snapcraft export-login snap-login.txt --snaps my-game --channels edge --expires 2027-06-30T00:00:00
+```
+
+Keep the text of `snap-login.txt` as a secret in your CI, and delete the file. When the variable `SNAPCRAFT_STORE_CREDENTIALS` holds that text, `snapcraft upload` needs no sign-in. `snapcraft whoami` shows the snap, the channel and the end date.
