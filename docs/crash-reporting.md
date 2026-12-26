@@ -33,10 +33,14 @@ Ask the player before you send a report, and never put a secret in the game or i
 | Browser player | No | Uncaught errors, rejected promises, aborts, out of memory and a lost graphics context | The page asks the player. See [Errors in the browser player](./script-errors.md#errors-in-the-browser-player) |
 | macOS, Android, iOS | No | Script errors | Blazium Engine or the Godot plugin |
 | Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
-| Unity | No | C# exceptions, not in browser games | The Unity package. See [Unity](./script-errors.md#unity) |
-| Unreal, other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
+| Unity | No | Uncaught C# exceptions in standalone players | [Unity package 2.7.0 or newer](./script-errors.md#unity) with Unity 2021.3 or newer. Requires player consent. |
+| Unreal | Only what you send | Only what you send | `ReportBug` creates a [player bug ticket](./bug-reporter.md). It does not capture crashes. |
+| Defold | Only what you send | Only what you send | `error_event` records an analytics event. It does not create a report on the **Errors** page. |
+| Other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
 
-Script errors need an engine or plugin version that has them. [Script errors](./script-errors.md) says which.
+**Publishing a browser game?** Use the browser player row above, including for Unity WebGL. Turn on **Ask browser players for error reports** under **Edit → Webhooks**. The hosted page asks for permission and handles browser errors without changes to your game.
+
+For native games without built-in capture, a developer can [send a crash report](#custom-reporter) or [send script errors](./script-errors.md#send-errors). Check [which engine and plugin versions support script errors](./script-errors.md) before adding your own handler.
 
 The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `errors` or `none`. For `errors` and `none` it has no `crash_free_rate`, unless the game reported a crash itself.
 
