@@ -22,6 +22,8 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Samsung Galaxy Store | `deploy galaxy-store upload` | The app and a service account in Seller Portal |
 | Huawei AppGallery | `deploy appgallery upload` | The app and a service account in AppGallery Connect |
 | Amazon Appstore | `deploy amazon upload` | An app that is live, and a security profile |
+| Aptoide | `deploy aptoide upload` | An Aptoide Connect account of the type Developer with its yearly subscription, and an API key |
+| AltStore, SideStore, Feather | `deploy altstore source` | An `.ipa` made on a Mac, and a place on the internet for your files |
 | Meta Horizon Store | `deploy meta upload` | The app in Meta's dashboard, and Meta's [ovr-platform-util](https://developers.meta.com/vr/resources/publish-reference-platform-command-line-utility/) |
 | Poki | `deploy poki upload` | A game that Poki accepted, and Node.js 20.7 or newer |
 | Nimble Fox | `deploy nimble-fox upload` | A Nimble Fox account, and Node.js 20 or newer |
@@ -155,6 +157,45 @@ blazium-cli deploy amazon upload game.apk --app-id com.example.game
 - When the app has several APKs, choose the one to replace with `--apk`.
 
 Put the client id and secret of the security profile into `BLAZIUM_AMAZON_CLIENT_ID` and `BLAZIUM_AMAZON_CLIENT_SECRET`.
+
+## Aptoide
+
+Aptoide takes APK files, not app bundles.
+
+```bash
+blazium-cli deploy aptoide upload game.apk --release-notes "en=New levels"
+```
+
+You need blazium-cli 0.1.55 or newer.
+
+1. Upload the first version by hand in [Aptoide Connect](https://docs.connect.aptoide.com/), unless your game is on Google Play. Aptoide also checks there that the game is yours.
+2. Put your API key into `BLAZIUM_APTOIDE_API_KEY`.
+3. Run the command. Add an OBB file with `--obb`. Aptoide leaves out one with a wrong name, so the command checks the name first.
+4. Approve the version in Aptoide Connect, or use `--submit` to send it to review at once.
+
+Sign the APK with the same key as before and as on Google Play. Aptoide refuses a game with Google Play Billing. If you sell with Aptoide's SDK, add `--billing aptoide-sdk`.
+
+## AltStore, SideStore and Feather
+
+These apps install iOS games from a source: a JSON file that you host. Players add its address to their app. The command makes the file, and adds each new version to it:
+
+```bash
+blazium-cli deploy altstore source game.ipa --source source.json \
+  --url https://example.com/game-1.2.0.ipa \
+  --icon https://example.com/icon.png \
+  --developer "My Studio" --description "A small game about frogs."
+```
+
+You need blazium-cli 0.1.55 or newer.
+
+1. Export for iOS and make the `.ipa` on a Mac.
+2. Run the command. It reads the version and the permissions from the `.ipa`, because AltStore refuses a game that asks for more than its source says. It sends nothing.
+3. Upload the `.ipa` to the address of `--url`, and the source file next to it.
+4. Give players the address of the source file.
+
+For the next version, `--url` and `--notes` are enough. What you add to the file by hand stays, except the permissions, which the command reads again each time.
+
+**AltStore PAL** is a store for the EU, Japan and Brazil. It needs a paid Apple Developer account and Apple's notarization. Follow [AltStore's guide](https://faq.altstore.io/developers/distribute-with-altstore-pal) to get the package from Apple and to host it unchanged. Then run the command with the address of its `manifest.json` as `--url`, with `--marketplace-id` (the Apple ID of the app) and with `--size` (the bytes of one file in the folder `variant`).
 
 ## Drafts and reviews
 
