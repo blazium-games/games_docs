@@ -1,7 +1,7 @@
 ---
 title: Upload to other stores
 sidebar_position: 4.1
-description: Upload a build with blazium-cli to Steam, itch.io, Epic, Google Play, the App Store, the Microsoft Store and other stores, and see which stores take builds by hand.
+description: Upload a build with blazium-cli to Steam, itch.io, Epic, GOG, Google Play, the App Store, the Microsoft Store and other stores, and see which stores take builds by hand.
 ---
 
 # Upload to other stores
@@ -15,9 +15,10 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Steam | `deploy steam upload` | A Steamworks app and a builder account |
 | itch.io | `deploy itch push` | An itch.io project and an API key |
 | Epic Games Store | `deploy epic upload` | The product in Epic's Developer Portal, and Epic's BuildPatch Tool |
+| GOG | `deploy gog upload` | A game that GOG accepted, and GOG's [Pipeline Builder](https://docs.gog.com/pb-build-game/) |
 | Google Play | `deploy google-play upload` | The first bundle uploaded by hand in Play Console, and a service account that may release the app |
 | App Store, Mac App Store | `deploy app-store upload` | The app and an API key in App Store Connect, and a build signed on a Mac |
-| Microsoft Store | `deploy microsoft-store upload` | The first submission made by hand, an MSIX package, and Microsoft's [msstore](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) |
+| Microsoft Store | `deploy microsoft-store pack` and `upload` | The first submission made by hand, the Windows SDK, and Microsoft's [msstore](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) |
 | Samsung Galaxy Store | `deploy galaxy-store upload` | The app and a service account in Seller Portal |
 | Huawei AppGallery | `deploy appgallery upload` | The app and a service account in AppGallery Connect |
 | Amazon Appstore | `deploy amazon upload` | An app that is live, and a security profile |
@@ -48,6 +49,28 @@ blazium-cli deploy epic upload ./build --version 1.2.0-windows --launch game.exe
 3. Name your product with `--organization`, `--product` and `--artifact`, or keep the ids [in a file](#keep-the-settings-in-a-file).
 4. Run the command. Every upload needs a new version name, also for another platform.
 5. Attach the build to the artifact in the portal and send it to review.
+
+## GOG
+
+GOG chooses its games. Send yours in on [gog.com/indie](https://www.gog.com/indie) first. When GOG has accepted it, you get access to the Developer Portal and the Pipeline Builder.
+
+```bash
+blazium-cli deploy gog upload project.json --version 1.2.0 --branch beta
+```
+
+You need blazium-cli 0.1.53 or newer.
+
+1. Make the project file once with GOG's Build Creator. It says which folder is uploaded. It also holds the client secret of your game, so do not publish it.
+2. If the Pipeline Builder is not on `PATH`, put its path into `BLAZIUM_GOG_PIPELINE_BUILDER`.
+3. Sign in once in the tool. In CI, set `BLAZIUM_GOG_USERNAME` and `BLAZIUM_GOG_PASSWORD` instead.
+4. Run the command. `--branch` gives the build to a private branch for testers. If that branch has a password, put it into `BLAZIUM_GOG_BRANCH_PASSWORD`.
+5. Publish the build to **Master**, the branch that players get, in the Developer Portal. No tool can do that step.
+
+GOG tests that the build has no copy protection, and that single-player works offline and without GOG Galaxy. It must not mention or link to other stores.
+
+:::caution
+The Pipeline Builder takes passwords only as arguments. Other users of the same computer can see them while the upload runs. Use a computer or runner of your own.
+:::
 
 ## Google Play
 
@@ -80,7 +103,20 @@ Create an API key in App Store Connect. Put the text of its `.p8` file, or the p
 
 ## Microsoft Store
 
-A Windows export is not an MSIX package. Pack it first, then:
+A Windows export is not an MSIX package. Pack it first, on Windows with the [Windows SDK](https://learn.microsoft.com/windows/apps/windows-sdk/downloads):
+
+```bash
+blazium-cli deploy microsoft-store pack ./build --launch game.exe --version 1.2.0 --logo logo.png --title "My Game" --identity-name 12345Studio.MyGame --publisher "CN=01234567-89AB-CDEF-0123-456789ABCDEF" --publisher-name "My Studio"
+```
+
+- You need blazium-cli 0.1.53 or newer for `pack`.
+- The last three values are in Partner Center, on the page **Product identity** of your app. You can keep them [in a file](#keep-the-settings-in-a-file).
+- `--title` is the name that you reserved in Partner Center. `--logo` is a square PNG of at least 150x150.
+- The version has up to three numbers, and the first is not 0. It must be higher than the one in the Store.
+- The result is `game.msix`. It is not signed, because the Store signs it. To install it on your own computer, you have to sign it yourself.
+- An installed game cannot write into its own folder. Save to `user://`.
+
+Make the first submission by hand in Partner Center. For every update after that:
 
 ```bash
 msstore reconfigure
@@ -197,11 +233,25 @@ blazium-cli deploy steam upload
 blazium-cli deploy itch push ./build --target user/game:windows
 ```
 
+After the first upload of a Web export to itch.io, open the edit page of your game there once. Set the kind of project to **HTML**, and mark the upload as playable in the browser.
+
 The setup for both is in the [blazium-cli README](https://github.com/blazium-games/blazium-cli#deploy-stores).
 
 ## Stores where you upload by hand
 
 **Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
+
+**Shops that sell keys.** Some shops sell activation keys, most often for Steam. Your build stays on Steam, and there is nothing to upload. You write to the shop, agree on terms, and send keys:
+
+| Shop | How to ask |
+|---|---|
+| Fanatical | publish@fanatical.com, from its [About page](https://www.fanatical.com/en/about-us) |
+| Green Man Gaming | bizdev@greenmangaming.com, from its [publishing page](https://www.greenmangaming.com/company/publishing/) |
+| Nuuvem (Latin America) | The form on its [partner page](https://www.nuuvem.com/partners) |
+| MacGameStore and WinGameStore | The form on its [publisher page](https://www.macgamestore.com/information/Publishers/) |
+| GamersGate | Its [contact page](https://www.gamersgate.com/contact/) |
+
+Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/keys) first. Valve looks at every request for keys. Players on Steam must not get a worse deal than players of another shop. For your first game, you wait three weeks after you create the app before you can ask for keys.
 
 **VIVERSE.** Export for Web and publish the folder with the [VIVERSE CLI](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
 
@@ -225,6 +275,10 @@ epic:
   client_id: ${BLAZIUM_EPIC_CLIENT_ID}
   client_secret: ${BLAZIUM_EPIC_CLIENT_SECRET}
 
+gog:
+  username: ${BLAZIUM_GOG_USERNAME}
+  password: ${BLAZIUM_GOG_PASSWORD}
+
 google_play:
   package: com.example.game
   service_account: ${BLAZIUM_GOOGLE_PLAY_SERVICE_ACCOUNT}
@@ -238,6 +292,9 @@ app_store:
 
 microsoft_store:
   app_id: 9NBLGGH4R315
+  identity_name: 12345Studio.MyGame
+  publisher: CN=01234567-89AB-CDEF-0123-456789ABCDEF
+  publisher_name: My Studio
 
 galaxy_store:
   content_id: "000012345678"
