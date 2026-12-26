@@ -194,6 +194,8 @@ Only the teachers who mark the work can read a draft. Admins of the school can r
 
 Students open **Your results** on their class card. They see the result of their team, their own changes and the feedback. They can ask a question about it, which only the markers read.
 
+When you share your screen, use [the fictional example of two teammates’ results](./class-enrollment.md#read-your-results) to explain **Only for you**. Keep real student marks off the shared screen.
+
 **Feedback between students** is off until you turn it on for a milestone. You choose whether teams see who wrote the feedback. You always see the names. Teams read it with the released results.
 
 When a student or teacher deletes their account, the marks stay with the school without the account name. Names typed into feedback stay. To delete the marks of a class, the school writes to [support@blazium.games](mailto:support@blazium.games).

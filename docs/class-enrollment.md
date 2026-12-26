@@ -92,6 +92,24 @@ You can hand in a build while its virus scan runs. The receipt keeps the time yo
 
 If your course asks for a separate report, include the project page, build ID, version, platform, steps to start the game, one known problem and what changed after testing. Leave out keys, passwords and grades.
 
+### Read your results
+
+After your teacher releases the marks, open **Your results** on your class card in [Schools](https://blazium.games/schools). Look for the milestone you handed in.
+
+In this fictional class, both members of Beacon see **Your team** with 10/15 and the same comment about the first sign. One student earned 15/15 for their sketch. Their mark and a private note appear under **Only for you**. Their teammate sees 10/15 and cannot read the private note.
+
+<div className="class-result-examples">
+
+**[Student with a personal mark](/img/classroom/beacon-personal.png)**
+![One student sees 15/15 under Only for you and 10/15 for the team.](/img/classroom/beacon-personal.png)
+
+**[Teammate](/img/classroom/beacon-team.png)**
+![The teammate sees the shared 10/15 and the feedback about the sign.](/img/classroom/beacon-team.png)
+
+</div>
+
+If you have a question, use **Ask your teacher** below the result. Only you and the teachers who marked the work can read it.
+
 ### Show your build to somebody outside
 
 A guest link lets a person without an account download or play the builds you choose, for example for your portfolio. Your teacher must allow guest links for the class first. On [Schools](https://blazium.games/schools), open **Share team downloads or manage your guest links** and select **Load team projects**. **Select what was handed in for** a milestone chooses exactly the builds you handed in. Check the list, then choose **Preview access**.
