@@ -339,6 +339,29 @@ For a class or a small group of testers, a free account without an identity chec
 
 Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/keys) first. Valve looks at every request for keys. Players on Steam must not get a worse deal than players of another shop. For your first game, you wait three weeks after you create the app before you can ask for keys.
 
+**Shops for plain downloads.** These shops hand a file to the buyer. They have no launcher and no updates. Export your game for each system, put each export into its own ZIP file, and upload the ZIP files to one product. Add a short text file that says how to start the game.
+
+| Shop | What you can sell | Largest file | Adult games |
+|---|---|---|---|
+| [Gumroad](https://gumroad.com/help/article/289-file-size-limits-on-gumroad) | Paid and free games | 20 GB, or 250 MB for all files of a free product | No |
+| [Payhip](https://help.payhip.com/article/59-uploading-your-digital-product) | Paid and free games | 5 GB | No pornography |
+| [Fourthwall](https://docs.fourthwall.com/guides/create-digital-products) | Games next to merchandise | 1 GB, or 25 MB on a free plan | No |
+| [Ko-fi](https://more.ko-fi.com/terms) | Games next to tips and memberships | Look in the shop's form | No |
+| [BOOTH](https://booth.pm/guide) (Japan) | Paid and free games | Look in the shop's form | Yes, with an R-18 mark |
+| [Freem!](https://www.freem.ne.jp/information/policy_contents_guideline) (Japan) | Free games for Windows only | 2 GB | No |
+
+- Windows may warn people about a game that is not signed. A Mac blocks a game that is not notarized until the player allows it.
+- Gumroad has its own [command line tool](https://gumroad.com/api) that can upload files from a script.
+- Freem! checks every game. It must run without the internet and without a sign-up, and it needs a readme file with the name of its author. Tell players what your game sends, for example crash reports, and ask them first.
+
+**Licence keys of Gumroad and Payhip.** The shop makes one key for each buyer. Your game can ask the shop if a key is valid:
+
+- **Gumroad:** the [check](https://gumroad.com/help/article/76-license-keys) needs the id of the product and the key of the buyer. Neither is a secret of yours, so the game can ask by itself. Set `increment_uses_count` to `false`, or each start counts as a use.
+- **Payhip:** the [check](https://payhip.com/api-reference) also needs a secret key. Never put that into a game, because players can read it there. Ask from a server of your own.
+- Let people play when the shop cannot be reached. Remember a key that was valid once.
+
+**Your keys for blazium.games in other shops.** You may sell [game keys](./mcp/reference.md#game-keys) of your own game in other shops, at your own price. A buyer enters the key at [blazium.games/redeem](https://blazium.games/redeem) and gets the game with all updates. Each buyer needs a different key. Gumroad and Payhip make their own keys, which do not work on blazium.games. So send each buyer a key by hand, or let a server of yours send it after a sale. Never put a list of keys into the file that all buyers get.
+
 **VIVERSE.** Export for Web and publish the folder with the [VIVERSE CLI](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
 
 **Kongregate, Y8 and GamePix.** Upload your Web export on the page of the portal. For scores and ads, see [Publish to web game portals](./web-portals.md).
