@@ -48,7 +48,8 @@ test("the root llms.txt leads with when to use, then the connect steps", () => {
   assert.equal([...txt.matchAll(/^## Guides$/gm)].length, 1);
   assert.ok(!txt.includes("itch.io"));
   assert.ok(!txt.includes("PlayFab"));
-  assert.ok(txt.includes("docs/plans.md` as of 2026-11-30"));
+  assert.ok(txt.includes("Prices, fees and limits are on [Pricing](https://blazium.games/pricing)"));
+  assert.ok(!/\$(29|99)\b|\d% ?\+ ?\$/.test(txt), "a price in llms.txt goes out of date");
   assert.ok(!txt.includes("SITE_FRONT_SECTIONS"));
   const wedges = txt.slice(0, txt.indexOf("## For AI agents"));
   for (const phrase of [
