@@ -73,7 +73,7 @@ func _ready() -> void:
 	blazium.level_complete("1-1", 120)
 ```
 
-The Output panel shows `Accepted: 1`. If it shows nothing, the player has not agreed yet: Blazium Engine 0.9.125 and newer waits for `set_consent` by default.
+The Output panel shows `Accepted: 1`. If it shows nothing, the player has not agreed yet: Blazium Engine 0.9.125 and newer waits for `set_consent` by default. Addon 1.7.2 and newer prints a warning about it while you develop.
 
 ### Unity
 

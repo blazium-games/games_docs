@@ -22,7 +22,7 @@ blazium.record_standard_batch("", ["session_start", "boot_ok"])
 
 The empty first value means "use the build ID from the project settings". `record_standard_events("")` sends one event, `session_start`, and not all of them.
 
-In its normal setting the addon sends no install ID, so these events are stored but do not give a build its rating. For the rating, use [your own code](#your-own-code-in-godot) below and not both.
+In its normal setting the addon sends no install ID, so these events are stored but do not give a build its rating. For the rating, use addon 1.7.1 or newer and set `anonymous_analytics` to `false` before you send events. The addon then makes a random install ID after the player accepts `usage`, and sends it whether or not the player is signed in. The ID then goes with all events that the player agreed to, not only with launches. Do not use [your own code](#your-own-code-in-godot) below at the same time.
 
 ## Browser game
 
