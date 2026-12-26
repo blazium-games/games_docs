@@ -1,15 +1,16 @@
 ---
 title: Publish to web game portals
 sidebar_position: 4.2
-description: Connect a Web export to Kongregate, Y8, Armor Games, Poki, CrazyGames and Newgrounds for the player's name, scores and ads.
+description: Connect a Web export to Kongregate, Y8, Armor Games, GameMonetize, Lagged, Poki, CrazyGames, Newgrounds, GameDistribution, Playgama and GamePush for the player's name, scores and ads.
 ---
 
 # Publish to web game portals
 
 A Web export from the Blazium Engine runs on game portals as it is. The player's name, scores and ads need the SDK of the portal.
 
-- **Kongregate, Y8 and Armor Games:** one script for all three, in the steps below. Outside these portals, the script does nothing.
-- **Poki, CrazyGames and Newgrounds:** the engine has an export preset for each, with the SDK already in it. See [below](#4-poki-crazygames-and-newgrounds).
+- **Kongregate, Y8, Armor Games, GameMonetize and Lagged:** one script for all of them, in the steps below. Outside these portals, the script does nothing.
+- **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
+- **GamePush and GamePix:** they have their own plugin.
 
 You need a developer account on the portal, and you upload the game there by hand.
 
@@ -19,7 +20,7 @@ Save this as `portal.gd`. Then add it in **Project Settings > Globals > Autoload
 
 ```gdscript
 extends Node
-## Ads, scores and the player's name on Kongregate, Y8 and Armor Games. Does nothing anywhere else.
+## Ads, scores and the player's name on web game portals. Does nothing anywhere else.
 
 signal signed_in(name_on_portal: String)
 signal ad_started # Pause the game and mute the sound here.
@@ -46,7 +47,7 @@ func sign_in() -> void:
 		_portal.signIn()
 
 
-## "board" is the name of a statistic on Kongregate, of a leaderboard on Y8, and of a quest on Armor Games.
+## "board" is the name of a statistic on Kongregate, of a leaderboard on Y8 and Lagged, and of a quest on Armor Games.
 func submit_score(board: String, score: int) -> void:
 	if _portal:
 		_portal.score(board, score)
@@ -186,6 +187,81 @@ window.portal = (() => {
 - Armor Games has quests instead of scores. `submit_score("quest-id", 40)` sets the quest to 40 percent, and 100 completes it.
 - Its documentation names no call for ads, so `ad_finished` comes at once with `false`.
 
+### GameMonetize
+
+```html
+<script>
+window.portal = (() => {
+  let tell = () => {}, busy = false, forReward = false, timer;
+  const end = (earned) => {
+    const wasBusy = busy;
+    busy = forReward = false;
+    clearTimeout(timer);
+    if (wasBusy) tell("ad_finished", earned);
+  };
+  window.SDK_OPTIONS = {
+    gameId: "YOUR_GAME_ID",
+    onEvent: ({ name }) => {
+      if (name === "SDK_GAME_PAUSE") { busy = true; clearTimeout(timer); tell("ad_started"); }
+      if (name === "SDK_GAME_START" && !forReward) end(false);
+    },
+  };
+  return {
+    listen: (callback) => { tell = callback; },
+    signIn: () => {},
+    score: () => {},
+    ad: (rewarded) => {
+      if (busy) return;
+      busy = true;
+      forReward = rewarded;
+      const api = window.sdk;
+      if (rewarded && api && api.showRewarded) api.showRewarded().then((result) => end(result.rewarded), () => end(false));
+      else if (!rewarded && api && api.showBanner) { timer = setTimeout(end, 10000, false); api.showBanner(); } // It tells nobody when no ad comes.
+      else setTimeout(end, 0, false);
+    },
+  };
+})();
+</script>
+<script src="https://api.gamemonetize.com/sdk.js" id="gamemonetize-sdk" async></script>
+```
+
+- Replace `YOUR_GAME_ID` with the ID from the page of your game on GameMonetize.
+- It has no names and no scores, so `sign_in` and `submit_score` do nothing.
+- Show ads only after a click, a tap or a key press. GameMonetize leaves out ads that come too soon after each other, and does not say so. The script then sends `ad_finished` after 10 seconds.
+- On GameMonetize, choose **Verify Game** first and then **Request activation**.
+
+### Lagged
+
+```html
+<script src="https://lagged.com/api/rev-share/lagged.js"></script>
+<script>
+window.portal = (() => {
+  const api = window.LaggedAPI;
+  let name, tell = () => {};
+  const user = () => name && tell("signed_in", name);
+  if (api) {
+    api.init("YOUR_DEV_ID", "YOUR_PUBLISHER_ID");
+    api.User.get((answer) => { if (answer.user && answer.user.id > 0) { name = answer.user.name; user(); } });
+  }
+  return {
+    listen: (callback) => { tell = callback; user(); },
+    signIn: () => {},
+    score: (board, points) => api && api.Scores.save({ board, score: points }, (answer) => answer.success || console.error(answer.errormsg)),
+    ad: (rewarded) => {
+      const end = (earned) => setTimeout(tell, 0, "ad_finished", earned === true);
+      if (!api) return end(false);
+      if (!rewarded) { tell("ad_started"); return api.APIAds.show(() => end(false)); }
+      api.GEvents.reward((ready, show) => { if (ready) { tell("ad_started"); show(); } else end(false); }, end);
+    },
+  };
+})();
+</script>
+```
+
+- Replace `YOUR_DEV_ID` with your developer ID from Lagged and `YOUR_PUBLISHER_ID` with your Google AdSense publisher ID.
+- `submit_score` needs the ID of the leaderboard from Lagged.
+- Lagged names no call for a sign-in window, so `sign_in` does nothing.
+
 ### iWin
 
 iWin takes HTML5 games that you host yourself. Write to devs@iwin.com with the address of the game. The full documentation of its [SDK](https://iwin.com/developers/iwin-sdk) for coins, ads and leaderboards is for registered developers only, so this page has no script for it.
@@ -193,6 +269,16 @@ iWin takes HTML5 games that you host yourself. Write to devs@iwin.com with the a
 ### GamePix
 
 GamePix has its own [plugin for Godot 4](https://partners.gamepix.com/sdk/doc/godot-plugin). Use that instead of this script. We have not tested it with Blazium.
+
+### GamePush
+
+GamePush sends one game to several portals. It has its own [plugin for Godot 4](https://github.com/GamePushService/GamePush-Godot-plugin). Use that instead of this script.
+
+1. Copy its `addons` folder into your project.
+2. In **Project Settings > Globals > Autoload**, add `res://addons/gamepush/game_push.gd` with the name `GP`.
+3. Turn on the plugin in **Project Settings > Plugins**, and enter the project ID and the token from GamePush.
+
+Do step 2 before step 3, or the editor shows many errors about a missing `GP`. We exported and started a Web build with version 2.0.2 of the plugin, but did not test it with a GamePush account.
 
 ## 3. Use it in your game
 
@@ -216,9 +302,9 @@ func _on_extra_life_pressed() -> void:
 - Give the reward only when `ad_finished` says `true`.
 - The name comes from the player's browser. Do not use it to prove who somebody is.
 
-## 4. Poki, CrazyGames and Newgrounds
+## 4. Portals with an export preset
 
-Add the **Poki**, **CrazyGames** or **Newgrounds** preset in **Project > Export** instead of the Web preset, and leave out the script above. The preset loads the SDK of the portal, and the game talks to it through the classes `Poki`, `CrazyGames` and `Newgrounds`. A C# project cannot use these presets.
+Add the preset with the name of the portal in **Project > Export** instead of the Web preset, and leave out the script above. The preset loads the SDK of the portal, and the game talks to it through the class with the same name, such as `Poki`. A C# project cannot use these presets.
 
 ### Poki
 
@@ -279,4 +365,53 @@ Create a project on Newgrounds, enter its **App ID** and **encryption key** in t
 
 Up to engine 0.9.142, medals, scores, cloud saves and the sign-in of the `Newgrounds` class do not work: Newgrounds refuses what the engine sends. The game itself runs.
 
-Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Newgrounds.io](https://www.newgrounds.io/help/).
+### GameDistribution
+
+Enter the **Game ID** from GameDistribution in the preset.
+
+```gdscript
+func _ready() -> void:
+	GameDistribution.paused.connect(func(): AudioServer.set_bus_mute(0, true))
+	GameDistribution.resumed.connect(func(): AudioServer.set_bus_mute(0, false))
+
+
+func _on_play_pressed() -> void:
+	if GameDistribution.is_on_host():
+		GameDistribution.show_ad()
+	# Start the level here.
+```
+
+- Call `show_ad` from a button. Do not wait for `resumed` before you go on: when an ad blocker stops the SDK, neither signal comes.
+- Up to engine 0.9.142, the class has no rewarded ads.
+- The game needs an English version. Ads and tracking from other companies are not allowed.
+
+### Playgama
+
+Playgama sends one game to several portals. The preset needs no ID.
+
+```gdscript
+func _ready() -> void:
+	Playgama.paused.connect(func(): AudioServer.set_bus_mute(0, true))
+	Playgama.resumed.connect(func(): AudioServer.set_bus_mute(0, false))
+	Playgama.result.connect(_on_playgama_result)
+	if Playgama.is_on_host():
+		Playgama.game_ready()
+		$ExtraLife.visible = Playgama.is_rewarded_supported()
+
+
+func _on_extra_life_pressed() -> void:
+	if Playgama.is_on_host():
+		Playgama.show_rewarded()
+
+
+func _on_playgama_result(json: String) -> void:
+	var answer: Dictionary = JSON.parse_string(json)
+	if answer.method == "rewarded" and answer.payload == "rewarded":
+		lives += 1
+```
+
+- `show_interstitial` shows an ad between levels. `save_data` and `load_data` keep the progress of the player.
+- On your own computer, Playgama uses a test mode without ads: every ad answers `failed`.
+- The ZIP file may have 300 MB, with `index.html` at its root and only Latin letters in file names.
+
+Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/).
