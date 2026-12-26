@@ -58,7 +58,9 @@ On Windows, run it in Git Bash. PowerShell and the command prompt read the quote
 ```gdscript
 extends Node
 
-var blazium := BlaziumGames.new()
+const Games := preload("res://addons/blazium_games/blazium_games.gd")
+
+var blazium := Games.new()
 
 func _ready() -> void:
 	blazium.prefer_engine_analytics = false # Only needed in Blazium Engine.
@@ -66,10 +68,12 @@ func _ready() -> void:
 	blazium.events_flushed.connect(func(count: int): print("Accepted: ", count))
 	blazium.progress_failed.connect(func(reason: String): print("Not sent: ", reason))
 	add_child(blazium)
+	# Ask the player first. See "Consent and children".
+	blazium.set_consent({"usage": true})
 	blazium.level_complete("1-1", 120)
 ```
 
-The Output panel shows `Accepted: 1`.
+The Output panel shows `Accepted: 1`. If it shows nothing, the player has not agreed yet: Blazium Engine 0.9.125 and newer waits for `set_consent` by default.
 
 ### Unity
 

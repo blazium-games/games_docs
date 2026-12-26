@@ -29,6 +29,8 @@ jobs:
         run: node --test scripts/test_analytics_samples.mjs
       - name: Compile the Unity samples
         run: node --test scripts/test_unity_samples.mjs
+      - name: Compile and run the Godot samples
+        run: node --test scripts/test_godot_samples.mjs
       - name: Test build website
         run: npm run build
       - name: Check built docs structured data

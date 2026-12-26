@@ -306,6 +306,8 @@ func _on_extra_life_pressed() -> void:
 
 Add the preset with the name of the portal in **Project > Export** instead of the Web preset, and leave out the script above. The preset loads the SDK of the portal, and the game talks to it through the class with the same name, such as `Poki`. A C# project cannot use these presets.
 
+Up to engine 0.9.142, wait one frame before the first call to such a class: `await get_tree().process_frame`. Otherwise `paused` and `resumed` never reach a game that calls the class in the `_ready` of its first scene.
+
 ### Poki
 
 ```gdscript
@@ -394,6 +396,7 @@ func _ready() -> void:
 	Playgama.paused.connect(func(): AudioServer.set_bus_mute(0, true))
 	Playgama.resumed.connect(func(): AudioServer.set_bus_mute(0, false))
 	Playgama.result.connect(_on_playgama_result)
+	await get_tree().process_frame
 	if Playgama.is_on_host():
 		Playgama.game_ready()
 		$ExtraLife.visible = Playgama.is_rewarded_supported()
