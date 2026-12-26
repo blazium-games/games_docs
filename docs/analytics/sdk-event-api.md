@@ -201,7 +201,7 @@ Some computers have a wrong date. Put `sent_at` in the batch, next to `partial`:
 
 - When `sent_at` and the service's clock differ by more than 5 minutes, the service moves every `client_time` in the batch by that difference. The order of the events and the time between them stay the same.
 - The limits for `client_time` are checked after that. An event that is still too old is refused with `4158`.
-- Without `sent_at`, or with a value that is not a number above 0, nothing is corrected. Then every event of a computer whose clock is a day ahead is refused.
+- Always send `sent_at`. Without it, or with a value that is not a number above 0, the service can only recognize a clock that runs ahead, because no event comes from the future. The newest event of the batch then gets the time of arrival, and the others keep their distance to it. This works up to one year ahead, and not for batches with `editor_test`. A clock that is more than 7 days behind is not recognized, and its events are refused.
 - Do not correct the clock in the SDK as well. `client_time` and `sent_at` must come from the same clock.
 - Keep the age of waiting events with a clock that cannot jump, so that a changed date does not delete them.
 
