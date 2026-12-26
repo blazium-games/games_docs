@@ -96,6 +96,14 @@ Change the text to what your game really records. Make both buttons equally easy
 
 Blazium Engine has its own consent settings and window. See [Know how your game runs](../telemetry.md).
 
+## Ask about play sessions and the random ID
+
+The windows above ask about events. If your game also sends [play sessions](../crash-reporting.md#play-sessions), or puts an `install_id` or a `play_session_id` into crash reports, the player has to know that before a yes. A yes to an older text does not count, so ask again. You can use this text:
+
+> Send play sessions, launch health, and gameplay events with a random ID for this installation. Crash reports you send get the same ID, so a crash can be matched to its play session.
+
+Send `"sessions_agreed": true` only after a yes to this text. If the player says no, leave out `sessions_agreed`, `install_id` and `play_session_id`.
+
 ## Delete what was stored
 
 A player can ask you to delete their events. There are two parts:

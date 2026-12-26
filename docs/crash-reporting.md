@@ -448,7 +448,7 @@ A session never says who played. Only players who agreed to a record of play ses
 
 #### Send play sessions from your own code
 
-Ask the player first. Agreeing to usage statistics in an older version of your game does not cover this record, so show the choice again.
+Ask the player first. Agreeing to usage statistics in an older version of your game does not cover this record, so show the choice again. [A text that you can use](./analytics/consent.md#ask-about-play-sessions-and-the-random-id).
 
 1. Send your [launch events](./analytics/launch-events.md) in a `partial` batch with `session_id`, `install_id` and `anonymous`, and add `"sessions_agreed": true` beside `events`.
 2. Send the event `session_alive` with the same `session_id` once a minute while the game runs. Put `scene` and `errors`, the number of script errors so far, in its `properties`. It does not count toward your event limit and is not kept as an event.
