@@ -95,6 +95,7 @@ const sidebars = {
             'analytics/launch-events',
             'analytics/consent',
             'analytics/ask-an-agent',
+            'analytics/remote-config',
             'analytics/ab-tests',
             'analytics/exports',
             'analytics/from-gameanalytics',
