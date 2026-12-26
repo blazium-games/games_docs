@@ -69,7 +69,7 @@ In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `T
 
 Use the [Blazium Games native extension](https://github.com/blazium-games/games_defold) with [official Defold](https://defold.com/). If you used an engine with Blazium built in, switch to the official editor and remove the old engine override and any copied Blazium sources first. Loading both copies can register the same Lua functions twice.
 
-1. Open [the extension releases](https://github.com/blazium-games/games_defold/releases) and copy the link to `blazium-games.zip` for the version you want. Keep that version pinned for reproducible builds.
+1. Copy the link to [blazium-games.zip for v1.0.0](https://github.com/blazium-games/games_defold/releases/download/v1.0.0/blazium-games.zip) or choose another version from [the extension releases](https://github.com/blazium-games/games_defold/releases). Keep the version pinned so everyone on the team builds with the same files.
 2. In `game.project`, open **Project → Dependencies**, click **+**, paste the link and save.
 3. Choose **Project → Fetch Libraries**. Check that `blazium_games` appears in the project. Build the game with an internet connection so Defold can compile the [native extension](https://defold.com/manuals/extensions/).
 4. Add this check to a game object's script. If you already have an `init` function, add just the assertion inside it.
