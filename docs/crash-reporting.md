@@ -148,8 +148,12 @@ The generated manifest uses `application/config/version` as `external_id` and re
 Check the connection without crashing your game. Use the same game and build you just registered.
 
 1. In Blazium Editor, open **Project > Tools > Send test report...**. Choose the Windows or Linux preset and select **Send test report**.
-2. Keep the receipt ID. In the game's dashboard open **Crashes > Single reports**.
-3. Change **Sent by** from **Players** to **Setup tests** and select **Show**. Clear any build or date filter that would hide your test. Match the report ID to the receipt.
+2. Copy the report ID from the receipt. In the game's dashboard, open **Crashes > Single reports**.
+3. Paste the ID into **Support code or report ID** and select **Show**. Check that the matching report says **Setup test**.
+
+If you lost the receipt, clear the search box, change **Sent by** from **Players** to **Setup tests** and select **Show**. Check the build and time to find your test.
+
+If you use the [command line](./cli/reference/crashes.md#chauffeur-crashes-test), you can send the same test with `chauffeur crashes test --app-id GAME_UID --build-id BUILD_UID`. Replace both placeholders with the IDs from **Builds**.
 
 The test sends a marker with your public app and build IDs. It needs no sign-in or approval code. A matching receipt confirms that this build can reach the service. The test skips attachments, webhooks and player totals. Check an exported build separately before release.
 
