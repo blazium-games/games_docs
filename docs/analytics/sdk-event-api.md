@@ -434,13 +434,23 @@ window.Blazium.analytics.screen("inventory");
 - **Storage-blocked frames:** When a third-party iframe blocks IndexedDB and `localStorage`, send events anonymously (`anonymous: true`, no `install_id`, no disk queue) without throwing errors.
 - **Signed-out and embedded plays:** Send directly to `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id` when playing signed out or embedded; share the play session ID when hosted on `https://<game_uid>.play.blazium.online`.
 - **Phaser ([games_phaser](https://github.com/blazium-games/games_phaser)):** Wraps the typed `camelCase` calls with automatic request/event IDs and scene transition helpers (`screen`).
-- **Defold (`blazium.games`):** Lua functions that take one Lua table. They are part of [our build of Defold](../engines.md#defold), which has no packaged release yet.
+- **Defold (`blazium.games`):** Add the [native extension](../engines.md#defold) to a standard Defold project. Pass event fields as a Lua table. Set `player_accepted_analytics` to the player's choice. Leave it `nil` until they answer.
 
 ```lua
-blazium.games.configure_analytics({ app_id = "GAME_UID", build_id = "BUILD_UID", require_consent = true })
-blazium.games.set_consent(true)
-blazium.games.level_complete({ level = "w1-3", score = 120, seconds = 48 })
-blazium.games.currency_earned({ currency = "gold", amount = 100, balance = 850 })
+blazium.games.configure_analytics({
+    app_id = "GAME_UID",
+    build_id = "BUILD_UID",
+    require_consent = true
+})
+if type(player_accepted_analytics) == "boolean" then
+    blazium.games.set_consent(player_accepted_analytics)
+end
+
+-- When the player finishes the level
+if player_accepted_analytics == true then
+    blazium.games.level_complete({ level = "w1-3", score = 120, seconds = 48 })
+    blazium.games.currency_earned({ currency = "gold", amount = 100, balance = 850 })
+end
 ```
 
 ## Shared contract tests

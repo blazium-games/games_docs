@@ -31,9 +31,13 @@ chauffeur crashes [flags]
 |------|-------|---------|---------|
 | `--all` | yes/no |  | Follow the cursor until the list ends or `--limit` is reached |
 | `--build-id` | text |  | Only crashes from this build id |
+| `--code` | text |  | Only the crash with this support code, such as 3F9A-01BC, or this crash id |
+| `--country` | text |  | Only crashes from this country, such as DE |
 | `--cursor` | text |  | Continue from the cursor a previous page printed as next |
 | `--group` | text |  | Only crashes in this crash group id (see chauffeur crashes groups) |
 | `--limit` | number | `100` | Most crashes to list (1-100000) |
+| `--same-install-as` | text |  | Only crashes from the installation that sent this crash id |
+| `--scene` | text |  | Only crashes in this scene |
 | `--since` | text |  | Only crashes newer than this: a duration such as 24h or 7d, or an RFC 3339 time |
 
 ```bash
@@ -42,53 +46,35 @@ chauffeur crashes --build-id 8d1f... --since 7d --all
 chauffeur crashes pull --since 24h --dir ./crashes
 ```
 
-**Output.** Prints one line per crash: id, time, build, platform, crash group, and which files exist (`dump`, `log`, `stack`). With `--json`: `{"ok": true, "crashes": [...], "count": 100, "next": "..."}`; `next` is the cursor of the following page and is absent on the last page. Each crash has `id`, `group_id`, `build_id`, `timestamp`, `os`, `arch`, `user_message`, `app_version`, `has_dump`, `has_log`, `has_stack` and `symbolication`.
+**Output.** Prints one line per crash: id, time, build, platform, crash group, which files exist (`dump`, `log`, `stack`), and the scene if it is known. With `--json`: `{"ok": true, "crashes": [...], "count": 100, "next": "..."}`; `next` is the cursor of the following page and is absent on the last page. Each crash has `id`, `group_id`, `build_id`, `timestamp`, `os`, `arch`, `user_message`, `app_version`, `has_dump`, `has_log`, `has_stack`, `symbolication`, `crashed_at`, `scene`, `country`, `support_code`, `has_install` and `truncated`.
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`). The key reads this game's crashes only, inside the plan's retention window.
 
 **Fails when.** `--since` is not a duration or an RFC 3339 time, or `--limit` is out of range (exit 1). The service does not have the crash routes yet (exit 2, `404`).
 
-### `chauffeur crashes groups`
+### `chauffeur crashes overview`
 
-List crash groups (crashes that share a signature).
+Compare the crashes of the last days with the days before.
 
-List crash groups: crashes that share a signature, with how many reports each has and when it was last seen.
+Shows the crashes of players in the last 7, 14 or 30 UTC days against the same number of days before, with the largest, the newest and the returned crash groups. More players also means more crashes, so check the crash-free share of a build before you blame a release.
 
 ```bash
-chauffeur crashes groups [flags]
+chauffeur crashes overview [flags]
 ```
 
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
-| `--page` | number | `1` | Page of results, starting at 1 |
-| `--sort` | text | `last_seen` | Order by `last_seen`, `first_seen` or `count` |
-| `--status` | text |  | Only `open`, `regressed`, `fixed` or `ignored` problems |
+| `--build-id` | text |  | Only crashes of this build |
+| `--days` | number | `7` | Days to add up: 7, 14 or 30 |
 
 ```bash
-chauffeur crashes groups
-chauffeur crashes groups --sort count --status regressed --json
+chauffeur crashes overview
+chauffeur crashes overview --days 30 --build-id 8d1f...
 ```
 
-**Output.** Prints each group's id, title, report count and last-seen time. With `--json`: `{"ok": true, "groups": [...]}`. A group has `uid`, `title`, `kind`, `frames`, `count`, `first_seen`, `last_seen`, `builds` and `sample_crash_id`. Pass a group's `uid` to `--group`.
+**Output.** Prints reports, installations, crash groups and new groups, each with the number before, then the groups. With `--json`: `{"ok": true, "days": 7, "since": "...", "totals": {...}, "before": {...}, "daily": [...], "top": [...], "new": [...], "returned": [...], "by_os": [...], "by_version": [...], "by_scene": [...]}`. `before` is `null` if the game or its plan's history does not reach that far back.
 
-**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`). The key reads this game's crashes only, inside the plan's retention window.
-
-### `chauffeur crashes usage`
-
-Show the daily limits for crash reports, and how many were stored and refused.
-
-```bash
-chauffeur crashes usage [flags]
-```
-
-```bash
-chauffeur crashes usage
-chauffeur crashes usage --json
-```
-
-**Output.** Prints the reports stored and refused in the last 30 days, what each kind of sender has used of today's limit and when there is room again, and each reason for a refusal with a way to fix it. With `--json`: `{"ok": true, "limits": [...], "stored", "refused", "reasons": [...]}`, together with the numbers for each day.
-
-**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
+**Needs.** The game's [deploy key](../authentication.md).
 
 ### `chauffeur crashes test`
 
@@ -109,11 +95,121 @@ chauffeur crashes test [flags]
 chauffeur crashes test --app-id GAME_UID --build-id BUILD_UID --json
 ```
 
-**Output.** Prints the ID of the test. The website shows it under **Crashes**, **Single reports**, **Setup tests**. With `--json`: `{"ok": true, "id", "build_id", "origin": "test"}`.
+**Output.** Copy the receipt ID into **Crashes > Single reports > Support code or report ID** and select **Show**. With `--json`, a successful receipt includes `ok`, `id`, `build_id` and `origin`. The origin is `test`.
 
-**Needs.** Nothing but the two public IDs.
+**Needs.** Only the public app and build IDs. This command does not use your deploy key.
 
-**Fails when.** An ID is wrong, reporting is turned off for the project, or too many tests were sent.
+**Fails when.** An ID is wrong, reporting is turned off for the project, or too many tests were sent. See [Check the connection](../../crash-reporting.md#check-the-connection).
+
+### `chauffeur crashes setup`
+
+Check which parts of crash reporting have worked.
+
+Shows when the last build, launch, setup test, crash, dump, symbol file and readable stack of the game arrived, and which reports were refused in the last week. Run it when a game sends no crashes.
+
+```bash
+chauffeur crashes setup [flags]
+```
+
+**Output.** Prints one line per part with its last time or `not yet`, then the refused reports with the fix. With `--json`: `{"ok": true, "app_id": "...", "build": {...}, "steps": [{"step": "build", "at": "..."}], "connected": true, "refusals": []}`.
+
+**Needs.** The game's [deploy key](../authentication.md).
+
+### `chauffeur crashes groups`
+
+List crash groups (crashes that share a signature).
+
+List crash groups: crashes that share a signature, with how many reports each has, how many installations they came from, and when it was last seen.
+
+```bash
+chauffeur crashes groups [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--build-id` | text |  | Only groups with reports of this build |
+| `--page` | number | `1` | Page of results, up to 9999 |
+| `--search` | text |  | Only groups with this text in the title or the top lines of the stack |
+| `--sort` | text | `last_seen` | Order: `last_seen`, `first_seen`, `count` or `installs` |
+| `--status` | text |  | Only groups with this status: `open`, `regressed`, `ignored` or `fixed` |
+
+```bash
+chauffeur crashes groups
+chauffeur crashes groups --search save --sort installs
+chauffeur crashes groups --sort count --status regressed --json
+```
+
+**Output.** Prints each group's id, title, report count, installations if any are known, last-seen time, status and a sample crash id. With `--json`: `{"ok": true, "groups": [...]}`, and `next_page` when there are more. A group has `uid`, `title`, `kind`, `frames`, `count`, `installs`, `reports_without_install`, `first_seen`, `last_seen`, `days` (reports of each of the last 14 days, the oldest first), `builds` and `sample_crash_id`. Pass a group's `uid` to `--group`.
+
+**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`). The key reads this game's crashes only, inside the plan's retention window.
+
+### `chauffeur crashes installs`
+
+List the installations that a crash group affects.
+
+An installation is one copy of the game on one computer. It has no name and no id here, and it counts only if the player agreed to launch health.
+
+```bash
+chauffeur crashes installs <group-id> [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--page` | number | `1` | Page to show, 100 installations each |
+
+```bash
+chauffeur crashes installs 5f0c1e7a-0000-4000-8000-000000000000
+chauffeur crashes --same-install-as 8d1f2c3e-0000-4000-8000-000000000000
+```
+
+**Output.** Prints one line per installation, newest first: last seen, reports, version, platform, graphics card, country and its newest report. The last line says how many reports do not name an installation. With `--json`: `{"ok": true, "installs": [...], "total": 12, "reports_without_install": 3, ...}`.
+
+**Needs.** The game's [deploy key](../authentication.md).
+
+### `chauffeur crashes sessions`
+
+List the runs of the game, or show one from start to end. The list is empty while Blazium records no sessions.
+
+Without an ID, it lists the runs, newest first, and the share of them that did not crash. With the `session_id` of a crash, it shows everything that happened in that run in order.
+
+```bash
+chauffeur crashes sessions [session-id] [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--build-id` | text |  | Only runs of this build |
+| `--ending` | text |  | Only runs that ended this way: `running`, `clean`, `crashed`, `frozen` or `lost` |
+| `--page` | number | `1` | Page to show, 100 runs each |
+| `--platform` | text |  | Only runs on this system, such as `windows` |
+| `--since` | text |  | Only runs that started since a duration ago (`90m`, `24h`, `7d`) or an RFC 3339 time |
+| `--version` | text |  | Only runs of this version |
+
+```bash
+chauffeur crashes sessions --ending lost --since 7d
+chauffeur crashes sessions 0f1e2d3c4b5a69788796a5b4c3d2e1f0
+```
+
+**Output.** Prints one line per run: ID, start, ending, seconds, version, platform, last scene, crashes and errors. With `--json`: `{"ok": true, "sessions": [...], "total": 10, "crash_free": 0.8, "endings": {...}, ...}`. For one run: `{"ok": true, "session": {...}, "timeline": [...], ...}`.
+
+**Needs.** The game's [deploy key](../authentication.md).
+
+### `chauffeur crashes usage`
+
+Show how much of the [daily crash limits](../../crash-reporting.md#daily-limits) the game has used. Run it when reports seem to be missing.
+
+```bash
+chauffeur crashes usage [flags]
+```
+
+```bash
+chauffeur crashes usage
+chauffeur crashes usage --json
+```
+
+**Output.** Prints the reports stored and refused in the last 30 days, what each kind of sender has used of today's limit and when there is room again, and each reason for a refusal with a way to fix it. With `--json`: `{"ok": true, "limits": [...], "stored", "refused", "reasons": [...]}`, together with the numbers for each day.
+
+**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
 
 ### `chauffeur crashes get`
 
@@ -226,7 +322,7 @@ Save one crash, or every crash that matches the filters, into --dir.
 
 A file already in --dir is kept (--force fetches it again), so a periodic job only downloads what is new. A dump or log the game has not uploaded yet is skipped and fetched by the next run. Downloads are streamed to disk, resumed after a dropped connection and checked before they replace anything. One failed crash does not stop the others; the command exits 2 when any failed.
 
-Without an id, name what to pull: --since, --build-id, --group or --limit.
+Without an id, name what to pull with a filter such as --since, --build-id, --group, --code or --scene, or with --limit.
 
 ```bash
 chauffeur crashes pull [crash-id] [flags]
@@ -235,12 +331,16 @@ chauffeur crashes pull [crash-id] [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--build-id` | text |  | Only crashes from this build id |
+| `--code` | text |  | Only the crash with this support code, such as 3F9A-01BC, or this crash id |
+| `--country` | text |  | Only crashes from this country, such as DE |
 | `--dir` | text | `.` | Directory to save into |
 | `--force` | yes/no |  | Fetch files again even when they are already in --dir |
 | `--group` | text |  | Only crashes in this crash group id (see chauffeur crashes groups) |
 | `--limit` | number | `100000` | Most crashes to pull (1-100000) |
 | `--max-size` | text | `2GiB` | Refuse a file larger than this, such as 500MiB or 4GiB |
 | `--quiet` | yes/no |  | No progress lines on stderr |
+| `--same-install-as` | text |  | Only crashes from the installation that sent this crash id |
+| `--scene` | text |  | Only crashes in this scene |
 | `--since` | text |  | Only crashes newer than this: a duration such as 24h or 7d, or an RFC 3339 time |
 
 ```bash
@@ -253,4 +353,4 @@ chauffeur crashes pull --build-id 8d1f... --limit 20 --dir ./crashes --json
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`). The key reads this game's crashes only, inside the plan's retention window.
 
-**Fails when.** There is no id and none of `--since`, `--build-id`, `--group` or `--limit` (exit 1). At least one crash could not be pulled (exit 2): the rest are still saved, the index is still written, and the failures are listed per crash.
+**Fails when.** There is no id, no filter and no `--limit` (exit 1). At least one crash could not be pulled (exit 2): the rest are still saved, the index is still written, and the failures are listed per crash.

@@ -151,7 +151,7 @@ Content-Type: application/json
 { "install_id": "<32 lowercase hex characters>" }
 ```
 
-The service computes both the anonymous and identified keyed hashes server-side, never stores or returns the raw `install_id` or its hashes, and returns all matching event rows for that game.
+The service computes both the anonymous and identified keyed hashes server-side, never stores or returns the raw `install_id` or its hashes, and returns all matching rows for that game, with its crash reports and play sessions.
 
 ### Delete stored telemetry rows
 
@@ -163,7 +163,7 @@ Content-Type: application/json
 { "install_id": "<32 lowercase hex characters>" }
 ```
 
-The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
+The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`, and the play sessions in `game_sessions`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
 
 Crash reports that carry the installation stay, so that the number of reports of a problem does not change. They lose the installation, the play session, the country, the memory dump, the log and the picture. Games do not send the installation with a crash report yet, so for now this finds no reports. An answer with status `500` means that a file could not be deleted: send the same request again.
 
