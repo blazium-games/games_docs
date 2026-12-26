@@ -80,7 +80,7 @@ chauffeur crashes overview --days 30 --build-id 8d1f...
 
 Check crash reporting without crashing the game.
 
-Sends one setup marker with public IDs and nothing about a player. It checks the connection only: files and real crashes need their own test.
+Sends one anonymous marker with the public IDs of the game and the build. It sends no deploy key, no player data and no files. It checks the connection only, so use the ID of a registered build from the **Builds** tab.
 
 ```bash
 chauffeur crashes test [flags]
@@ -89,15 +89,17 @@ chauffeur crashes test [flags]
 | Flag | Value | Default | Meaning |
 |------|-------|---------|---------|
 | `--app-id` | text | `BLAZIUM_GAMES_APP_ID` | Public game ID |
-| `--build-id` | text | `BLAZIUM_GAMES_BUILD_ID` | Public build ID, from the game's Builds page |
+| `--build-id` | text | `BLAZIUM_GAMES_BUILD_ID` | Public build ID |
 
 ```bash
 chauffeur crashes test --app-id GAME_UID --build-id BUILD_UID --json
 ```
 
-**Output.** Prints the ID of the received marker. It appears on the website under Crash reports > Single reports > Setup tests.
+**Output.** Copy the receipt ID into **Crashes > Single reports > Support code or report ID** and select **Show**. With `--json`, a successful receipt includes `ok`, `id`, `build_id` and `origin`. The origin is `test`.
 
-**Needs.** No key.
+**Needs.** Only the public app and build IDs. This command does not use your deploy key.
+
+**Fails when.** An ID is wrong, reporting is turned off for the project, or too many tests were sent. See [Check the connection](../../crash-reporting.md#check-the-connection).
 
 ### `chauffeur crashes setup`
 
@@ -208,31 +210,6 @@ chauffeur crashes usage --json
 **Output.** Prints the reports stored and refused in the last 30 days, what each kind of sender has used of today's limit and when there is room again, and each reason for a refusal with a way to fix it. With `--json`: `{"ok": true, "limits": [...], "stored", "refused", "reasons": [...]}`, together with the numbers for each day.
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
-
-### `chauffeur crashes test`
-
-Check crash reporting without crashing the game.
-
-Sends one anonymous marker with the public IDs of the game and the build. It sends no deploy key, no player data and no files. It checks the connection only, so use the ID of a registered build from the **Builds** tab.
-
-```bash
-chauffeur crashes test [flags]
-```
-
-| Flag | Value | Default | Meaning |
-|------|-------|---------|---------|
-| `--app-id` | text | `BLAZIUM_GAMES_APP_ID` | Public game ID |
-| `--build-id` | text | `BLAZIUM_GAMES_BUILD_ID` | Public build ID |
-
-```bash
-chauffeur crashes test --app-id GAME_UID --build-id BUILD_UID --json
-```
-
-**Output.** Prints the ID of the test. The website shows it under **Crashes**, **Single reports**, **Setup tests**. With `--json`: `{"ok": true, "id", "build_id", "origin": "test"}`.
-
-**Needs.** Nothing but the two public IDs.
-
-**Fails when.** An ID is wrong, reporting is turned off for the project, or too many tests were sent.
 
 ### `chauffeur crashes get`
 
