@@ -81,15 +81,16 @@ Logs, dumps and screenshots can contain names and folder names of your computer.
 
 ### Hand in
 
-Uploading a build does not hand in your work. Use the place your teacher named and include:
+Keep using your university’s submission system unless your teacher tells you otherwise. If your teacher asks you to hand in work on Blazium Games, open [Schools](https://blazium.games/schools) and find the class under **Classes you take**.
 
-- the address of the project page and the build ID
-- the version, the platform and the steps to start the game
-- one thing that does not work yet, and what you changed after testing
+1. For a written reflection, open **Written hand-ins**. For a build, open **Build hand-ins**. Check the project and milestone. If your team or project is missing, ask your teacher to check the class list.
+2. Enter the required note or choose a desktop test build under **Build to hand in**. If the list is empty, [upload a test build](#upload-a-test-build) on the dev or beta channel. Include a note if the milestone asks for one.
+3. Choose **Review hand-in**. Check the project, version and platform if you selected a build. Read any late warning and acknowledge it before you continue.
+4. Choose **Confirm hand-in** and keep the receipt. If the page cannot confirm the result, reopen the panel and check the latest hand-in before trying again.
 
-Leave out keys, passwords and grades. Keep the receipt.
+You can hand in a build while its virus scan runs. The receipt keeps the time you confirmed. Your teacher can download the file once it passes. Uploading a newer version leaves the submitted copy unchanged.
 
-The files of a build that you handed in cannot change any more. To fix something, upload a new version.
+If your course asks for a separate report, include the project page, build ID, version, platform, steps to start the game, one known problem and what changed after testing. Leave out keys, passwords and grades.
 
 ### Show your build to somebody outside
 
