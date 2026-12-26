@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.53.0, funnels and histograms of a player group:
+
+- `query_funnel` and `query_analytics_histogram` take `segment`, the uid of a [player group](../analytics/player-groups.md). So does a histogram that `set_analytics_view` saves. A histogram takes a group only for playtime and sessions.
+
 Developer server 1.52.0, script errors:
 
 - New tools `get_script_error` and `update_script_error` read and change one [script error](../script-errors.md#work-through-the-errors). `list_script_errors` takes `status`, and its answer has the number of errors for each status.

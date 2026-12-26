@@ -52,7 +52,7 @@ The agent calls `compare_builds`. The answer has the launch health of both build
 
 > How many people visited my page in the last 30 days, and how many downloaded the game?
 
-The agent calls `get_game_analytics`. You cannot choose the dates of this answer. Most numbers cover the last 30 days, and some go back as far as [your plan](../plans.md).
+The agent calls `query_analytics` for the days you name. It can split the answer by country or source and compare it with the period before. [Your plan](../plans.md) sets how far back it goes. `get_game_analytics` gives a summary of the last 30 days.
 
 Visits and downloads are separate totals. An agent that says "3% of visitors downloaded it" is guessing. See [Store page](./numbers.md#store-page).
 
@@ -61,6 +61,18 @@ Visits and downloads are separate totals. An agent that says "3% of visitors dow
 > Which level has the biggest drop-off, and did build 1.2.0 make it easier than 1.1.0?
 
 The agent calls `get_level_report` (with `build` and `compare_build` for side-by-side comparison). It returns each level in progression order, highlights the levels with the largest player drop-off, and shows win share, average attempts to win, time to win, and score spread from `level_start`, `level_complete`, and `level_fail`. See [Level report](./levels.md).
+
+## How did last week go?
+
+> How many players did I have last week, compared with the week before, and in Germany?
+
+The agent calls `query_analytics` with the number, the dates, `group_by` and `compare_to`.
+
+## Do players come back?
+
+> Compare day 1 and day 7 retention on Windows and Linux.
+
+The agent calls `query_retention`. Player numbers are worked out once a day. A player is one install, or one account when the game sends no install ID. A share needs at least 20 players, and day 7 needs seven full days after the first visit.
 
 ## Check what the agent tells you
 
