@@ -105,7 +105,7 @@ Validation rules that every SDK enforces locally before queuing:
 
 - **Currency direction and sign:** `currency_earned` and `currency_spent` require `amount > 0`. Wrappers that accept a direction parameter must reject unknown directions as an error rather than defaulting to earned.
 - **`purchase.amount`:** Always integer minor units (cents, e.g. `499` for `$4.99`) paired with an uppercase 3-letter ISO 4217 `currency` code (such as `"USD"`, `"EUR"`, or `"JPY"`).
-- **`ad_event` enums:** `action` is one of `request`, `loaded`, `shown`, `clicked`, `reward_received`, `failed_show`. `ad_type` is one of `video`, `rewarded_video`, `playable`, `interstitial`, `offer_wall`, `banner`, `app_open`.
+- **`ad_event` enums:** `action` is one of `request`, `loaded`, `shown`, `clicked`, `reward_received`, `failed_show`. The service also accepts `reward` and `failed`, the names that the Godot plugin sends, and counts them as the same actions. `ad_type` is one of `video`, `rewarded_video`, `playable`, `interstitial`, `offer_wall`, `banner`, `app_open`.
 - **`error_event` enums:** `severity` is one of `debug`, `info`, `warning`, `error`, `critical`. Use `error_event` for explicit game-reported diagnostics; unhandled script exceptions belong in crash and error reporting.
 - **`screen(screen_name, fields)`:** Emits `ui_action` with `name: "screen_view"` and `screen: screen_name`, merging any extra optional fields.
 
