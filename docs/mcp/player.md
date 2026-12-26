@@ -70,7 +70,7 @@ Purchases always come from your stored balance. Set a limit per agent at [blaziu
 
 ## Payouts and earnings
 
-A player has no earnings, payouts or cash-out. The player server lists no payout tools, and a player token that calls a payout route gets `4034`. A developer account collects money on the developer server with Stripe USD, Stripe Crypto (up to 45 business days), Direct Solana USDC (up to 45 business days), or PayPal (up to 14 business days). See [Wallet and cash-out](../payments/wallet-and-cash-out.md).
+A player has no earnings, payouts or cash-out. The player server lists no payout tools, and a player token that calls a payout route gets `4034`. A developer account collects money on the developer server with Stripe USD, Direct Solana USDC (up to 45 business days), or PayPal (up to 14 business days). See [Wallet and cash-out](../payments/wallet-and-cash-out.md).
 
 ## Refunds
 
