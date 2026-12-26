@@ -22,10 +22,11 @@ The [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases
 
 ```gdscript
 var mods := preload("res://addons/blazium_games/blazium_mods.gd").new()
+var player_wants_mods := false # Your own setting.
 
 
 func _ready() -> void:
-	if player_wants_mods: # Your own setting.
+	if player_wants_mods:
 		mods.load_all()
 		mods.start(self) # Adds the start scene of each mod.
 ```
