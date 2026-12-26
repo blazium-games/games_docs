@@ -41,6 +41,45 @@ Analytics.set_performance_filter(func(batch):
 
 Return `null` to drop the batch. Set the filter in an autoload, so that it is still there when the last batch is stored.
 
+## Measure your own numbers
+
+The Godot addon from version 1.7.0 and the Unity package from version 2.8.0 have three calls for numbers of your own. They add the values up, send them every 5 minutes and try again after a failed request. The other engines [send the windows themselves](#send-windows).
+
+| Call | Use it for |
+| --- | --- |
+| count | Things that add up, such as shots fired |
+| gauge | A level that goes up and down, such as enemies alive |
+| distribution | Anything you want percentiles of, such as a loading time |
+
+In Godot, with the `BlaziumGames` node in the scene:
+
+```gdscript
+$BlaziumGames.set_metric_attributes({"difficulty": "hard"})
+$BlaziumGames.count("shots_fired", 1, "count", {"weapon": "bow"})
+$BlaziumGames.gauge("enemies_alive", 12)
+$BlaziumGames.distribution("level_load_time", 840, "ms")
+```
+
+In Unity:
+
+```csharp
+BlaziumAnalytics.Configure("<game_uid>", "<build_id>");
+BlaziumMetrics.Enable();
+BlaziumAnalytics.SetConsent(crashes: false, errors: false, performance: true, usage: true);   // after you asked the player
+BlaziumMetrics.SetAttributes("{\"difficulty\":\"hard\"}");
+
+BlaziumMetrics.Count("shots_fired", 1, "count", "{\"weapon\":\"bow\"}");
+BlaziumMetrics.Gauge("enemies_alive", 12);
+BlaziumMetrics.Distribution("level_load_time", 840, "ms");
+```
+
+- **Attributes** set once, such as the difficulty, go with every value. Use a few fixed values, up to 8 attributes for each metric.
+- **Consent:** both follow `performance`, and a no deletes what waits on the device. Unity keeps nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
+- **Devices:** a comparison of two builds needs [20 devices in each](#how-sure-is-the-answer). In Godot, set `anonymous_analytics = false` to send the install ID of players who accept `usage`. Unity sends it on Android, iOS, tvOS and macOS, but not on Windows and Linux.
+- **Not counted?** A call returns `false`, and the Output panel or the Console says why.
+- `flush_metrics()` in Godot and `BlaziumMetrics.Flush()` in Unity send at once, which helps in a test.
+- The Unity calls do not work in a browser game.
+
 ## Send windows
 
 Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the same `X-App-Id` and `X-Build-Id` headers as [crash reports](./crash-reporting.md#what-your-game-needs). An unregistered build is refused.
