@@ -83,3 +83,39 @@
   overflow-wrap: anywhere;
   min-width: 0;
 }
+
+/* Keep the return button off the text in the single-column docs layout.
+ * The open navigation drawer needs the whole header, including this slot. */
+@media (max-width: 996px) {
+  .docs-doc-page button.theme-back-to-top-button {
+    --return-size: min(3rem, 48px);
+    width: var(--return-size);
+    height: var(--return-size);
+    top: calc((var(--ifm-navbar-height) - var(--return-size)) / 2);
+    bottom: auto;
+    right: 12px;
+    z-index: calc(var(--ifm-z-index-fixed) + 1);
+  }
+
+  .docs-doc-page .navbar__inner > .navbar__items:first-child {
+    min-width: 0;
+    padding-inline-end: 48px;
+  }
+
+  .docs-doc-page .navbar__inner .navbar__brand {
+    margin-right: 0;
+  }
+
+  .docs-doc-page .navbar.navbar-sidebar--show {
+    z-index: calc(var(--ifm-z-index-fixed) + 2);
+  }
+
+  /* Stack adjacent lessons when two readable titles no longer fit. */
+  .pagination-nav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+
+  .pagination-nav .pagination-nav__link--next {
+    grid-column: auto;
+  }
+}
