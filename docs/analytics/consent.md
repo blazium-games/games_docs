@@ -16,7 +16,7 @@ This page says what our SDKs and our service do. It is not legal advice. Which r
 | Browser games | Sends events, and saves an install ID in the browser. When the browser blocks storage, it sends without one. With `require_consent: true` it sends nothing and saves no install ID | Sends nothing. Deletes the waiting events and the install ID in the browser |
 | Unity 2.6.0 on Android, iOS, tvOS and macOS | Sends and saves nothing, unless you turn off **Require Consent** | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Unity and Unreal 2.5.0 on Windows and Linux | Sends events. With `"require_consent": true` in `game.blaze` it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
-| Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games. A no to `errors` alone counts only until the page is reloaded, so pass the saved answer again at each start |
+| Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games. Since Unity 2.9.0 and Unreal 2.7.0 a no to `errors` alone is kept in the browser. When the browser blocks storage, or in an older version, it counts only until the page is reloaded |
 | Your own code | Your code decides | Your code decides |
 
 **In Godot the setting is off when you start.** If you want to ask first, turn it on as shown below. In Blazium Engine it depends on the version, see the next part.
