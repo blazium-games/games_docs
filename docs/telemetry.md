@@ -45,7 +45,7 @@ Blazium Engine includes the `Analytics` and `CrashReporter` singletons plus the 
 Configure your game's public IDs (never put secrets in Project Settings):
 
 - `application/analytics/enabled = true`
-- `application/analytics/require_user_consent = true` (default for new projects; existing projects that set `false` keep their setting and see an editor notice)
+- `application/analytics/require_user_consent = true` (default for new projects; existing projects that set `false` keep their setting and see an editor notice. A project that never set it gets `true` from version 0.9.125 on, see [After an update of Blazium Engine](./analytics/consent.md#after-an-update-of-blazium-engine))
 - `application/analytics/endpoint = "https://api.blazium.online/api/v1/public/events"`
 - `application/analytics/app_id = "<game uid>"`
 - `application/analytics/build_id = "<build uid or registered external id>"`
