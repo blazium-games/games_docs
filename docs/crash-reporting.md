@@ -433,7 +433,17 @@ A dump is usually read within a few minutes. If reading fails for a reason that 
 
 A report with a log has **Show the log**. The page then shows the last 512 KB of it with line numbers. Errors and warnings are marked, and you can filter by level and search in the text. The file links of the report give you the whole log.
 
+**Download this list as CSV** on **Single reports** saves the list you see, with your filters, for a spreadsheet. A file has at most 10,000 rows, newest first. It holds what the page shows, including the players' messages, so keep it private. We do not keep a copy.
+
 Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
+
+### Delete reports
+
+Open a problem and choose **Delete this report** or **Delete this problem**. The second deletes the problem with all its reports, also those older than your plan shows. The memory dumps, logs and pictures go too. You confirm first, and it cannot be undone.
+
+The owner of the game can do this at once. When a project manager asks for it, the owner has to approve it. We keep a record of who deleted what and when, but nothing from the reports. If the same crash happens again, it starts as a new problem.
+
+Bug tickets stay, but a dump, log or picture they shared with a deleted report is gone.
 
 ### Status of a problem
 
