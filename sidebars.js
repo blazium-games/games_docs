@@ -68,6 +68,7 @@ const sidebars = {
         'store-uploads',
         'snap-store',
         'web-portals',
+        'legends-of-learning',
         'web-meeting-apps',
         'reddit',
         'web-game-in-a-post',

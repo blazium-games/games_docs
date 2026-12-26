@@ -98,8 +98,11 @@ function project(name, blazium, api) {
   const portal = samples().find(s => s.code.includes("## Ads, scores and the player's name on web game portals"));
   assert.ok(portal, "the Portal sample");
   writeFileSync(join(folder, "portal.gd"), portal.code);
+  const legends = samples().find(s => s.code.includes("## Connects the game to Legends of Learning."));
+  assert.ok(legends, "the Legends sample");
+  writeFileSync(join(folder, "legends.gd"), legends.code);
   writeFileSync(join(folder, "main.tscn"), '[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://main.gd" id="1"]\n[node name="Main" type="Node"]\nscript = ExtResource("1")\n');
-  writeFileSync(join(folder, "project.godot"), `config_version=5\n[application]\nconfig/name="Docs samples"\nrun/main_scene="res://main.tscn"\n[autoload]\nPortal="*res://portal.gd"\n[blazium]\ngame/game_uid="${GAME}"\ngame/build_id="${BUILD}"\n`);
+  writeFileSync(join(folder, "project.godot"), `config_version=5\n[application]\nconfig/name="Docs samples"\nrun/main_scene="res://main.tscn"\n[autoload]\nPortal="*res://portal.gd"\nLegends="*res://legends.gd"\n[blazium]\ngame/game_uid="${GAME}"\ngame/build_id="${BUILD}"\n`);
   return folder;
 }
 
