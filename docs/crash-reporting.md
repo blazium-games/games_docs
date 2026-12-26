@@ -511,6 +511,35 @@ Releases are ordered by when they were uploaded or promoted to a channel, not by
 
 The owner and accepted project managers can change the status, assign a problem to somebody on the team, write a note, and correct who sent the reports. Every change is kept in the history.
 
+### Play sessions
+
+A play session is one run of the game, from start to end. It answers what crash reports alone cannot: how many runs ended without a crash, and what happened in a run before its crash.
+
+**Play sessions** in the row of crash views opens the list. Each session shows its start, length, version, system, last scene, crashes, errors and ending:
+
+| Ending | Meaning |
+|--------|---------|
+| Closed normally | The game said that it closes |
+| Crashed | The game crashed, or a crash report names this session |
+| Froze | The game stopped responding and was closed |
+| Ended without closing | The game went silent, for example after a power cut. If the player was only offline, the ending is corrected when the missing data arrives |
+| Running | The game sent something in the last minutes |
+
+Open a session to see its launch events, game events, crashes and bug reports in the order they happened. A crash report whose run was recorded links to its session.
+
+A session never says who played. Only players who agreed to a record of play sessions are counted, and class projects have none. Sessions stop at your plan's history and are deleted after five years, or with the player's data.
+
+#### Send play sessions from your own code
+
+Ask the player first. Agreeing to usage statistics in an older version of your game does not cover this record, so show the choice again. [A text that you can use](./analytics/consent.md#ask-about-play-sessions-and-the-random-id).
+
+1. Send your [launch events](./analytics/launch-events.md) in a `partial` batch with `session_id`, `install_id` and `anonymous`, and add `"sessions_agreed": true` beside `events`.
+2. Send the event `session_alive` with the same `session_id` once a minute while the game runs. Put `scene` and `errors`, the number of script errors so far, in its `properties`. It does not count toward your event limit and is not kept as an event.
+3. Send `session_end` when the game closes.
+4. Add `play_session_id` to a crash report. It joins the session that the launch events made. A crash report alone makes no session, so send `session_start` before the game does anything else.
+
+After three missing signs of life the session counts as ended without closing. A game that never sends `session_alive` gets six hours.
+
 ## Reading crashes
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
