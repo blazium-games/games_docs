@@ -190,6 +190,8 @@ The setup for both is in the [blazium-cli README](https://github.com/blazium-gam
 
 **Kongregate, Y8 and GamePix.** Upload your Web export on the page of the portal. For scores and ads, see [Publish to web game portals](./web-portals.md).
 
+**Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
+
 **Any other store.** Export with the preset of its platform and upload the file on the page of the store.
 
 ## Keep the settings in a file

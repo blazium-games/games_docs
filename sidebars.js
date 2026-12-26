@@ -65,6 +65,7 @@ const sidebars = {
         'storefront/builds-and-reports',
         'deploy',
         'store-uploads',
+        'snap-store',
         'download-analytics',
         {
           type: 'category',
