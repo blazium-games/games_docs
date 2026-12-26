@@ -41,7 +41,7 @@ Every conversion and drop-off rate includes **both the percentage and its exact 
 
 ## Filters, breakdowns, build comparison, and CSV
 
-You can filter any funnel query by **date range** (UTC), **origin** (`players`, `all`, `tester`, `developer`, `server`), **build**, **country**, **platform**, or **first build** (`first_build`).
+You can filter any funnel query by **date range** (UTC), **origin** (`players`, `all`, `tester`, `developer`, `server`), **build**, **country**, **platform**, **first build** (`first_build`), or where the game ran (`source`: `player` (the launcher or an exported game), `web` (a browser) or `server`). **From the store to the first play** has no `source`, because store visits happen before the game runs.
 
 - **Player group (`segment`):** Follow only the players of one [saved group](./player-groups.md). A step with too few players of the group is hidden, not 0. **Store to first play** and the comparison of two builds have no group.
 - **Breakdown (`breakdown`):** Split the funnel by `build`, `country`, `platform`, or `first_build` to compare conversion across segments.
