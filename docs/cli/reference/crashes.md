@@ -166,7 +166,7 @@ chauffeur crashes --same-install-as 8d1f2c3e-0000-4000-8000-000000000000
 
 ### `chauffeur crashes sessions`
 
-List the runs of the game, or show one from start to end. The list is empty while Blazium records no sessions.
+List the [runs of the game](../../crash-reporting.md#play-sessions), or show one from start to end.
 
 Without an ID, it lists the runs, newest first, and the share of them that did not crash. With the `session_id` of a crash, it shows everything that happened in that run in order.
 
