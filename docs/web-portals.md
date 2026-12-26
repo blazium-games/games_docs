@@ -1,15 +1,16 @@
 ---
 title: Publish to web game portals
 sidebar_position: 4.2
-description: Connect a Web export to Kongregate, Y8, Armor Games, GameMonetize, Lagged, Poki, CrazyGames, Newgrounds, GameDistribution, Playgama and GamePush for the player's name, scores and ads.
+description: Connect a Web export to Kongregate, Y8, Armor Games, GameMonetize, Lagged, Arkadium, Poki, CrazyGames, Newgrounds, GameDistribution, Playgama, GamePush, YouTube, Discord, Telegram and Facebook.
 ---
 
 # Publish to web game portals
 
 A Web export from the Blazium Engine runs on game portals as it is. The player's name, scores and ads need the SDK of the portal.
 
-- **Kongregate, Y8, Armor Games, GameMonetize and Lagged:** one script for all of them, in the steps below. Outside these portals, the script does nothing.
+- **Kongregate, Y8, Armor Games, GameMonetize, Lagged and Arkadium:** one script for all of them, in the steps below. Outside these portals, the script does nothing.
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
+- **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
 
 You need a developer account on the portal, and you upload the game there by hand.
@@ -48,6 +49,7 @@ func sign_in() -> void:
 
 
 ## "board" is the name of a statistic on Kongregate, of a leaderboard on Y8 and Lagged, and of a quest on Armor Games.
+## Arkadium has one score for each game and ignores it.
 func submit_score(board: String, score: int) -> void:
 	if _portal:
 		_portal.score(board, score)
@@ -262,6 +264,60 @@ window.portal = (() => {
 - `submit_score` needs the ID of the leaderboard from Lagged.
 - Lagged names no call for a sign-in window, so `sign_in` does nothing.
 
+### Arkadium
+
+Send a link to the playable game through the [developer site](https://developers.arkadium.com/submitgame) first. Add this part after Arkadium accepted the game.
+
+```html
+<script src="https://developers.arkadium.com/cdn/sdk/v2/sdk.js"></script>
+<script>
+window.portal = (() => {
+  let api, name, running = false, inAd = false, tell = () => {};
+  const user = () => name && tell("signed_in", name);
+  const profile = async () => { name = ((await api.auth.getUserProfile()) || {}).username; user(); };
+  const begin = async () => { // The loading screen of Arkadium stays until this.
+    if (!api || !running) return;
+    await api.lifecycle.onTestReady();
+    await api.lifecycle.onGameStart();
+  };
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const sdk = await window.ArkadiumGameSDK.getInstance();
+      const { GAME_PAUSE, GAME_RESUME } = sdk.lifecycle.LifecycleEvent;
+      sdk.lifecycle.registerEventCallback(GAME_PAUSE, () => { if (!inAd) tell("ad_started"); sdk.lifecycle.onPauseReady(); });
+      sdk.lifecycle.registerEventCallback(GAME_RESUME, () => { if (!inAd) tell("ad_finished", false); });
+      api = sdk;
+      await begin();
+      api.auth.onAuthStatusChange(profile);
+      await profile();
+    } catch (error) { console.error(error); }
+  });
+  return {
+    listen: (callback) => { tell = callback; running = true; begin().catch(console.error); user(); },
+    signIn: () => api && api.auth.openAuthForm().catch(console.error),
+    score: (board, points) => api && api.lifecycle.onChangeScore(points),
+    ad: async (rewarded) => {
+      let earned = false;
+      if (api) {
+        inAd = true;
+        tell("ad_started");
+        try {
+          if (rewarded) earned = (await api.ads.showRewardAd()).value > 0;
+          else await api.ads.showInterstitialAd();
+        } catch (error) { console.error(error); }
+        inAd = false;
+      }
+      setTimeout(() => tell("ad_finished", earned));
+    },
+  };
+})();
+</script>
+```
+
+- Arkadium can also pause the game without an ad. That comes as `ad_started`, and the end of the pause as `ad_finished` with `false`.
+- Save the player's progress only with the [Persistence](https://arkadiumsdk.z19.web.core.windows.net/docs/features/persistence) part of the SDK. Arkadium does not allow other ways, and this script has no call for it.
+- The first download should be under 15 MB, and the whole game under 100 MB.
+
 ### iWin
 
 iWin takes HTML5 games that you host yourself. Write to devs@iwin.com with the address of the game. The full documentation of its [SDK](https://iwin.com/developers/iwin-sdk) for coins, ads and leaderboards is for registered developers only, so this page has no script for it.
@@ -417,4 +473,59 @@ func _on_playgama_result(json: String) -> void:
 - On your own computer, Playgama uses a test mode without ads: every ad answers `failed`.
 - The ZIP file may have 300 MB, with `index.html` at its root and only Latin letters in file names.
 
-Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/).
+## 5. YouTube, Discord, Telegram and Facebook
+
+Add the preset with that name in **Project > Export**. For Facebook Instant Games, it is called **Meta**. The classes are `YouTube`, `Discord`, `Telegram` and `Meta`, and a C# project cannot use these presets.
+
+Ask `is_on_host()` at the start. It tells the game whether it runs on that platform, and from then on the signals `paused`, `resumed` and `result` arrive. Up to engine 0.9.142, they arrive only after the game has made one more call, and that call must not come in the first frame.
+
+### YouTube Playables
+
+```gdscript
+var progress := ""
+
+
+func _ready() -> void:
+	if YouTube.is_on_host():
+		YouTube.result.connect(_on_youtube_result)
+		YouTube.paused.connect(func(): get_tree().paused = true)
+		YouTube.resumed.connect(func(): get_tree().paused = false)
+		AudioServer.set_bus_mute(0, not YouTube.is_audio_enabled())
+		YouTube.load_data()
+
+
+func _on_youtube_result(json: String) -> void:
+	var answer: Dictionary = JSON.parse_string(json)
+	if answer.method == "loadData" and answer.payload is String:
+		progress = answer.payload # Empty for a new player.
+```
+
+- YouTube chooses who can publish. Fill in its [interest form](https://developers.google.com/youtube/gaming/playables) first.
+- The export tells YouTube that the game is ready as soon as the main scene has started. So the player must be able to play from there.
+- Call `save_data` only after `load_data` has answered.
+- Up to engine 0.9.142, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
+
+### Discord Activities
+
+Enter the **Client ID** of your Discord app in the preset. Host the exported folder on HTTPS and add its address under **URL Mappings** in the Discord Developer Portal.
+
+To know who plays, sign the player in with `DiscordEmbeddedAppClient`: wait with `await client.is_ready().finished`, call `authorize`, exchange the code for a token on your own server, and call `authenticate` with the token.
+
+Up to engine 0.9.142, this preset does not work. It loads Discord's SDK from another site, which Discord's rules block, so the game does not start. The class `Discord` is also missing in the Web build.
+
+### Telegram Mini Apps
+
+Create a bot with [BotFather](https://t.me/botfather), host the exported folder on HTTPS, and set its address as the Mini App of the bot.
+
+- Send `Telegram.get_init_data()` to your server and check its signature there before you trust the player.
+- `send_data` works only when the game was opened from a keyboard button, and it closes the game.
+- Up to engine 0.9.142, `paused` and `resumed` are never sent, and `request_fullscreen` fails in Telegram apps from before November 2024.
+
+### Facebook Instant Games
+
+Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard.
+
+- Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
+- Up to engine 0.9.142, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
+
+Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Arkadium](https://arkadiumsdk.z19.web.core.windows.net/docs/getting-started), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/), [YouTube](https://developers.google.com/youtube/gaming/playables/reference/sdk), [Discord](https://docs.discord.com/developers/activities/overview), [Telegram](https://core.telegram.org/bots/webapps), [Facebook](https://developers.facebook.com/documentation/games/sdk-reference/v8.0).
