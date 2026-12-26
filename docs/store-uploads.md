@@ -279,6 +279,8 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 
 **Zoom and Microsoft Teams.** You host the Web export on your own server. See [Show a Web export in Zoom or Microsoft Teams](./web-meeting-apps.md).
 
+**Reddit.** The game runs inside a post, and Reddit hosts it. See [Publish a game on Reddit](./reddit.md).
+
 **Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
 
 **Flathub.** Flathub builds your game from a text file, the manifest, that you send as a pull request on GitHub. People review it. You write the manifest, the request and your answers yourself, because Flathub does not take them from AI tools. If the source code of your game is public, Flathub builds the game from that code. Start with [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements).
