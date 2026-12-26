@@ -187,12 +187,13 @@ If you configure settings by hand or in CI instead of the Hub wizard, set these 
 
 For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. Nothing is uploaded until the player confirms.
 
-### Known problems in engine 0.9.141
+### Known problems in engine 0.9.141 and 0.9.142
 
 | Problem | What to do |
 |---|---|
+| Windows: a crash outside the main thread, for example in `WorkerThreadPool`, ends the game without a report. Also in 0.9.142 | Wait for the next engine release |
 | With `upload_mode` set to `InEngine`, the report arrives without its dump and log, so it has no stack | Set `upload_mode` to `Sidecar` and ship the crash window with your game |
-| An exported Linux game does not send its crash | Wait for the next engine release |
+| An exported Linux game does not send its crash | Use engine 0.9.142 or later |
 | Lines from `print()` just before a crash can be missing in the log of a release export | Turn on **Application > Run > Flush Stdout on Print** in the Project Settings |
 
 `HTTPRequest` with `use_threads` on, and `HTTPClient` with `blocking_mode_enabled` on, also fail when they send more than about 64 KB over HTTPS. Leave both off for larger uploads. Engine 0.9.125 has the same upload code, so expect the upload problems there too.
@@ -216,6 +217,8 @@ Content-Type: application/json
 Send `has_dump` and `has_log` for the files you hold. This route takes no files itself and refuses a form that carries one with `4150`, so do not delete a file until its upload finishes.
 
 `id` is your own ID for the crash, 16 to 64 letters, digits, `-` or `_`. Sending the same `id` again returns the first report with `200` and `repeated: true`, plus an address for each file that has not arrived. Use it to retry without creating a second report.
+
+The engine, the Blazium Crash Reporter, the Unity package and our service test against the same [example reports](https://docs.blazium.games/schemas/report-format-v1.json). Use them to check a reporter of your own.
 
 ### When, where and which installation
 
