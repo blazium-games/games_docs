@@ -11,6 +11,7 @@ Choose where to start.
 
 - **I have an invitation.** [Join the school](#join-a-school) with the invited account.
 - **I teach here and need access.** [Request school access](#request-school-access) with a verified account.
+- **I am planning a class event.** [Prepare a showcase](#run-a-class-showcase) and check who can open it.
 - **I am a student.** [Join a class](./class-enrollment.md#join-as-a-student) with the details your teacher gave you.
 - **I want to try a lesson first.** Use the [lesson kit](./lesson-kit.md) without student accounts. For an Unreal course, see [Teach with Unreal Engine](./unreal-course.md).
 
@@ -43,30 +44,7 @@ If an invitation is unavailable, check the account you used and ask an administr
 
 ## Prepare the privacy review
 
-Do this with the person who is responsible for data protection at your institution, before you invite students. Start with a made-up project and test accounts. This checklist helps you ask the right questions. It is not an agreement, a certificate or legal advice.
-
-**Write down what you plan to do**
-
-- **Accounts.** Who needs one, and with which email address? Which profile details and badges can other people see?
-- **Teams and assessment.** Who owns each project? Who can open the page, play a build or edit the text? Keep grades, student numbers, accommodations and private letters in the system your institution approved. Use neutral team and project names.
-- **The game itself.** Does it use sign-in, chat, multiplayer or reports? A screenshot, a log or a free text can contain a name. Game telemetry is refused for class projects, and a class can also pause crash and bug reports.
-- **Publishing.** Who approves a wider audience? Who owns the rights to each picture, sound and font?
-- **End of the course.** What must the institution keep? Who removes access, and who answers a question after the teacher has left?
-
-**Check who can see a project**
-
-1. Leave a test project on **Draft** or **Team only**. Open its address while signed out, and again with an account that has nothing to do with the class. Neither should show the page.
-2. Open it as a student of the team and as a teacher of the class. Compare what you see with **Who can see your class work** on the student's class card.
-3. Look at the choices for bug reports, crash reports and browser play. Check which connections the game itself makes. A setting in the class cannot tell you what a game sends elsewhere.
-4. **Link only** is not private. Anyone who gets the address can pass it on. Offer students a way to hand in work without it.
-
-**Give the reviewer the documents**
-
-- The [Privacy Policy](https://blazium.games/privacy-policy). It says what we collect, that data is stored primarily in the United States, how long we keep it, and how to ask for access or deletion.
-- The [Terms of Service](https://blazium.games/terms-of-service), the [list of subprocessors](./legal/subprocessors.md) and the [permissions](./legal/permissions.md) that connected apps can ask for.
-- Your answers from above, the age group of the students, and the date of each document you used.
-
-At a university in the UK or the EU, ask your data protection officer about each flow of data: who is responsible, which agreement is needed, transfers to other countries, contacts for an incident, requests from students, how long records are kept, and whether an impact or accessibility assessment is needed. Get written answers before you rely on them. Questions about our side go to [privacy@blazium.games](mailto:privacy@blazium.games). Do not put student records, passwords or crash dumps in the first message.
+Before inviting students, use the [student data checklist](./school-data-review.md) with your institution’s data protection lead. It covers test accounts, project visibility and the documents to bring to the review.
 
 ## Set up a class for a new term
 
@@ -269,6 +247,32 @@ Choose the days with **First day** and **Last day**. **Download CSV** saves the 
 
 The reports name no student. The numbers describe activity and are not a mark. **No data** means that the game never sent such a report. It does not mean that nothing went wrong. We store no usage data about the players of a class project, so there is no funnel. The plan of the project decides how far back crashes and bugs go, and the report says when it had to start later.
 
+## Run a class showcase
+
+A showcase lists games for an event. It uses **public desktop downloads**. If the class only needs to review a private hand-in, use [Review a class milestone](#review-a-class-milestone) instead.
+
+### Prepare a private draft
+
+1. You need an active school and a class you can edit. As the class lead, open [Schools](https://blazium.games/schools), find your class and choose **Prepare a showcase draft**.
+2. Enter the event title and dates in the class time zone shown. The event can last up to 31 days. Add a school logo only with permission.
+3. Under **Eligible games**, choose a game and select **Add game**. Add games in the order they should appear. If the list is empty, check that a class project has a team and a public desktop download.
+4. Select **Review draft**. Check the teams, order and dates, then confirm and select **Create private draft**.
+
+### Ask each teammate
+
+Each team member opens **Your showcase choices** on [Schools](https://blazium.games/schools), checks the game and event, and decides whether to select **Allow this game** and confirm. A teacher cannot agree for a student. Every member must agree before the game can appear.
+
+**Remove my credit** removes your individual credit and lets the game stay. **Withdraw game** hides the game for the whole team. Adding a team member also hides the game. In either case, the class lead must prepare a new draft and ask everyone again to show the game.
+
+### Publish and check the audience
+
+1. Open **Manage showcases** for the class. Match the title and reference to your draft. Select **Review for publication** and check the dates in UTC.
+2. Check the description, game order and team names for personal details. Choose **Everyone** or **Only people with the link**. Anyone can forward the link. The audience setting applies to the showcase. The game listings keep their own visibility.
+3. Confirm the audience and dates and select **Publish showcase**. During the event, select **Open showcase** if you chose **Everyone**. If you chose **Only people with the link**, use the supplied address. Test the page in a signed-out window before sharing it.
+4. Choose **Projector mode** for the room or **Print posters** for QR codes. Test one printed code on a phone before printing the rest.
+
+**Replace link** invalidates the previous link and printed codes as soon as you confirm. Send the new link and print new posters. **Take down showcase** permanently ends access to the event when confirmed. If a student takes ownership of a project, [check their choice about the showcase](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
+
 ## Finish a course
 
 1. Compare the list of projects with your records. Tell students to [keep their own copy](./class-enrollment.md#keep-your-work) before their access ends.
@@ -281,10 +285,10 @@ Select **Leave this school**, or choose **Remove** beside a member if you admini
 
 Before you delete your account, hand over the class projects you own. **Delete account** in your settings shows how many there are. If nobody takes them over, your students lose access to them.
 
+When a teacher leaves, access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
+
+A suspended school is read-only. Invitations and class changes pause until the school resumes. Closure stops school access and cancels pending invitations while preserving existing work. If teaching access is revoked across your account, contact support before trying to join another school.
+
 ## Give a project to a student
 
 To give team projects to the students who made them, see [Hand a class project to a student](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
-
-Access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
-
-A suspended school is read-only. Invitations and class changes pause until the school resumes. Closure stops school access and cancels pending invitations while preserving existing work. If teaching access is revoked across your account, contact support before trying to join another school.

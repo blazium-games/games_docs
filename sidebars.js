@@ -43,6 +43,7 @@ const sidebars = {
         'schools',
         'class-enrollment',
         'campus-network',
+        'school-data-review',
         'unreal-course',
         'lesson-kit',
         {
