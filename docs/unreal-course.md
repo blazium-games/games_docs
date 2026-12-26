@@ -86,7 +86,7 @@ This is what each person can do:
 | Teacher or assistant of the class | Yes | **Newest builds** on the class card, or the page of the project |
 | Invited reviewer | Yes | The newest build, on the page of the project |
 | Outside marker with an account | Yes | The newest build, on the page of the project |
-| Student of the team | Yes | Has the package they uploaded. No download on the website |
+| Student of the team | Yes | Has the package they uploaded. No download on the website. Can make a guest link when the class lead allows it |
 | Examiner without an account | No | Needs a guest link |
 
 **Play in browser** needs a web build. A package for Windows does not give you one.
@@ -107,7 +107,9 @@ A [playtest](./schools.md) in class needs a browser build. For a desktop build, 
 
 ### Give somebody without an account a guest link
 
-A guest link lets one person download chosen files without an account and without seeing your other builds. Only the owner of the project can make it.
+A guest link lets one person download chosen files without an account and without seeing your other builds. The owner of the project can always make one. Students can make one for the builds of their own team, but only after the class lead turns on **Student guest downloads** for the class on [Schools](https://blazium.games/schools). This is off at first. Students find the steps in [Show your build to somebody outside](./class-enrollment.md#show-your-build-to-somebody-outside).
+
+The owner does it like this:
 
 1. Open **Edit project → Builds → Share or revoke guest downloads**.
 2. Under **Create a guest link**, enter a label such as `Marking room 0.1.0` and select the build. Pick a build with **Scan: Clean**. Each file can have up to 2 GiB.
