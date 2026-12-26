@@ -150,6 +150,8 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 - [Cohort tables](https://docs.blazium.games/docs/cohorts): Follow players from the day, week or build they started with, and compare how many came back.
 - [Explore and dashboards](https://docs.blazium.games/docs/analytics/explore): Your own charts, saved views, and dashboards for a team.
 - [Player groups](https://docs.blazium.games/docs/analytics/player-groups): Save a group of players by rules, use it as a filter on reports, and why small groups stay hidden.
+- [A/B tests](https://docs.blazium.games/docs/analytics/ab-tests): Give players different versions of a remote config setting and see which one works better.
+- [Take the data out](https://docs.blazium.games/docs/analytics/exports): CSV files, raw events, and a daily copy to your own storage.
 - [Alerts and weekly report](https://docs.blazium.games/docs/analytics-alerts): One message when a player number changes and one when it is back, and a weekly report by email or Discord.
 - [Unified SDK event API](https://docs.blazium.games/docs/analytics/sdk-event-api): Typed game events, built-in fields, sessions, persistent queue, retries, consent, and shared contract tests across every Blazium SDK.
 - [Progress](https://docs.blazium.games/docs/progress): Achievements, stats, registered funnel events, and rich presence.

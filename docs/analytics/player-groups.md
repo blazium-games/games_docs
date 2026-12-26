@@ -6,7 +6,7 @@ description: Save a group of players by what they did, use it as a filter on you
 
 # Player groups
 
-Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events** and **Explore**.
+Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events**, **Funnels** and **Explore**.
 
 Open your game's **Analytics** page and choose **Player groups**. The link in the row at the top appears when the daily player numbers of your game are worked out. Until then no group has players. Groups are on every [plan](../plans.md), with no limit that you pay to raise. The plan only decides how many days the rules look at.
 
@@ -65,7 +65,9 @@ A player who deletes their account leaves every group at once. Deleting a game d
 
 ## What a group cannot filter
 
-Store page visits, downloads, plays from the browser player and sales are not kept for each player of the game, so they cannot follow a group. Purchases that belong to a player are kept with that player, so a rule and a cohort table can use them. A histogram cannot follow one yet.
+Store page visits, downloads, plays from the browser player and sales are not kept for each player of the game, so they cannot follow a group. Purchases that belong to a player are kept with that player, so a rule and a cohort table can use them. For the same reason the funnel **Store to first play** has no group. A funnel of one group cannot compare two builds at the same time.
+
+A histogram of playtime or sessions can follow a group. Ranges with too few players of the group are joined into wider ones. A histogram of earnings or of an event field cannot follow one yet.
 
 ## Limits
 
@@ -99,6 +101,6 @@ curl https://api.blazium.online/api/v1/private/games/<game_uid>/analytics/segmen
 
 Time is in seconds and money in US cents. "Did not do an event" is `at_most` 0.
 
-Send the `uid` of a group as `segment` to `POST /api/v1/private/analytics/query` or `POST /api/v1/private/analytics/cohorts`. The answer names the group, its size and its day. A hidden number is `null` and has `hidden` with `too_few_players` or `too_close`. `hidden_groups` counts the rows of the whole game that are left out because too few players of the group are in them, or none.
+Send the `uid` of a group as `segment` to `POST /api/v1/private/analytics/query` or `POST /api/v1/private/analytics/cohorts`, and to `/analytics/funnels/query` or `/analytics/histogram` of one game. The answer names the group, its size and its day. A hidden number is `null` and has `hidden` with `too_few_players` or `too_close`. `hidden_groups` counts the rows of the whole game that are left out because too few players of the group are in them, or none.
 
-An agent uses `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_retention` and `query_cohorts`. See the [MCP reference](../mcp/reference.md).
+An agent uses `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_analytics_histogram`, `query_funnel`, `query_retention` and `query_cohorts`. See the [MCP reference](../mcp/reference.md).

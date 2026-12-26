@@ -43,6 +43,7 @@ Every conversion and drop-off rate includes **both the percentage and its exact 
 
 You can filter any funnel query by **date range** (UTC), **origin** (`players`, `all`, `tester`, `developer`, `server`), **build**, **country**, **platform**, or **first build** (`first_build`).
 
+- **Player group (`segment`):** Follow only the players of one [saved group](./player-groups.md). A step with too few players of the group is hidden, not 0. **Store to first play** and the comparison of two builds have no group.
 - **Breakdown (`breakdown`):** Split the funnel by `build`, `country`, `platform`, or `first_build` to compare conversion across segments.
 - **Side-by-side build comparison (`compare_builds`):** Pick two builds to view per-step counts, conversion rates, and percentage-point (`pp`) deltas side by side.
 - **CSV export:** Download results from the Funnels page, send `Accept: text/csv` (or `format: "csv"`) to the query endpoint, or run `chauffeur analytics funnels query --csv`.
