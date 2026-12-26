@@ -54,7 +54,7 @@ The edit page has a tab for each part of the project. Links such as `/edit/my-ga
 | **Admins**, **Deploy keys**, **Game keys** | See [Team and keys](./team-and-keys.md). |
 | **Builds** | See [Builds and reports](./builds-and-reports.md). |
 | **MCP** | Connect an AI agent to this project. See [MCP](../mcp/index.md). |
-| **Mod settings** | Mods and plugins only: the install folder, the mod loader and install instructions. |
+| **Mod settings** | Mods and plugins only: the install folder, the mod loader, the versions of the game it was made for and install instructions. |
 | **Press kit** | Facts, links, quotes and team for your public press page. See [Press kit](../press-kit.md). |
 | **Player tags** | Tags players suggested. Hide any you don't want shown. |
 | **Links** | Other listings this project uses or works with, and pages on other stores, shown under **Also on**. |

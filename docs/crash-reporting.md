@@ -162,7 +162,7 @@ The test sends a marker with your public app and build IDs. It needs no sign-in 
 | A receipt but no player crashes | Look under **Setup tests**. Switch back to **Players** when you want to see reports from a public release. |
 | Unknown app or build | Compare the project and build IDs with **Builds**. Check that the exported manifest was registered for the same OS, architecture and channel. See [Export and register the build](#export-and-register-the-build). |
 | Reporting disabled | Check the project settings and any school restrictions. Respect the player's consent choice. Changing the build ID will not enable reporting. |
-| Too many requests | Open **Crashes > Daily limits**. Check the setup test allowance and reset time. If the limit is still available, wait before trying again. |
+| Too many requests | Open **Crashes > Limits and storage**. Check the setup test allowance and reset time. If the limit is still available, wait before trying again. |
 | A report arrived without a dump or log | Setup tests have no files. For a real crash, first check what the player chose to include and whether the file allowance was reached. Keep any unsent files for a retry. |
 
 **Crashes > Set up** shows each part with the last time it worked: a build, a launch, a setup test, a crash, its dump, symbols and a readable stack. It also names the reports that were refused in the last week, with the fix.
@@ -471,11 +471,13 @@ Lists, counts and dates of reports stop at your plan's history. The first date a
 
 ### What was removed from a report
 
-We look for email addresses, IP addresses, Steam IDs, passwords, keys and the user name in a folder path, and take out what we recognise before we store the message, the tags, the custom data, the steps and the log. A mark such as `<email>`, `<user>` or `<redacted>` stays in its place. A name, an address or a password written in an unusual form can stay, so do not write secrets into your game's log.
+We look for email addresses, IP addresses, Steam IDs, passwords, keys and the user name in a folder path, and take out what we recognise before we store the message, the tags, the custom data, the steps and the log. A mark such as `<email>`, `<user>` or `<redacted>` stays in its place. The page of a report names what was removed. A name, an address or a password written in an unusual form can stay, so do not write secrets into your game's log.
+
+**Remove fields of your own.** Under **Edit -> Webhooks -> Fields to remove from crash reports**, name up to 50 fields, one per line, such as a tag or a key of your custom data. The field goes from each new crash report before it is stored, at every depth, and capital letters make no difference. An AI tool can set the list with `set_crash_reporter` and `redact_fields`. Reports that are already stored, the dump and the log do not change. Fields the service needs, such as `scene` or `tags`, cannot be removed.
 
 A **memory dump** is stored as the game wrote it. It holds the call stacks and a part of the game's memory at that moment, so it can hold a chat message, a file path, a name or a token that the game had in use. Only the owner, accepted project managers and the keys they make can download it. Keep it private, and delete the report when you no longer need it.
 
-A daily clean-up deletes a report with its files five years after it arrived.
+A daily clean-up deletes a report with its files five years after it arrived. The page of a report shows the date.
 
 ### Which fields you can filter
 
@@ -496,6 +498,8 @@ Open a problem and choose **Delete this report** or **Delete this problem**. The
 
 The owner of the game can do this at once. When a project manager asks for it, the owner has to approve it. We keep a record of who deleted what and when, but nothing from the reports. If the same crash happens again, it starts as a new problem.
 
+To delete many reports, open **Limits and storage** and choose a version, some days, or both. The page first counts the reports and files, also those older than your plan shows. Then you type the name of the game. For one installation, open a report of it, choose the link to the other reports from this installation, and then **delete the reports of this one**. The same rules apply: a manager needs the owner's yes, and AI tools cannot do it.
+
 Bug tickets stay, but a dump, log or picture they shared with a deleted report is gone.
 
 ### Status of a problem
@@ -510,6 +514,37 @@ Bug tickets stay, but a dump, log or picture they shared with a deleted report i
 Releases are ordered by when they were uploaded or promoted to a channel, not by version number. Reports from the fixed version or an older one do not bring a problem back.
 
 The owner and accepted project managers can change the status, assign a problem to somebody on the team, write a note, and correct who sent the reports. Every change is kept in the history.
+
+### Play sessions
+
+A play session is one run of the game, from start to end. It answers what crash reports alone cannot: how many runs ended without a crash, and what happened in a run before its crash.
+
+**Today a game sends play sessions only from its own code.** Blazium Engine does not send them by itself yet. This is planned for engine 0.9.150. Until your game sends sessions, the list is empty.
+
+**Play sessions** in the row of crash views opens the list. Each session shows its start, length, version, system, last scene, crashes, errors and ending:
+
+| Ending | Meaning |
+|--------|---------|
+| Closed normally | The game said that it closes |
+| Crashed | The game crashed, or a crash report names this session |
+| Froze | The game stopped responding and was closed |
+| Ended without closing | The game went silent, for example after a power cut. If the player was only offline, the ending is corrected when the missing data arrives |
+| Running | The game sent something in the last minutes |
+
+Open a session to see its launch events, game events, crashes and bug reports in the order they happened. A crash report whose run was recorded links to its session.
+
+A session never says who played. Only players who agreed to a record of play sessions are counted, and class projects have none. Sessions stop at your plan's history and are deleted after five years, or with the player's data.
+
+#### Send play sessions from your own code
+
+Ask the player first. Agreeing to usage statistics in an older version of your game does not cover this record, so show the choice again. [A text that you can use](./analytics/consent.md#ask-about-play-sessions-and-the-random-id).
+
+1. Send your [launch events](./analytics/launch-events.md) in a `partial` batch with `session_id`, `install_id` and `anonymous`, and add `"sessions_agreed": true` beside `events`.
+2. Send the event `session_alive` with the same `session_id` once a minute while the game runs. Put `scene` and `errors`, the number of script errors so far, in its `properties`. It does not count toward your event limit and is not kept as an event.
+3. Send `session_end` when the game closes.
+4. Add `play_session_id` to a crash report. It joins the session that the launch events made. A crash report alone makes no session, so send `session_start` before the game does anything else.
+
+After three missing signs of life the session counts as ended without closing. A game that never sends `session_alive` gets six hours.
 
 ## Reading crashes
 
@@ -536,7 +571,7 @@ In a [connected client](./connectors.md), the `blazium-games-debug-crash` skill 
 
 ### Daily limits
 
-Reports from players, from your own servers and from setup tests have their own daily limits, and so do the files. **Crashes > Daily limits** shows how much of each is used, when there is room again, and how many reports of the last 30 days were refused and why. The page shows a notice when a limit is nearly full.
+Reports from players, from your own servers and from setup tests have their own daily limits, and so do the files. **Crashes > Limits and storage** shows how much of each is used, when there is room again, and how many reports of the last 30 days were refused and why. It also shows how many reports are stored, how old the oldest one is, since when your plan shows them, when the daily clean-up last ran, and what was deleted last. The page shows a notice when a limit is nearly full.
 
 ## Pulling crashes with chauffeur
 
