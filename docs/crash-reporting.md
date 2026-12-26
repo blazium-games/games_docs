@@ -281,7 +281,7 @@ A report names what is still missing. `missing_modules` lists each file of the c
 
 Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. `web_errors` in the same settings is a separate switch: it lets the browser player [ask players for error reports](./script-errors.md#errors-in-the-browser-player). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
-You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
+You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. A Slack webhook URL (`https://hooks.slack.com/services/...`, or `hooks.slack-gov.com`) gets the same words as text. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 
 ```json
 {
@@ -305,7 +305,11 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 
 A URL is included only for a file that is already stored. `dump_url`, `log_url`, and `stack_url` use the same signature as a private object: base64 HMAC-SHA1 of `GET\n\n\n{expires}\n/{path}`, with `path` like `games/<game uid>/crashes/<crash id>/log`. `GET` that URL to download the file. A bad or expired signature is rejected. If the file is not stored yet, the response is not found.
 
-A report with no files is delivered as soon as it is accepted. A report with files is delivered once they have arrived and its stack is read, at most two minutes later. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+A report with no files is delivered as soon as it is accepted. A report with files is delivered once they have arrived and its stack is read, at most two minutes later. Each URL is posted up to three times, and a 2xx stops the retries. If that fails, the message is sent again each minute, up to eight rounds in all. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+
+#### An address that stops working
+
+When nothing has arrived at an address for more than a day and at least ten rounds failed, the address is paused and gets no more messages. The others go on. **Edit -> Webhooks** shows since when it is paused and the last answer, and `last_delivery` in `get_crash_reporter` has the same as `paused_at`, `failures` and `failing_since`. Repair the receiver, then press **Send test alert**: a test that arrives turns the address on again. Messages from the time of the pause are not sent later.
 
 ### Crash and build alerts
 
@@ -319,6 +323,25 @@ An alert is one message when a problem starts and one when it ends, not one for 
 
 Problems that were already there when alerts were turned on give no message. You get one when they end and come back.
 
+You can turn each of these messages off on its own under **Send a message about**, and also `crash.ready`, the message about every single report. The MCP events always have all of them.
+
+#### Your own crash alerts
+
+Under **Your own crash alerts** you choose what else you want to hear about. The event is **`crash_rule.matched`**, with `rule_id`, `rule_name` and `when` in `details`.
+
+| `when` | You get an alert when |
+|--------|------------------------|
+| `problem` | One problem has at least `count` crash reports within `hours`. There is one alert for each problem. Ignored problems are left out |
+| `all` | All crashes together reach `count` reports within `hours` |
+| `symbols` | A build on one of your channels crashed with a minidump in the last 7 days, and no symbols were uploaded for it |
+| `daily_limit` | 80% of a daily limit for crash reports is used up |
+
+`count` is from 2 to 1000000 and `hours` from 1 to 168. The first two can be limited to a `version`, a `channel` and a `platform`, and `symbols` to a channel and a platform. Only crashes of players count, not your own runs, tests or game servers. The rules are checked every five minutes. An alert about a number ends when it is below half of `count`, so it does not repeat while the number moves around your limit. A game can have 25 rules, together with the [rules about player numbers](./analytics-alerts.md).
+
+#### Alerts that were held back
+
+In quiet hours, or over your limit for an hour or a day, an alert is stored but not sent. As soon as messages may go out again, one message tells what you missed, at most once an hour. Its `event` is **`alerts.held_back`**, with `count`, `reasons` and the list `alerts`; `over` is true for a problem that ended in the meantime. [Alerts about player numbers](./analytics-alerts.md) wait on their own and are not in it. A message about a single crash report that is over the limit is not sent later.
+
 #### What changed for your webhooks
 
 In December 2026 alerts were turned on for every game. If a script of yours reads the messages, check these points:
@@ -327,11 +350,11 @@ In December 2026 alerts were turned on for every game. If a script of yours read
 - A crash message now has `"event": "crash.ready"`, a `settings_url`, and details of its crash group when it has one. It comes once the files are there, so up to two minutes later than before.
 - A crash with only a log is sent too.
 
-To get crashes only, turn the alerts off on **Edit -> Webhooks**.
+To get crashes only, turn the other messages off under **Send a message about** on **Edit -> Webhooks**.
 
 ### Check a webhook signature
 
-Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. A Discord webhook is not signed. Bug report webhooks use the same header with the bug reporter's own key.
+Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. Discord and Slack webhooks are not signed. Bug report webhooks use the same header with the bug reporter's own key.
 
 ```js
 import { createHmac, timingSafeEqual } from "node:crypto";
