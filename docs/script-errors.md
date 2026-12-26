@@ -48,6 +48,38 @@ Use the [Godot plugin](https://github.com/blazium-games/games_plugin) 1.4.0 or n
 - **Unclean exits** work in every supported version. A run that crashed, was ended from outside or lost power is one `UNCLEAN_EXIT` at the next start, with its last scene and build. There is no stack.
 - Script errors follow the `errors` choice of the player, and unclean exits follow `crashes`. The text of an error is sent only after the player accepted `errors` with `set_consent()`.
 
+## Unity
+
+Use the [Unity package](https://github.com/blazium-games/games_unity) 2.7.0 or newer. It reports C# exceptions that nothing in your game caught. It is off by default.
+
+```csharp
+BlaziumAnalytics.Configure("<game_uid>", "<build_id>");
+BlaziumErrors.Enable();
+// after you asked the player
+BlaziumAnalytics.SetConsent(crashes: false, errors: true, performance: false, usage: false);
+```
+
+- Nothing is kept or sent before the player accepts `errors`. The text of the exception is part of the report.
+- On Windows and Linux call `SetConsent` at each start.
+- File and line are only there in builds that have them, such as development builds. Other builds send the names of the functions.
+- Keep a **Blazium > Analytics Session** or a `BlaziumTick` in the scene, or nothing is sent.
+- It does not work in the editor or in browser games, and it does not catch native crashes.
+
+### Check a Unity build
+
+Use a private development build with a registered build ID. Add these methods to a component in a test scene and wire each to its own button. Separate methods make the errors easy to distinguish even when the dashboard groups similar messages.
+
+```csharp
+public void CheckDeclined() { throw new System.Exception("Reporting check A"); }
+public void CheckAccepted() { throw new System.Exception("Reporting check B"); }
+```
+
+1. Decline error reporting in the build. Press the button for `CheckDeclined`. Check that **Errors** has no entry for that method.
+2. Restart, accept error reporting and press the button for `CheckAccepted`. Keep the game running so the sender can finish.
+3. Open the game's **Errors** page. Look for `CheckAccepted` in the stack. The first method should still be absent. The crash count should stay the same.
+
+Remove both buttons and methods before publishing. Keep personal data out of exception messages.
+
 ## Errors in the browser player
 
 Turn on **Ask browser players for error reports** on the listing's **Edit -> Webhooks** tab, or set `web_errors` with `set_crash_reporter`. It is off by default and does not depend on the crash webhooks. It covers every engine and needs no code. While it is off, the page neither asks nor sends.
@@ -121,7 +153,22 @@ Errors with the same type, and the same files and functions at the top of the st
 
 Each group has its place, stack, count, number of runs, builds, and when it was first and last seen. The line and stack are from the newest report, and `build_id` tells you its build.
 
-Filter with `build_id`, `scene`, `os`, `origin`, `since` and `until`. `scene` is a path such as `res://levels/harbor.tscn`, or the name of a scene file such as `harbor`. Only the scene of the newest report of a place is known. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
+Filter with `status`, `build_id`, `scene`, `os`, `origin`, `since` and `until`. `scene` is a path such as `res://levels/harbor.tscn`, or the name of a scene file such as `harbor`. Only the scene of the newest report of a place is known. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
+
+## Work through the errors
+
+Open an error on the **Errors** page to give it a status, an assignee and a note. It works as it does for [crash groups](./crash-reporting.md#status-of-a-problem), and the page keeps a history of who changed what.
+
+| Status | What happens next |
+| --- | --- |
+| Open | Every new error starts here |
+| Fixed | Choose the version with the fix, or leave it to your next release. When a later release has the error, it becomes **Came back** |
+| Ignored | It is left out of the open errors until you open it, until a date, or for a number of new errors. Then it is open again |
+
+Counts go on in every status. Errors from a developer or a test do not change a status by themselves.
+
+- **MCP**: `get_script_error` reads one error with its history, and `update_script_error` changes it
+- **API**: `GET` and `PUT /api/v1/private/games/{game_id}/errors/{error_uid}`. A change needs `mcp:crash.write` and the `revision` you read. If somebody changed the error since, the answer is `409`
 
 ## Limits
 

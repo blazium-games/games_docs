@@ -7,9 +7,26 @@ description: Join a school on Blazium Games, invite teachers, keep personal clas
 
 Open [Schools](https://blazium.games/schools) from **Settings** or your dashboard. Your teacher status belongs to your account. Each school separately controls access to its own classes.
 
-New here? Go through this page in order: join a school, [check the privacy side](#prepare-the-privacy-review), set up a class, make teams and set a milestone. For a first lesson without student accounts, take the [lesson kit](./lesson-kit.md). If your course uses Unreal Engine, read [Teach with Unreal Engine](./unreal-course.md) too.
+Choose where to start.
+
+- **I have an invitation.** [Join the school](#join-a-school) with the invited account.
+- **I teach here and need access.** [Request school access](#request-school-access) with a verified account.
+- **I am a student.** [Join a class](./class-enrollment.md#join-as-a-student) with the details your teacher gave you.
+- **I want to try a lesson first.** Use the [lesson kit](./lesson-kit.md) without student accounts. For an Unreal course, see [Teach with Unreal Engine](./unreal-course.md).
 
 Before using a computer lab, share the [campus network guide](./campus-network.md) with IT and test a class project on a student profile.
+
+## Request school access
+
+1. Sign in with your verified account. Open [Request school access](https://blazium.games/schools#access-request) and select **Start a request**.
+2. Enter the school name, HTTPS website, two-letter country code and school type. Add your role, course, game engine, expected student count and start date. Leave out student names and identity documents.
+3. Answer the age question. Requests involving students under 18 go on hold. Those students cannot enrol.
+4. If the school already exists, you can allow staff to share your verified email address with its administrators for an invitation. This checkbox is optional.
+5. Select **Submit request**. Return to **Schools** to check the result before submitting another request.
+
+If you see **Staff need more information**, read the question, update the details and select **Send answer**. To stop a pending request, select **Withdraw request** and then **Confirm withdrawal**.
+
+After approval, select **Manage school**. [Invite other teachers](#invite-and-manage-teachers), [review student data](#prepare-the-privacy-review) and [set up your first class](#set-up-a-class-for-a-new-term). If staff referred you to an existing school, wait for its invitation.
 
 ## Join a school
 
