@@ -103,7 +103,7 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
-Official export templates from **0.9.99+** (Blazium 4.8 line) and **0.6.1012+** (Blazium 4.3 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter")` and `Engine.has_singleton("Analytics")`.
+Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter")` and `Engine.has_singleton("Analytics")`.
 
 Desktop official template archives also carry verified **crash reporter 0.1.13+** binaries for Windows and Linux (`x86_64` and `x86_32`). Earlier crash reporter releases (0.1.12 and older) can close as soon as they open and are rejected by the exporter.
 
@@ -121,7 +121,7 @@ Desktop official template archives also carry verified **crash reporter 0.1.13+*
 1. Open **Project > Export** and pick a Windows, Linux, or Web preset. The export dialog displays separate warnings if any required piece is missing:
    - Missing game ID (link the project in Blazium Hub)
    - Missing or invalid project version / build ID
-   - Template missing `crash_reporter` or `analytics` (upgrade to templates `0.9.99+` / `0.6.1012+`, or select a custom template built with `crash_reporter=yes analytics=yes`)
+   - Template missing `crash_reporter` or `analytics` (upgrade to templates `0.9.125+`, or select a custom template built with `crash_reporter=yes analytics=yes`)
    - Missing or outdated (`< 0.1.13`) crash reporter binary
 2. On Windows and Linux presets, **Blazium > Bundle Crash Reporter** defaults to **Use project setting**, which automatically locates, verifies (PE/ELF architecture, minimum version `0.1.13`, and SHA-256), and copies `crash_reporter.exe` or `crash_reporter` beside the exported executable and inside `.zip` exports. You can also point **Crash Reporter Source Path** at a verified local binary.
 3. Export the game. When manifest generation is enabled, the Editor writes `<game>.blazium-build.yml` beside the exported executable or archive without overwriting hand-written manifests.
