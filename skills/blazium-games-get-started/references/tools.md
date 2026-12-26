@@ -121,7 +121,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `get_crash_overview` | `uid`, `days`, `build_id`, `os`, `scene`, `origin` | `mcp:crash.read` | Crashes of the last 7, 14 or 30 days against the days before, with the largest, new and returned groups |
 | `get_crash_setup` | `uid` | `mcp:crash.read` | Which parts of crash reporting have worked, and what was refused in the last week |
 | `get_crash_usage` | `uid` | `mcp:crash.read` | Crash reports of the last 24 hours against the daily limits, and refused reports with the reason |
-| `list_play_sessions` | `uid`, optional `ending`, `build_id`, `version`, `platform`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Runs of the game, how each ended, and the share without a crash |
+| `list_play_sessions` | `uid`, optional `ending`, `build_id`, `version`, `platform`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Runs of the game, how each ended, and the share without a crash. Empty until the game sends sessions |
 | `get_play_session` | `uid`, `session` | `mcp:crash.read` | One run with its crashes, and with its events (`mcp:analytics.read`) and bug reports (`mcp:bugs.read`), in order |
 | `list_script_errors` | `uid`, `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Script errors that did not end the game, by place, with the stack, counts per build and runs. Not part of any crash number |
 | `get_script_error` | `uid`, `error` | `mcp:crash.read` | One script error: stack, builds, systems, status, assignee, note, history and `revision` |
@@ -134,7 +134,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `query_metrics` | `uid`, `metric`, `statistic`, `step`, `group_by`, `build`, filters, `next` | `mcp:analytics.read` | One metric over time, at most 100 points a page |
 | `compare_builds` | `uid`, `build_a`, `build_b`, `metrics`, filters | `mcp:analytics.read` | Launch health, metrics and new crash groups of two builds |
 | `find_performance_issues` | `uid`, `metric`, `worst`, `build`, filters | `mcp:analytics.read` | Worst scenes, GPU families and single windows |
-| `get_crash_reporter` / `set_crash_reporter` | `uid`, and for set: `enabled`, `web_errors`, `webhooks`, `refresh_signing_key` | `mcp:crash.read` / `mcp:crash.write` | Per-game crash webhooks. `web_errors` is a separate switch: the browser player asks players for error reports. The signing key is never returned by `get_crash_reporter` and is not the bug reporter key |
+| `get_crash_reporter` / `set_crash_reporter` | `uid`, and for set: `enabled`, `web_errors`, `webhooks`, `redact_fields`, `refresh_signing_key` | `mcp:crash.read` / `mcp:crash.write` | Per-game crash webhooks. `web_errors` is a separate switch: the browser player asks players for error reports. `redact_fields` replaces the list of up to 50 field names that are removed from every new crash report. The signing key is never returned by `get_crash_reporter` and is not the bug reporter key |
 | `get_build_provenance` | `uid`, `file_uid` | | Uploader, deploy key reference, upload time, checksum, and scan history of a file |
 | `list_reviews` | `uid`, `unreplied`, `page` | | Player reviews with the summary (enjoyed, quality average and counts, would play with friends) |
 | `reply_to_review` | `uid`, `review_uid`, `text` | write | Public reply to a review; empty text removes it |
