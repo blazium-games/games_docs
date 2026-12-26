@@ -393,7 +393,7 @@ The [games_plugin](https://github.com/blazium-games/games_plugin) addon targets 
 ```gdscript
 blazium.set_consent({"crashes": true, "errors": true, "performance": true, "usage": true})
 blazium.level_complete("w1-3", {"score": 120, "seconds": 48})
-blazium.item_used("health_potion", {"amount": 1})
+blazium.item_used("health_potion", "potion", 1)
 ```
 
 - When running inside Blazium Engine with the native `Analytics` singleton available, the plugin delegates to `Analytics` so events and sessions are never sent twice.

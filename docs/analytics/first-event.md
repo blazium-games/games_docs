@@ -58,7 +58,9 @@ On Windows, run it in Git Bash. PowerShell and the command prompt read the quote
 ```gdscript
 extends Node
 
-var blazium := BlaziumGames.new()
+const Games := preload("res://addons/blazium_games/blazium_games.gd")
+
+var blazium := Games.new()
 
 func _ready() -> void:
 	blazium.prefer_engine_analytics = false # Only needed in Blazium Engine.

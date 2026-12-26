@@ -28,7 +28,9 @@ In **Project Settings**, turn on `blazium/analytics/require_user_consent`. Then 
 ```gdscript
 extends Node
 
-@onready var blazium: BlaziumGames = $BlaziumGames
+const Games := preload("res://addons/blazium_games/blazium_games.gd")
+
+@onready var blazium: Games = $BlaziumGames
 
 func _ready() -> void:
 	if not blazium.is_consent_set():
