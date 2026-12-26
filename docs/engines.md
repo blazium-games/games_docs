@@ -40,7 +40,9 @@ java.lang.RuntimeException: Unable to instantiate activity ComponentInfo{com.exa
 java.lang.ClassNotFoundException: Didn't find class "com.godot.game.app.BlaziumApp"
 ```
 
-The export writes the wrong name of the start class into the game. A fixed engine version is coming. Until then, add one file to your project:
+The export writes the wrong name of the start class into the game. **Blazium Engine 0.9.149 fixes this.** Update the editor and the export templates, delete the folder `android/build` if your project has one, and export again. If you changed files in that folder, keep a copy and add your changes to the new one.
+
+If you cannot update yet, add one file to your project:
 
 1. In the Android export preset, turn on **Use Gradle Build**.
 2. Export once. This puts the build template into the folder `android/build` of your project.
@@ -57,7 +59,7 @@ The export writes the wrong name of the start class into the game. A fixed engin
 
 We tested this with Blazium Engine 0.9.142 and an APK, on Android 16 emulators with memory pages of 4 KB and 16 KB. We have not tested it with an AAB, on a real phone, or with the versions before 0.9.142.
 
-When you update to the fixed version, delete the file.
+When you update to 0.9.149 or newer, delete the file. We exported a small game with the public 0.9.149 as an APK and as an AAB. Both start on the same emulators without the file.
 
 ## Godot
 

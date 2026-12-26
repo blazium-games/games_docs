@@ -77,7 +77,7 @@ The Pipeline Builder takes passwords only as arguments. Other users of the same 
 
 ## Google Play
 
-**Before you upload:** games exported with Blazium Engine 0.9.83 to 0.9.142 close at the start. Add [this file](./engines.md#android-start-crash) first.
+**Before you upload:** games exported with Blazium Engine 0.9.83 to 0.9.142 close at the start. Use 0.9.149 or newer, or add [this file](./engines.md#android-start-crash) first.
 
 Export an Android App Bundle (AAB) with the Gradle build, then:
 
