@@ -94,6 +94,20 @@
     "duration_ms",
     "currency_cents"
   ],
+  "batch_fields": [
+    {
+      "name": "partial",
+      "type": "bool",
+      "required": true,
+      "description": "Always true. Each invalid event is refused on its own."
+    },
+    {
+      "name": "sent_at",
+      "type": "int",
+      "required": false,
+      "description": "Unix seconds on the sender's clock when the request is sent, new for each retry. If it differs from the service's clock by more than 5 minutes, the service adds the difference to every client_time in the batch before it checks the limits."
+    }
+  ],
   "envelope_fields": [
     {
       "name": "event",

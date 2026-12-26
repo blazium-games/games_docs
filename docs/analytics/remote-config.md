@@ -1,7 +1,7 @@
 ---
 title: Remote config
 sidebar_position: 7
-description: Change settings of a game that is already out, without a new build, in Godot and Unity.
+description: Change settings of a game that is already out, without a new build, in Godot, Unity and Unreal.
 ---
 
 # Remote config
@@ -52,11 +52,21 @@ public class GameSettings : MonoBehaviour
 }
 ```
 
+In Unreal, from plugin version 2.7.0. In Blueprints, use the nodes under **Blazium > Remote Config**:
+
+```cpp
+FBlaziumRemoteConfig::Updated.AddLambda([]()
+{
+	const double Gold = FBlaziumRemoteConfig::GetNumber(TEXT("start_gold"), 100);
+});
+FBlaziumRemoteConfig::Fetch();   // once, after InitClient or ConfigureAnalytics
+```
+
 There are calls for text, numbers, true or false, and JSON. You get your fallback until there is an answer, or when the value has another type.
 
 ## Good to know
 
 - **How often:** the game asks again every five minutes. The last answer is kept on the device for a start without network.
 - **Consent:** it works for every player, also after a no to analytics. Only players who agreed to usage events can be in an [A/B test](./ab-tests.md). See [consent and children](./consent.md).
-- **Build ID in Unity on Windows and Linux:** the launcher tells the game which build runs. If your game also starts without the launcher, put `"build_id"` into `game.blaze`. Without a build ID, `Fetch` answers `missing_build` and you get your fallbacks.
+- **Build ID in Unity and Unreal on Windows and Linux:** the launcher tells the game which build runs. If your game also starts without the launcher, put `"build_id"` into `game.blaze`. Without a build ID, `Fetch` answers `missing_build` and you get your fallbacks.
 - **No secrets:** every player can read the values. Do not put keys or passwords there.

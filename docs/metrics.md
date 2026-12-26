@@ -43,13 +43,22 @@ Return `null` to drop the batch. Set the filter in an autoload, so that it is st
 
 ## Measure your own numbers
 
-The Godot addon from version 1.7.0 and the Unity package from version 2.8.0 have three calls for numbers of your own. They add the values up, send them every 5 minutes and try again after a failed request. The other engines [send the windows themselves](#send-windows).
+Blazium Engine from version 0.9.149, the Godot addon from version 1.7.0, the Unity package from version 2.8.0 and the Unreal plugin from version 2.7.0 have three calls for numbers of your own. They add the values up, send them every 5 minutes and try again after a failed request. The other engines [send the windows themselves](#send-windows).
 
 | Call | Use it for |
 | --- | --- |
 | count | Things that add up, such as shots fired |
 | gauge | A level that goes up and down, such as enemies alive |
 | distribution | Anything you want percentiles of, such as a loading time |
+
+In Blazium Engine, turn on `application/analytics/enabled` and `application/analytics/performance/custom` in **Project Settings**. Then call:
+
+```gdscript
+Analytics.set_metric_attributes({"difficulty": "hard"})
+Analytics.count("shots_fired", 1, "count", {"weapon": "bow"})
+Analytics.gauge("enemies_alive", 12)
+Analytics.distribution("level_load_time", 840, "ms")
+```
 
 In Godot, with the `BlaziumGames` node in the scene:
 
@@ -73,12 +82,24 @@ BlaziumMetrics.Gauge("enemies_alive", 12);
 BlaziumMetrics.Distribution("level_load_time", 840, "ms");
 ```
 
+In Unreal, also as Blueprint nodes under **Blazium > Metrics**:
+
+```cpp
+FBlaziumMetrics::Enable(TEXT("<game_uid>"), TEXT("<build_id>"));
+FBlaziumApi::Get().SetConsent(TEXT("{\"crashes\":false,\"errors\":false,\"performance\":true,\"usage\":true}"));   // after you asked the player
+FBlaziumMetrics::SetAttributes(TEXT("{\"difficulty\":\"hard\"}"));
+
+FBlaziumMetrics::Count(TEXT("shots_fired"), 1, TEXT("count"), TEXT("{\"weapon\":\"bow\"}"));
+FBlaziumMetrics::Gauge(TEXT("enemies_alive"), 12);
+FBlaziumMetrics::Distribution(TEXT("level_load_time"), 840, TEXT("ms"));
+```
+
 - **Attributes** set once, such as the difficulty, go with every value. Use a few fixed values, up to 8 attributes for each metric.
-- **Consent:** both follow `performance`, and a no deletes what waits on the device. Unity keeps nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
-- **Devices:** a comparison of two builds needs [20 devices in each](#how-sure-is-the-answer). In Godot, set `anonymous_analytics = false` to send the install ID of players who accept `usage`. Unity sends it on Android, iOS, tvOS and macOS, but not on Windows and Linux.
-- **Not counted?** A call returns `false`, and the Output panel or the Console says why.
-- `flush_metrics()` in Godot and `BlaziumMetrics.Flush()` in Unity send at once, which helps in a test.
-- The Unity calls do not work in a browser game.
+- **Consent:** all of them follow `performance`, and a no deletes what waits on the device. Blazium Engine, Unity and Unreal keep nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
+- **Devices:** a comparison of two builds needs [20 devices in each](#how-sure-is-the-answer). In Godot, set `anonymous_analytics = false` to send the install ID of players who accept `usage`. Unity and Unreal send it on Android, iOS and macOS, but not on Windows and Linux.
+- **Not counted?** A call returns `false`, and the Output panel, the Console or the Output Log says why.
+- `flush_metrics()` in Godot and `BlaziumMetrics.Flush()` in Unity and `FBlaziumMetrics::Flush()` in Unreal send at once, which helps in a test.
+- The Unity and Unreal calls do not work in a browser game.
 
 ## Send windows
 

@@ -22,8 +22,8 @@ const ENGINES = {
     hash: ["sha512", "3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"],
   },
   blazium: {
-    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.142/BlaziumEditor_v0.9.142_linux.x86_64.zip",
-    hash: ["sha256", "e04078e548402284a2f90ac59e2936bf76c28e37b582687048284dd2a68e69d0"],
+    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.149/BlaziumEditor_v0.9.149_linux.x86_64.zip",
+    hash: ["sha256", "bbdf94932ebb3d6ecf7f303a980ab891e8772711380a2d9d1d192914f2374fb1"],
   },
 };
 const GAME = "11111111-1111-4111-8111-111111111111";

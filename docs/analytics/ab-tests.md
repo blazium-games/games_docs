@@ -32,7 +32,7 @@ Up to five tests of a game can run at the same time.
 
 Only players who agreed to usage events. Everybody else always gets the normal version: players who said no or were not asked, class projects, and child sessions. If a player says no later, the game goes back to the normal version and forgets the test. See [consent and children](./consent.md).
 
-The web SDK, the Godot addon and the Unity package from version 2.9.0 do this for you, and name the test in each event. In your own client, send `experiments` from the config answer along with your events, as an object with the test and the version.
+The web SDK, the Godot addon, the Unity package from version 2.9.0 and the Unreal plugin from version 2.7.0 do this for you, and name the test in each event. In your own client, send `experiments` from the config answer along with your events, as an object with the test and the version.
 
 ## Read the result
 
