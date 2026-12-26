@@ -69,7 +69,7 @@ function samples() {
 }
 
 // These need the classes of Blazium Engine. All others must work in both.
-const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames|Newgrounds|GameDistribution|Playgama)\b/.test(code);
+const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames|Newgrounds|GameDistribution|Playgama|YouTube|Discord|Telegram|Meta)\b/.test(code);
 
 // A sample is a whole script, some functions, or some lines of a function.
 function wrap(code) {
