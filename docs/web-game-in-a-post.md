@@ -1,6 +1,6 @@
 ---
 title: Put a web game into a post
-sidebar_position: 4.4
+sidebar_position: 4.5
 description: Show a Web export inside a Ghost or beehiiv post, send a link to e-mail readers, and share a game in Slack.
 ---
 

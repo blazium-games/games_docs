@@ -27,6 +27,7 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Nimble Fox | `deploy nimble-fox upload` | A Nimble Fox account, and Node.js 20 or newer |
 | SideQuest | `deploy sidequest notify` | A listing, and the APK at an `https` address |
 | Nexus Mods | `deploy nexus-mods upload` | A mod page with one file uploaded by hand, and your personal API key |
+| STOVE | `deploy stove upload` | The product in STOVE Studio, and STOVE's [CLI Uploader](https://studiodocs.onstove.com/en/build-management/uploader-cli) |
 
 Which plan covers which platform is on [Plans](./plans.md#publishing-to-other-platforms).
 
@@ -100,6 +101,8 @@ blazium-cli deploy app-store upload game.pkg --app-id 1234567890 --version 1.2.0
 - `--wait` waits until Apple has processed the build, and shows Apple's message if it is refused.
 
 Create an API key in App Store Connect. Put the text of its `.p8` file, or the path, into `BLAZIUM_APP_STORE_KEY`, and its id into `BLAZIUM_APP_STORE_KEY_ID`. A team key also needs `BLAZIUM_APP_STORE_ISSUER_ID`.
+
+For the Mac App Store, turn on **App Sandbox** in the macOS preset before you export. Turn on **Network Client** too if your game goes online, or every connection fails. Then sign the app on a Mac with your App Store certificates and pack it as a `.pkg` file. Apple explains this in [Packaging Mac software for distribution](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution).
 
 ## Microsoft Store
 
@@ -226,6 +229,23 @@ blazium-cli deploy nexus-mods upload mod.zip --file-id 12345 --version 1.2.0
 - `--archive-old` archives the version before.
 - `--set-mod-version` shows the new version number on the mod page too.
 
+## STOVE
+
+STOVE is a store for PC games from South Korea. Its CLI Uploader is a beta tool for Windows and Linux.
+
+```bash
+blazium-cli deploy stove upload ./build --game GM-20A5-67F4E943_IND --description "Version 1.2.0"
+```
+
+1. Create the project and the product in [STOVE Studio](https://studio.onstove.com/en). Copy the game id of the product.
+2. Invite a second STOVE account to your group, only for uploads. It has to sign in with an email address and a password. The tool does not work with mobile OTP or with a Google or Naver sign-in.
+3. Ask store.support@smilegate.com for the caller-detail key of the CLI Uploader.
+4. Put the three values into `BLAZIUM_STOVE_USER`, `BLAZIUM_STOVE_PASSWORD` and `BLAZIUM_STOVE_CALLER_DETAIL`. If the tool is not on `PATH`, put its path into `BLAZIUM_STOVE_UPLOADER`.
+5. Export your game for Windows into a folder of its own and run the command. `--description` takes up to 60 characters.
+6. In STOVE Studio, choose the program that starts the game, then send the build to review.
+
+You need blazium-cli 0.1.54 or newer.
+
 ## Steam and itch.io
 
 ```bash
@@ -261,7 +281,13 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 
 **Ghost and beehiiv.** Show your Web export inside a post on your site. See [Put a web game into a post](./web-game-in-a-post.md).
 
+**Reddit.** The game runs inside a post, and Reddit hosts it. See [Publish a game on Reddit](./reddit.md).
+
 **Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
+
+**Flathub.** Flathub builds your game from a text file, the manifest, that you send as a pull request on GitHub. People review it. You write the manifest, the request and your answers yourself, because Flathub does not take them from AI tools. If the source code of your game is public, Flathub builds the game from that code. Start with [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements).
+
+**WeGame.** This store for mainland China takes games from companies only, and no VR games. A company from another country needs a Chinese publisher, who gets the approval of the government for the game. See [WeGame's questions and answers](https://developer.wegame.com/developer/faq_en.html).
 
 **Any other store.** Export with the preset of its platform and upload the file on the page of the store.
 

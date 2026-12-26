@@ -447,6 +447,27 @@ A report with a log has **Show the log**. The page then shows the last 512 KB of
 
 Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
 
+### What was removed from a report
+
+We look for email addresses, IP addresses, Steam IDs, passwords, keys and the user name in a folder path, and take out what we recognise before we store the message, the tags, the custom data, the steps and the log. A mark such as `<email>`, `<user>` or `<redacted>` stays in its place. A name, an address or a password written in an unusual form can stay, so do not write secrets into your game's log.
+
+A **memory dump** is stored as the game wrote it. It holds the call stacks and a part of the game's memory at that moment, so it can hold a chat message, a file path, a name or a token that the game had in use. Only the owner, accepted project managers and the keys they make can download it. Keep it private, and delete the report when you no longer need it.
+
+A daily clean-up deletes a report with its files five years after it arrived.
+
+### Which fields you can filter
+
+| Field | Filter | Where |
+|---|---|---|
+| Build, scene, sender, time | yes | **Problems**, **Single reports**, `list_crash_groups`, `list_game_crashes` |
+| System | yes | **Problems**, **Single reports**, `list_crash_groups`, `get_crash_overview` |
+| Country, if the player agreed | yes | `list_crash_groups`, `list_game_crashes` |
+| Support code, installation of a known report | yes | **Single reports**, `list_game_crashes` |
+| Title and top lines of the stack, status, assignee | yes | **Problems**, `list_crash_groups` |
+| Time of the crash, play session, engine version, processor, graphics card, message, tags, custom data | shown only | the page of a report, `get_crash` |
+
+The time filters use the time a report arrived.
+
 ### Delete reports
 
 Open a problem and choose **Delete this report** or **Delete this problem**. The second deletes the problem with all its reports, also those older than your plan shows. The memory dumps, logs and pictures go too. You confirm first, and it cannot be undone.

@@ -67,6 +67,10 @@ const sidebars = {
         'deploy',
         'store-uploads',
         'snap-store',
+        'web-portals',
+        'web-meeting-apps',
+        'reddit',
+        'web-game-in-a-post',
         'download-analytics',
         {
           type: 'category',
