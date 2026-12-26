@@ -303,7 +303,48 @@ Before you delete your account, hand over the class projects you own. **Delete a
 
 When a teacher leaves, access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
 
-A suspended school is read-only. Invitations and class changes pause until the school resumes. Closure stops school access and cancels pending invitations while preserving existing work. If teaching access is revoked across your account, contact support before trying to join another school.
+A suspended school is read-only. Invitations and class changes pause until the school resumes. A closed school can't be opened by its teachers, see [Export or close a school](#export-or-close-a-school). If teaching access is revoked across your account, contact support before trying to join another school.
+
+## Export or close a school
+
+Open [Export or close a school](https://blazium.games/schools/closing). The account that owns the school and its admins can make an export. Only the owner can close the school.
+
+### Export the class records
+
+Choose **Make an export**. You get an email when the zip file is ready. Download it within 24 hours, because we delete it after that. You can make up to five exports in 24 hours.
+
+- **In the file:** classes, class lists with names and email addresses, teams and projects, milestones, hand-ins, released marks and feedback, and dates. Each table is there as CSV and as JSON. Builds are links.
+- **Not in the file:** marks that are not released, and who wrote anonymous feedback or playtest answers.
+
+The file holds personal data of students. Keep it where your school keeps its records.
+
+### Close the school
+
+1. Ask your teachers to [offer the projects to the students](./storefront/team-and-keys.md#hand-a-class-project-to-a-student) first. After the school has closed, students can't open a team project that nobody took over.
+2. Make an export if your school must keep its records.
+3. Under **Close the school**, type the name of the school and choose **Close the school**.
+
+The school closes after 60 days. Every teacher, admin and student gets an email with the date. Until then classes go on, but nobody can make a new class or invite a teacher. To stop it, choose **Keep the school open**.
+
+After the 60 days, teachers can no longer open the classes of the school, and a plan that we gave to the school ends. Nothing is deleted, and public project pages stay up. The owner and the admins can still make an export. Contact [support](mailto:support@blazium.games) to open the school again.
+
+### Ask us to delete the class records
+
+The owner can ask for this on the same page once the school is closing or closed. We wait at least 30 days after the request, and never delete before the school has closed. Until we delete the records, the owner can choose **Take the request back**.
+
+| What | What happens |
+| --- | --- |
+| Classes, class lists, teams, milestones, hand-ins, marks, feedback, playtests and showcases | Deleted. This can't be undone. |
+| Accounts of teachers and students | Stay. Teachers keep their teacher status and their personal classes. |
+| Projects | Stay with the account that owns them. |
+| Agreements that people accepted | Stay, as proof of what they agreed to. |
+| The request and the deletion | We keep a record of both, to show who asked and when. |
+
+If nobody asks for it, we keep the class records. The [Privacy Policy](https://blazium.games/privacy-policy#5-retention) says how long we keep other data.
+
+### When a student deletes their account
+
+The team's project and hand-ins stay, without the student's name, username and email address. The same goes for marks. A name that somebody typed in a text stays there. The class lead gets an email that a student left. It does not say who it was.
 
 ## Give a project to a student
 
