@@ -1,12 +1,12 @@
 ---
 title: Symbols
 sidebar_position: 7
-description: Generate Breakpad symbol files for a Blazium or Godot export and upload them with chauffeur so crash reports show function names and lines.
+description: Upload .pdb, .dSYM, ELF or Breakpad symbol files of a Blazium or Godot export with chauffeur, so crash reports show function names and lines.
 ---
 
 # Symbols
 
-A crash dump from a release build only has memory addresses. Breakpad symbol files (`.sym`) map those addresses back to function names, source files and line numbers. Upload them for a build and every crash from that build is stackwalked with them.
+A crash dump from a release build only has memory addresses. Symbols map those addresses back to function names, source files and line numbers. Upload them for a build, and its crashes are read with them.
 
 Symbols are private. Only the game's owner and admins can list or delete them: on the **Builds** tab (open **Symbols and bundle check** under a build) or with MCP `list_build_symbols` and `delete_build_symbols`. Uploading is only possible with chauffeur and the game's deploy key. The same key can download a build's symbols with `chauffeur builds symbols pull <build-id> --dir symbols`, which writes them as `<module>/<DEBUG_ID>/<module>.sym`, the layout `minidump_stackwalk` reads, and checks each file's sha256. Over MCP, `request_symbol_download` returns a one-hour link for one file.
 
@@ -20,36 +20,38 @@ The binary you ship can be stripped, but you need the debug information from the
 
 For Blazium and Godot, use export templates built with debug symbols (for example `debug_symbols=yes`, and `separate_debug_symbols=yes` to keep them out of the shipped binary). Symbols must come from the exact binary you ship; a rebuild of the same source won't match.
 
-## 2. Make .sym files
+## 2. Install dump_syms once
 
-Use `dump_syms`. Mozilla's version runs on every desktop OS and reads PDB, ELF and Mach-O files:
+chauffeur turns your debug files into Breakpad `.sym` files with Mozilla's `dump_syms`. This happens on your computer; your debug files are not uploaded. Install the tool with Rust's `cargo`, or take a ready program from its [releases](https://github.com/mozilla/dump_syms/releases):
 
 ```bash
 cargo install dump_syms
 ```
 
-```bash
-# Windows (from the .pdb or the .exe next to it)
-dump_syms MyGame.pdb > symbols/MyGame.sym
-
-# Linux
-dump_syms MyGame.x86_64 > symbols/MyGame.sym
-
-# macOS
-dump_syms MyGame.app/Contents/MacOS/MyGame.dSYM > symbols/MyGame.sym
-```
-
-Each file must start with a Breakpad `MODULE` line, like `MODULE windows x86_64 3F2A...1 MyGame.pdb`. chauffeur checks this before uploading.
+chauffeur looks for it on `PATH`. For another place, use `--dump-syms <path>`. You don't need it when you already have `.sym` files.
 
 ## 3. Upload
 
 After `chauffeur build` or `chauffeur addfiles` prints the `build_id`:
 
 ```bash
+# Windows
+chauffeur symbols --build-id "$BLAZIUM_GAMES_BUILD_ID" "build/My Game.pdb"
+
+# Linux or Android: the unstripped binary or its separate debug file
+chauffeur symbols --build-id "$BLAZIUM_GAMES_BUILD_ID" build/game.x86_64.debug
+
+# macOS or iOS
+chauffeur symbols --build-id "$BLAZIUM_GAMES_BUILD_ID" MyGame.dSYM
+
+# Everything in a folder
 chauffeur symbols --build-id "$BLAZIUM_GAMES_BUILD_ID" symbols/
 ```
 
-The path can be one `.sym` file, a folder (searched recursively for `.sym` files, which chauffeur zips for you), or a `.zip` of `.sym` files.
+A folder is searched with all its subfolders. A `.zip` works too, for example Android's `native-debug-symbols.zip`.
+
+- **"It has no debug information; was it stripped?"** The file is the one you ship. Use the unstripped file or the debug file of the same build.
+- **A crash still has no names after the upload:** the symbols belong to another build. The debug ID must be the same, and a rebuild gets a new one.
 
 You can also upload them in the same run as the build, with `--symbols symbols/` on `build` (single platform) or `addfiles`, or `symbols:` in the YAML file.
 

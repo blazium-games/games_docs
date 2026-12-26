@@ -161,6 +161,8 @@ The test sends a marker with your public app and build IDs. It needs no sign-in 
 | Too many requests | Open **Crashes > Daily limits**. Check the setup test allowance and reset time. If the limit is still available, wait before trying again. |
 | A report arrived without a dump or log | Setup tests have no files. For a real crash, first check what the player chose to include and whether the file allowance was reached. Keep any unsent files for a retry. |
 
+**Crashes > Set up** shows each part with the last time it worked: a build, a launch, a setup test, a crash, its dump, symbols and a readable stack. It also names the reports that were refused in the last week, with the fix.
+
 ### Manual Project Settings reference
 
 If you configure settings by hand or in CI instead of the Hub wizard, set these under `application/crash_reporter/`:
@@ -181,6 +183,16 @@ If you configure settings by hand or in CI instead of the Hub wizard, set these 
 
 For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. Nothing is uploaded until the player confirms.
 
+### Known problems in engine 0.9.141
+
+| Problem | What to do |
+|---|---|
+| With `upload_mode` set to `InEngine`, the report arrives without its dump and log, so it has no stack | Set `upload_mode` to `Sidecar` and ship the crash window with your game |
+| An exported Linux game does not send its crash | Wait for the next engine release |
+| Lines from `print()` just before a crash can be missing in the log of a release export | Turn on **Application > Run > Flush Stdout on Print** in the Project Settings |
+
+`HTTPRequest` with `use_threads` on, and `HTTPClient` with `blocking_mode_enabled` on, also fail when they send more than about 64 KB over HTTPS. Leave both off for larger uploads. Engine 0.9.125 has the same upload code, so expect the upload problems there too.
+
 ## Custom reporter
 
 Create the report from the game.
@@ -200,6 +212,28 @@ Content-Type: application/json
 Send `has_dump` and `has_log` for the files you hold. This route takes no files itself and refuses a form that carries one with `4150`, so do not delete a file until its upload finishes.
 
 `id` is your own ID for the crash, 16 to 64 letters, digits, `-` or `_`. Sending the same `id` again returns the first report with `200` and `repeated: true`, plus an address for each file that has not arrived. Use it to retry without creating a second report.
+
+### When, where and which installation
+
+These fields are optional. Send each one only when the player's choice covers it.
+
+| Field | Meaning |
+|-------|---------|
+| `report_format` | `1` |
+| `crashed_at` | When the game crashed, as an RFC 3339 time. The page then shows this time beside the time of arrival |
+| `sent_at` | The time of sending, from the same clock. The service uses the distance between the two, so a wrong clock does no harm |
+| `metadata.context.scene` | The scene the player was in |
+| `install_id` | The random installation ID of [launch health](./telemetry.md), 32 lowercase hex characters. Only when the player agreed to launch health. The service keeps a keyed hash |
+| `play_session_id` | The `session_id` of your launch events. Only when the player agreed to usage statistics |
+| `country_agreed` | `true` when the player saw that the country of the connection is stored. The address itself is never stored |
+
+The last three are ignored in an anonymous report, a report from a server, a setup test and a class project.
+
+A text that is too long is shortened. A `metadata.context` above 64 KB, with more than 50 steps or 24 tags, is left out. The crash is stored either way, and `truncated` names what is missing.
+
+### Support codes
+
+The `201` response has a `support_code` such as `3F9A-01BC`. Show it to the player after sending. If they contact you, enter the code under **Single reports** to open their report. It is the start of the report's ID, so it says nothing about the player.
 
 The `201` response contains the report `id` and an `uploads` object with a `dump` and/or `log` entry:
 
@@ -287,7 +321,7 @@ A report names what is still missing. `missing_modules` lists each file of the c
 
 Webhook settings control notifications after Blazium Games accepts a report. They have no part in sending reports. `web_errors` in the same settings is a separate switch: it lets the browser player [ask players for error reports](./script-errors.md#errors-in-the-browser-player). A separate per-game setting can notify your own receiver. It is off until you turn it on from the listing's **Edit -> Webhooks** tab, or with `get_crash_reporter` and `set_crash_reporter`. `mcp:crash.read` returns the settings and delivery status. It never returns the signing key. With `mcp:crash.write`, you can also change the webhooks and refresh the key. Save a newly issued key securely when you receive it. The bug reporter uses a separate key.
 
-You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
+You can store up to five `https` URLs. `http` is allowed only for `localhost`. A Discord webhook URL gets an embed and no file. A Slack webhook URL (`https://hooks.slack.com/services/...`, or `hooks.slack-gov.com`) gets the same words as text. Every other URL gets JSON. [Check the signature](#check-a-webhook-signature) before you trust it. `crash_id` is the idempotency key: a later delivery for the same crash can add a URL once that file exists.
 
 ```json
 {
@@ -311,7 +345,11 @@ You can store up to five `https` URLs. `http` is allowed only for `localhost`. A
 
 A URL is included only for a file that is already stored. `dump_url`, `log_url`, and `stack_url` use the same signature as a private object: base64 HMAC-SHA1 of `GET\n\n\n{expires}\n/{path}`, with `path` like `games/<game uid>/crashes/<crash id>/log`. `GET` that URL to download the file. A bad or expired signature is rejected. If the file is not stored yet, the response is not found.
 
-A report with no files is delivered as soon as it is accepted. A report with files is delivered once they have arrived and its stack is read, at most two minutes later. Each URL is posted up to three times, and a 2xx stops the retries. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+A report with no files is delivered as soon as it is accepted. A report with files is delivered once they have arrived and its stack is read, at most two minutes later. Each URL is posted up to three times, and a 2xx stops the retries. If that fails, the message is sent again each minute, up to eight rounds in all. Turning the setting off, or having no key or no webhooks, skips delivery. The report is still stored.
+
+#### An address that stops working
+
+When nothing has arrived at an address for more than a day and at least ten rounds failed, the address is paused and gets no more messages. The others go on. **Edit -> Webhooks** shows since when it is paused and the last answer, and `last_delivery` in `get_crash_reporter` has the same as `paused_at`, `failures` and `failing_since`. Repair the receiver, then press **Send test alert**: a test that arrives turns the address on again. Messages from the time of the pause are not sent later.
 
 ### Crash and build alerts
 
@@ -325,6 +363,25 @@ An alert is one message when a problem starts and one when it ends, not one for 
 
 Problems that were already there when alerts were turned on give no message. You get one when they end and come back.
 
+You can turn each of these messages off on its own under **Send a message about**, and also `crash.ready`, the message about every single report. The MCP events always have all of them.
+
+#### Your own crash alerts
+
+Under **Your own crash alerts** you choose what else you want to hear about. The event is **`crash_rule.matched`**, with `rule_id`, `rule_name` and `when` in `details`.
+
+| `when` | You get an alert when |
+|--------|------------------------|
+| `problem` | One problem has at least `count` crash reports within `hours`. There is one alert for each problem. Ignored problems are left out |
+| `all` | All crashes together reach `count` reports within `hours` |
+| `symbols` | A build on one of your channels crashed with a minidump in the last 7 days, and no symbols were uploaded for it |
+| `daily_limit` | 80% of a daily limit for crash reports is used up |
+
+`count` is from 2 to 1000000 and `hours` from 1 to 168. The first two can be limited to a `version`, a `channel` and a `platform`, and `symbols` to a channel and a platform. Only crashes of players count, not your own runs, tests or game servers. The rules are checked every five minutes. An alert about a number ends when it is below half of `count`, so it does not repeat while the number moves around your limit. A game can have 25 rules, together with the [rules about player numbers](./analytics-alerts.md).
+
+#### Alerts that were held back
+
+In quiet hours, or over your limit for an hour or a day, an alert is stored but not sent. As soon as messages may go out again, one message tells what you missed, at most once an hour. Its `event` is **`alerts.held_back`**, with `count`, `reasons` and the list `alerts`; `over` is true for a problem that ended in the meantime. [Alerts about player numbers](./analytics-alerts.md) wait on their own and are not in it. A message about a single crash report that is over the limit is not sent later.
+
 #### What changed for your webhooks
 
 In December 2026 alerts were turned on for every game. If a script of yours reads the messages, check these points:
@@ -333,11 +390,11 @@ In December 2026 alerts were turned on for every game. If a script of yours read
 - A crash message now has `"event": "crash.ready"`, a `settings_url`, and details of its crash group when it has one. It comes once the files are there, so up to two minutes later than before.
 - A crash with only a log is sent too.
 
-To get crashes only, turn the alerts off on **Edit -> Webhooks**.
+To get crashes only, turn the other messages off under **Send a message about** on **Edit -> Webhooks**.
 
 ### Check a webhook signature
 
-Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. A Discord webhook is not signed. Bug report webhooks use the same header with the bug reporter's own key.
+Every JSON delivery has the header `X-Blazium-Signature-256: t=<unix time>,v1=<hex>`. The value is HMAC-SHA256 of the time, a dot and the raw body, using the signing key. The body has no signature field. Discord and Slack webhooks are not signed. Bug report webhooks use the same header with the bug reporter's own key.
 
 ```js
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -355,13 +412,22 @@ An agent connected over MCP can watch `crash.created` (optionally for one `build
 
 ## Crashes on the website
 
-Open your game, then **Crashes and bugs**. The page has three views:
+Open your game, then **Crashes and bugs**. The main views are:
 
-- **Problems** lists crash groups: reports with the same cause. Filter by status, build, system, time and sender, and sort by the newest report, the newest problem or the most reports.
+- **Overview** compares the last 7 or 30 days with the days before: reports, installations, problems and new problems, with the reports by system, version and scene. It counts players only. More players also means more crashes.
+- **Problems** lists crash groups: reports with the same cause. Search in the title and the top lines of the stack. Filter by status, build, system, time, sender and who it is assigned to. Sort by the newest report, the newest problem, the most reports or the most installations. Small bars show the reports of the last 14 days. Tick problems to mark them fixed, ignore them or open them again together.
 - **Single reports** lists every report, newest first, with its files.
 - **Builds** shows how many devices ran each build without a crash, how many reached the game, how many crashed on start, and the median session. It uses launch events from the last 30 days. A build with fewer than 20 devices shows "Not enough data".
 
-Open a problem to read the stack of the crashed thread, the player's message, all its reports, and its history. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+Open a problem to read the stack of the crashed thread, the player's message, the steps before the crash, the scene, the hardware, all its reports, and its history. The steps and the hardware need `capture_context` in the game. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+
+**Affected installations** counts the copies of the game that a problem hit. One player who crashes 200 times is 200 reports and one installation. It counts only players who agreed to launch health, and the page says how many reports do not name an installation. An installation has no name. Its reports are linked to each other, not to an account.
+
+Below the crashed thread you can open the other threads and the list of loaded files, with the ones that have no symbols. Lines of the operating system and its drivers are marked, because you can rarely fix those. **Copy as Markdown** copies the report for your issue tracker.
+
+A dump is usually read within a few minutes. If reading fails for a reason that can pass, Blazium tries again up to three times within a few hours. After that, **Read the dump again** starts it once more.
+
+A report with a log has **Show the log**. The page then shows the last 512 KB of it with line numbers. Errors and warnings are marked, and you can filter by level and search in the text. The file links of the report give you the whole log.
 
 Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
 
@@ -382,6 +448,7 @@ The owner and accepted project managers can change the status, assign a problem 
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
 
+- `get_crash_overview` for the last days against the days before, and `get_crash_setup` for what has never worked
 - `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 a page), with status and counts per build
 - `get_crash_group` for one group with its history, and `update_crash_group` to set its status, assignee or note
 - `compare_builds` for the crash groups that only the newer of two builds has
@@ -410,6 +477,7 @@ For automation, CI and offline debugging, [`chauffeur`](./cli/index.md) saves cr
 
 ```bash
 chauffeur crashes --since 24h                       # list the last day
+chauffeur crashes overview                          # the last 7 days against the 7 before
 chauffeur crashes groups                            # crash groups with counts
 chauffeur crashes stack <crash-id>                  # print the stack trace
 chauffeur crashes pull --since 24h --dir ./crashes  # dump, log, stack and metadata per crash

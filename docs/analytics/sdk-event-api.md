@@ -105,7 +105,7 @@ Validation rules that every SDK enforces locally before queuing:
 
 - **Currency direction and sign:** `currency_earned` and `currency_spent` require `amount > 0`. Wrappers that accept a direction parameter must reject unknown directions as an error rather than defaulting to earned.
 - **`purchase.amount`:** Always integer minor units (cents, e.g. `499` for `$4.99`) paired with an uppercase 3-letter ISO 4217 `currency` code (such as `"USD"`, `"EUR"`, or `"JPY"`).
-- **`ad_event` enums:** `action` is one of `request`, `loaded`, `shown`, `clicked`, `reward_received`, `failed_show`. `ad_type` is one of `video`, `rewarded_video`, `playable`, `interstitial`, `offer_wall`, `banner`, `app_open`.
+- **`ad_event` enums:** `action` is one of `request`, `loaded`, `shown`, `clicked`, `reward_received`, `failed_show`. The service also accepts `reward` and `failed`, the names that the Godot plugin sends, and counts them as the same actions. `ad_type` is one of `video`, `rewarded_video`, `playable`, `interstitial`, `offer_wall`, `banner`, `app_open`.
 - **`error_event` enums:** `severity` is one of `debug`, `info`, `warning`, `error`, `critical`. Use `error_event` for explicit game-reported diagnostics; unhandled script exceptions belong in crash and error reporting.
 - **`screen(screen_name, fields)`:** Emits `ui_action` with `name: "screen_view"` and `screen: screen_name`, merging any extra optional fields.
 
@@ -297,6 +297,7 @@ What each SDK does, from the version in the table:
 | --- | --- | --- |
 | Unity 2.4.0 | On in the editor, off in builds. The Console shows the answer. | `BlaziumTestMode.GameUid` and `BlaziumTestMode.BuildId` |
 | Unreal 2.4.0 | On in the editor, off in packaged games. The Output Log shows the answer. | `TestGameUid` and `TestBuildId` under `[BlaziumGames]` in `Config/DefaultGame.ini` |
+| Godot add-on 1.6.0 | On in the editor, off in exported games. The Output panel shows the answer. `test_events_in_editor = false` turns it off. | The game and build that analytics already uses |
 | Web SDK 1.3.0 | Off until you call `Blazium.analytics.configure({ editor_test: true })`. The browser console shows the answer. | The game and build that analytics already uses |
 
 ```
@@ -433,12 +434,13 @@ window.Blazium.analytics.screen("inventory");
 - **Storage-blocked frames:** When a third-party iframe blocks IndexedDB and `localStorage`, send events anonymously (`anonymous: true`, no `install_id`, no disk queue) without throwing errors.
 - **Signed-out and embedded plays:** Send directly to `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id` when playing signed out or embedded; share the play session ID when hosted on `https://<game_uid>.play.blazium.online`.
 - **Phaser ([games_phaser](https://github.com/blazium-games/games_phaser)):** Wraps the typed `camelCase` calls with automatic request/event IDs and scene transition helpers (`screen`).
-- **Defold (`blazium.analytics`):** Exposes `snake_case` Lua functions taking native Lua tables (never caller-written JSON strings), persists the consented random `install_id` across starts so two runs count as one install, and backs calls with the shared disk queue.
+- **Defold (`blazium.games`):** Lua functions that take one Lua table. They are part of [our build of Defold](../engines.md#defold), which has no packaged release yet.
 
 ```lua
-blazium.analytics.set_consent({ crashes = true, errors = true, performance = true, usage = true })
-blazium.analytics.level_complete("w1-3", { score = 120, seconds = 48 })
-blazium.analytics.currency_earned("gold", 100, { balance = 850 })
+blazium.games.configure_analytics({ app_id = "GAME_UID", build_id = "BUILD_UID", require_consent = true })
+blazium.games.set_consent(true)
+blazium.games.level_complete({ level = "w1-3", score = 120, seconds = 48 })
+blazium.games.currency_earned({ currency = "gold", amount = 100, balance = 850 })
 ```
 
 ## Shared contract tests

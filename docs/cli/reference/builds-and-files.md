@@ -48,7 +48,7 @@ chauffeur build --asset build.yml [flags]
 | `--engine-version` | text |  | Blazium/Godot engine version, like 4.3 or 4.3.0-beta.2 |
 | `--external-id` | text |  | The commit or release version your app reports in its telemetry for this build. 1 to 64 letters, digits, `.`, `_`, `+` or `-`, starting with a letter or digit |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any. Replaces the file's platforms |
-| `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip (needs a single platform) |
+| `--symbols` | text |  | Debug symbols to upload for the build: a .sym, .pdb or .dSYM, an unstripped binary, a .zip of these, or a directory (needs a single platform) |
 
 ```bash
 chauffeur build --asset build.yml
@@ -106,7 +106,7 @@ chauffeur addfiles --asset addfiles.yml [flags]
 | `--for-sale` | yes/no |  | Sell this build on its own (needs --price-cents) |
 | `--os` | text |  | OS: windows, macos, linux, android, ios, web, any |
 | `--price-cents` | number |  | Price of this build in cents |
-| `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip |
+| `--symbols` | text |  | Debug symbols to upload for the build: a .sym, .pdb or .dSYM, an unstripped binary, a .zip of these, or a directory |
 | `--web-engine` | text |  | Web player engine for an os=web upload. Published engines: blazium, godot, phaser, unity, unreal, web. |
 | `--web-pack` | text | `browser` | What the web pack is made for: browser, tiktok, douyin or wechat. Only for os=web. A mini-game pack (tiktok, douyin, wechat) can't have export targets |
 | `--web-variant` | text |  | Published variant of that web engine. A plain HTML page uses custom. Phaser uses browser. |
@@ -210,7 +210,7 @@ chauffeur setfiles [flags]
 | `--follow-symlinks` | yes/no |  | Record symlink targets. chauffeur addfiles also needs --follow-symlinks. Record the target of a symlink. `addfiles` also needs `--follow-symlinks` before it uploads one. |
 | `--include-hidden` | yes/no |  | Include dotfiles and dot-directories (skipped by default). Dotfiles are skipped by default so `.git` or `.DS_Store` is not uploaded by accident. |
 | `--os` | text | `windows` | OS: windows, macos, linux, android, ios, web, any |
-| `--symbols` | text |  | Breakpad symbols to upload for the build: a .sym file, a directory of .sym files, or a .zip |
+| `--symbols` | text |  | Debug symbols to upload for the build: a .sym, .pdb or .dSYM, an unstripped binary, a .zip of these, or a directory |
 | `--type` | text | `game` | Asset type |
 | `--version` | text | `0.0.1` | Version |
 

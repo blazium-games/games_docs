@@ -29,6 +29,17 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.55.0, crashes and play sessions:
+
+- `list_play_sessions` lists the runs of a game and how each ended. `get_play_session` shows one run in order. Both are empty while Blazium records no sessions.
+- `get_crash_overview` compares the crashes of the last 7, 14 or 30 days with the days before. `get_crash_setup` says which parts of crash reporting have worked.
+- `list_crash_installs` lists the installations that a crash group affects, and `get_crash_usage` says how much of the daily limits a game has used and why reports were refused.
+- `list_game_crashes` takes `code` (the support code a player sent), `same_install_as`, `scene` and `country`. `list_crash_groups` takes `scene`, `country`, `search`, `assignee` and `sort` `installs`, and has the reports of each of the last 14 days in `days`.
+- `get_crash` says in `stack_state` how far the stack is.
+Developer server 1.53.0, funnels and histograms of a player group:
+
+- `query_funnel` and `query_analytics_histogram` take `segment`, the uid of a [player group](../analytics/player-groups.md). So does a histogram that `set_analytics_view` saves. A histogram takes a group only for playtime and sessions.
+
 Developer server 1.52.0, script errors:
 
 - New tools `get_script_error` and `update_script_error` read and change one [script error](../script-errors.md#work-through-the-errors). `list_script_errors` takes `status`, and its answer has the number of errors for each status.

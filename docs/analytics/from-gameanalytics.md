@@ -31,14 +31,12 @@ A name on Blazium Games has at most 64 characters, and a game can register 200 n
 
 Their [overview](https://docs.gameanalytics.com/products-and-features/analytics-iq/overview/) lists these. We have no page for them today:
 
-- groups of players to compare, and A/B tests
-- reports by email
 - checking the receipt of a purchase
 - an SDK for Unreal on phones and macOS. You send events there with [an HTTP request](./first-event.md#unreal)
 
 If you need one of these every week, keep GameAnalytics for it.
 
-Retention and [cohort tables](../cohorts.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md).
+Retention and [cohort tables](../cohorts.md) are here. They need the daily player numbers, and the pages say so until these are worked out for your game. You can make your own charts and dashboards with [Explore](./explore.md). You can compare [groups of players](./player-groups.md), run [A/B tests](./ab-tests.md) and get a [weekly report](../analytics-alerts.md) by email or Discord.
 
 ## What you get here
 
