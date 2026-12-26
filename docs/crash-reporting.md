@@ -33,7 +33,8 @@ Ask the player before you send a report, and never put a secret in the game or i
 | Browser player | No | Uncaught errors, rejected promises, aborts, out of memory and a lost graphics context | The page asks the player. See [Errors in the browser player](./script-errors.md#errors-in-the-browser-player) |
 | macOS, Android, iOS | No | Script errors | Blazium Engine or the Godot plugin |
 | Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
-| Unity, Unreal, other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
+| Unity | No | C# exceptions, not in browser games | The Unity package. See [Unity](./script-errors.md#unity) |
+| Unreal, other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
 
 Script errors need an engine or plugin version that has them. [Script errors](./script-errors.md) says which.
 
@@ -264,7 +265,7 @@ How to send these events from Godot, a browser game, Blazium Engine or your own 
 
 Reports with a minidump are stackwalked with the Breakpad symbols uploaded for their build. Without symbols, stacks only show addresses. Upload them with `chauffeur symbols`; see [Symbols](./cli/symbols.md).
 
-A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
+A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. Official Windows and Linux versions have them from 0.9.125 on: so far 0.9.125 and 0.9.141. Older versions have none. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
 
 ## Crash webhooks
 

@@ -48,6 +48,23 @@ Use the [Godot plugin](https://github.com/blazium-games/games_plugin) 1.4.0 or n
 - **Unclean exits** work in every supported version. A run that crashed, was ended from outside or lost power is one `UNCLEAN_EXIT` at the next start, with its last scene and build. There is no stack.
 - Script errors follow the `errors` choice of the player, and unclean exits follow `crashes`. The text of an error is sent only after the player accepted `errors` with `set_consent()`.
 
+## Unity
+
+Use the [Unity package](https://github.com/blazium-games/games_unity) 2.7.0 or newer. It reports C# exceptions that nothing in your game caught. It is off by default.
+
+```csharp
+BlaziumAnalytics.Configure("<game_uid>", "<build_id>");
+BlaziumErrors.Enable();
+// after you asked the player
+BlaziumAnalytics.SetConsent(crashes: false, errors: true, performance: false, usage: false);
+```
+
+- Nothing is kept or sent before the player accepts `errors`. The text of the exception is part of the report.
+- On Windows and Linux call `SetConsent` at each start.
+- File and line are only there in builds that have them, such as development builds. Other builds send the names of the functions.
+- Keep a **Blazium > Analytics Session** or a `BlaziumTick` in the scene, or nothing is sent.
+- It does not work in the editor or in browser games, and it does not catch native crashes.
+
 ## Errors in the browser player
 
 Turn on **Ask browser players for error reports** on the listing's **Edit -> Webhooks** tab, or set `web_errors` with `set_crash_reporter`. It is off by default and does not depend on the crash webhooks. It covers every engine and needs no code. While it is off, the page neither asks nor sends.
