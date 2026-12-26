@@ -25,6 +25,7 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Poki | `deploy poki upload` | A game that Poki accepted, and Node.js 20.7 or newer |
 | Nimble Fox | `deploy nimble-fox upload` | A Nimble Fox account, and Node.js 20 or newer |
 | SideQuest | `deploy sidequest notify` | A listing, and the APK at an `https` address |
+| Nexus Mods | `deploy nexus-mods upload` | A mod page with one file uploaded by hand, and your personal API key |
 
 Which plan covers which platform is on [Plans](./plans.md#publishing-to-other-platforms).
 
@@ -172,6 +173,22 @@ blazium-cli deploy sidequest notify --version-code 12 --url https://example.com/
 ```
 
 With `--url`, SideQuest replaces the APK address of your listing. Copy the release webhook address from App Studio into `BLAZIUM_SIDEQUEST_WEBHOOK`. Keep it secret: who has it can change your listing.
+
+## Nexus Mods
+
+Nexus Mods hosts mods, not whole games. Use it for mods of your game. See [Mods](./mods.md).
+
+```bash
+blazium-cli deploy nexus-mods upload mod.zip --file-id 12345 --version 1.2.0
+```
+
+- You need blazium-cli 0.1.50 or newer.
+- **The new version is public at once** when the mod page is public.
+- Upload the first file by hand. Its id is in the Files tab of the mod page when **Advanced** is switched on.
+- Put your personal API key in `BLAZIUM_NEXUS_API_KEY`.
+- `--description` tells players what is new, in up to 255 characters.
+- `--archive-old` archives the version before.
+- `--set-mod-version` shows the new version number on the mod page too.
 
 ## Steam and itch.io
 
