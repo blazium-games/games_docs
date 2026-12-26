@@ -219,6 +219,10 @@ Show one crash report: metadata, analysis and which files exist.
 chauffeur crashes get <crash-id> [flags]
 ```
 
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--summary-only` | yes/no |  | Only print IDs, file and symbol flags and the missing module count |
+
 ```bash
 chauffeur crashes get 8d1f2c3e-0000-4000-8000-000000000000
 ```
