@@ -78,15 +78,16 @@ The project owner opens **Edit project → Builds**. A build that passed shows *
 
 ## Play and mark a desktop build
 
-This is what each person can do:
+Check access before the lesson. The available downloads depend on the role, the project and whether the class is still active.
 
 | Person | Project page, feedback and reports | Desktop build |
 |---|---|---|
-| Owner of the project (for a team project, the owner of the school) | Yes | Can download it, and can make a guest link |
-| Teacher or assistant of the class | Yes | **Newest builds** on the class card, or the page of the project |
+| Owner of the project (for a team project, the owner of the school) | Yes | Can download it and share eligible files when guest links are available |
+| Class lead or assigned teacher | Yes | **Newest builds** on the active class card when available |
+| Class assistant | Yes | Check the project page for available files. The class card has no **Newest builds** link |
 | Invited reviewer | Yes | The newest build, on the page of the project |
 | Outside marker with an account | Yes | The newest build, on the page of the project |
-| Student of the team | Yes | Has the package they uploaded. No download on the website. Can make a guest link when the class lead allows it |
+| Student of the team | Yes | Keep the original package. There is no direct class download. A permitted team member can share an eligible build by guest link |
 | Examiner without an account | No | Needs a guest link |
 
 **Play in browser** needs a web build. A package for Windows does not give you one.
@@ -98,7 +99,7 @@ A teacher opens **Newest builds** on the class card and chooses **Download** bes
 A reviewer or an outside marker opens the project from **Shared projects** on the dashboard and downloads the build there. The class lead invites an outside marker until a set date. The marker signs in with their own account and accepts the invitation first. They do not see the class list or marks.
 
 - Only a build with **Scan: Clean** can be downloaded.
-- Reviewers and markers always get the **newest** clean build for each platform, also after somebody set a channel back to an older version. If they should mark an older version, upload it again with a new version number.
+- The reviewer and outside marker see the clean desktop files from the newest eligible build. An older Windows file may disappear when a newer build contains only a Linux file. Check the platform and version on the project page before inviting the marker. Changing a channel back to an earlier version does not change this selection.
 - We record who downloads which build, and when.
 
 Before marking, record the version and build ID. Check them again after a replacement upload. Allow time for a full download even after a small change. In a local Windows test, changing one material meant downloading the entire 421 MB package again.
@@ -107,9 +108,9 @@ A [playtest](./schools.md) in class needs a browser build. For a desktop build, 
 
 ### Give somebody without an account a guest link
 
-A guest link lets one person download chosen files without an account and without seeing your other builds. The owner of the project can always make one. Students can make one for the builds of their own team, but only after the class lead turns on **Student guest downloads** for the class on [Schools](https://blazium.games/schools). This is off at first. Students find the steps in [Show your build to somebody outside](./class-enrollment.md#show-your-build-to-somebody-outside).
+A guest link lets people without an account download the selected files. Anyone with the link and any required password can use the remaining visits. The project owner can share eligible files when the option is available. For student links, the class lead must first [enable sharing for the class](./schools.md#allow-a-temporary-team-download). Students can then [check and share a team build](./class-enrollment.md#show-your-build-to-somebody-outside).
 
-The owner does it like this:
+To share a desktop build as the project owner, follow these steps.
 
 1. Open **Edit project → Builds → Share or revoke guest downloads**.
 2. Under **Create a guest link**, enter a label such as `Marking room 0.1.0` and select the build. Pick a build with **Scan: Clean**. Each file can have up to 2 GiB.
@@ -119,9 +120,9 @@ The owner does it like this:
 
 ![The form for a guest link with one Windows build selected, an expiry of 7 days and 5 visits.](/img/classroom/guest-link.png)
 
-Guests can see the public user name of the owner, the files and your notes. Leave names of students out of the label and the notes. Note the version and the build ID in your marking sheet, so that everybody marks the same build.
+Guests can see the public username of the person sharing the link, the files and your notes. Leave names of students out of the label and the notes. Note the version and the build ID in your marking sheet, so that everybody marks the same build.
 
-Use a guest link only for people without an account. Teachers, reviewers and outside markers do not need one.
+Prefer signed-in access for teachers, reviewers and outside markers. If the correct version is unavailable, agree on a private transfer with the school before the lesson. [Save the files and marks before archiving](./schools.md#finish-a-course).
 
 ## Crash and bug reports
 

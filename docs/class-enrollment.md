@@ -112,11 +112,19 @@ If you have a question, use **Ask your teacher** below the result. Only you and 
 
 ### Show your build to somebody outside
 
-A guest link lets a person without an account download or play the builds you choose, for example for your portfolio. Your teacher must allow guest links for the class first. On [Schools](https://blazium.games/schools), open **Share team downloads or manage your guest links** and select **Load team projects**. **Select what was handed in for** a milestone chooses exactly the builds you handed in. Check the list, then choose **Preview access**.
+A guest link can give someone without an account a copy of your game. Anyone who has the link can use its remaining visits, subject to any password. Only share files your team and school allow you to share. Guests can see your public username and notes.
+
+You need a verified developer account with current terms, a team in an active class and permission from the class lead. If the controls are missing, ask your teacher for an approved way to [keep your work](#keep-your-work). A browser build is for play only.
+
+1. On [Schools](https://blazium.games/schools), open **Share team downloads or manage your guest links** and choose **Load team projects**. Enter a **Link label** without student names.
+2. For one file, open the project and tick just that file. Compare its version, platform and **Handed in for** label with your receipt. **Select what was handed in for** adds matches across projects and leaves earlier choices selected.
+3. Set **Days until expiry** and **Maximum visits**. For one immediate download, set both to **1**. Choose **Preview access**. Check that only the intended file appears. Use **Edit details** to remove anything extra.
+4. Confirm you have permission, then choose **Create guest link**. Choose **Copy guest link** before **Done**. Send it privately. The recipient chooses **Open guest link**, then **Download**. Opening the link uses a visit. Save the file before leaving the page.
+5. To end access early, open **View link activity**, choose **Revoke access** for the label and select **Confirm revocation**. This ends open visits. People keep files they already saved.
 
 ### Keep your work
 
-An uploaded build cannot bring back your project. Before you lose access, save the source project, the original pictures and sounds, their licenses, the credits, the exported game and your test notes. Open the copy in another folder or on another computer to check it.
+Save a copy in the private file store your teacher recommends before the class is archived. An exported game cannot restore the project you edited. Keep the source project, original pictures and sounds, licenses, credits, exported game and test notes together. Check the copy in another folder or on another computer. Open the source and run the game.
 
 When you leave a shared computer, erase the upload login there. If you cannot get back to the computer, choose **Revoke access** in **Manage upload devices**. That works from any browser.
 
