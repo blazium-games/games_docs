@@ -3,7 +3,7 @@ slug: /engines
 title: Engines
 sidebar_label: Engines
 sidebar_position: 8.1
-description: Blazium Engine, Godot, Unity, Unreal, and Phaser bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
+description: Blazium Engine, Godot, Unity, Unreal, Defold, and Phaser bindings for login, lobbies, bugs, ownership, progress, and the dedicated server.
 ---
 
 # Engines
@@ -67,11 +67,22 @@ In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `T
 
 ## Defold
 
-The Defold support is part of the engine, in our build of Defold ([blazium-games/defold](https://github.com/blazium-games/defold), branch `blazium`), with the library in [blazium-games/games_defold](https://github.com/blazium-games/games_defold). It is not a native extension that you add to a project, and there is no packaged release yet, so you build the engine yourself.
+Use the [Blazium Games native extension](https://github.com/blazium-games/games_defold) with [official Defold](https://defold.com/). If you used an engine with Blazium built in, switch to the official editor and remove the old engine override and any copied Blazium sources first. Loading both copies can register the same Lua functions twice.
 
-The Lua modules are `blazium.games`, `blazium.lobby`, `blazium.ice`, `blazium.sapi` and `blazium.service`. A desktop build loads `blazium_api64.dll` or `libblazium_api.so` when the file is next to the engine. An HTML5 build talks to the page of the browser player instead.
+1. Open [the extension releases](https://github.com/blazium-games/games_defold/releases) and copy the link to `blazium-games.zip` for the version you want. Keep that version pinned for reproducible builds.
+2. In `game.project`, open **Project → Dependencies**, click **+**, paste the link and save.
+3. Choose **Project → Fetch Libraries**. Check that `blazium_games` appears in the project. Build the game with an internet connection so Defold can compile the [native extension](https://defold.com/manuals/extensions/).
+4. Add this check to a game object's script. If you already have an `init` function, add just the assertion inside it.
 
-A game made with standard Defold needs none of this to be sold, downloaded or played in the browser. Upload its HTML5 bundle as a [plain web build](./web-player.md) with `web_variant: defold`.
+```lua
+function init(self)
+    assert(type(blazium.games.report_bug) == "function", "Blazium Games extension is missing")
+end
+```
+
+This checks that the bindings loaded without submitting a report. Existing Lua calls to `blazium.games`, `blazium.lobby`, `blazium.ice`, `blazium.sapi` and `blazium.service` keep their names. See [bug reports](./bug-reporter.md) and [analytics events](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold) for setup.
+
+On desktop, signed-in launcher features use `blazium_api64.dll` on Windows or `libblazium_api.so` on Linux alongside the executable. The HTML5 extension uses the browser player's bridge. You can also publish a game without any Blazium calls. Upload its HTML5 bundle as a [plain web build](./web-player.md) with `web_variant: defold`.
 
 ## game.blaze
 

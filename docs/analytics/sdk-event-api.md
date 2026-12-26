@@ -434,7 +434,7 @@ window.Blazium.analytics.screen("inventory");
 - **Storage-blocked frames:** When a third-party iframe blocks IndexedDB and `localStorage`, send events anonymously (`anonymous: true`, no `install_id`, no disk queue) without throwing errors.
 - **Signed-out and embedded plays:** Send directly to `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id` when playing signed out or embedded; share the play session ID when hosted on `https://<game_uid>.play.blazium.online`.
 - **Phaser ([games_phaser](https://github.com/blazium-games/games_phaser)):** Wraps the typed `camelCase` calls with automatic request/event IDs and scene transition helpers (`screen`).
-- **Defold (`blazium.games`):** Lua functions that take one Lua table. They are part of [our build of Defold](../engines.md#defold), which has no packaged release yet.
+- **Defold (`blazium.games`):** Add the [native extension](../engines.md#defold) to a standard Defold project. Pass event fields as a Lua table. Call `set_consent(true)` only after the player agrees.
 
 ```lua
 blazium.games.configure_analytics({ app_id = "GAME_UID", build_id = "BUILD_UID", require_consent = true })
