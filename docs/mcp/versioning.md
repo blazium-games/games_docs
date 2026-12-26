@@ -31,7 +31,7 @@ Write clients that ignore fields they don't know.
 
 Developer server 1.55.0, crashes and play sessions:
 
-- `list_play_sessions` lists the runs of a game and how each ended. `get_play_session` shows one run in order. Both are empty while Blazium records no sessions.
+- `list_play_sessions` lists the runs of a game and how each ended. `get_play_session` shows one run in order. Both are empty until the game sends [play sessions](../crash-reporting.md#play-sessions).
 - `get_crash_overview` compares the crashes of the last 7, 14 or 30 days with the days before. `get_crash_setup` says which parts of crash reporting have worked.
 - `list_crash_installs` lists the installations that a crash group affects, and `get_crash_usage` says how much of the daily limits a game has used and why reports were refused.
 - `list_game_crashes` takes `code` (the support code a player sent), `same_install_as`, `scene` and `country`. `list_crash_groups` takes `scene`, `country`, `search`, `assignee` and `sort` `installs`, and has the reports of each of the last 14 days in `days`.

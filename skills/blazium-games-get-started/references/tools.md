@@ -121,8 +121,8 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `get_crash_overview` | `uid`, `days`, `build_id`, `os`, `scene`, `origin` | `mcp:crash.read` | Crashes of the last 7, 14 or 30 days against the days before, with the largest, new and returned groups |
 | `get_crash_setup` | `uid` | `mcp:crash.read` | Which parts of crash reporting have worked, and what was refused in the last week |
 | `get_crash_usage` | `uid` | `mcp:crash.read` | Crash reports of the last 24 hours against the daily limits, and refused reports with the reason |
-| `list_play_sessions` | `uid`, optional `ending`, `build_id`, `version`, `platform`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Runs of the game, how each ended, and the share without a crash. Empty while Blazium records no sessions |
-| `get_play_session` | `uid`, `session` | `mcp:crash.read` | One run with its crashes, and with its events (`mcp:analytics.read`) and bug reports (`mcp:bugs.read`), in order. Empty while Blazium records no sessions |
+| `list_play_sessions` | `uid`, optional `ending`, `build_id`, `version`, `platform`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Runs of the game, how each ended, and the share without a crash. Empty until the game sends sessions |
+| `get_play_session` | `uid`, `session` | `mcp:crash.read` | One run with its crashes, and with its events (`mcp:analytics.read`) and bug reports (`mcp:bugs.read`), in order |
 | `list_script_errors` | `uid`, `status`, `build_id`, `os`, `origin`, `since`, `until`, `sort`, `page`, `limit` | `mcp:crash.read` | Script errors that did not end the game, by place, with the stack, counts per build and runs. Not part of any crash number |
 | `get_script_error` | `uid`, `error` | `mcp:crash.read` | One script error: stack, builds, systems, status, assignee, note, history and `revision` |
 | `update_script_error` | `uid`, `error`, `revision`, `status`, `fixed_build_id`, `ignored_until`, `ignore_events`, `assignee`, `note` | `mcp:crash.write` | Changes status (`open`, `fixed`, `ignored`), assignee or note. Only when the person asks |
@@ -134,7 +134,7 @@ All tools call the Blazium Games API on behalf of the connected user. `uid` acce
 | `query_metrics` | `uid`, `metric`, `statistic`, `step`, `group_by`, `build`, filters, `next` | `mcp:analytics.read` | One metric over time, at most 100 points a page |
 | `compare_builds` | `uid`, `build_a`, `build_b`, `metrics`, filters | `mcp:analytics.read` | Launch health, metrics and new crash groups of two builds |
 | `find_performance_issues` | `uid`, `metric`, `worst`, `build`, filters | `mcp:analytics.read` | Worst scenes, GPU families and single windows |
-| `get_crash_reporter` / `set_crash_reporter` | `uid`, and for set: `enabled`, `web_errors`, `webhooks`, `refresh_signing_key` | `mcp:crash.read` / `mcp:crash.write` | Per-game crash webhooks. `web_errors` is a separate switch: the browser player asks players for error reports. The signing key is never returned by `get_crash_reporter` and is not the bug reporter key |
+| `get_crash_reporter` / `set_crash_reporter` | `uid`, and for set: `enabled`, `web_errors`, `webhooks`, `redact_fields`, `refresh_signing_key` | `mcp:crash.read` / `mcp:crash.write` | Per-game crash webhooks. `web_errors` is a separate switch: the browser player asks players for error reports. `redact_fields` replaces the list of up to 50 field names that are removed from every new crash report. The signing key is never returned by `get_crash_reporter` and is not the bug reporter key |
 | `get_build_provenance` | `uid`, `file_uid` | | Uploader, deploy key reference, upload time, checksum, and scan history of a file |
 | `list_reviews` | `uid`, `unreplied`, `page` | | Player reviews with the summary (enjoyed, quality average and counts, would play with friends) |
 | `reply_to_review` | `uid`, `review_uid`, `text` | write | Public reply to a review; empty text removes it |
@@ -199,7 +199,7 @@ A tool, mod or plugin names the game it is for with `parent` on `create_game` or
 
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
-| `set_mod_settings` | `uid`, `install_path`, `loader`, `instructions` | write | Mods and plugins only (`4234` otherwise). Relative install path, lowercase loader slug (for example `bepinex`), markdown instructions up to 8000 characters. Replaces all three |
+| `set_mod_settings` | `uid`, `install_path`, `loader`, `instructions`, `game_min_version`, `game_max_version` | write | Mods and plugins only (`4234` otherwise). Relative install path, lowercase loader slug (for example `bepinex`), markdown instructions up to 8000 characters, and the versions of the parent game it was made for. A field you leave out stays, and an empty text clears it |
 | `get_press_kit` | `uid` | | The press kit behind the listing's `/press` page and `press.zip` |
 | `set_press_kit` | `uid`, `release_date`, `website_url`, `wiki_url`, `press_email`, `trailer_url`, `history`, `features`, `awards`, `links`, `quotes`, `credits` | write | Save the press kit; omitted fields stay, a list you send replaces that whole list, so read it with `get_press_kit` first. https links only; up to 20 features, awards, links and quotes, and 50 credits |
 | `hide_community_tag` | `uid`, `tag`, `show` | write | Hide a player-suggested tag from the store page, or show it again with `show`. Without `tag`, lists every suggestion with its vote count |
@@ -217,7 +217,7 @@ MCP never uploads files: builds, symbols and store images go through the chauffe
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` | write | Delete one symbol file, or all of them when `symbol_uid` is empty |
 | `upload_symbols_info` | `uid`, `build_id` | | The exact `chauffeur symbols` command and limits for a build. Uploads nothing |
 | `bundle_check` | `uid`, `build_id` | | Informational: store asset packs found inside the build and whether each is `owned`, `licensed`, `attribution`, or `unlicensed` |
-| `mod_compat` | `uid` (a mod), `game` | | The mod's engine compatibility against each supported game's current builds: `compatible`, `incompatible`, or `unknown` |
+| `mod_compat` | `uid` (a mod), `game` | | The mod's engine compatibility against each supported game's current builds, and the parent game's version when the mod names versions: `compatible`, `incompatible`, or `unknown`, with `reason` `engine` or `game_version` |
 | `list_skus` | `uid` | | Editions with slug, kind, price, active flag, order, and bundle listings |
 | `upsert_sku` | `uid`, `sku_uid`, `slug`, `name`, `description`, `kind`, `price_cents`, `bundle_asset_uids`, `active`, `sort_order` | write | Create an edition, or replace one when `sku_uid` is set. Kinds: `standard`, `deluxe`, `alpha_access`, `beta_access`, `bundle`. `alpha_access` and `beta_access` each include only that channel. Up to 8; the listed price follows the cheapest active one |
 | `delete_sku` | `uid`, `sku_uid` | write | Retire an edition; owners keep it |

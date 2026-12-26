@@ -54,6 +54,22 @@ A client that can show a form asks for the authenticator code itself. A client t
 
 If a client still cannot finish, use browser sign-in (OAuth), or put a key from [blazium.games/settings/mcp](https://blazium.games/settings/mcp) in the client's settings. Neither asks for a code in the chat.
 
+### Clients that keep no connection ID
+
+MCP 2026-07-28 removed the connection ID, and some clients, such as Claude Code, no longer send one. A sign-in through `login`, `confirm_account` or `elevate_session` cannot last there. The first call that needs an account gets `401` with a `WWW-Authenticate` header, and the client then offers browser sign-in. Discovery and the public catalog stay open without a sign-in.
+
+In Claude Code, run `/mcp`, choose **blazium-games** and then **Authenticate**. If the panel shows only **Reconnect**, ask for something that needs your account, such as “Show my Blazium Games account”, and open the panel again without choosing **Reconnect**. You can also sign in from a terminal:
+
+```sh
+claude mcp login blazium-games
+```
+
+To use a key instead, remove the server from Claude Code and add it with a header. A saved header turns browser sign-in off until you remove it.
+
+```sh
+claude mcp add --transport http blazium-games https://mcp.blazium.games/developer --header "Authorization: Bearer YOUR_KEY"
+```
+
 ### When a sign-in ends
 
 An expired or revoked token gets `401` with `error="invalid_token"`, and the client signs in again. Error `-32051` means the sign-in could not be checked for a moment and was kept: try again in 30 seconds.

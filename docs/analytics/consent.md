@@ -16,7 +16,7 @@ This page says what our SDKs and our service do. It is not legal advice. Which r
 | Browser games | Sends events, and saves an install ID in the browser. When the browser blocks storage, it sends without one. With `require_consent: true` it sends nothing and saves no install ID | Sends nothing. Deletes the waiting events and the install ID in the browser |
 | Unity 2.6.0 on Android, iOS, tvOS and macOS | Sends and saves nothing, unless you turn off **Require Consent** | Sends nothing. Deletes the waiting events and the install ID on the device |
 | Unity and Unreal 2.5.0 on Windows and Linux | Sends events. With `"require_consent": true` in `game.blaze` it sends and saves nothing | Sends nothing. Deletes the waiting events and the install ID on the device |
-| Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games. A no to `errors` alone counts only until the page is reloaded, so pass the saved answer again at each start |
+| Unity and Unreal in a browser | Like browser games. Call `SetConsent` at each start | Like browser games. Since Unity 2.9.0 and Unreal 2.7.0 a no to `errors` alone is kept in the browser. When the browser blocks storage, or in an older version, it counts only until the page is reloaded |
 | Your own code | Your code decides | Your code decides |
 
 **In Godot the setting is off when you start.** If you want to ask first, turn it on as shown below. In Blazium Engine it depends on the version, see the next part.
@@ -129,6 +129,16 @@ if (state.data.consent !== "granted" && state.data.consent !== "denied") ask.sho
 Change the text to what your game really records. Make both buttons equally easy to press.
 
 Blazium Engine has its own consent settings and window. See [Know how your game runs](../telemetry.md).
+
+## Ask about play sessions and the random ID
+
+The windows above ask about events. If your game also sends [play sessions](../crash-reporting.md#play-sessions), or puts an `install_id` or a `play_session_id` into crash reports, the player has to know that before a yes. A yes to an older text does not count, so ask again. You can use this text:
+
+> Send play sessions, launch health, and gameplay events with a random ID for this installation. Crash reports you send get the same ID, so a crash can be matched to its play session. If you are signed in, the game can also count your launch for its store page.
+
+Leave the last sentence out if your game has no Blazium Games sign-in.
+
+Send `"sessions_agreed": true` only after a yes to this text. If the player says no, leave out `sessions_agreed`, `install_id` and `play_session_id`.
 
 ## Delete what was stored
 

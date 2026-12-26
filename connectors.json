@@ -81,7 +81,7 @@
       "oauth": "documented",
       "plugins": "install-tested",
       "acp": true,
-      "setup": "Run once in the working folder. Open the Claude Code MCP menu and authenticate the server in your browser.",
+      "setup": "Run once in the working folder. Then run /mcp, choose blazium-games and Authenticate, or run claude mcp login blazium-games in a terminal. The login and elevate_session tools do not keep Claude Code signed in.",
       "limits": "Skip this registration if you enabled the full Blazium Games plugin.",
       "hostedCommand": "claude mcp add --transport http blazium-games https://mcp.blazium.games/developer",
       "checkedWith": "Claude Code 2.1.348",

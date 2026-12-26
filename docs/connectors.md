@@ -28,7 +28,7 @@ A documented setup describes the vendor’s connection method. Version notes rec
 
 ### Claude Code {/* #claude */}
 
-Run once in the working folder. Open the Claude Code MCP menu and authenticate the server in your browser.
+Run once in the working folder. Then run /mcp, choose blazium-games and Authenticate, or run claude mcp login blazium-games in a terminal. The login and elevate_session tools do not keep Claude Code signed in.
 
 ```sh
 claude mcp add --transport http blazium-games https://mcp.blazium.games/developer
