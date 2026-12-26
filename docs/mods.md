@@ -95,6 +95,7 @@ Export the mod again when the game moves to a newer engine version.
 2. Open the **Mod settings** tab. Set the install folder to `mods/<name>` and the loader to `blazium-pck`. The launcher installs a mod only when both are filled in and the folder starts with `mods`.
 3. Pack the `.pck` file into a ZIP file, and [upload it](./deploy.md) as a build for the system of the game. The ZIP and its content can have 512 MiB in total.
 4. Name the engine version in the [compatibility](./listings.md#dependencies-compatibility-and-license) of the mod. The page then shows whether it fits the current build of the game.
+5. If the mod needs certain versions of the game, enter them under **Made for game version** on the **Mod settings** tab. The page then also compares them with the [version](./deploy.md) of the game's current build.
 
 A player installs the game first and then the mod. The game has to be closed. Removing the mod in the launcher deletes only the files of the mod.
 

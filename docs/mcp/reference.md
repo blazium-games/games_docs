@@ -249,7 +249,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |
 | `bundle_check` | `uid`, `build_id` | Informational. Compares the files inside the build's zip with asset packs sold on the store and reports each match as `owned`, `licensed`, `attribution` (cc-by, credit needed) or `unlicensed`, with sample paths |
-| `mod_compat` | `uid` (a mod), `game` (optional) | Compares the mod's [engine compatibility](#dependencies-compatibility-and-license) with the engine version of each supported game's current builds, per channel and platform: `compatible`, `incompatible` or `unknown` |
+| `mod_compat` | `uid` (a mod), `game` (optional) | Compares the mod's [engine compatibility](#dependencies-compatibility-and-license) with the engine version of each supported game's current builds, per channel and platform: `compatible`, `incompatible` or `unknown`. The versions of the parent game that the mod names in `set_mod_settings` are checked too. `reason` is `engine` or `game_version` ([details](../listings.md#works-with)) |
 
 ### Editions
 
@@ -323,7 +323,7 @@ A tool, mod or plugin names the game it is for with `parent` on `create_game` or
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `set_mod_settings` | `uid`, `install_path`, `loader`, `instructions` | Mods and plugins only (`4234` otherwise). `install_path` is relative to the game folder (for example `mods/my-mod`), `loader` a lowercase slug such as `bepinex`, `instructions` markdown up to 8000 characters. Replaces all three. Write |
+| `set_mod_settings` | `uid`, `install_path`, `loader`, `instructions`, `game_min_version`, `game_max_version` | Mods and plugins only (`4234` otherwise). `install_path` is relative to the game folder (for example `mods/my-mod`), `loader` a lowercase slug such as `bepinex`, `instructions` markdown up to 8000 characters. `game_min_version` and `game_max_version` are the versions of the parent game it was made for, such as `1.2` and `1.4`. A field you leave out stays, and an empty text clears it. Write |
 | `get_press_kit` | `uid` | The press kit behind the listing's `/press` page and `press.zip` |
 | `set_press_kit` | `uid`, `release_date`, `website_url`, `wiki_url`, `press_email`, `trailer_url`, `history`, `features`, `awards`, `links`, `quotes`, `credits` | Fields you leave out stay as they are. A list you send replaces that whole list, so read it with `get_press_kit` first. The website, wiki and trailer links also show on the store page. Links must be https. Up to 20 features, awards, links and quotes, 50 credits. See [Press kit](../press-kit.md). Write |
 | `hide_community_tag` | `uid`, `tag`, `show` | Hides a player-suggested tag from the store page, or shows it again with `show`. Without `tag` it lists every suggestion with its vote count. See [Community tags](../listings.md#community-tags). Write |
