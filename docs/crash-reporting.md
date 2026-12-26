@@ -415,6 +415,14 @@ A report with a log has **Show the log**. The page then shows the last 512 KB of
 
 Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
 
+### Delete reports
+
+Open a problem and choose **Delete this report** or **Delete this problem**. The second deletes the problem with all its reports, also those older than your plan shows. The memory dumps, logs and pictures go too. You confirm first, and it cannot be undone.
+
+The owner of the game can do this at once. When a project manager asks for it, the owner has to approve it. We keep a record of who deleted what and when, but nothing from the reports. If the same crash happens again, it starts as a new problem.
+
+Bug tickets stay, but a dump, log or picture they shared with a deleted report is gone.
+
 ### Status of a problem
 
 | Status | Meaning |
