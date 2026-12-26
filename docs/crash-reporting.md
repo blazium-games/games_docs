@@ -196,7 +196,9 @@ The [desktop crash test](https://github.com/blazium-games/blazium/tree/v0.9.149/
 - **Windows** recorded the faulting thread for both main-thread and worker-thread crashes. Only a main-thread crash triggered `NOTIFICATION_CRASH` in the Windows callback tests. Save important progress during play.
 - **Linux** recorded the faulting thread for main-thread and worker-thread crashes. Both builds also saved a dump on `SIGABRT`.
 
-These tests did not cover stack exhaustion or Windows aborts. Saving a dump and uploading it are separate steps.
+**Windows native extensions.** In separate tests on the same exports, a stack overflow in a native extension saved one dump on both the main thread and a worker. The dump identified the thread that ran out of stack space. A game callback may never run in this situation.
+
+An extension that calls `abort()` can close the game without a dump. This happened on both threads with a DLL that linked its own copy of the Microsoft C runtime. If you maintain an extension, return an error to the game when recovery is possible. If you use a third-party extension, include its version and the steps that trigger the exit when asking its maintainer for help.
 
 ### Known problems in engine 0.9.141 and 0.9.142
 
