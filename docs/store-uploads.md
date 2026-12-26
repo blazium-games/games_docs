@@ -259,6 +259,8 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 
 **Zoom and Microsoft Teams.** You host the Web export on your own server. See [Show a Web export in Zoom or Microsoft Teams](./web-meeting-apps.md).
 
+**Ghost and beehiiv.** Show your Web export inside a post on your site. See [Put a web game into a post](./web-game-in-a-post.md).
+
 **Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
 
 **Any other store.** Export with the preset of its platform and upload the file on the page of the store.
