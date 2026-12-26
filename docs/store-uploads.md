@@ -259,6 +259,17 @@ After the first upload of a Web export to itch.io, open the edit page of your ga
 
 The setup for both is in the [blazium-cli README](https://github.com/blazium-games/blazium-cli#deploy-stores).
 
+### Play your Steam game on GeForce NOW
+
+GeForce NOW streams games to people with weak computers. It takes the build from Steam, so there is nothing more to upload.
+
+1. In Steamworks, turn on Steam Cloud for your game. A player can get a new computer each time, and without Steam Cloud the progress is lost.
+2. With Steam Auto-Cloud, choose the root `WinAppDataRoaming` and the subdirectory `Blazium/app_userdata/<name of your project>`. A Windows game saves `user://` there, unless you turned on **Use Custom User Dir** in the project settings.
+3. The owner of the Steamworks account signs the Steam Cloud Gaming Addendum.
+4. On the store page of your game, open **Basic Info** and tick both boxes under **Cloud Play**. Then publish the change.
+
+NVIDIA checks the game before it appears, and Valve takes only a limited number of games. You are paid as for any other sale on Steam. [Valve's page](https://partner.steamgames.com/doc/features/cloudgaming) has the details and the link to the addendum.
+
 ## Register your Android game with Google
 
 Google checks who made an Android app, also when it does not come from Google Play. The check started on September 30, 2026 in Brazil, Indonesia, Singapore and Thailand. It covers installs from Google Play, Samsung, Xiaomi, OPPO, HONOR, vivo and Palm Store. In 2027 it comes to all countries. Google also wants to add all other Android stores soon.
