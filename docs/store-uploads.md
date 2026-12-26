@@ -8,7 +8,7 @@ description: Upload a build with blazium-cli to Steam, itch.io, Epic, Google Pla
 
 `blazium-cli deploy` sends a finished build to other stores. It runs on your computer or in CI, with your own store accounts. Builds for Blazium Games go up with [chauffeur](./deploy.md) instead.
 
-You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.47 or newer.
+You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.48 or newer.
 
 | Store | Command | What you need first |
 |---|---|---|
@@ -23,6 +23,7 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Amazon Appstore | `deploy amazon upload` | An app that is live, and a security profile |
 | Meta Horizon Store | `deploy meta upload` | The app in Meta's dashboard, and Meta's [ovr-platform-util](https://developers.meta.com/vr/resources/publish-reference-platform-command-line-utility/) |
 | Poki | `deploy poki upload` | A game that Poki accepted, and Node.js 20.7 or newer |
+| Nimble Fox | `deploy nimble-fox upload` | A Nimble Fox account, and Node.js 20 or newer |
 | SideQuest | `deploy sidequest notify` | A listing, and the APK at an `https` address |
 
 Which plan covers which platform is on [Plans](./plans.md#publishing-to-other-platforms).
@@ -146,6 +147,22 @@ This makes a new version. It does not make the version live, you do that on Poki
 
 Poki refuses an `index.html` with a `Content-Security-Policy` meta tag. The command checks that before it uploads.
 
+## Nimble Fox
+
+Sign in once, then upload the folder of your Web export from the folder of your project:
+
+```bash
+npx nimblefox@0.1.3 login
+blazium-cli deploy nimble-fox upload ./build --title "My game"
+```
+
+- The new version is **released at once**. There is no draft.
+- `--visibility` is `private`, `unlisted` or `public`. Nimble Fox reviews a public listing.
+- Nimble Fox's tool keeps the id of your game in `.nimblefox/state.json`. Keep that file, or the next upload makes a new game.
+- In CI, put a token into `NIMBLEFOX_TOKEN`.
+
+The upload runs Nimble Fox's own CLI, version 0.1.3. To use another one, put its path into `BLAZIUM_NIMBLEFOX_CLI`.
+
 ## SideQuest
 
 SideQuest takes no file. The command tells it the new version code and where the APK is:
@@ -170,6 +187,8 @@ The setup for both is in the [blazium-cli README](https://github.com/blazium-gam
 **Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
 
 **VIVERSE.** Export for Web and publish the folder with the [VIVERSE CLI](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
+
+**Kongregate, Y8 and GamePix.** Upload your Web export on the page of the portal. For scores and ads, see [Publish to web game portals](./web-portals.md).
 
 **Any other store.** Export with the preset of its platform and upload the file on the page of the store.
 
