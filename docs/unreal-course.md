@@ -18,16 +18,41 @@ You need no plugin and no C++ code for this path. A project made only with Bluep
 
 Leave out the source project, saved logs and any keys. Check for symbol files (`.pdb`) before preparing the player download. Keep a private copy of any symbols with the matching game version and record the build ID after upload. Three Windows packages in our Unreal 5.9 tests contained no symbol files. A clean scan alone cannot tell you whether a crash report will show function names.
 
-## Upload it as a student
+## Check the upload tool on Windows
 
-The student uses a personal upload login, never the deploy key of the project. Follow [Upload a test build](./class-enrollment.md#upload-a-test-build), and give chauffeur the whole package folder:
+Open the output folder you chose in Unreal Editor. It contains the packaged game folder called `Windows`. Extract the [Windows chauffeur ZIP](./cli/index.md#install) into `tools` beside it. You should see `Windows` and `tools` side by side, with `chauffeur.exe` directly inside `tools`.
 
-```bash
-chauffeur setfiles --files ./Windows --os windows --arch x86_64 --channel dev --version 0.1.0
-chauffeur addfiles --existing-test-build --game YOUR_PROJECT_ID --asset addfiles.yml --channel dev
+Open PowerShell in that output folder. These checks do not sign you in.
+
+```powershell
+.\tools\chauffeur.exe --version
+.\tools\chauffeur.exe login --help
+.\tools\chauffeur.exe addfiles --help
 ```
 
-Chauffeur puts the files into one zip and keeps the folders. A large file goes up in parts, and a part that fails is sent again. Check the free space first: the zip needs room on the same computer.
+Check that the login help opens and that the upload help lists `--existing-test-build`. If you see **unknown command** or the option is missing, get a current copy from the install page. Typing just `chauffeur` can start an older copy installed on the lab computer. Use `.\tools\chauffeur.exe` in its place throughout the lesson, including in commands copied from the website.
+
+## Upload it as a student
+
+1. Follow [Upload a test build](./class-enrollment.md#upload-a-test-build) to sign in with your own account and prepare a Windows test build under **Manage upload devices**. Use your personal upload login. Never ask for the project’s deploy key. Match the version, architecture and channel on the page. The example uses `0.1.0`, `x86_64` and `dev`.
+2. Stay in the output folder and run this command. It writes `addfiles.yml` in the current folder. It does not upload anything.
+
+   ```powershell
+   .\tools\chauffeur.exe setfiles --files ./Windows --os windows --arch x86_64 --channel dev --version 0.1.0
+   ```
+
+3. Open `addfiles.yml`. Check that the list includes the start program, `Engine` and your packaged project folder. If you see source files, private notes, logs or symbols, move them out of the package and generate the list again.
+4. Replace `YOUR_PROJECT_ID` with the ID from **Manage upload devices**. Upload to the test build you prepared.
+
+   ```powershell
+   .\tools\chauffeur.exe addfiles --existing-test-build --game YOUR_PROJECT_ID --asset addfiles.yml --channel dev
+   ```
+
+Chauffeur creates one ZIP and keeps the folders. Leave space for that ZIP on the same computer. Large files travel in parts so the tool can retry a failed part. When you finish on a shared computer, sign out of the upload tool using your project ID. Sign out of the browser separately.
+
+```powershell
+.\tools\chauffeur.exe logout --game YOUR_PROJECT_ID
+```
 
 ## Check the scan
 
