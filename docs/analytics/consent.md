@@ -26,7 +26,7 @@ This page says what our SDKs and our service do. It is not legal advice. Which r
 Since version 0.9.125, the project setting `application/analytics/require_user_consent` is on by default. Before that it was off. The Godot addon follows this setting too. A game that never asks its players sends no events after the update.
 
 - **To send events again,** ask the player and call `set_consent` with the answer. The sample below does both.
-- **To turn the setting off,** you need to be sure that your game may send events without asking, for all your players and their countries. Only you as the developer can decide that. Then turn off `application/analytics/require_user_consent` in **Project Settings**. If you had already turned it off yourself, it stays off.
+- **To turn the setting off,** you need to be sure that your game may send events without asking, for all your players and their countries. Only you as the developer can decide that. Then turn off `application/analytics/require_user_consent` in **Project Settings**. Do this after the update: an older version does not save the setting while it has its default value.
 
 ## Ask the player in Godot
 
