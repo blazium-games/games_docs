@@ -1241,6 +1241,63 @@
       }
     },
     {
+      "id": "wrong_clock_is_corrected_with_sent_at",
+      "category": "delivery",
+      "description": "The computer's clock is one day ahead. The batch says when it is sent, so the service corrects client_time and keeps the event. A retry sends the same event_id with a new sent_at.",
+      "preconditions": {
+        "require_user_consent": false,
+        "consent": { "crashes": true, "errors": true, "performance": true, "usage": true },
+        "clock_offset_seconds": 86400
+      },
+      "input": {
+        "method": "level_start",
+        "args": { "level": "w1-1" },
+        "waited_seconds": 60
+      },
+      "expected_request": {
+        "method": "POST",
+        "path": "/api/v1/public/events",
+        "headers": {
+          "Content-Type": "application/json",
+          "X-App-Id": "550e8400-e29b-41d4-a716-446655440000",
+          "X-Build-Id": "9f8e7d6c-5b4a-4321-8765-abcdef012345"
+        },
+        "body": {
+          "os": "windows",
+          "arch": "x86_64",
+          "channel": "stable",
+          "sent_at": 1798156800,
+          "partial": true,
+          "events": [
+            {
+              "event": "level_start",
+              "event_id": "8788898a8b8c8d8e8f90919293949596",
+              "session_id": "11223344556677889900aabbccddeeff",
+              "client_time": 1798156740,
+              "anonymous": true,
+              "install_id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "level": "w1-1"
+            }
+          ]
+        }
+      },
+      "mock_response": {
+        "status": 202,
+        "body": {
+          "ok": true,
+          "count": 1,
+          "inserted": 1,
+          "build_id": "9f8e7d6c-5b4a-4321-8765-abcdef012345",
+          "unregistered": false,
+          "rejected": []
+        }
+      },
+      "expected_sdk_outcome": {
+        "queued_remaining": 0,
+        "retry_scheduled": false
+      }
+    },
+    {
       "id": "offline_persistence_and_eviction_priority",
       "category": "delivery",
       "description": "Events saved while offline survive a process restart; when the 5 MiB queue fills, free track() events evict before sessions and purchases.",
