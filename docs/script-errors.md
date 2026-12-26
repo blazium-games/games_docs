@@ -21,6 +21,8 @@ This needs a Blazium Engine 4.8 build that lists `application/analytics/script_e
 
 The engine sends the type, the `res://` file, line, function, call stack and scene. It never sends the text of an error or the value of a variable, and no crash window opens.
 
+The list covers GDScript so far. An error in a Luau script or an exception in C# is missing from it, or shows the GDScript line that called the code. Use the log for those, or [send them yourself](#send-errors).
+
 An error in every frame is one entry with a count. The engine counts up to 100 different places in one run.
 
 ### What a release export reports
