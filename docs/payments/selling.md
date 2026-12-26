@@ -86,7 +86,17 @@ The top of the Sales page shows a report for the days you choose. You can pick a
 - Paid Scripted API calls and your part of item trades between players are included.
 - The country is known only for newer sales. Older sales show as **Not recorded**. A country with fewer than 5 buyers in these days is never named.
 
-Revenue for each player, the share of players who pay, and the total for each player by day show **Not available yet** until daily player numbers are collected. Sales in other shops, such as Steam, are not counted.
+Revenue for each player, the share of players who pay, and the total for each player by day come from the daily player numbers. Until these are worked out for your game, you see the reason instead. An average needs at least 20 players in the chosen days.
+
+### Sales in other shops
+
+Sales in shops such as Steam show in their own table, and only if your game reports them with the [`purchase` event](../analytics/events.md#purchase). They are never added to your share, your paying players or a payout, because we cannot see the payment.
+
+- **Your server** means that the event was sent with a [server key](../analytics/from-your-server.md).
+- **Not confirmed** means that a player's game sent it. Players can change what their game sends.
+- Fill in `store` and `transaction_id`. A payment with the same ID counts once, also when your server and the game both report it.
+- Each currency has its own row. Nothing is converted. Sales with the store `blazium` are left out, because they are already in the report.
+- The table shows only without a country or edition filter.
 
 ## Download access
 
