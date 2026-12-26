@@ -187,11 +187,22 @@ If you configure settings by hand or in CI instead of the Hub wizard, set these 
 
 For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. Nothing is uploaded until the player confirms.
 
+### Desktop crash capture in 0.9.149
+
+If a Windows game closes without a report after a worker thread crashes, install the **0.9.149 export templates** and export the game again. Updating the editor alone leaves the old engine in an existing game.
+
+The [desktop crash test](https://github.com/blazium-games/blazium/tree/v0.9.149/misc/scripts/crash_capture) produced one dump per fault on these x86-64 debug and release exports with local capture enabled.
+
+- **Windows** recorded the faulting thread for both main-thread and worker-thread crashes. Only a main-thread crash triggered `NOTIFICATION_CRASH` in the Windows callback tests. Save important progress during play.
+- **Linux** recorded the faulting thread for main-thread and worker-thread crashes. Both builds also saved a dump on `SIGABRT`.
+
+These tests did not cover stack exhaustion or Windows aborts. Saving a dump and uploading it are separate steps.
+
 ### Known problems in engine 0.9.141 and 0.9.142
 
 | Problem | What to do |
 |---|---|
-| Windows: a crash outside the main thread, for example in `WorkerThreadPool`, ends the game without a report. Also in 0.9.142 | Wait for the next engine release |
+| Windows: a crash outside the main thread, for example in `WorkerThreadPool`, ends the game without a report. Also in 0.9.142 | Re-export with the 0.9.149 templates |
 | With `upload_mode` set to `InEngine`, the report arrives without its dump and log, so it has no stack | Set `upload_mode` to `Sidecar` and ship the crash window with your game |
 | An exported Linux game does not send its crash | Use engine 0.9.142 or later |
 | Lines from `print()` just before a crash can be missing in the log of a release export | Turn on **Application > Run > Flush Stdout on Print** in the Project Settings |
