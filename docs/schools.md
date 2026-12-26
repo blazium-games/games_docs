@@ -115,14 +115,17 @@ To give one student or team more time, [extend their deadline](#extend-a-deadlin
 In [Schools](https://blazium.games/schools), find your class under **Your classes**. The class lead and assigned teachers can choose **Show projects**. If the class has milestones, select one under **Milestone** before checking the table.
 
 1. Enter a name in **Project or team**. The counts follow your search. Clear the search to include the whole class.
-2. Choose **Needs attention** to find late hand-ins or projects without a linked team. Check which applies before following up. **No hand-in** means there is no receipt for this milestone. The class date may still be ahead, the work may be undated or a student may have a private extension.
-3. Check **Hand-in status** and **Sort by**, then choose **Export visible rows to CSV**. Only the rows in the table are exported. To export every project for this milestone, clear the search and choose **All statuses** first. Keep the file in your course’s private storage.
+2. Use **No hand-in** to find projects without a receipt for this milestone. A recent upload can still have no receipt. Check the due date before following up. A student may have a private extension.
+3. Use **Needs attention** to check late work, missing team links and project warnings. If **Look at these projects** appears, read the reason next to each project. A warning about a file scan can appear even when the team handed in on time.
+4. Choose a filter under **Project status** or **Hand-in status**, then **Sort by**. Choose **Export visible rows to CSV**. To export every project for the milestone, clear the search and choose **All statuses** first. Keep the file in your course’s private storage.
 
-**Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Check the milestone title before comparing a receipt with a table row. Submission times use UTC.
+**Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Submission times use UTC. For a written reflection, choose **Read note** in the project row. If several students submitted notes, use **Choose note** to select a writer.
 
 ### Download the builds of a class
 
-On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
+**To mark a submission**, open **Handed-in builds** on the class card. Find the project and milestone, check the version and submission time, then select **Open hand-in**. Choose **Download** beside the file once its virus scan passes. If the scan is still running, reopen the panel later. The receipt keeps the version the team handed in, even if they upload a newer one.
+
+**To test the latest upload**, open **Newest builds** on the class card. Check the version and platform before choosing **Download**. This file may be newer than the one submitted for marking.
 
 `chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
