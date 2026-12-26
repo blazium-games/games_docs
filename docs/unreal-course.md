@@ -139,6 +139,8 @@ Without the plugin, students can still write what happened under **Feedback for 
 2. Check the exact executable and PDB together. Both the [debug identifier and age](https://learn.microsoft.com/en-us/visualstudio/debugger/debug-interface-access/idiadatasource-loadandvalidatedatafrompdb) must match. In Visual Studio, pause the packaged game in the debugger and open [Debug → Windows → Modules](https://learn.microsoft.com/en-us/visualstudio/debugger/how-to-use-the-modules-window). Find the game program and check **Symbol Status** and the symbol file path. If you cannot verify a match, keep the original build and ask whoever packaged it for the matching file.
 3. Keep the PDB private. Follow the [symbol upload instructions](./cli/symbols.md) for that build ID. The owner runs chauffeur with the project's deploy key. Chauffeur converts the PDB locally and sends the resulting `.sym` file. Keep the key off student computers.
 
+**When a report has names but no lines**, record the build ID, the last action in the game and the steps to repeat it. In our local Unreal 5.9 Development test, the matching symbols identified four native functions and supplied no source lines. A name such as `UObject::ProcessEvent` alone cannot tell you which Blueprint node ran.
+
 ## Before the first lesson
 
 - [ ] Package a small project with the version of Unreal Engine that the lab uses.
