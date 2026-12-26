@@ -322,7 +322,7 @@ How to send these events from Godot, a browser game, Blazium Engine or your own 
 
 Reports with a minidump are stackwalked with the Breakpad symbols uploaded for their build. Without symbols, stacks only show addresses. Upload them with `chauffeur symbols`; see [Symbols](./cli/symbols.md).
 
-A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. Official Windows and Linux versions have them from 0.9.125 on: so far 0.9.125 and 0.9.141. Older versions have none. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
+A report names what is still missing. `missing_modules` lists each file of the crashed thread without symbols, with the `debug_id` a matching upload must have. Symbols of official Blazium engine versions are used for every game, so you upload only your own files. Official Windows and Linux versions have them from 0.9.125 on: so far 0.9.125, 0.9.141 and 0.9.142. Older versions have none. When `engine_symbols` is `false`, this engine version has no official symbols, and an upload cannot name its lines. It is `null` when the engine version is not known.
 
 ## Pause reports for one game
 
