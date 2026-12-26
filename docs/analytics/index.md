@@ -30,6 +30,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 | [Send events from your server](./from-your-server.md) | You run a dedicated server or a backend |
 | [Level report](./levels.md) | You want to see which levels players fail, retry, or stop on, and compare builds |
 | [Economy report](./economy.md) | You want to see what players earn, spend, and hold, and spot currency exploits or typos |
+| [Ad report](./ads.md) | You show ads of your own ad networks and want impressions, clicks, failures and revenue in one place |
 | [Launch events](./launch-events.md) | You want to know if a build starts and runs well |
 | [Ordered funnels](./funnels.md) | You want to follow players through ordered steps, see drop-off and timing, and compare builds |
 | [Custom events](../custom-events.md) | You need a name that is not in the event list, or fields with numbers to average |
