@@ -105,7 +105,8 @@ With the handover the project leaves the class:
 
 - The rules for class projects end, such as no selling and the class rule for AI tools. Teachers can no longer open the project, unless it is public.
 - Usage data about players is stored from then on, like for any other project. Class projects don't store it.
-- The project no longer uses the school plan. Showcase entries of the class and links for guests end.
+- The project leaves the school plan and guest links end.
+- By default, the game leaves the [class showcase](../schools.md#run-a-class-showcase). When accepting the offer, the new owner can choose to keep it there until the event ends. Team members can still withdraw the game under **Your showcase choices** on [Schools](https://blazium.games/schools).
 - The school keeps the hand-ins, receipts and marks of the class.
 
 Protections for children's accounts follow the person. They stay the same in every project.
