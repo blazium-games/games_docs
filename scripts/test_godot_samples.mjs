@@ -69,7 +69,7 @@ function samples() {
 }
 
 // These need the classes of Blazium Engine. All others must work in both.
-const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames)\b/.test(code);
+const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames|Newgrounds|GameDistribution|Playgama)\b/.test(code);
 
 // A sample is a whole script, some functions, or some lines of a function.
 function wrap(code) {
@@ -95,7 +95,7 @@ function project(name, blazium, api) {
   if (blazium) code = `#${code}`; // The plugin does this in Blazium Engine.
   if (api) code = code.replaceAll(API, api);
   writeFileSync(main, code);
-  const portal = samples().find(s => s.code.includes("## Ads, scores and the player's name on Kongregate"));
+  const portal = samples().find(s => s.code.includes("## Ads, scores and the player's name on web game portals"));
   assert.ok(portal, "the Portal sample");
   writeFileSync(join(folder, "portal.gd"), portal.code);
   writeFileSync(join(folder, "main.tscn"), '[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://main.gd" id="1"]\n[node name="Main" type="Node"]\nscript = ExtResource("1")\n');
