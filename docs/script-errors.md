@@ -121,7 +121,22 @@ Errors with the same type, and the same files and functions at the top of the st
 
 Each group has its place, stack, count, number of runs, builds, and when it was first and last seen. The line and stack are from the newest report, and `build_id` tells you its build.
 
-Filter with `build_id`, `scene`, `os`, `origin`, `since` and `until`. `scene` is a path such as `res://levels/harbor.tscn`, or the name of a scene file such as `harbor`. Only the scene of the newest report of a place is known. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
+Filter with `status`, `build_id`, `scene`, `os`, `origin`, `since` and `until`. `scene` is a path such as `res://levels/harbor.tscn`, or the name of a scene file such as `harbor`. Only the scene of the newest report of a place is known. Sort with `sort=last_seen`, `first_seen` or `count`. Counts are kept by day (UTC).
+
+## Work through the errors
+
+Open an error on the **Errors** page to give it a status, an assignee and a note. It works as it does for [crash groups](./crash-reporting.md#status-of-a-problem), and the page keeps a history of who changed what.
+
+| Status | What happens next |
+| --- | --- |
+| Open | Every new error starts here |
+| Fixed | Choose the version with the fix, or leave it to your next release. When a later release has the error, it becomes **Came back** |
+| Ignored | It is left out of the open errors until you open it, until a date, or for a number of new errors. Then it is open again |
+
+Counts go on in every status. Errors from a developer or a test do not change a status by themselves.
+
+- **MCP**: `get_script_error` reads one error with its history, and `update_script_error` changes it
+- **API**: `GET` and `PUT /api/v1/private/games/{game_id}/errors/{error_uid}`. A change needs `mcp:crash.write` and the `revision` you read. If somebody changed the error since, the answer is `409`
 
 ## Limits
 
