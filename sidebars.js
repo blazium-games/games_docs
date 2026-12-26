@@ -67,6 +67,7 @@ const sidebars = {
         'deploy',
         'store-uploads',
         'snap-store',
+        'headsets-and-tv',
         'web-portals',
         'web-meeting-apps',
         'reddit',
