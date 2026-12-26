@@ -116,6 +116,8 @@ When a ticket is marked `fixed` or `unidentified`, the player who filed it can r
 
 ## On the website
 
+Use a bug ticket when the game keeps running but something goes wrong. Look under [Crashes](./crash-reporting.md) if the game stopped unexpectedly. If a player reports a crash in their own words, check the linked session before deciding whether the two reports describe the same problem.
+
 A developer triages tickets at `/edit/<game>/bugs` and sets `open`, `fixed`, `unidentified`, or `closed`. When a report names its play session, the ticket links to the crashes of that session. A player reads their own reports, including closed ones, at `/bugs`. The player cannot change status.
 
 ## From MCP and chauffeur

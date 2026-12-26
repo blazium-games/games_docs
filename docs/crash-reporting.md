@@ -140,9 +140,21 @@ The generated manifest uses `application/config/version` as `external_id` and re
 
 ### Check the connection
 
-Open **Project > Tools > Send test report...** in Blazium Editor, choose the Windows or Linux preset, and select **Send test report**.
+Check the connection without crashing your game. Use the same game and build you just registered.
 
-The Editor posts one test marker (`"editor_test": true`) directly to `https://api.blazium.online/api/v1/public/crashes` with your public `X-App-Id` and `X-Build-Id`—no sign-in or one-time approval code is needed. An HTTP `201` reply displays the receipt ID, which appears under **Single reports** on your game's dashboard with `origin: test` (no crash, attachments, or webhook notifications). If the service replies `403`, verify that `<game>.blazium-build.yml` has been registered with `chauffeur build` for the matching OS, architecture, and channel.
+1. In Blazium Editor, open **Project > Tools > Send test report...**. Choose the Windows or Linux preset and select **Send test report**.
+2. Keep the receipt ID. In the game's dashboard open **Crashes > Single reports**.
+3. Change **Sent by** from **Players** to **Setup tests** and select **Show**. Clear any build or date filter that would hide your test. Match the report ID to the receipt.
+
+The test sends a marker with your public app and build IDs. It needs no sign-in or approval code. A matching receipt confirms that this build can reach the service. The test skips attachments, webhooks and player totals. Check an exported build separately before release.
+
+| What you see | What to do |
+| --- | --- |
+| A receipt but no player crashes | Look under **Setup tests**. Switch back to **Players** when you want to see reports from a public release. |
+| Unknown app or build | Compare the project and build IDs with **Builds**. Check that the exported manifest was registered for the same OS, architecture and channel. See [Export and register the build](#export-and-register-the-build). |
+| Reporting disabled | Check the project settings and any school restrictions. Respect the player's consent choice. Changing the build ID will not enable reporting. |
+| Too many requests | Open **Crashes > Daily limits**. Check the setup test allowance and reset time. If the limit is still available, wait before trying again. |
+| A report arrived without a dump or log | Setup tests have no files. For a real crash, first check what the player chose to include and whether the file allowance was reached. Keep any unsent files for a retry. |
 
 ### Manual Project Settings reference
 
