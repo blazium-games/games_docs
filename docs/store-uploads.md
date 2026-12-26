@@ -372,6 +372,8 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 
 **Reddit.** The game runs inside a post, and Reddit hosts it. See [Publish a game on Reddit](./reddit.md).
 
+**Headsets and TVs.** PICO, VIVEPORT, LG and Samsung take your game by hand. For the settings and a check of your build, see [Publish on headsets and TVs](./headsets-and-tv.md).
+
 **Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
 
 **Flathub.** Flathub builds your game from a text file, the manifest, that you send as a pull request on GitHub. People review it. You write the manifest, the request and your answers yourself, because Flathub does not take them from AI tools. If the source code of your game is public, Flathub builds the game from that code. Start with [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements).
