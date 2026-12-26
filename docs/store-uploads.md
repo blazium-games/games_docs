@@ -92,6 +92,22 @@ blazium-cli deploy google-play upload game.aab --package com.example.game --rele
 
 Put the JSON key of the service account, or the path of its file, into `BLAZIUM_GOOGLE_PLAY_SERVICE_ACCOUNT`.
 
+### What Google asks of the build
+
+| Google's rule | Blazium Engine 0.9.149 |
+|---|---|
+| New apps are uploaded as an AAB | Turn on **Gradle Build > Use Gradle Build** and set **Export Format** to **Export AAB** |
+| Target [Android 16 (API level 36)](https://support.google.com/googleplay/android-developer/answer/11926878), for new apps and updates since 31 August 2026 | Met. Leave **Target SDK** empty |
+| [16 KB memory pages](https://developer.android.com/guide/practices/page-sizes) on 64-bit devices. Google refuses updates without them from 1 February 2027 | Met for `arm64-v8a` and `x86_64` |
+
+The last row covers the engine. If your game uses a GDExtension or an Android plugin with its own `.so` files, get a version of it with 16 KB pages from its maker.
+
+If you have a personal account that was created after 13 November 2023, Google first wants a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with 12 testers for 14 days.
+
+### Google Play Games on PC
+
+Players on Windows can get the same bundle. Turn on the architecture **x86_64** as well, so it runs without translation. The game has to be [playable with mouse and keyboard](https://developer.android.com/games/playgames/start), and it must not need permissions that a PC does not have, such as camera or location.
+
 ## App Store and Mac App Store
 
 ```bash
