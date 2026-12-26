@@ -56,7 +56,7 @@ Ad revenue is an estimate. Your game reports it, and nobody checks it. It stays 
 
 ## Filters and export
 
-Choose the days, and one platform, build, country, network, format or placement. Runs by you and your testers are left out unless you choose them under **Senders**. **Export CSV** saves the numbers of the page.
+Choose the days, and one platform, build, country, network, format or placement. **Ran in** shows only ads in a browser, in the launcher or an exported game, or on a server (`ran_in` in the API: `web`, `player` or `server`). Runs by you and your testers are left out unless you choose them under **Senders**. **Export CSV** saves the numbers of the page.
 
 One report reads up to 250,000 events. When a period has more, the page says so, and `truncated` is set in the API answer. Choose fewer days or one build then.
 
