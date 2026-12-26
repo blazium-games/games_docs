@@ -105,7 +105,7 @@ Open **Your classes** and find the class you lead. If the class is read-only or 
 
 1. Under **Edit class settings**, check the **Time zone**. Open **Milestones** and enter a **Milestone title** that students will recognize.
 2. Set **Due on** to give students the whole day in the class time zone. Leave it blank for an open-ended task. In **Brief**, say where to submit and which receipt to keep.
-3. Under **What students must hand in**, choose at least one item. **Build** starts selected. For a reflection with no build, select **Written note** and clear **Build**. The other choices are **Store page** and **Patch notes**.
+3. Under **What students must hand in**, choose at least one item. **Build** starts selected. For a reflection with no build, select **Written note** and clear **Build**. If you need **Store page** or **Patch notes**, check that students can submit them before assigning the work. If the options are missing, collect those items in your course system.
 4. Check **Allow late hand-ins** if the class accepts work after the deadline. Choose **Add milestone**. Check the date, late policy and required items in the saved entry.
 
 To give one student or team more time, [extend their deadline](#extend-a-deadline). Once a student has handed in work, you cannot remove that milestone.
@@ -186,7 +186,7 @@ To reuse a guide, select it under **Saved templates** in the destination class a
 5. Use **Changes for one student** to give one member of a team another mark or a note. Teammates do not see it.
 6. Finish the mark of each team, then choose **Release to the class**.
 
-Students see nothing before the release. Everybody in the class gets the results at the same time. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
+Students see nothing before the release. Release shares the results for the teams you marked. If you confirm a release with a team still unmarked, that team gets no result. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
 
 A released result does not change. **Correct these results** starts a copy, and students keep the released result until you release the correction.
 
@@ -280,9 +280,20 @@ Each team member opens **Your showcase choices** on [Schools](https://blazium.ga
 
 ## Finish a course
 
-1. Compare the list of projects with your records. Tell students to [keep their own copy](./class-enrollment.md#keep-your-work) before their access ends.
-2. Save the records your institution must keep in its own system.
-3. Remove project admins, guest links and upload keys that are no longer needed. Archiving a class leaves the project pages where they are, so check the audience of each page.
+Save work before you choose **Archive class**. Archiving is permanent. It makes the coursework read-only and removes access to class build downloads. Linked project pages stay up.
+
+1. Compare the team list with your records. Have each student [save and reopen their own copy](./class-enrollment.md#keep-your-work). Keep source files and an exported game in the private course file store.
+2. For each marked milestone, open **Marks and feedback** and choose **Download CSV** after release. Check the rows against your roster. Follow up on missing teams. The file can include personal notes. Store it in your institution’s grading system and keep it off shared screens.
+3. End temporary access. Remove unneeded project admins, revoke guest links and upload keys, and check the audience of each project page.
+4. Choose **Archive class** only after checking the copies. Confirm the class name and look for **This class is archived and read-only**. Students can still read released results. A school admin can open **Released class results**, select the class and open the milestone to download the marks again.
+
+To reuse the plan, choose **Copy to a new term**, name the class, enter both dates and choose **Copy class**. Check the milestones and adjust their dates. Add the new lesson and invite the next class. Students, staff assignments, projects, hand-ins and marks stay with the original class.
+
+### Allow a temporary team download
+
+Student guest links start off. If your school permits sharing and the control is available, the class lead can open **Student guest downloads** on the class card, choose **Review turning on**, then **Turn on student links**. This applies to the whole class. For one student, consider using the private course file store instead.
+
+Ask students to [review each file before sharing](./class-enrollment.md#show-your-build-to-somebody-outside). When everyone is finished, choose **Review turning off**, then **Turn off student links**. This ends open visits and the entire student link if it includes a class project. Links created by project owners and copies already saved are unaffected.
 
 ## Hand over classes and leave
 
