@@ -119,3 +119,21 @@
     grid-column: auto;
   }
 }
+
+.class-result-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-end: var(--ifm-paragraph-margin-bottom);
+}
+
+.class-result-examples > p {
+  flex: 1 1 19rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.class-result-examples img {
+  display: block;
+  margin-block-start: 0.5rem;
+}
