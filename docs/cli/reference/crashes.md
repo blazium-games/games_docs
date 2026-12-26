@@ -58,14 +58,62 @@ List crash groups: crashes that share a signature, with how many reports each ha
 chauffeur crashes groups [flags]
 ```
 
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--page` | number | `1` | Page of results, starting at 1 |
+| `--sort` | text | `last_seen` | Order by `last_seen`, `first_seen` or `count` |
+| `--status` | text |  | Only `open`, `regressed`, `fixed` or `ignored` problems |
+
 ```bash
 chauffeur crashes groups
-chauffeur crashes groups --json
+chauffeur crashes groups --sort count --status regressed --json
 ```
 
 **Output.** Prints each group's id, title, report count and last-seen time. With `--json`: `{"ok": true, "groups": [...]}`. A group has `uid`, `title`, `kind`, `frames`, `count`, `first_seen`, `last_seen`, `builds` and `sample_crash_id`. Pass a group's `uid` to `--group`.
 
 **Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`). The key reads this game's crashes only, inside the plan's retention window.
+
+### `chauffeur crashes usage`
+
+Show the daily limits for crash reports, and how many were stored and refused.
+
+```bash
+chauffeur crashes usage [flags]
+```
+
+```bash
+chauffeur crashes usage
+chauffeur crashes usage --json
+```
+
+**Output.** Prints the reports stored and refused in the last 30 days, what each kind of sender has used of today's limit and when there is room again, and each reason for a refusal with a way to fix it. With `--json`: `{"ok": true, "limits": [...], "stored", "refused", "reasons": [...]}`, together with the numbers for each day.
+
+**Needs.** The game's [deploy key](../authentication.md) (`BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, or `--access` and `--secret-stdin`).
+
+### `chauffeur crashes test`
+
+Check crash reporting without crashing the game.
+
+Sends one anonymous marker with the public IDs of the game and the build. It sends no deploy key, no player data and no files. It checks the connection only, so use the ID of a registered build from the **Builds** tab.
+
+```bash
+chauffeur crashes test [flags]
+```
+
+| Flag | Value | Default | Meaning |
+|------|-------|---------|---------|
+| `--app-id` | text | `BLAZIUM_GAMES_APP_ID` | Public game ID |
+| `--build-id` | text | `BLAZIUM_GAMES_BUILD_ID` | Public build ID |
+
+```bash
+chauffeur crashes test --app-id GAME_UID --build-id BUILD_UID --json
+```
+
+**Output.** Prints the ID of the test. The website shows it under **Crashes**, **Single reports**, **Setup tests**. With `--json`: `{"ok": true, "id", "build_id", "origin": "test"}`.
+
+**Needs.** Nothing but the two public IDs.
+
+**Fails when.** An ID is wrong, reporting is turned off for the project, or too many tests were sent.
 
 ### `chauffeur crashes get`
 
