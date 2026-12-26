@@ -80,7 +80,11 @@ The child's page links back under **For**. `GET https://api.blazium.online/api/v
 
 ### Mod settings
 
-Mods and plugins can add install details, shown on their store page under **Install**: an `install_path` relative to the game folder (for example `mods/my-mod`, no absolute paths or `..`), a `loader` slug such as `bepinex`, and markdown `instructions` up to 8000 characters. Fill them in on the **Mod settings** tab or with the `set_mod_settings` MCP tool. Invalid values return `4234`. How a game made with Blazium Engine or Godot loads a mod is on [Mods for your game](./mods.md).
+Mods and plugins can add install details, shown on their store page under **Install**: an `install_path` relative to the game folder (for example `mods/my-mod`, no absolute paths or `..`), a `loader` slug such as `bepinex`, and markdown `instructions` up to 8000 characters. Fill them in on the **Mod settings** tab or with the `set_mod_settings` MCP tool. Invalid values return `4234`.
+
+You can also say which versions of the parent game the mod was made for, with **Made for game version, from** and **To** on the same tab (`game_min_version` and `game_max_version`). Both are optional and take digits and dots, such as `1.2`. The store page shows them under **Made for**, and [Works with](#works-with) checks them against the game's current build. Choosing another parent game clears both. When the parent is a game elsewhere, the page shows the versions but nothing checks them.
+
+How a game made with Blazium Engine or Godot loads a mod is on [Mods for your game](./mods.md).
 
 ## Taxonomy
 
@@ -192,6 +196,16 @@ A mod that `supports` a game is checked against that game's current builds. The 
 | `compatible` | The build's engine version is inside one of the mod's ranges |
 | `incompatible` | The mod has ranges for this engine and platform, and none cover the build |
 | `unknown` | The build has no engine version, or the mod has no range for this engine or platform |
+
+When the mod says [which versions of its parent game](#mod-settings) it was made for, the version of that game's build is checked as well:
+
+| The version of the build | Status |
+|---|---|
+| Outside the versions the mod names | `incompatible` |
+| One of the versions the mod names | `compatible`, unless the engine check says `incompatible` |
+| Not a number, such as a commit hash | `unknown`, unless the engine check says `incompatible` |
+
+An upper version of `1.4` also covers `1.4.1` and later 1.4 versions. A suffix such as `-beta` in the version of a build is ignored. Other games that the mod supports are checked by engine only. `reason` says what decided the status: `engine` or `game_version`. The check only informs. It never blocks a download.
 
 A game's overall status is the worst across its platforms. The mod's store page shows it for each supported game's stable build, and `GET /api/v1/public/games/{uid}` returns it as `mod_compat`. The mod's developers can see the stable and beta builds per platform with the MCP `mod_compat` tool or `GET /api/v1/private/games/{uid}/mod-compat`.
 
