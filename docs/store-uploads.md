@@ -257,6 +257,18 @@ After the first upload of a Web export to itch.io, open the edit page of your ga
 
 The setup for both is in the [blazium-cli README](https://github.com/blazium-games/blazium-cli#deploy-stores).
 
+## Register your Android game with Google
+
+Google checks who made an Android app, also when it does not come from Google Play. The check started on September 30, 2026 in Brazil, Indonesia, Singapore and Thailand. It covers installs from Google Play, Samsung, Xiaomi, OPPO, HONOR, vivo and Palm Store. In 2027 it comes to all countries. Google also wants to add all other Android stores soon.
+
+A game that is not registered cannot be installed there in the normal way. So do this before you release:
+
+1. **Your game is on Google Play:** use your Play Console account. It registers that game for you. You can also add games there that you give out in other places.
+2. **It is not:** open an account in the Android Developer Console. It costs $25 once, and Google asks for proof of who you are.
+3. Register the package name of your game with an APK that is signed with your key. Keep that key safe, because every update needs it.
+
+For a class or a small group of testers, a free account without an identity check covers up to 50 devices. Installing over USB with `adb` works as before. Read [Google's guide](https://developer.android.com/developer-verification/guides) for the details.
+
 ## Stores where you upload by hand
 
 **Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
@@ -284,6 +296,19 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 **Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
 
 **Flathub.** Flathub builds your game from a text file, the manifest, that you send as a pull request on GitHub. People review it. You write the manifest, the request and your answers yourself, because Flathub does not take them from AI tools. If the source code of your game is public, Flathub builds the game from that code. Start with [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements).
+
+**F-Droid.** This store takes free software only: the code, and every library in the game, need a free license. F-Droid builds the game and the engine from source code. You send a recipe as a merge request, and people review it. Your project should have at least 6 months of public work behind it. Start with [F-Droid's rules](https://f-droid.org/en/docs/Inclusion_Policy/).
+
+**Other Android stores.** These take your Android export on their website. blazium-cli has no command for them:
+
+| Store | What to know |
+|---|---|
+| [TapTap](https://developer.taptap.io/docs/store/store-creategame/) | APK only. Texts in English are required for a worldwide release. Your page can collect sign-ups before the game is ready |
+| [ONE Store](https://onestore-dev.gitbook.io/dev/eng/docs/apps/register-app) (South Korea and other countries) | APK or AAB, up to 2 GB. Private persons can join too. The fee is 20% |
+| [QooApp](https://open.qoo-app.com/intro/) | APK. The editors prefer anime games. You get 75% of the sales |
+| [Uptodown](https://www.uptodown.dev/) | Free. People test every game before it is published |
+| [PhonePe Appstore](https://developer.phonepeappstore.com/) (India) | APK or AAB. Listing is free. It was called Indus Appstore before |
+| [vivo](https://developer.vivo.com/doc/detail?id=203) | Only games that earn with ads. Agree with vivo first |
 
 **WeGame.** This store for mainland China takes games from companies only, and no VR games. A company from another country needs a Chinese publisher, who gets the approval of the government for the game. See [WeGame's questions and answers](https://developer.wegame.com/developer/faq_en.html).
 
