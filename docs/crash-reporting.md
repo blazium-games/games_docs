@@ -145,6 +145,8 @@ Open **Project > Tools > Send test report...** in Blazium Editor, choose the Win
 
 The Editor posts one test marker (`"editor_test": true`) directly to `https://api.blazium.online/api/v1/public/crashes` with your public `X-App-Id` and `X-Build-Id`—no sign-in or one-time approval code is needed. An HTTP `201` reply displays the receipt ID, which appears under **Single reports** on your game's dashboard with `origin: test` (no crash, attachments, or webhook notifications). If the service replies `403`, verify that `<game>.blazium-build.yml` has been registered with `chauffeur build` for the matching OS, architecture, and channel.
 
+**Crashes > Set up** shows each part with the last time it worked: a build, a launch, a setup test, a crash, its dump, symbols and a readable stack. It also names the reports that were refused in the last week, with the fix.
+
 ### Manual Project Settings reference
 
 If you configure settings by hand or in CI instead of the Hub wizard, set these under `application/crash_reporter/`:
@@ -194,6 +196,28 @@ Content-Type: application/json
 Send `has_dump` and `has_log` for the files you hold. This route takes no files itself and refuses a form that carries one with `4150`, so do not delete a file until its upload finishes.
 
 `id` is your own ID for the crash, 16 to 64 letters, digits, `-` or `_`. Sending the same `id` again returns the first report with `200` and `repeated: true`, plus an address for each file that has not arrived. Use it to retry without creating a second report.
+
+### When, where and which installation
+
+These fields are optional. Send each one only when the player's choice covers it.
+
+| Field | Meaning |
+|-------|---------|
+| `report_format` | `1` |
+| `crashed_at` | When the game crashed, as an RFC 3339 time. The page then shows this time beside the time of arrival |
+| `sent_at` | The time of sending, from the same clock. The service uses the distance between the two, so a wrong clock does no harm |
+| `metadata.context.scene` | The scene the player was in |
+| `install_id` | The random installation ID of [launch health](./telemetry.md), 32 lowercase hex characters. Only when the player agreed to launch health. The service keeps a keyed hash |
+| `play_session_id` | The `session_id` of your launch events. Only when the player agreed to usage statistics |
+| `country_agreed` | `true` when the player saw that the country of the connection is stored. The address itself is never stored |
+
+The last three are ignored in an anonymous report, a report from a server, a setup test and a class project.
+
+A text that is too long is shortened. A `metadata.context` above 64 KB, with more than 50 steps or 24 tags, is left out. The crash is stored either way, and `truncated` names what is missing.
+
+### Support codes
+
+The `201` response has a `support_code` such as `3F9A-01BC`. Show it to the player after sending. If they contact you, enter the code under **Single reports** to open their report. It is the start of the report's ID, so it says nothing about the player.
 
 The `201` response contains the report `id` and an `uploads` object with a `dump` and/or `log` entry:
 
@@ -372,13 +396,22 @@ An agent connected over MCP can watch `crash.created` (optionally for one `build
 
 ## Crashes on the website
 
-Open your game, then **Crashes and bugs**. The page has three views:
+Open your game, then **Crashes and bugs**. The main views are:
 
-- **Problems** lists crash groups: reports with the same cause. Filter by status, build, system, time and sender, and sort by the newest report, the newest problem or the most reports.
+- **Overview** compares the last 7 or 30 days with the days before: reports, installations, problems and new problems, with the reports by system, version and scene. It counts players only. More players also means more crashes.
+- **Problems** lists crash groups: reports with the same cause. Search in the title and the top lines of the stack. Filter by status, build, system, time, sender and who it is assigned to. Sort by the newest report, the newest problem, the most reports or the most installations. Small bars show the reports of the last 14 days. Tick problems to mark them fixed, ignore them or open them again together.
 - **Single reports** lists every report, newest first, with its files.
 - **Builds** shows how many devices ran each build without a crash, how many reached the game, how many crashed on start, and the median session. It uses launch events from the last 30 days. A build with fewer than 20 devices shows "Not enough data".
 
-Open a problem to read the stack of the crashed thread, the player's message, all its reports, and its history. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+Open a problem to read the stack of the crashed thread, the player's message, the steps before the crash, the scene, the hardware, all its reports, and its history. The steps and the hardware need `capture_context` in the game. When there is no readable stack, the page says why and what to do, for example the command that uploads missing symbols.
+
+**Affected installations** counts the copies of the game that a problem hit. One player who crashes 200 times is 200 reports and one installation. It counts only players who agreed to launch health, and the page says how many reports do not name an installation. An installation has no name. Its reports are linked to each other, not to an account.
+
+Below the crashed thread you can open the other threads and the list of loaded files, with the ones that have no symbols. Lines of the operating system and its drivers are marked, because you can rarely fix those. **Copy as Markdown** copies the report for your issue tracker.
+
+A dump is usually read within a few minutes. If reading fails for a reason that can pass, Blazium tries again up to three times within a few hours. After that, **Read the dump again** starts it once more.
+
+A report with a log has **Show the log**. The page then shows the last 512 KB of it with line numbers. Errors and warnings are marked, and you can filter by level and search in the text. The file links of the report give you the whole log.
 
 Lists, counts and dates of reports stop at your plan's history. The first date a problem was seen stays the real one.
 
@@ -399,6 +432,7 @@ The owner and accepted project managers can change the status, assign a problem 
 
 With the MCP server connected, ask your agent to list recent crashes. It uses:
 
+- `get_crash_overview` for the last days against the days before, and `get_crash_setup` for what has never worked
 - `list_crash_groups` for reports grouped by cause, most recently seen first (up to 100 a page), with status and counts per build
 - `get_crash_group` for one group with its history, and `update_crash_group` to set its status, assignee or note
 - `compare_builds` for the crash groups that only the newer of two builds has
@@ -427,6 +461,7 @@ For automation, CI and offline debugging, [`chauffeur`](./cli/index.md) saves cr
 
 ```bash
 chauffeur crashes --since 24h                       # list the last day
+chauffeur crashes overview                          # the last 7 days against the 7 before
 chauffeur crashes groups                            # crash groups with counts
 chauffeur crashes stack <crash-id>                  # print the stack trace
 chauffeur crashes pull --since 24h --dir ./crashes  # dump, log, stack and metadata per crash
