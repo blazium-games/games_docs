@@ -139,6 +139,23 @@ These addresses are fictional. Use them only to understand the format. For 30 ne
 2. Correct any flagged rows and check the roster again after every edit.
 3. When the addresses and class are correct, check the box confirming that you reviewed the rows. Choose **Send invitations**. Check **People** for the resulting invitations.
 
+### Use a class list from another system
+
+You can also choose a class list from Moodle, Canvas, Blackboard or a student records system. Your browser reads the file. Only names, email addresses and teams are sent to us.
+
+| File | What we read |
+| --- | --- |
+| Moodle participants list | First name, last name, email address, and the group as the team |
+| Canvas gradebook | Only if your students sign in with their email address. Other Canvas gradebooks have no addresses |
+| Blackboard gradebook | It has no email addresses. Add a column named `email`, or share the class code |
+| OneRoster 1.1 or 1.2, full export | Choose all CSV files together, then the class. We read the students who are in it today |
+| Any other CSV file | It needs a column for the email address, and one for the name or two for first and last name |
+
+- A student in more than one group gets no team. Choose the team yourself later.
+- If the file has teachers in it and does not say who is a student, remove the teachers from the list before you send it.
+- You can use the same list again. Students with an open invitation are left out. If **Check roster** finds people who are already in the class, choose **Leave out** to remove them from the list.
+- We never remove a student because a file does not name them. Do that under **People**.
+
 ## Review requests and membership
 
 - **Wants to join** means a request needs a decision. Choose **Approve** or **Decline** for the right person.

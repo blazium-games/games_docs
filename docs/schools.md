@@ -209,7 +209,7 @@ Students see nothing before the release. Everybody in the class gets the results
 
 A released result does not change. **Correct these results** starts a copy, and students keep the released result until you release the correction.
 
-Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records.
+Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records. If your rubric uses points, the last two columns have the points and the possible points as numbers. You can copy them into the gradebook of your own system. The file has no email addresses.
 
 Students open **Your results** on their class card. They see the result of their team, their own changes and the feedback. They can ask a question about it, which only the markers read.
 

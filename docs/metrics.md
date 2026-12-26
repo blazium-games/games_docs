@@ -175,7 +175,7 @@ One network address can send at most half of a game's daily windows, and 120 req
 
 If a plan ends, older days are hidden at once and deleted 30 days later.
 
-A game can use 64 metric names, 8 attribute names, 32 values for each attribute, 200 scenes and 64 GPU families in 45 days. Further values are stored as `other`. Use a few fixed values, such as `low`, `medium` and `high`.
+A game can use 64 metric names, 8 attribute names, 32 values for each attribute, 200 scenes and 64 GPU families in 45 days. The attribute names that Blazium Engine sends by itself do not count towards the 8. Further values are stored as `other`. Use a few fixed values, such as `low`, `medium` and `high`.
 
 ## Read your metrics
 
