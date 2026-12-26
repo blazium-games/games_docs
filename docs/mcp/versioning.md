@@ -29,6 +29,10 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.52.0, script errors:
+
+- New tools `get_script_error` and `update_script_error` read and change one [script error](../script-errors.md#work-through-the-errors). `list_script_errors` takes `status`, and its answer has the number of errors for each status.
+
 Developer server 1.50.0, exports and A/B tests:
 
 - `start_analytics_export`, `get_analytics_export_status` and `list_analytics_exports` make a [file of the events](../analytics/exports.md) of a game. The events never appear in chat.
