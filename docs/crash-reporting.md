@@ -200,14 +200,20 @@ These tests did not cover stack exhaustion or Windows aborts. Saving a dump and 
 
 ### Known problems in engine 0.9.141 and 0.9.142
 
+Engine 0.9.149 fixes all of these. Update the export templates and export your game again. If you cannot update yet:
+
 | Problem | What to do |
 |---|---|
-| Windows: a crash outside the main thread, for example in `WorkerThreadPool`, ends the game without a report. Also in 0.9.142 | Re-export with the 0.9.149 templates |
+| Windows: a crash outside the main thread, for example in `WorkerThreadPool`, ends the game without a report | Only the update helps |
 | With `upload_mode` set to `InEngine`, the report arrives without its dump and log, so it has no stack | Set `upload_mode` to `Sidecar` and ship the crash window with your game |
-| An exported Linux game does not send its crash | Use engine 0.9.142 or later |
-| Lines from `print()` just before a crash can be missing in the log of a release export | Turn on **Application > Run > Flush Stdout on Print** in the Project Settings |
+| 0.9.141: an exported Linux game does not send its crash | Use engine 0.9.142 or later |
+| `HTTPRequest` with `use_threads` on, and `HTTPClient` with `blocking_mode_enabled` on, fail when they send more than about 64 KB over HTTPS | Leave both off for larger uploads |
 
-`HTTPRequest` with `use_threads` on, and `HTTPClient` with `blocking_mode_enabled` on, also fail when they send more than about 64 KB over HTTPS. Leave both off for larger uploads. Engine 0.9.125 has the same upload code, so expect the upload problems there too.
+Engine 0.9.125 has the same upload code as 0.9.141, so expect the upload problems there too.
+
+### Lines from `print()` are missing in the log
+
+Lines from `print()` just before a crash can be missing in the log of a release export, in every version. The engine writes them to the file later, to save time. Turn on **Application > Run > Flush Stdout on Print** in the Project Settings if you need them.
 
 ## Custom reporter
 

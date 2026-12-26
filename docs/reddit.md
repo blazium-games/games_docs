@@ -59,7 +59,7 @@ func player_name() -> String:
 	return devvit.context.username
 ```
 
-In 0.9.142, `Reddit.get_username()` returns an empty text in new Devvit apps, so use this function.
+Up to engine 0.9.142, `Reddit.get_username()` returns an empty text in new Devvit apps, so use this function with these versions. From 0.9.149 on, `Reddit.get_username()` returns the name too.
 
 ## 6. Test and publish
 

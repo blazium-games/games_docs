@@ -362,7 +362,7 @@ func _on_extra_life_pressed() -> void:
 
 Add the preset with the name of the portal in **Project > Export** instead of the Web preset, and leave out the script above. The preset loads the SDK of the portal, and the game talks to it through the class with the same name, such as `Poki`. A C# project cannot use these presets.
 
-Up to engine 0.9.142, wait one frame before the first call to such a class: `await get_tree().process_frame`. Otherwise `paused` and `resumed` never reach a game that calls the class in the `_ready` of its first scene.
+Up to engine 0.9.149, wait one frame before the first call to such a class: `await get_tree().process_frame`. Otherwise `paused` and `resumed` never reach a game that calls the class in the `_ready` of its first scene.
 
 ### Poki
 
@@ -440,7 +440,7 @@ func _on_play_pressed() -> void:
 ```
 
 - Call `show_ad` from a button. Do not wait for `resumed` before you go on: when an ad blocker stops the SDK, neither signal comes.
-- Up to engine 0.9.142, the class has no rewarded ads.
+- Up to engine 0.9.149, the class has no rewarded ads.
 - The game needs an English version. Ads and tracking from other companies are not allowed.
 
 ### Playgama
@@ -477,7 +477,7 @@ func _on_playgama_result(json: String) -> void:
 
 Add the preset with that name in **Project > Export**. For Facebook Instant Games, it is called **Meta**. The classes are `YouTube`, `Discord`, `Telegram` and `Meta`, and a C# project cannot use these presets.
 
-Ask `is_on_host()` at the start. It tells the game whether it runs on that platform, and from then on the signals `paused`, `resumed` and `result` arrive. Up to engine 0.9.142, they arrive only after the game has made one more call, and that call must not come in the first frame.
+Ask `is_on_host()` at the start. It tells the game whether it runs on that platform, and from then on the signals `paused`, `resumed` and `result` arrive. Up to engine 0.9.149, they arrive only after the game has made one more call, and that call must not come in the first frame.
 
 ### YouTube Playables
 
@@ -503,7 +503,7 @@ func _on_youtube_result(json: String) -> void:
 - YouTube chooses who can publish. Fill in its [interest form](https://developers.google.com/youtube/gaming/playables) first.
 - The export tells YouTube that the game is ready as soon as the main scene has started. So the player must be able to play from there.
 - Call `save_data` only after `load_data` has answered.
-- Up to engine 0.9.142, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
+- Up to engine 0.9.149, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
 
 ### Discord Activities
 
@@ -511,7 +511,7 @@ Enter the **Client ID** of your Discord app in the preset. Host the exported fol
 
 To know who plays, sign the player in with `DiscordEmbeddedAppClient`: wait with `await client.is_ready().finished`, call `authorize`, exchange the code for a token on your own server, and call `authenticate` with the token.
 
-Up to engine 0.9.142, this preset does not work. It loads Discord's SDK from another site, which Discord's rules block, so the game does not start. The class `Discord` is also missing in the Web build.
+Up to engine 0.9.149, this preset does not work. It loads Discord's SDK from another site, which Discord's rules block, so the game does not start. The class `Discord` is also missing in the Web build.
 
 ### Telegram Mini Apps
 
@@ -519,13 +519,13 @@ Create a bot with [BotFather](https://t.me/botfather), host the exported folder 
 
 - Send `Telegram.get_init_data()` to your server and check its signature there before you trust the player.
 - `send_data` works only when the game was opened from a keyboard button, and it closes the game.
-- Up to engine 0.9.142, `paused` and `resumed` are never sent, and `request_fullscreen` fails in Telegram apps from before November 2024.
+- Up to engine 0.9.149, `paused` and `resumed` are never sent, and `request_fullscreen` fails in Telegram apps from before November 2024.
 
 ### Facebook Instant Games
 
 Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard.
 
 - Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
-- Up to engine 0.9.142, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
+- Up to engine 0.9.149, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
 
 Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Arkadium](https://arkadiumsdk.z19.web.core.windows.net/docs/getting-started), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/), [YouTube](https://developers.google.com/youtube/gaming/playables/reference/sdk), [Discord](https://docs.discord.com/developers/activities/overview), [Telegram](https://core.telegram.org/bots/webapps), [Facebook](https://developers.facebook.com/documentation/games/sdk-reference/v8.0).
