@@ -9,7 +9,7 @@ description: "Reference for chauffeur crashes: list crash reports and groups, an
 
 `crashes` reads the crash reports players' games sent for the deploy key's game, and saves their dumps, logs and stack traces. It is the terminal path for the data the website shows on the game's **Crashes** page. The guide is [Crash reporting](../../crash-reporting.md); symbols for a build are pulled with [`builds symbols pull`](./game-info.md#chauffeur-builds-symbols-pull).
 
-- Crash reports are kept for the plan's retention window. A crash older than that is purged and answers `404`.
+- You can read crash reports from the plan's history window: 45 days on Free, 1 year on Grow and 5 years on Scale. An older crash answers `404`. It is not deleted: a bigger plan shows it again, for up to 5 years.
 - A dump is a raw minidump. It can hold memory from a player's machine, so keep it private. chauffeur writes it with mode 0600.
 - Downloads are streamed to `<file>.part`, resumed with a `Range` request after a dropped connection, and renamed into place only when complete. `--max-size` caps one file (default `2GiB`). Progress goes to stderr and is silenced by `--quiet` or `--json`.
 - The deploy key goes to the API host only. The storage links the service hands out are short-lived and sent no key.
@@ -21,7 +21,7 @@ List and pull crash reports for the deploy key's game.
 
 List the crash reports filed for the game this deploy key belongs to, and save their dumps, logs and stack traces for local debugging or CI.
 
-Crash reports are kept for the plan's retention window; older ones are purged. Dumps are raw minidumps that can hold memory from a player's machine, so keep them private. Opening them in a debugger is up to you.
+Crash reports from the plan's history window can be read. Older ones are hidden, not deleted, for up to 5 years. Dumps are raw minidumps that can hold memory from a player's machine, so keep them private. Opening them in a debugger is up to you.
 
 ```bash
 chauffeur crashes [flags]

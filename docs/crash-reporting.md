@@ -47,11 +47,13 @@ Each crash and bug ticket has an `origin`, so you can tell players from your own
 |----------|---------|
 | `player` | A build on the stable channel, or whose version was promoted to stable before the report |
 | `tester` | A build on any other channel, such as `beta`, that never reached stable |
-| `developer` | The editor or a debug build |
+| `developer` | The editor, a game started with **Play**, a debug build, or a developer's own computer |
 | `test` | A setup test. It creates no upload addresses, webhooks or notices, and has its own small daily allowance |
 | `server` | Your own server, using a server key |
 
-A game can mark its report with `"editor_test": true`, `"editor": true` or `"debug_build": true`. It cannot claim to be a server. App IDs and build IDs are public, so treat `player` and `tester` as a description, not as proof. The Crash reports and Bug reports pages can filter by origin, and so can `list_game_crashes` and `list_bug_tickets`.
+A game can mark its report with `"editor_test": true`, `"editor": true`, `"debug_build": true` or `"origin": "developer"`. It cannot claim to be a server. App IDs and build IDs are public, so treat `player` and `tester` as a description, not as proof. The Crash reports and Bug reports pages can filter by origin, and so can `list_game_crashes` and `list_bug_tickets`. The list of crashes on the website starts with players.
+
+If reports were sorted wrongly, open the problem and use **Correct sender**. It changes the reports the problem has now, and the history keeps who changed it. New reports are sorted as before. Each corrected report keeps the first value as `first_origin`.
 
 ## Send reports from your own server
 
@@ -68,11 +70,23 @@ Send the key in `X-Server-Key` and the build in `X-Build-Id`. `X-App-Id` is opti
 
 A key made before this right existed, or a key for player-run servers, cannot send reports until the owner allows it on **Server keys**. Until then the answer is `4033`.
 
+To pass on a report that came from a player's game, add `"origin": "player"`. Without it the report counts as the server's:
+
+```bash
+curl -X POST https://api.blazium.online/api/v1/server/crashes \
+  -H "X-Server-Key: $BLAZIUM_SERVER_KEY" \
+  -H "X-Build-Id: $BUILD_ID" \
+  -H "Content-Type: application/json" \
+  -d '{"origin": "player", "os": "windows", "metadata": {"message": "Lost the save file"}}'
+```
+
+Do not add the player's name, email or address.
+
 A server has no player install, so do not send `boot_ok` or `crash` launch events from it. Record your own steps as [funnels](./progress.md#funnels) instead.
 
 ### The older ingest secret
 
-A backend that already sends `X-Ingest-Secret` keeps working. Use a server key for anything new.
+A backend that already sends `X-Ingest-Secret` keeps working. Use a server key for anything new. **Edit -> Webhooks** shows when the old secret was last used. The owner can remove it there, and a server that still sends it is then refused.
 
 If a project changes owner through a [project ownership handover](./storefront/team-and-keys.md#project-ownership-handover), all active server keys are revoked, the older `X-Ingest-Secret` is cleared, and crash notification webhooks are removed and disabled immediately. The new owner generates fresh server keys and re-adds webhooks after accepting.
 
@@ -345,7 +359,7 @@ Lists, counts and dates of reports stop at your plan's history. The first date a
 
 Releases are ordered by when they were uploaded or promoted to a channel, not by version number. Reports from the fixed version or an older one do not bring a problem back.
 
-The owner and accepted project managers can change the status, assign a problem to somebody on the team, and write a note. Every change is kept in the history.
+The owner and accepted project managers can change the status, assign a problem to somebody on the team, write a note, and correct who sent the reports. Every change is kept in the history.
 
 ## Reading crashes
 
@@ -368,6 +382,10 @@ With the MCP server connected, ask your agent to list recent crashes. It uses:
 Reports with a minidump are stackwalked on the server, and grouped by their top stack frames. Until then they are grouped by the crash message and OS, so the same crash in two versions is one group. A new report can take a few minutes to join a group.
 
 In a [connected client](./connectors.md), the `blazium-games-debug-crash` skill runs this whole flow and maps the stack to your code.
+
+### Daily limits
+
+Reports from players, from your own servers and from setup tests have their own daily limits, and so do the files. **Crashes > Daily limits** shows how much of each is used, when there is room again, and how many reports of the last 30 days were refused and why. The page shows a notice when a limit is nearly full.
 
 ## Pulling crashes with chauffeur
 

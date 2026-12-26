@@ -97,7 +97,7 @@ license to use the Content as permitted by the Creator's settings (e.g., for per
 - You may not redistribute or commercially exploit downloaded Content unless explicitly permitted by the Creator.
 - Licenses are perpetual for downloaded Content, even if the Content is later removed from the Service. A license to paid Content ends if the purchase is refunded or the payment is reversed by a chargeback.
 - Files can only be downloaded while your account exists, the Content is still on the Service (public, or unlisted but reachable by link), and, for paid Content, while you hold a license. If the Creator makes the Content private or deletes it, you keep your license and any copies you already downloaded, but we no longer deliver the files.
-- **Game keys.** Creators can make single-use keys and gift links for their Content. Redeeming one gives you the same license as a purchase, without payment. Each key works once. Keys are not for sale: you may not sell or trade them, and we may revoke licenses from keys that were stolen, resold, or obtained by abuse.
+- **Game keys.** Creators can make single-use keys and gift links for their Content. Redeeming one gives you the same license as a purchase, without payment. Each key works once. Developers may sell keys for their own games on other platforms, at a price they choose. Everyone else may not sell or trade keys, and we may revoke licenses from keys that were stolen, resold against this rule, or obtained by abuse.
 
 ## 8. Payments and Fees
 
