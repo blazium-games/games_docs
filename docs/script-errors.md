@@ -65,6 +65,21 @@ BlaziumAnalytics.SetConsent(crashes: false, errors: true, performance: false, us
 - Keep a **Blazium > Analytics Session** or a `BlaziumTick` in the scene, or nothing is sent.
 - It does not work in the editor or in browser games, and it does not catch native crashes.
 
+### Check a Unity build
+
+Use a private development build with a registered build ID. Add these methods to a component in a test scene and wire each to its own button. Separate methods make the errors easy to distinguish even when the dashboard groups similar messages.
+
+```csharp
+public void CheckDeclined() { throw new System.Exception("Reporting check A"); }
+public void CheckAccepted() { throw new System.Exception("Reporting check B"); }
+```
+
+1. Decline error reporting in the build. Press the button for `CheckDeclined`. Check that **Errors** has no entry for that method.
+2. Restart, accept error reporting and press the button for `CheckAccepted`. Keep the game running so the sender can finish.
+3. Open the game's **Errors** page. Look for `CheckAccepted` in the stack. The first method should still be absent. The crash count should stay the same.
+
+Remove both buttons and methods before publishing. Keep personal data out of exception messages.
+
 ## Errors in the browser player
 
 Turn on **Ask browser players for error reports** on the listing's **Edit -> Webhooks** tab, or set `web_errors` with `set_crash_reporter`. It is off by default and does not depend on the crash webhooks. It covers every engine and needs no code. While it is off, the page neither asks nor sends.
