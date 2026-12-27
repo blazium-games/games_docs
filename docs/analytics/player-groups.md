@@ -72,7 +72,7 @@ A player only counts as a member when all of this is true:
 
 A group with a rule on spending cannot be used, and a group cannot decide a price.
 
-This works in browser games with the [web SDK](../web-sdk.md), and in desktop and mobile games with version 1.10.0 or newer of the Godot addon where the player signs in from the game. For now, these get the normal value: Godot games exported for the browser, games with Unity or Unreal, and games that are signed in through the launcher or the engine.
+This works in games with version 1.11.0 or newer of the Godot addon, and in browser games with the [web SDK](../web-sdk.md). A desktop or mobile game needs its own sign-in for it. For now, these get the normal value: games with Unity or Unreal, and games that are signed in through the launcher or the engine.
 
 The value of a group is never saved on the device. It ends when the player signs out or says no to usage events. Without network the game uses the last normal values, or your fallback. Your game sees the value, so it can tell that this player is in the group. Do not use that to find out who somebody is.
 
