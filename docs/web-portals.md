@@ -524,7 +524,7 @@ Create a bot with [BotFather](https://t.me/botfather), host the exported folder 
 
 ### Facebook Instant Games
 
-Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard.
+Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard, or [with blazium-cli](./store-uploads.md#facebook-instant-games).
 
 - Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
 - Up to engine 0.9.149, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
