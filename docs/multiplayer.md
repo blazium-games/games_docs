@@ -26,6 +26,15 @@ The lobby socket is `wss://lobby.blazium.online/`. ICE servers come from `https:
 
 Inside a Discord activity, the module and the Godot addon send API calls to `https://{applicationId}.discordsays.com/.proxy/blazium/api` and open `wss://{applicationId}.discordsays.com/.proxy/blazium/login/api/v1/connect` and `wss://{applicationId}.discordsays.com/.proxy/blazium/lobby/` instead of the public hosts. Turn lobbies on as Relay or Scripted, and leave the TURN switch off. Discord does not carry WebRTC. A Discord player still has to sign in and own the game or hold a license before the lobby socket accepts them. Unity and Unreal do not open these sockets. A Telegram Mini App uses `api.blazium.online`, `login.blazium.online`, and `lobby.blazium.online` directly. The same sign-in and license rule applies before the lobby socket accepts them. STUN and TURN are not offered.
 
+### Relay, STUN, TURN and ICE in plain words
+
+- **Relay:** a server in the middle that passes data from one player to another, so the players do not need a direct connection. In the lobby settings, **Relay** is also the name of the mode without your own script.
+- **STUN:** a server that tells a device its own address on the internet. Two players need these addresses to try a direct connection.
+- **TURN:** a relay for the case that a direct connection does not work, for example behind a strict firewall.
+- **ICE:** the method that finds a way between two players. It tries the possible ways, direct ones and the one through TURN, and uses one that works.
+
+[Lobby limits](./plans.md#lobby-limits) shows which plans have STUN and TURN.
+
 ### Join with a code
 
 A player in a lobby can read out a short code, and one other player can join that lobby with it. Use it for a private lobby, a party on two devices, or a class. Both players must be signed in.

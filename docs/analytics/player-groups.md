@@ -72,7 +72,15 @@ A player only counts as a member when all of this is true:
 
 A group with a rule on spending cannot be used, and a group cannot decide a price.
 
-This works in games with version 1.11.0 or newer of the Godot addon or version 2.9.0 or newer of the Unreal plugin, and in browser games with the [web SDK](../web-sdk.md). A desktop or mobile game needs its own sign-in for it. For now, these get the normal value: games with Unity, and games that are signed in through the launcher or the engine.
+This works in browser games with the [web SDK](../web-sdk.md), and in games with one of these versions or newer:
+
+| Package | Version | How the player signs in |
+|---|---|---|
+| Godot addon | 1.11.0 | In the game, or on the page of a browser game |
+| Unity package | 2.11.0 | In the game, on the page of a browser game, or through the launcher |
+| Unreal plugin | 2.9.0 | In the game, on the page of a browser game, or through the launcher |
+
+On Windows and Linux, the Unity package and the Unreal plugin use version 2.4.10 or newer of the [native library](../sdk.md), which they include. A sign-in through the launcher also needs an up-to-date launcher. With an older version of either, the player gets the normal value. Games that sign in through the engine's own `BlaziumGames` also get the normal value for now.
 
 The value of a group is never saved on the device. It ends when the player signs out or says no to usage events. Without network the game uses the last normal values, or your fallback. Your game sees the value, so it can tell that this player is in the group. Do not use that to find out who somebody is.
 
