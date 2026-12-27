@@ -202,7 +202,7 @@ Pack the folder with `ares-package` from [LG's tools](https://webostv.developer.
 ## Platforms that do not work yet
 
 - **AirConsole:** the page has to run in [Chrome 66](https://developers.airconsole.com/airconsole-checklist). Our Web exports need Chromium 85 or newer.
-- **Apple Vision Pro:** the engine can export for visionOS, but our releases have no template for it.
+- **Apple Vision Pro:** the engine can export for visionOS. Our releases have no template for it, but we can build one on request.
 - **Apple TV:** the engine has no export for tvOS.
 
 ## Games of Blazium 0.9.83 to 0.9.142 close at start
