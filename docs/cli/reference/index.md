@@ -39,7 +39,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
 | [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync`, `funnels list`, `funnels create`, `funnels query`, `funnels delete` |
 | [Remote config](./config.md) | `config pull`, `push`, `publish`, `rollback`, `history` |
-| [Classes](./class.md) | `class list`, `status`, `pull` |
+| [Classes](./class.md) | `class list`, `status`, `pull`, `submit` |
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |
 | [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |

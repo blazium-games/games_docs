@@ -16,7 +16,7 @@ function help(binary, path) {
   let section = "";
   for (const line of text.split(/\r?\n/)) {
     if (/^\S/.test(line)) section = line.trim();
-    if (section === "Available Commands:") {
+    if (section.toLowerCase() === "available commands:") {
       const command = line.match(/^  ([a-z][\w-]*)\s/);
       if (command) children.add(command[1]);
     } else if (section.endsWith("Flags:")) {
@@ -28,7 +28,9 @@ function help(binary, path) {
     }
   }
   if (binary === "chauffeur" && !path.length) children.add("gendocs"); // hidden
-  const result = { children, options };
+  // Both build listing commands take a UUID and also expose a pull subcommand.
+  const takesBuildId = text.split(/\r?\n/).some(line => line.trim().startsWith(key + " <build-id>"));
+  const result = { children, options, takesBuildId };
   cache.set(key, result);
   return result;
 }
@@ -45,6 +47,7 @@ function check(binary, tokens) {
       flags.push(name);
       if (!token.includes("=") && current.options.get(name)) i++;
     } else if (current.children.size && !token.startsWith("<") && token !== "flags") {
+      if (current.takesBuildId && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(token)) continue;
       if (!current.children.has(token)) return `unknown subcommand ${[binary, ...path, token].join(" ")}`;
       path.push(token);
       current = help(binary, path);
@@ -94,6 +97,9 @@ const invalid = [...examples(fixture)].map(([, binary, words]) => check(binary, 
 assert.equal(invalid.length, 2);
 assert.match(invalid[0], /unknown flag/);
 assert.match(invalid[1], /unknown subcommand/);
+assert.match(check("chauffeur", ["class", "unknown-example"]), /unknown subcommand/);
+assert.match(check("blazium-cli", ["skill", "mcp-setup", "--unknown-example=x"]), /unknown flag/);
+console.log("Rejected invalid command and flag examples for both CLIs");
 
 const counts = { chauffeur: 0, "blazium-cli": 0 };
 let errors = 0;
