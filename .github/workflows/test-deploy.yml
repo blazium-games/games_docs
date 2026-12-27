@@ -27,6 +27,9 @@ jobs:
         run: npm ci
       - name: Audit production dependencies
         run: node scripts/audit-prod.mjs
+      - name: Say when the live web SDK is new
+        continue-on-error: true
+        run: node scripts/web-sdk.mjs --check
       - name: Check browser and analytics samples
         run: node --test scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs
       - name: Check Unreal, native, Defold and JavaScript samples

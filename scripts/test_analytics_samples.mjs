@@ -6,6 +6,7 @@ import { createHash, webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import vm from "node:vm";
+import { describe, newer, url as webSdk } from "./web-sdk.mjs";
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 const page = name => read(`docs/analytics/${name}.md`);
@@ -19,10 +20,26 @@ const eventList = page("events");
 const spec = JSON.parse(read("static/schemas/sdk-event-api-v1.json"));
 
 const released = {
-  // Web 1.5.0 is on the play origin. The native SDK 2.4.10 tag still ships web 1.4.2.
-  web: ["https://ee5fb7bf-cdcf-40cb-9aed-e3e4fe7083ed.play.blazium.online/blazium-sdk.js", "ab7de9143c91b318bdb26af565572b6ccd816f93c12200d3dc5027e8520ab566"],
+  // The live file, without a checksum: a new version must not stop other work. What the examples use is still checked.
+  web: [webSdk],
   godot: ["https://raw.githubusercontent.com/blazium-games/games_plugin/49ed9581f4a76641cdd55325c9b45c392dc5531b/addons/blazium_games/blazium_games.gd", "50b75dc09dc36944938f12278efda02abfa920d2cf049f1c38b742268d2153c6"],
 };
+
+const note = text => text && console.log(`Note: ${text}`);
+
+// Everything in want is in got. The SDK may add calls and fields.
+function covers(got, want, where = "") {
+  if (want === null || typeof want !== "object") return assert.deepEqual(got, want, where);
+  assert.ok(got !== null && typeof got === "object" && Array.isArray(got) === Array.isArray(want), where);
+  if (Array.isArray(want)) assert.equal(got.length, want.length, where);
+  for (const key of Object.keys(want)) covers(got[key], want[key], `${where}.${key}`);
+}
+
+function documented(listed, declared, what) {
+  assert.deepEqual(listed.filter(name => !declared.includes(name)), [], `${what}: in docs/web-sdk.md, but not in the live web SDK`);
+  const missing = declared.filter(name => !listed.includes(name));
+  note(missing.length ? `docs/web-sdk.md does not name these ${what}: ${missing.join(", ")}` : "");
+}
 
 const sources = new Map();
 function source(name) {
@@ -37,7 +54,7 @@ async function loadRelease(name) {
       const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
       assert.equal(response.status, 200, url);
       const text = await response.text();
-      assert.equal(createHash("sha256").update(text).digest("hex"), hash, url);
+      if (hash) assert.equal(createHash("sha256").update(text).digest("hex"), hash, url);
       return text;
     } catch (error) {
       if (attempt === 3) throw error;
@@ -117,7 +134,7 @@ test("the browser samples send the checked request, and the event list works in 
   assert.equal(game.sent[0].init.headers["X-Build-Id"], want.headers["x-build-id"]);
   const body = JSON.parse(game.sent[0].init.body);
   assert.ok(Number.isSafeInteger(body.sent_at) && body.sent_at > 0);
-  assert.deepEqual({ ...body, sent_at: want.body.sent_at, events: body.events.map(steady) }, { ...want.body, events: want.body.events.map(steady) });
+  covers({ ...body, sent_at: want.body.sent_at }, { ...want.body, events: want.body.events.map(e => ({ ...steady(e), sdk_version: `blazium-web/${describe(sdk).version}` })) }, "body");
 
   const helper = code.slice(0, code.indexOf("await "));
   const setup = `${helper}\nawait analytics("configure", { app_id: "a", build_id: "b" });\n`;
@@ -135,6 +152,17 @@ test("the browser samples send the checked request, and the event list works in 
   assert.deepEqual(launch.sent.flatMap(s => JSON.parse(s.init.body).events).map(e => [e.event, e.ms]), [["session_start", undefined], ["boot_ok", 1800]]);
 });
 
+test("a new web SDK gives a note and not an error", async () => {
+  const sdk = await source("web");
+  note(newer(sdk));
+  assert.equal(newer("var VERSION = '9.0.0';", describe("var VERSION = '9.0.0';")), "");
+  assert.match(newer("var VERSION = '9.0.0';"), /\(9\.0\.0\).*npm run refresh:web-sdk/);
+  assert.throws(() => covers({ a: 1 }, { b: 1 }));
+  assert.throws(() => covers({ a: [1] }, { a: [2] }));
+  covers({ a: [{ b: 1, added: 2 }] }, { a: [{ b: 1 }] });
+  assert.throws(() => documented(["gone"], ["new"], "calls"));
+});
+
 test("Web SDK reference matches the player API, dispatch names, payloads and events", async () => {
   const sdk = await source("web");
   const text = read("docs/web-sdk.md");
@@ -144,12 +172,12 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   const dispatch = sdk.slice(sdk.indexOf("async function dispatch("));
   const routes = [...dispatch.matchAll(/case '([\w.]+\.[\w.]+)':/g)].map(m => m[1]);
   assert.equal(methods.length, 32);
-  assert.deepEqual(methods.sort(), routes.sort());
+  documented(methods, routes, "calls");
   const shortCalls = text.split("\n").find(line => line.startsWith("`hub`,"));
   const [namespaces, actions] = shortCalls.split(" are `GET`")[0].split("`namespace.action`. ");
   for (const [name, section] of [["NS", namespaces], ["GET_ACTIONS", actions]]) {
     const declared = sdk.split(`var ${name} = { `)[1].split(" };")[0];
-    assert.deepEqual(names(section), declared.split(", ").map(item => item.split(":")[0]));
+    documented(names(section), declared.split(", ").map(item => item.split(":")[0]), name);
   }
   assert.ok(shortCalls.includes("`social.setPresence`") && sdk.includes("action !== 'setPresence'"));
   const authRow = rows.find(row => row.startsWith("| `auth.getState`"));
@@ -165,7 +193,7 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   for (const name of events) assert.ok(sdk.includes("'" + name + "'"), name);
 
   const { bridge, sent } = browser(sdk);
-  assert.equal(bridge.version, "1.5.0");
+  assert.equal(bridge.version, describe(sdk).version);
   const calls = names(text.split(" exposes ")[1].split("`paramsJson`")[0]);
   assert.deepEqual(calls, ["version", "godotCall(method, paramsJson, callback)", "godotOnEvent(callback)", "getInitDataJson()", "getServerNowMs()"]);
   for (const signature of calls.slice(1)) {
@@ -193,12 +221,12 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   // here and inspect the actual body without contacting the service.
   const report = { message: "sample", log: "log", screenshot: "data:image/png;base64,AA==", engine: "custom",
     report_id: "0123456789abcdef", build_id: "test-build", session_id: "test-session" };
-  const documented = names(rows.find(row => row.startsWith("| `bugs.report`")).split(" takes ")[1].split(". Use")[0]);
-  assert.deepEqual(documented, Object.keys(report));
+  const fields = names(rows.find(row => row.startsWith("| `bugs.report`")).split(" takes ")[1].split(". Use")[0]);
+  assert.deepEqual(fields, Object.keys(report));
   await call("bugs.report", report);
   const request = sent.find(s => s.url === "/blazium/bug");
   assert.equal(request.init.method, "POST");
-  assert.deepEqual(JSON.parse(request.init.body), report);
+  covers(JSON.parse(request.init.body), report, "bug report");
 });
 
 test("the SDK event and error-report examples work with the deployed web bridge", async () => {
