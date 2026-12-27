@@ -60,7 +60,22 @@ func ask() -> void:
 
 ### With the consent window of Blazium Engine
 
-Blazium Engine has its own window, `TelemetryConsentDialog`. The addon keeps its own copy of the answer, so a game that uses both must pass the answer on:
+Blazium Engine has its own window, `TelemetryConsentDialog`.
+
+**From addon 1.8.0 on, in Blazium Engine 0.9.155 or newer,** the player answers once for both. The window names what the addon sends, so a yes there also starts the addon. The newest answer counts, from the window or from `set_consent()`. Your game only opens the window:
+
+```gdscript
+func _ready() -> void:
+	var window := TelemetryConsentDialog.new()
+	window.hide()
+	add_child(window)
+	if not Analytics.has_consent_choice() or window.is_answer_outdated():
+		window.open_dialog()
+```
+
+`is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning. It does not start the addon and does not cover what the new text added, so ask again.
+
+**With an older addon or engine,** the addon keeps its own copy of the answer. A game that uses both must pass the answer on:
 
 ```gdscript
 func _ready() -> void:
@@ -79,7 +94,7 @@ func share_answer(choices: Dictionary) -> void:
 	blazium.set_consent(answer)
 ```
 
-Do this before you send the first event. Without it, a yes in the window does not start the addon.
+Do this before you send the first event. Without it, a yes in the window does not start an older addon.
 
 A no in the window always stops addon 1.7.3 and newer. **Addon 1.3.0 to 1.7.2 did not read that answer and could go on sending, so update it.**
 

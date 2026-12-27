@@ -22,7 +22,7 @@ Open your game's **Analytics** page and choose **A/B tests**. Tests are on every
    | Sum of an event's number | The average for each player |
 
 2. Add two to five versions. One is the normal version. The others change up to 25 settings each.
-3. Choose how many of your players take part, and if you like, only some builds, platforms, countries or languages.
+3. Choose how many of your players take part, and if you like, only some builds, platforms, countries or languages, or one [group of players](./player-groups.md#give-a-group-other-settings).
 4. Look at the number of players you need. A small difference needs many players.
 5. Start the test. A player keeps the same version until the test ends.
 

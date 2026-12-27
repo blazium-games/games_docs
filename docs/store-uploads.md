@@ -31,6 +31,21 @@ You need [blazium-cli](https://github.com/blazium-games/blazium-cli#get-it) 0.1.
 | Nexus Mods | `deploy nexus-mods upload` | A mod page with one file uploaded by hand, and your personal API key |
 | STOVE | `deploy stove upload` | The product in STOVE Studio, and STOVE's [CLI Uploader](https://studiodocs.onstove.com/en/build-management/uploader-cli) |
 
+These commands need blazium-cli 0.1.57 or newer. They are tested with stand-ins for the platforms, not yet with a real account, so look at the platform's own page after your first upload:
+
+| Platform | Command | What you need first |
+|---|---|---|
+| Snap Store | [`deploy snap upload`](#snap-store) | A registered snap name, and `snapcraft` |
+| Xbox and Xbox on PC | [`deploy xbox upload`](#xbox) | A product in Partner Center, and Microsoft's [Package Uploader](https://github.com/microsoft/PackageUploader) |
+| Reddit | [`deploy reddit upload`](#reddit) | A Devvit project with your Web export, and Node.js 20 or newer |
+| Facebook Instant Games | [`deploy facebook-instant upload`](#facebook-instant-games) | An app that Meta accepted |
+| VIVERSE | [`deploy viverse upload`](#viverse) | The app in VIVERSE Studio, and Node.js 22.15 or newer |
+| Gumroad, Fourthwall | [`deploy gumroad upload`, `deploy fourthwall upload`](#gumroad-and-fourthwall) | A product in your shop |
+| IndieGala, Game Jolt | [`deploy indiegala upload`, `deploy game-jolt upload`](#indiegala-and-game-jolt) | The page of the game, and an upload token |
+| OPPO App Market | [`deploy oppo upload`](#oppo-app-market) | A company account with access to OPPO's API |
+| Telegram, LINE | [`deploy telegram set-url`, `deploy line set-url`](#telegram-and-line) | A bot or a LIFF app, and a server of your own for the game |
+| WeChat, Douyin, TikTok, Meituan, Alipay, Bilibili, Zalo | [`deploy wechat upload` and others](#mini-games) | A verified account at the platform |
+
 Which plan covers which platform is on [Plans](./plans.md#publishing-to-other-platforms).
 
 ## Try it first
@@ -305,6 +320,116 @@ blazium-cli deploy stove upload ./build --game GM-20A5-67F4E943_IND --descriptio
 
 You need blazium-cli 0.1.54 or newer.
 
+## Snap Store
+
+```bash
+blazium-cli deploy snap upload my-game_1.0.0_amd64.snap --release edge
+```
+
+Without `--release`, no channel gets the snap. Sign in once with `snapcraft login`. In CI, put the text from `snapcraft export-login` into `BLAZIUM_SNAPCRAFT_CREDENTIALS`. How to make the snap is on [Publish on the Snap Store](./snap-store.md).
+
+## Xbox
+
+```bash
+blazium-cli deploy xbox upload game.msixvc --product 9NBLGGH4R315 --branch Main
+```
+
+Released Blazium editors cannot export this package. It needs an editor built with the Xbox module and Microsoft's Game Development Kit. For Windows PCs, the [Microsoft Store](#microsoft-store) is the easier way.
+
+Put the values of an Entra application that Partner Center knows into `BLAZIUM_XBOX_TENANT_ID`, `BLAZIUM_XBOX_CLIENT_ID` and `BLAZIUM_XBOX_CLIENT_SECRET`. The package goes to a branch, or to a flight with `--flight`. You publish it in Partner Center.
+
+## Reddit
+
+```bash
+blazium-cli deploy reddit upload ./devvit-project
+```
+
+Name the folder of the Devvit project, not of the export. The new version is private. `--publish` sends it to Reddit's review, **together with the source code of the project**. Sign in once with `npx devvit@0.15.9 login`. In CI, put the content of `~/.devvit/token` into `BLAZIUM_REDDIT_TOKEN`. How to make the project is on [Publish a game on Reddit](./reddit.md).
+
+## Facebook Instant Games
+
+```bash
+blazium-cli deploy facebook-instant upload bundle.zip --app-id 1234567890
+```
+
+The ZIP file needs `index.html` and `fbapp-config.json` at its top level. Put an access token into `BLAZIUM_FACEBOOK_TOKEN`, best one of a System User. Then test the bundle in Meta's App Dashboard under **Web Hosting**, and push it to players there.
+
+## VIVERSE
+
+```bash
+blazium-cli deploy viverse upload ./build --app-id APP_ID
+```
+
+Name the folder of your Web export. The sign-in comes from `BLAZIUM_VIVERSE_EMAIL` and `BLAZIUM_VIVERSE_PASSWORD`, or from [VIVERSE's own tool](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
+
+## Gumroad and Fourthwall
+
+```bash
+blazium-cli deploy gumroad upload game.zip --product my-game --download
+blazium-cli deploy fourthwall upload game.zip --product PRODUCT_ID
+```
+
+:::caution
+Buyers get these files at once. On Fourthwall this counts for products that are public.
+:::
+
+- **Gumroad:** install [Gumroad's tool](https://github.com/antiwork/gumroad-cli) and sign in with `gumroad auth login`, or set `BLAZIUM_GUMROAD_TOKEN`. Without `--download`, the command takes a Web build for play in the browser. It goes live only with `--promote`.
+- **Fourthwall:** put the two values of an API key into `BLAZIUM_FOURTHWALL_USERNAME` and `BLAZIUM_FOURTHWALL_PASSWORD`. Older files stay on the product until you remove them.
+
+## IndieGala and Game Jolt
+
+```bash
+blazium-cli deploy indiegala upload ./build --os win
+blazium-cli deploy game-jolt upload game.zip --game 12345 --package 67890 --version 1.2.0
+```
+
+- **IndieGala:** install [galaK](https://docs.indiegala.com/dev_showcase/galak.html). Set `BLAZIUM_INDIEGALA_EMAIL`, and `BLAZIUM_INDIEGALA_TOKEN` with the upload token of the game. You enable the build on the page of the game. The command takes Windows and Linux builds.
+- **Game Jolt:** install [gjpush](https://github.com/gamejolt/cli) and set `BLAZIUM_GAMEJOLT_TOKEN`. Only testers get a token from Game Jolt. Add `--browser` for a Web build. **Players may get the build at once** if the package is visible. Without a token, add a release with your ZIP file on the page of your game.
+
+## OPPO App Market
+
+```bash
+blazium-cli deploy oppo upload game.apk
+```
+
+OPPO gives access to its API only to companies and partner games. Set `BLAZIUM_OPPO_CLIENT_ID` and `BLAZIUM_OPPO_CLIENT_SECRET`. Make the first version by hand. The command only sends the file to OPPO, because OPPO has no draft. To send a version to review, add `--submit`, `--package`, `--version-code` and `--details`, a JSON file with the texts and pictures that [OPPO asks for](https://open.oppomobile.com/documentation/page/info?id=10999).
+
+## Telegram and LINE
+
+You host the Web export on your own server. These commands tell the platform where it is:
+
+```bash
+blazium-cli deploy telegram set-url https://example.com/game/ --text Play --chat-id 42
+blazium-cli deploy line set-url https://example.com/game/ --liff-id 1234567890-AbcdEfgh --production
+```
+
+- **Telegram:** put the token from BotFather into `BLAZIUM_TELEGRAM_BOT_TOKEN`. `--chat-id` changes the button in one chat, for a test. `--production` changes it for every player.
+- **LINE:** set `BLAZIUM_LINE_CHANNEL_ID` and `BLAZIUM_LINE_CHANNEL_SECRET`. The new address counts at once for everyone.
+
+## Mini games
+
+```bash
+blazium-cli deploy wechat upload ./build --app-id wx0123456789 --version 1.2.0 --notes "New levels"
+```
+
+Each command makes a development or test version. You send it to review on the platform's own page.
+
+| Platform | Command | Secrets | What to know |
+|---|---|---|---|
+| WeChat | `deploy wechat upload` | `BLAZIUM_WECHAT_KEY` | Put the address of your computer on the list beside the upload key |
+| Douyin | `deploy douyin upload` | `BLAZIUM_DOUYIN_TOKEN` | `project.config.json` has to name the same app |
+| TikTok | `deploy tiktok upload` | `BLAZIUM_TIKTOK_EMAIL` and `BLAZIUM_TIKTOK_PASSWORD` | Uses `--client-key` in place of `--app-id`, and no `--version` |
+| Meituan | `deploy meituan upload` | `BLAZIUM_MEITUAN_APP_SECRET` | Takes the WeChat export, and no `--version` |
+| Alipay | `deploy alipay upload` | `BLAZIUM_ALIPAY_IDENTITY_KEY` | Blazium has no export for Alipay |
+| Bilibili | `deploy bilibili upload` | `BLAZIUM_BILIBILI_TOKEN` | Uses `--user` in place of `--app-id`, and no `--version`. One package may have 4 MB, which is less than the engine needs |
+| Zalo | `deploy zalo upload` | `BLAZIUM_ZALO_TOKEN` | No `--version`. Files up to 3 MB, so the engine has to load from your own server |
+
+The exports for WeChat, Douyin and TikTok do not work in Blazium Engine up to 0.9.155.
+
+:::caution
+The tools of VIVERSE, IndieGala, Douyin and Zalo take a password or token as an argument. Other users of the same computer can see it while the upload runs. Bilibili's tool does not check the certificate of the server while it sends the token. Use a computer or runner of your own.
+:::
+
 ## Steam and itch.io
 
 ```bash
@@ -341,8 +466,6 @@ For a class or a small group of testers, a free account without an identity chec
 
 ## Stores where you upload by hand
 
-**Game Jolt.** Open your game on Game Jolt, go to its packages, and add a release with your ZIP file. For play in the browser, export for Web and upload it as a browser build. Game Jolt also has a command line tool, [gjpush](https://github.com/gamejolt/cli). Its page calls it experimental and says that only testers get a token.
-
 **Shops that sell keys.** Some shops sell activation keys, most often for Steam. Your build stays on Steam, and there is nothing to upload. You write to the shop, agree on terms, and send keys:
 
 | Shop | How to ask |
@@ -367,7 +490,7 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 | [Freem!](https://www.freem.ne.jp/information/policy_contents_guideline) (Japan) | Free games for Windows only | 2 GB | No |
 
 - Windows may warn people about a game that is not signed. A Mac blocks a game that is not notarized until the player allows it.
-- Gumroad has its own [command line tool](https://gumroad.com/api) that can upload files from a script.
+- Gumroad and Fourthwall also take files [from blazium-cli](#gumroad-and-fourthwall).
 - Freem! checks every game. It must run without the internet and without a sign-up, and it needs a readme file with the name of its author. Tell players what your game sends, for example crash reports, and ask them first.
 
 **Licence keys of Gumroad and Payhip.** The shop makes one key for each buyer. Your game can ask the shop if a key is valid:
@@ -378,19 +501,13 @@ Read Valve's [rules for Steam keys](https://partner.steamgames.com/doc/features/
 
 **Your keys for blazium.games in other shops.** You may sell [game keys](./mcp/reference.md#game-keys) of your own game in other shops, at your own price. A buyer enters the key at [blazium.games/redeem](https://blazium.games/redeem) and gets the game with all updates. Each buyer needs a different key. Gumroad and Payhip make their own keys, which do not work on blazium.games. So send each buyer a key by hand, or let a server of yours send it after a sale. Never put a list of keys into the file that all buyers get.
 
-**VIVERSE.** Export for Web and publish the folder with the [VIVERSE CLI](https://docs.viverse.com/standalone-app-publishing/publishing-to-viverse-with-the-cli). Then send the game to review in VIVERSE Studio.
-
 **Kongregate, Y8 and GamePix.** Upload your Web export on the page of the portal. For scores and ads, see [Publish to web game portals](./web-portals.md).
 
 **Zoom and Microsoft Teams.** You host the Web export on your own server. See [Show a Web export in Zoom or Microsoft Teams](./web-meeting-apps.md).
 
 **Ghost and beehiiv.** Show your Web export inside a post on your site. See [Put a web game into a post](./web-game-in-a-post.md).
 
-**Reddit.** The game runs inside a post, and Reddit hosts it. See [Publish a game on Reddit](./reddit.md).
-
 **Headsets and TVs.** PICO, VIVEPORT, LG and Samsung take your game by hand. For the settings and a check of your build, see [Publish on headsets and TVs](./headsets-and-tv.md).
-
-**Snap Store.** Pack your Linux export as a snap and upload it with Snapcraft. See [Publish on the Snap Store](./snap-store.md).
 
 **Flathub.** Flathub builds your game from a text file, the manifest, that you send as a pull request on GitHub. People review it. You write the manifest, the request and your answers yourself, because Flathub does not take them from AI tools. If the source code of your game is public, Flathub builds the game from that code. Start with [Flathub's requirements](https://docs.flathub.org/docs/for-app-authors/requirements).
 

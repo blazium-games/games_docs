@@ -134,7 +134,12 @@ chauffeur logout --game YOUR_PROJECT_ID
 
 ## Before your school inbox closes
 
-Under **Classes you take**, expand **Graduating or losing access to your school email?** and select **Check your account email**. If you use a school address, ask [account support](https://blazium.games/support#account-and-payments) about switching to a personal address while you can still receive mail.
+Under **Classes you take**, expand **Graduating or losing access to your school email?** and select **change it to a personal one**. The [Email page](https://blazium.games/settings/verify) opens.
+
+1. Under **Change your address**, enter your personal address and select **Send both codes**.
+2. We send one code to your school address and one to your personal address. Enter both within 10 minutes.
+
+Your account then uses the new address, and you are signed out on every device. Your classes, projects and uploads stay with your account.
 
 Changing your password signs you out on every device and leaves your email address unchanged. Check that you can complete the second sign-in step first. If you have already lost your school inbox, contact support from an address you can use. Never send your password.
 

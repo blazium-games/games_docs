@@ -9,7 +9,7 @@
   body { margin: 0; padding: 12px; background: #0d1020; color: #f3f4fb; font: 18px/1.4 system-ui, sans-serif; text-align: center; }
   h1 { margin: 0 0 4px; font-size: 1.6rem; }
   p { margin: 4px 0; }
-  canvas { display: block; margin: 12px auto; max-width: 100%; max-height: 52vh; border-radius: 8px; }
+  canvas:not([hidden]) { display: block; margin: 12px auto; max-width: 100%; max-height: 52vh; border-radius: 8px; }
   button { min-width: 48px; min-height: 48px; margin: 2px; border: 1px solid #7f8bc4; border-radius: 8px; background: #232b4d; color: inherit; font: inherit; }
   button:focus-visible { outline: 3px solid #ffc145; }
   #problem { max-width: 40em; margin: 24px auto; padding: 12px; border: 2px solid #ff7a90; border-radius: 8px; }
@@ -21,7 +21,7 @@
 <canvas id="board" role="img" aria-label="Game board. The text above and below says what happens."></canvas>
 <p id="problem" role="alert" hidden></p>
 <p id="status" role="status"></p>
-<p>
+<p id="controls">
   <button type="button" data-key="ArrowLeft" aria-label="Left">&#8592;</button>
   <button type="button" data-key="ArrowUp" aria-label="Up">&#8593;</button>
   <button type="button" data-key="ArrowDown" aria-label="Down">&#8595;</button>

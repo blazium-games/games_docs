@@ -222,6 +222,7 @@ GET /api/v1/tool/metrics/compare?metric=frame_time&build_a=BUILD_1&build_b=BUILD
 - `statistic` is `average`, `min`, `max`, `sum`, `count`, `p50`, `p75`, `p90`, `p95` or `p99`.
 - `step` is `day` or `hour`. `from` and `to` are dates or RFC 3339 times. Without them you get 30 days, or one day by the hour.
 - Filter with `build`, `scene`, `os`, `gpu_family`, `sent_via`, `origin` or `attributes.quality`. Group by any one of them with `group_by`.
+- To compare versions of the graphics driver, group by `attributes.gpu_driver`. Blazium Engine 0.9.155 or newer sends it when you turn on `application/analytics/performance/gpu_driver` and the player accepted performance metrics in the engine's consent window. It is off by default. The list of the worst windows never shows it, and you cannot filter that list by it.
 - Without an `origin` you get players and testers. Your own editor and debug runs, setup tests and servers are left out. Use `origin=all` to include them. The origins are the same as for [crash reports](./crash-reporting.md#who-sent-a-report).
 
 ### How sure is the answer?
