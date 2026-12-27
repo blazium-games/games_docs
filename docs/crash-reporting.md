@@ -91,7 +91,7 @@ Blazium Engine 0.9.155 and newer save a report when your game crashes on a Mac, 
 1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. There is no crash window for macOS yet.
 2. Ask the player for permission. The game sends the report at its next start, and only after a yes.
 
-Freezes are not reported on macOS yet. Build health shows `partial` for macOS builds from 0.9.155, so there is no crash-free share until the game sends a `crash` event.
+Freezes are not reported on macOS yet. Build health shows `partial` for macOS builds from 0.9.155, so there is no crash-free share until the game sends a `crash` event. The engine sends this event itself on macOS when you turn on `application/analytics/record_crash_events` and the player agrees.
 
 ## Who sent a report
 
