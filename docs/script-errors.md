@@ -106,7 +106,7 @@ Turn on **Ask browser players for error reports** on the listing's **Edit -> Web
 
 A report has the type, file path, line, function, stack, count and error text. The play token, emails, IP addresses and home folder names are removed. It has no player, browser or console output.
 
-A game can turn the reports off with `Blazium.analytics.setConsent({ analytics: true, errors: false })`. `setConsent(false)` and `deleteMyData()` do it too. A game cannot turn them on, because the page asks the player itself. Class playtests and supervised child accounts are never asked.
+A game can turn the reports off with `window.Blazium.godotCall("analytics.setConsent", { analytics: true, errors: false })`. `window.Blazium.godotCall("analytics.setConsent", { analytics: false })` and `window.Blazium.godotCall("analytics.deleteMyData", {})` do it too. A game cannot turn them on, because the page asks the player itself. Class playtests and supervised child accounts are never asked.
 
 ## Send errors
 
