@@ -122,7 +122,13 @@ Promote by activating the same checksum on `stable`: `activate_sapi_pack` with t
 For example, before removing a single setting called `season_name`, show the caller the game, channel and name. After confirmation, the request could look like this.
 
 ```json
-{"uid":"sample-game","name":"season_name","channel":"beta","delete":true,"confirm":true}
+{
+  "uid": "sample-game",
+  "name": "season_name",
+  "channel": "beta",
+  "delete": true,
+  "confirm": true
+}
 ```
 
 A preview does not save changes. If a removal needs confirmation, show the caller the exact item and scope first. Only set `confirm` after the caller agrees. A reply with `approval_required` means the change is still pending. Wait for the designated owner and retry the same request. Report success only when the service confirms the change.
