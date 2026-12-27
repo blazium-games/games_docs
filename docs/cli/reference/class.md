@@ -1,14 +1,14 @@
 ---
 title: Classes
 sidebar_position: 42
-description: "Reference for chauffeur class: list the classes you teach and count submitted, late and missing projects for each milestone, and download the build of every team."
+description: "Reference for chauffeur class: list the classes you teach and count submitted, late and missing projects for each milestone, download team builds and review a student hand-in."
 ---
 
 # Classes
 
-`class` shows a teacher which classes they teach and how many projects were handed in, and downloads the builds of a class. It changes nothing in the class and never prints the names of students.
+Teachers can list their classes, see how many projects were handed in and download class builds. Students can review and confirm a hand-in for a build-only milestone.
 
-**Needs.** The session of a verified teacher account in `BLAZIUM_USER_TOKEN`. Keep the token out of your command line. Run it in a shell without a deploy key, a game or another service address: the commands refuse to run with those.
+**Needs.** Your teacher account session for `list`, `status` and `pull`, or your student account session for `submit`, in `BLAZIUM_USER_TOKEN`. Keep the token out of your command line. Run it in a shell without a deploy key, a global game selector or another service address because the commands refuse to run with those.
 
 ## `chauffeur class`
 
@@ -16,7 +16,7 @@ All commands take `--json`, which prints one JSON object instead of a table.
 
 ### `chauffeur class list`
 
-Lists the active classes that you lead or teach, with their ID, name and your role.
+With `--json`, get the list as one JSON object. The command lists the active classes that you lead or teach, with their ID, name and your role.
 
 ```bash
 chauffeur class list
@@ -24,7 +24,7 @@ chauffeur class list
 
 ### `chauffeur class status`
 
-Counts the submitted, late and missing projects of a class for each milestone. Take the ID from `chauffeur class list`.
+Counts submitted, late and missing projects for each milestone. Add `--json` for machine-readable counts. Take the ID from `chauffeur class list`.
 
 ```bash
 chauffeur class status class_blue
@@ -57,3 +57,15 @@ chauffeur class pull class_blue --milestone 12 --dir ./first-build
 **Fails when.** A file is still being scanned, failed its virus scan, is too large, or does not match its checksum. The other files are saved and the command exits 2.
 
 We record which files you download.
+
+### `chauffeur class submit`
+
+Review a test build you already uploaded. Use the class ID, your assigned team project (`--project`), the milestone number (`--milestone`) and the exact build ID (`--build`). This first command only shows a review. Add `--json` to read the review as one object.
+
+```bash
+chauffeur class submit class_blue --project game_garden --milestone 6 --build build_first
+```
+
+Check the selection, deadline and retention notice with care. Confirming locks this build. Upload a new build for later changes. Continue using your school's submission system unless instructed otherwise.
+
+To hand in the build, repeat the command with `--confirm` and the revision shown in the review. Add `--accept-late` only when the review says the hand-in is late and your course allows it. If you lose the response after confirming, check the submission status with course staff before trying again.

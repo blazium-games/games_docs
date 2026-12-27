@@ -21,7 +21,9 @@ npm install -g @blazium-games/cli
 chauffeur --version
 ```
 
-The package is `@blazium-games/cli`. The command is `chauffeur`. You can still download the zip for your platform. Each one contains the `chauffeur` binary and a `VERSION` file.
+The package is `@blazium-games/cli`. The command is `chauffeur`. Use `npm update -g @blazium-games/cli` to update it and `npm uninstall -g @blazium-games/cli` to remove it.
+
+You can also download the zip for your platform. Each one contains the `chauffeur` binary and a `VERSION` file.
 
 | Platform | Archive |
 |----------|---------|
@@ -33,10 +35,18 @@ The package is `@blazium-games/cli`. The command is `chauffeur`. You can still d
 
 To pin a version, replace `latest` with the version number from a `VERSION` file.
 
-Linux and macOS:
+Linux x86_64 (use `linux-arm64` on ARM64)
 
 ```bash
 curl -fsSL -o chauffeur.zip https://cdn.blazium.online/tools/chauffeur/linux-amd64/latest/archive/default
+unzip -o chauffeur.zip chauffeur && chmod +x chauffeur
+./chauffeur --version
+```
+
+macOS on Apple silicon (use `darwin-amd64` on Intel)
+
+```bash
+curl -fsSL -o chauffeur.zip https://cdn.blazium.online/tools/chauffeur/darwin-arm64/latest/archive/default
 unzip -o chauffeur.zip chauffeur && chmod +x chauffeur
 ./chauffeur --version
 ```
@@ -50,6 +60,30 @@ Expand-Archive -Force chauffeur.zip .
 ```
 
 On macOS, a binary downloaded with a browser may be quarantined. Remove the flag with `xattr -d com.apple.quarantine chauffeur`.
+
+### Engine CLI
+
+For editor commands and third-party stores, use [blazium-cli](https://github.com/blazium-games/blazium-cli). On Windows and Linux x64, install it with npm.
+
+```bash
+npm install -g @blazium-engine/cli
+blazium-cli --version
+```
+
+Update with `npm update -g @blazium-engine/cli` or remove with `npm uninstall -g @blazium-engine/cli`.
+
+On macOS the Engine CLI has no prebuilt npm binary. With Git and Go 1.26 installed, build a release tag in a new folder.
+
+```bash
+mkdir -p "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
+git clone --depth 1 --branch v0.1.58 https://github.com/blazium-games/blazium-cli.git engine
+go -C engine build -o "$HOME/.local/bin/blazium-cli" .
+blazium-cli --version
+git -C engine describe --tags --exact-match
+```
+
+Source builds can print a development version. Use the Git tag above to identify the source. To update, fetch and check out the newer tag with `git -C engine fetch --depth 1 origin tag TAG` and `git -C engine checkout TAG`, then repeat the build command. To remove this binary, run `rm "$HOME/.local/bin/blazium-cli"`.
 
 ## Quickstart
 
