@@ -65,6 +65,8 @@ These controls follow newer builds. They are not an [alpha or beta listing](./al
 
 While the listing is in a stage and you still need a seat, these buttons stay hidden. A channel that is for sale says so and does not switch you. An invite-only channel says so and does not switch you. A seat in one stage does not unlock the other sold channel.
 
+While the game is in alpha or beta, an edition that includes that channel shows its builds right after you buy it. You do not have to switch first. Once the game is released, you start on stable and can still pick the channel your edition includes.
+
 Alpha or beta builds then appear in your download list, marked with that channel. The public web build stays stable. If you follow alpha or beta and that channel has a web build, playback uses it.
 
 ## What can go wrong
