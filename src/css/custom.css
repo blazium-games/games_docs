@@ -52,6 +52,11 @@
   height: 2rem;
 }
 
+/* Allow focus as soon as the drawer opens. Keep the slide and fade. */
+.navbar-sidebar--show .navbar-sidebar {
+  transition-property: opacity, transform;
+}
+
 .navbar-sidebar__item,
 .menu {
   padding-bottom: 8rem;
