@@ -49,7 +49,7 @@ When a file cannot be stored, the answer is `503` with code `5030` and no ticket
 ### The call in your engine
 
 :::note
-This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.1, Unity package 2.3.2 and Unreal plugin 2.3.1. In those and older versions a picture that cannot be sent can be lost without a reason or stop the report, nothing is kept for later, and `BlaziumGames.report_bug` takes no build ID or picture and has no `bug_report_finished`. The Defold call is not in a released version yet.
+This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.1, Unity package 2.3.2 and Unreal plugin 2.3.1. In those and older versions a picture that cannot be sent can be lost without a reason or stop the report, nothing is kept for later, and `BlaziumGames.report_bug` takes no build ID or picture and has no `bug_report_finished`. The Defold call needs the Defold extension 1.0.0.
 :::
 
 | Engine | Call | The outcome |
@@ -63,11 +63,30 @@ This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.
 An empty value leaves that part out. **The last two values are the other way round in the Godot plugin.** On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot.
 
 - **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB.
-- **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. Unity and Unreal still need the launcher for this.
-- **Without a connection**, the Godot plugin keeps up to five reports for seven days and sends them later with the same key. The other engines tell the game that it failed.
-- The Godot plugin has a ready-made form, `BlaziumBugForm`. It takes a picture before it opens, shows it, and lets the player leave it out. Technical details are sent only when the player ticks them.
+- **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. A Unity or Unreal game does this when it [signs players in without the launcher](./standalone-sign-in.md), on Windows and Linux.
+- **Without a connection**, the report can wait on the device. See the next section. In Unity your game is told that it failed.
 
 See [Engines](./engines.md).
+
+### A ready form
+
+These packages have a form that you open with one call. The player writes what happened, sees a picture of the game and decides what goes along.
+
+| Engine | From version | Open the form |
+|---|---|---|
+| Godot plugin | 1.5.0 | `BlaziumBugForm`, see its README |
+| Unreal | 2.8.0 | `UBlaziumBugForm::OpenBugForm(this, Options)`, or **Open Bug Form** in Blueprints |
+| Defold | 1.1.0 | The message `open_bug_form` to `/blazium_games/bug_form/bug_form.go` |
+
+- The picture and the technical details are off until the player ticks them. Nothing is sent before the player presses **Send**.
+- The technical details are the engine and its version, the operating system and its version, the time, the size of the game's window, the language, the last lines of the log, and text that your game adds. When your game adds a text, the checkbox also says "and a note from the game". Except in Defold, the name of the open scene goes along too.
+- In Godot and Unreal the form leaves out what the engine writes into the log before the game starts, such as the graphics card. After that it removes names of the computer and the user, user folders, IDs, email and network addresses, and what looks like a token or a password. In Godot this starts with version 1.12.3. In Defold your game gives the log, and the form sends it as it is.
+- This filter helps, but it cannot know every format. Do not write names of players, passwords or other personal data into the log or into the text that your game adds.
+- The Godot plugin before 1.12.1 also sends the processor, the graphics card and how long the game has been running.
+- After a failure the text stays, so the player can try again.
+- You can change the texts, the colors and the font. The README of each package shows how.
+
+Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unreal this works in a game that signs players in without the launcher. It does not work in the browser.
 
 ## File a report without signing in
 
