@@ -25,6 +25,30 @@ The public drop, `game.blaze`, and launcher mode versus standalone are on [Nativ
 
 Scoped tokens come from `BlaziumGames.request_token`. The audience is `sapi`, `lobby`, or `server`. That is a different call from the private launcher host's `Blazium.request_token`, and from the Godot addon's `request_scoped_token`.
 
+### Answers in a browser game
+
+On the play page, the page answers a call of `BlaziumGames` a little later. Up to Blazium Engine 0.9.155, the game never got that answer, only `TIMEOUT`. From 0.9.NEXT on, a call first returns `pending` as `true`. `ok` is `true` then as well, so check `pending` first.
+
+- **Questions**, such as `login_state()`: ask again in a later frame until `pending` is gone. The answer is kept for ten seconds.
+- **Actions**, such as `unlock_achievement()`: call them once. A second call sends the action again. The signal `web_call_finished` has the outcome.
+
+```gdscript
+func _ready() -> void:
+	BlaziumGames.web_call_finished.connect(_on_web_call_finished)
+	BlaziumGames.unlock_achievement("first_win")
+
+
+func _on_web_call_finished(method: String, result: Dictionary) -> void:
+	if method == "player.achievement" and not result.ok:
+		print("Not saved: ", result.code)
+```
+
+`method` is the name of the call in the [Web SDK](./web-sdk.md), so `unlock_achievement()` is `player.achievement`. If the page does not answer within a minute, `code` is `TIMEOUT`. Analytics calls and `report_bug()` do not send this signal. For a bug report, use `bug_report_finished`.
+
+Games on Windows and Linux get their answers as before.
+
+### Editor dock
+
 The editor dock Blazium Games previews Scripted API and scripted lobby packs in a sandbox. The function names match the servers. The bodies stay in memory. Publish sends source `.luau` files through `chauffeur` and a deploy key. The dock does not run a pack for players. A deploy key cannot enable a feature.
 
 `BlaziumGames` is also the name of the Unreal plugin. They are different bindings of the same library.
