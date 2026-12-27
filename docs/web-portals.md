@@ -325,7 +325,7 @@ iWin takes HTML5 games that you host yourself. Write to devs@iwin.com with the a
 
 ### GamePix
 
-GamePix has its own [plugin for Godot 4](https://partners.gamepix.com/sdk/doc/godot-plugin). Use that instead of this script. We have not tested it with Blazium.
+GamePix has its own [plugin for Godot 4](https://partners.gamepix.com/sdk/doc/godot-plugin). Use that instead of this script. We tested it once with a development build of Blazium Engine from the 4.8 line and a stand-in for GamePix, not with a public release, and we have not published a game there yet.
 
 ### GamePush
 
