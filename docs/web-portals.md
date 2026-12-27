@@ -12,7 +12,10 @@ A Web export from the Blazium Engine runs on game portals as it is. The player's
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
 - **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
-- **WeChat, Douyin and TikTok mini games:** not possible yet. The engine has export presets for them, but with 0.9.149 and older the export stops with an error. We are working on it.
+- **WeChat, Douyin and TikTok mini games:** from the engine version after 0.9.155. A game exports, starts, draws, reacts to touch, plays sound, keeps its saves, reaches a server and takes text from the keyboard. We tested this with a stand-in for the platforms, not in the real apps.
+    - **Saves:** WeChat allows 200 MB for each game. We found no number for Douyin and TikTok mini games. The saves are on the device of the player and are gone when the player removes the game or clears its data.
+    - **Servers:** register the address of your server with the platform first. WeChat accepts only `https://` and `wss://` addresses, and Douyin accepts only `https://` for requests. WeChat allows 10 requests and 5 WebSocket connections at the same time.
+    - **Keyboard:** the player types into a line that the platform shows above its keyboard. Text in a password field is readable there.
 
 You need a developer account on the portal, and you upload the game there by hand.
 
