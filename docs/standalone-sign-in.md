@@ -109,7 +109,7 @@ Everything above is plain HTTPS, so the game can call it from its own HTTPS clie
 | `GET https://login.blazium.online/api/v1/session/{cid}?wait=10&seen=waiting` with `Authorization: Bearer <secret>` | Long-polls. Returns `state`: `waiting`, `pending` (with `gate`), or `complete` (with `jwt`, `user_id`, `display_name`). A 404 means the sign-in ended. |
 | `DELETE https://login.blazium.online/api/v1/session/{cid}` with the secret | Gives the sign-in back. |
 | `POST https://api.blazium.online/api/v1/public/token/refresh` with the session | Renews the session. Do it in its last third. |
-| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. |
+| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. The answer has the [usual wrapper](./api-reference.md#responses): `token`, `expires_at` and `expires_in` (seconds) are inside `data`. |
 | `POST https://api.blazium.online/api/v1/private/logout` with the session | Ends the session. |
 
 Renewing the session ends the scoped tokens made with the old one. Ask again after a renewal. A client that caches tokens must drop the cache when the session changes; the Unity and Unreal clients do.
