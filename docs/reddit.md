@@ -29,6 +29,8 @@ Open [developers.reddit.com/new](https://developers.reddit.com/new), choose the 
 
 You get a `devvit.json` and a folder named `public`. Use only the `public` folder. The template has its own `devvit.json`, and Reddit needs that one.
 
+In the game, `OS.has_feature("reddit")` is `true`, and a setting such as `analytics/enabled.reddit=false` counts only on Reddit. Up to engine 0.9.155, write `reddit` into **Custom Features** of the preset for this. See [Settings and code for one platform](web-portals.md#6-settings-and-code-for-one-platform).
+
 ## 3. Put the game into the template
 
 In the folder of the app:

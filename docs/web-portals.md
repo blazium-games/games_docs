@@ -532,4 +532,19 @@ Meta must approve your company before the launch. Then upload the exported folde
 - Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
 - Up to engine 0.9.149, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
 
+## 6. Settings and code for one platform
+
+A game from one of the export presets knows its platform by the name of the preset in small letters: `discord`, `youtube`, `telegram`, `reddit`, `newgrounds`, `crazygames`, `poki`, `meta`, `gamedistribution`, `betacade`, `playgama`, `wechat`, `douyin` or `tiktok`. The last three also have the name `minigame`.
+
+Use the name in your code:
+
+```gdscript
+if OS.has_feature("youtube"):
+	$ShareButton.hide()
+```
+
+Or add it to a project setting, such as `analytics/enabled.reddit=false` in `project.godot`. The setting then counts only on that platform.
+
+Up to engine 0.9.155, the game does not know these names by itself. Write the name into **Custom Features** of the export preset, for example `reddit`. You can leave it there after an update.
+
 Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Arkadium](https://arkadiumsdk.z19.web.core.windows.net/docs/getting-started), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/), [YouTube](https://developers.google.com/youtube/gaming/playables/reference/sdk), [Discord](https://docs.discord.com/developers/activities/overview), [Telegram](https://core.telegram.org/bots/webapps), [Facebook](https://developers.facebook.com/documentation/games/sdk-reference/v8.0).
