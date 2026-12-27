@@ -28,7 +28,7 @@ Applying needs a verified email, the same bar as a download. A draft page stays 
 When the developer sells access, the store page has an edition for it. The text under the edition says what you get:
 
 - "Includes the full game and its alpha builds." You own the game, and you get the alpha builds.
-- "Alpha builds only. The full game is not included." You get the alpha builds and do not own the game. The page says this again before you pay: "You are buying alpha access only. The full game is not included."
+- "Alpha builds only. The full game is not included." You get the alpha builds and do not own the game. The page says this again before you pay: "You are buying alpha access only. The full game is not included." If you already have the game, it says "You are buying alpha access. You keep the game you already own."
 
 For a beta, the texts say beta. For a free game, they say "The full game is free." instead: the access costs money, the game does not.
 
@@ -39,7 +39,7 @@ Access without the full game is paid access, not a seat:
 - You can buy the full game later at its full price. What you paid for the access is not taken off.
 - You cannot post a review until you own the game.
 
-Owning the game does not include a paid alpha or beta, whatever your edition cost. If you got the game for free, you pay the full price of the access. If you paid for the game, you also pay the full price, unless the developer subtracts what you already paid or lets people who paid in. When the developer also takes applications, you can apply instead.
+Owning the game does not include a paid alpha or beta, whatever your edition cost. The access is added to your copy: you keep the edition you have, and [a refund](../payments/refunds.md#alpha-or-beta-access) takes back only the access. If you got the game for free, you pay the full price of the access. If you paid for the game, you also pay the full price, unless the developer subtracts what you already paid or lets people who paid in. When the developer also takes applications, you can apply instead.
 
 ## A seat is not a purchase
 

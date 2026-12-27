@@ -24,21 +24,21 @@ Agents buy only from the stored balance and only after telling the human the exa
 
 1. Call `get_account`. If `email_verified` is false, call `request_email_code`, ask the human for the code from their inbox, and call `verify_email`.
 2. Call `get_agent_policy`. `limit_mode` is `unset` (every purchase needs approval), `unlimited`, `monthly`, `yearly`, or `one_time`; `limit_cents` minus `spent_in_period_cents` is what you can spend without approval. Only the human changes it, at https://blazium.games/settings/mcp.
-3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download), unless they want alpha or beta access that their copy does not include. A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run. A seat is enough to download: go to step 5 when they only want to play. An entry with `access_only: true` is alpha or beta access they bought without the full game: they do not own the game and can still buy it at its full price.
+3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download), unless they want alpha or beta access that their copy does not include. A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run. A seat is enough to download: go to step 5 when they only want to play. `access_channels` names the channels they bought. An entry with `access_only: true` is alpha or beta access they bought without the full game: they do not own the game and can still buy it at its full price.
 
 ## 2. Quote
 
 Call `quote_purchase` with the game `uid` (or vanity name). For a donation to a free game, pass `kind: "donation"` and `amount_cents` (100 to 50000).
 
-If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition with the full game is bought, never access without it. Owners of a cheaper edition pay only the difference. Alpha or beta access is not part of a more expensive edition. Someone who owns the game without it buys it at the quoted price, which is the full price unless the developer subtracts what they paid (never for a free copy), or they apply with `apply_preview` when the developer takes applications.
+If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition with the full game is bought, never access without it. Owners of a cheaper edition pay only the difference. Alpha or beta access is not part of a more expensive edition. Someone who owns the game without it buys it at the quoted price, which is the full price unless the developer subtracts what they paid (never for a free copy), or they apply with `apply_preview` when `can_apply` in the `access` of `get_game_details` is `true`. The access is added to their copy: they keep the edition they have, and a refund takes back only the access.
 
-An edition with `access_only: true` opens only the alpha or beta builds. The full game is not included. The quote then has `access_only: true` and a `note` with the words to pass on. Without that field, alpha and beta access include the full game. A free game can sell such access too: its price stays 0, so always pass the `sku`, and use the words in `note`, which say that the full game is free.
+An edition with `access_only: true` opens only the alpha or beta builds. The full game is not included. The quote then has `access_only: true` and a `note` with the words to pass on. Without that field, alpha and beta access include the full game. A free game can sell such access too: its price stays 0, so always pass the `sku`, and use the words in `note`, which say that the full game is free. For someone who owns the game, `note` says that they keep it.
 
 The quote returns price, `service_fee_cents` (8% + $0.25), tax, and `total_cents`. Tax depends on the human's saved address.
 
 ## 3. Confirm with the human
 
-Show the game, price, tax, and total in dollars, and say it will come from their Blazium Games balance. When the quote says `access_only: true`, also say: "You are buying alpha access only. The full game is not included." (or beta, or the words in `note` for a free game). Say it before they answer, for every payment method. Wait for an explicit yes. Never buy on an assumed or earlier approval.
+Show the game, price, tax, and total in dollars, and say it will come from their Blazium Games balance. When the quote says `access_only: true`, also say: "You are buying alpha access only. The full game is not included." (or beta, or the words in `note` for a free game or an owner). Say it before they answer, for every payment method. Wait for an explicit yes. Never buy on an assumed or earlier approval.
 
 ## 4. Buy
 
@@ -48,12 +48,14 @@ Call `purchase_game` (or `donate_to_game` with the same `amount_cents`) with:
 |-------|-------|
 | `uid` | The game |
 | `sku` | Optional edition slug, the same one you quoted |
+| `access_only` | The value from the quote. Always pass it when the quote has it |
 | `confirm_total_cents` | `total_cents` the human approved |
 | `idempotency_key` | A new unique string, for example a UUID. Reuse it only to retry this same purchase after a network error |
 
 | Code | What to do |
 |------|------------|
 | `4094` | The total changed. Show the new total from the error and ask again, then retry with a new idempotency key |
+| `4277` | The edition changed: it now includes the full game, or no longer does. Nothing was paid. Tell the human what the message says, quote again and wait for a new yes. Never retry with the new value on your own |
 | `4020` | Not enough balance. Go to step 6 (Add balance) |
 | `4221` | No billing address for tax. The human must top up by card once (`create_top_up_link`) or buy on the website |
 | `4214` | Not an error: `approval_required`. Go to step 4b (Approval) |

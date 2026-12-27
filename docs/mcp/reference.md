@@ -596,6 +596,7 @@ Tool errors return `API <status>: <body>`. Some low codes (`4040`, `4050`–`405
 | `4113` | Anonymous downloads are only available on a free listing |
 | `4114` | A price or an edition was set while anonymous downloads are on |
 | `4115` | An agent acting for the account holder must send `on_behalf_of_user` and `agent_assumes_responsibility`, both true |
+| `4277` | The edition no longer includes the full game, or now does (HTTP 409). `data.access_only` is the current value. Show the new offer and ask again before you pay |
 | `4276` | The release time is missing its offset, in the past or more than a year ahead, or the page is already public |
 | `4071` | A taxonomy value isn't allowed; `validate_listing` lists the allowed values |
 | `4072` | A similar title isn't a public game, or is this game |

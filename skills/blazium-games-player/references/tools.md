@@ -32,14 +32,14 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 | `get_payment_channel` | read | Inspect one Solana Payment Channel and submitted vouchers |
 | `submit_channel_voucher` | buy | Submit a monotonic Ed25519 voucher on an open Solana Payment Channel |
 | `close_payment_channel` | write | Close and settle a Solana Payment Channel and refund unspent USDC |
-| `quote_purchase` | read | Price, tax, and total. `access_only: true` is alpha or beta access without the full game: say so before they pay |
+| `quote_purchase` | read | Price, tax, and total. `access_only: true` is alpha or beta access without the full game: say so before they pay, and pass the value on to `purchase_game` |
 | `purchase_game` | buy | Buy a license from the balance |
 | `donate_to_game` | buy | Donate to a free game from the balance |
 | `get_approval` | read | State of an approval |
 | `confirm_approval` | write | Approve with the human's emailed code |
 | `approve_request` | write | Approve a waiting action yourself for the person you act for (`on_behalf_of_user` and `agent_assumes_responsibility`, both true), then retry with the same `idempotency_key` |
 | `list_approvals` | read | Your approvals and who decided each |
-| `get_library` | read | Owned games and preview seats, refund windows, play time. `access_only: true` is bought alpha or beta access without the full game. 100 per page; pass `next_before` as `before` for the next page |
+| `get_library` | read | Owned games and preview seats, refund windows, play time. `access_only: true` is bought alpha or beta access without the full game, `access_channels` names the bought channels, and `channel_purchases` lists access bought beside a copy, each with its own refund window. 100 per page; pass `next_before` as `before` for the next page |
 | `get_download_link` | read | 5-minute signed URL for a Windows, Linux, or content-pack file. A web build is hosted and is not downloaded. |
 | `get_agent_policy` | read | This agent's spending limit |
 | `get_patron_status` | read | The caller's patron memberships: tier, billing, status, period end, and whether the 12 hour check is open. No card data |

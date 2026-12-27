@@ -25,13 +25,15 @@ Every game has a store page at `developer.blazium.games/game`. The top shows the
 
 If your balance is too low, the panel says "Not enough balance. Add funds or pay by card."
 
-Once you own the game, the panel says "You own this game." or "You own the Deluxe edition." While a refund is still possible it also shows the deadline. See [Refunds](../payments/refunds.md).
+Once you own the game, the panel says "You own this game." or "You own the Deluxe edition." While a refund is still possible it also shows the deadline, and **Request a refund**. Alpha or beta access you bought beside your copy has its own. See [Refunds](../payments/refunds.md).
 
 ### Upgrade to another edition
 
 If you already own an edition, the panel shows **Upgrade to** with the editions above yours. You only pay the difference. Alpha or beta access without the full game does not lower the price of the game.
 
-Alpha and beta access are not upgrades. You see them as an offer when your copy does not include them, also when your edition cost more. You pay the full price, unless the developer subtracts what you already paid.
+Alpha and beta access are not upgrades. You see them as an offer when your copy does not include them, also when your edition cost more. You pay the full price, unless the developer subtracts what you already paid. You keep the edition you have.
+
+The developer can change what an edition includes. If that happens while you are buying, the page says so, for example "This edition no longer includes the full game. Check the new offer before you pay", and shows the new offer. You are not charged.
 
 ### Donate to a free game
 

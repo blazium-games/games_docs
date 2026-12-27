@@ -14,7 +14,7 @@ A purchase can be refunded until **7 days** have passed or you have played for *
 
 ## How to ask
 
-Open your [library](https://blazium.games/library), pick the game, and choose **Request a refund**. It appears while the game is inside its refund window. The request goes to Blazium staff, who can accept or decline it. You keep the game and can keep playing while it is open. If nobody decides, the refund is **approved automatically after 64 business hours**. Business hours are weekdays from 8:00am to 5:00pm Pacific.
+Open your [library](https://blazium.games/library), pick the game, and choose **Request a refund**. The store page of the game has it too. It appears while the game is inside its refund window. The request goes to Blazium staff, who can accept or decline it. You keep the game and can keep playing while it is open. If nobody decides, the refund is **approved automatically after 64 business hours**. Business hours are weekdays from 8:00am to 5:00pm Pacific.
 
 A request is refused when:
 
@@ -27,6 +27,10 @@ A refund is a human action on the website. An AI agent cannot ask for a refund o
 
 We may refund outside the window at our discretion, for example for a broken build.
 
+## Alpha or beta access
+
+If you bought alpha or beta access for a game you already had, it has its own refund, with its own 7 days and 2 hours. Your library and the store page show it as **Alpha access** or **Beta access**, next to the refund of the game. It ends only that access. You keep the game.
+
 ## What you get back
 
 A refund is always credited to your account balance, never to a card: the price plus tax. The service fee and the card processing fee are not returned. For a purchase made while the fee was still taken out of the price, that fee is not returned either. Nothing is sent to a card, a bank, or a USDC address. The credit can be spent on the platform but cannot be cashed out.
@@ -34,7 +38,7 @@ A refund is always credited to your account balance, never to a card: the price 
 - **Paid by card or USDC:** credited to your account balance as credit.
 - **Paid from balance:** credited to your account balance as credit, which cannot be cashed out.
 
-The license is revoked when the refund goes through, and the game can no longer be downloaded.
+The license is revoked when the refund goes through, and the game can no longer be downloaded. After a refund of [alpha or beta access](#alpha-or-beta-access) you only lose the builds of that channel.
 
 A paid copyright-notice fee is not a purchase refund. Filing starts the review, so the work is performed when the fee is paid. Support does not refund that fee, whether the claim is accepted, rejected, resolved, closed, or withdrawn.
 
