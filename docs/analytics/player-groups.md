@@ -59,6 +59,23 @@ A small group can say something about one person. So:
 
 You do not get a list of the players in a group, in the page, in a CSV or in the API.
 
+## Give a group other settings
+
+A rule of [remote config](./remote-config.md) and an [A/B test](./ab-tests.md) can be for one group. Choose it under **Group of players** in the editor. Everybody who is not in the group gets the normal value.
+
+A player only counts as a member when all of this is true:
+
+- The player is signed in to Blazium Games in your game and agreed to usage events.
+- The player confirmed to us that they are 18 or older. Not many players have done that yet, so expect to reach fewer players than the size of the group says.
+- It is not a [class project](../schools.md), and the account is not a child's or a school's.
+- The group has 20 players or more, and it is not hidden for another reason above.
+
+A group with a rule on spending cannot be used, and a group cannot decide a price.
+
+This works in browser games with the [web SDK](../web-sdk.md), and in desktop and mobile games with version 1.10.0 or newer of the Godot addon where the player signs in from the game. For now, these get the normal value: Godot games exported for the browser, games with Unity or Unreal, and games that are signed in through the launcher or the engine.
+
+The value of a group is never saved on the device. It ends when the player signs out or says no to usage events. Without network the game uses the last normal values, or your fallback. Your game sees the value, so it can tell that this player is in the group. Do not use that to find out who somebody is.
+
 A [class project](../schools.md) has no groups.
 
 A player who deletes their account leaves every group at once. Deleting a game deletes its groups.
