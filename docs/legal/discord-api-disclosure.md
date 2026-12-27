@@ -1,6 +1,7 @@
 ---
 title: Discord API disclosure
 sidebar_position: 5
+canonical_source_sha256: 8b3c0f4e256898aadad650842a2ceb3f389712b89c09205f8322cbf4a66ac42a
 ---
 
 :::note

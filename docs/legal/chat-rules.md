@@ -1,6 +1,7 @@
 ---
 title: Chat Rules
 sidebar_position: 5.7
+canonical_source_sha256: 19646ee784abb091d5e71a769d47ad96c08637cd6444ac1dc152a2f46ab5150b
 ---
 
 :::note

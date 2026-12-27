@@ -1,14 +1,16 @@
 ---
 title: Terms of Service
 sidebar_position: 1.1
+canonical_source_sha256: 42be954b7c42e492d23f0f7851683115252e22375b6baef94597584cc90c9413
 ---
 
 :::note
 Canonical version: https://blazium.games/terms-of-service
 :::
+
 # Terms of Service
 
-**Effective Date: December 27, 2026**
+**Effective Date: December 28, 2026**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -279,6 +281,7 @@ You will defend and indemnify us and our directors, officers, employees, and age
 
 - We may update these Terms. The effective date at the top shows the current version.
 - When these Terms or the Privacy Policy change, we show you what changed the next time you sign in and ask you to accept the new version before you continue. Until you accept, you can still view your account, sign out, or ask us to delete it.
+- You can choose that we accept new versions of these Terms and the Privacy Policy for you. This is off until you turn it on, and you can turn it off at any time at [Choices](https://blazium.games/settings/choices). While it is on, we accept each new version for you the next time you sign in or use your account, record it, and email you what changed. The new version then binds you as if you had accepted it yourself. This never covers your first acceptance or the developer terms in section 19.
 - Significant changes will also be announced via email or in-Service notice.
 
 ## 28. General
