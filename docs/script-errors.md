@@ -24,7 +24,7 @@ The engine sends the type, the `res://` file, line, function, call stack and sce
 From Blazium Engine 0.9.155 on, the list covers GDScript, Luau and C#. A C# exception has no line number when the export has no debug symbols. In 0.9.149 and older, an error in a Luau script or an exception in C# is missing, or shows the GDScript line that called the code. Use the log for those, or [send them yourself](#send-errors).
 
 :::note Waiting in Luau
-In Blazium Engine up to 0.9.149, `wait()` does not work in the methods of a Luau script. The method stops there with the error `attempt to yield across metamethod/C-call boundary`. `await()` and `wait_signal()` use the same code, so do not rely on them either. Use a `Timer` node and connect its `timeout` signal to a method.
+`wait()`, `await()` and `wait_signal()` work in the methods of a Luau script from Blazium Engine 0.9.155 on. In 0.9.149 and older, `wait()` stops the method with the error `attempt to yield across metamethod/C-call boundary`. For these versions, use a `Timer` node and connect its `timeout` signal to a method.
 :::
 
 An error in every frame is one entry with a count. The engine counts up to 100 different places in one run.
