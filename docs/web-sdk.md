@@ -10,7 +10,7 @@ description: window.Blazium on the play origin, the calls a browser game can mak
 
 A browser game talks to Blazium through `window.Blazium`. The play origin `https://GAME_UID.play.blazium.online` injects `<script src="/blazium-sdk.js"></script>` before the game. The response sends the version of the file in `X-Blazium-Sdk-Version`, and `window.Blazium.version` has it too.
 
-The public copy is [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js), with the call list in [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). `games_player` embeds the same bytes and serves them. A behavior change is not live until a `games_player` release ships those bytes. `BLAZIUM_SDK=0` omits the script tag. The route still serves the file. The script stays on `window.Blazium` when an engine later assigns its own factory.
+The public repository has [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js), with the call list in [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). A behavior change is live when a `games_player` release serves it. `BLAZIUM_SDK=0` omits the script tag. The route still serves the file. The script stays on `window.Blazium` when an engine later assigns its own factory.
 
 Leave `blazium-sdk.js` out of the game zip. The play origin only allows that same-origin script. [BlaziumLauncher](./storefront/desktop-app.md) does not install a browser pack. A desktop game uses the [native SDK](./sdk.md) instead.
 

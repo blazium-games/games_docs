@@ -12,7 +12,7 @@ A Web export from the Blazium Engine runs on game portals as it is. The player's
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
 - **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
-- **WeChat, Douyin and TikTok mini games:** not possible yet. The engine has export presets for them, but with 0.9.149 and older the export stops with an error. We are working on it.
+- **WeChat, Douyin and TikTok mini games:** only for first tests, from Blazium Engine 0.9.155. A game exports, starts, draws and reacts to a touch. These parts do not work yet: sound, saves in `user://`, `HTTPRequest` and `WebSocket`, and the on-screen keyboard. We tested this with a stand-in, not in the real apps. In 0.9.149 and older the export stops with an error.
 
 You need a developer account on the portal, and you upload the game there by hand.
 
@@ -325,7 +325,7 @@ iWin takes HTML5 games that you host yourself. Write to devs@iwin.com with the a
 
 ### GamePix
 
-GamePix has its own [plugin for Godot 4](https://partners.gamepix.com/sdk/doc/godot-plugin). Use that instead of this script. We have not tested it with Blazium.
+GamePix has its own [plugin for Godot 4](https://partners.gamepix.com/sdk/doc/godot-plugin). Use that instead of this script. We tested it once with a development build of Blazium Engine from the 4.8 line and a stand-in for GamePix, not with a public release, and we have not published a game there yet.
 
 ### GamePush
 
@@ -524,7 +524,7 @@ Create a bot with [BotFather](https://t.me/botfather), host the exported folder 
 
 ### Facebook Instant Games
 
-Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard.
+Meta must approve your company before the launch. Then upload the exported folder as a ZIP file in the app dashboard, or [with blazium-cli](./store-uploads.md#facebook-instant-games).
 
 - Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
 - Up to engine 0.9.149, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.

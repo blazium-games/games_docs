@@ -21,12 +21,25 @@ jobs:
 
       - name: Check discovery credential scope
         run: node --test scripts/test_discovery_credentials.mjs
+      - name: Check the copy of the privacy policy
+        run: node --test scripts/test_privacy_policy_sync.mjs
       - name: Install dependencies
         run: npm ci
       - name: Audit production dependencies
         run: node scripts/audit-prod.mjs
-      - name: Check analytics samples
-        run: node --test scripts/test_analytics_samples.mjs
+      - name: Say when the live web SDK is new
+        continue-on-error: true
+        run: node scripts/web-sdk.mjs --check
+      - name: Check browser and analytics samples
+        run: node --test scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs
+      - name: Check Unreal, native, Defold and JavaScript samples
+        timeout-minutes: 5
+        run: |
+          if ! command -v lua5.3; then
+            sudo apt-get update -qq
+            sudo apt-get install -y lua5.3
+          fi
+          python3 scripts/test_sdk_samples.py
       - name: Compile the Unity samples
         run: node --test scripts/test_unity_samples.mjs
       - name: Compile and run the Godot samples

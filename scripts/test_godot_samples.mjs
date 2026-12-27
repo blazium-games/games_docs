@@ -15,15 +15,15 @@ import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The releases that the docs describe. Change them together with the pages.
-const ADDON = { tag: "v1.7.3", commit: "86632dd" };
+const ADDON = { tag: "v1.9.0", commit: "65d10fd" };
 const ENGINES = {
   godot: {
     url: "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
     hash: ["sha512", "3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"],
   },
   blazium: {
-    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.149/BlaziumEditor_v0.9.149_linux.x86_64.zip",
-    hash: ["sha256", "bbdf94932ebb3d6ecf7f303a980ab891e8772711380a2d9d1d192914f2374fb1"],
+    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.155/BlaziumEditor_v0.9.155_linux.x86_64.zip",
+    hash: ["sha256", "7615993a1f51f86bd372ed072d7490a186ed52525d973f1d5c07e0fccb514ae5"],
   },
 };
 const GAME = "11111111-1111-4111-8111-111111111111";

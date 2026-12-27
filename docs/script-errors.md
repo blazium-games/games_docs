@@ -21,10 +21,10 @@ This needs a Blazium Engine 4.8 build that lists `application/analytics/script_e
 
 The engine sends the type, the `res://` file, line, function, call stack and scene. It never sends the text of an error or the value of a variable, and no crash window opens.
 
-The list covers GDScript so far. An error in a Luau script or an exception in C# is missing from it, or shows the GDScript line that called the code. Use the log for those, or [send them yourself](#send-errors).
+From Blazium Engine 0.9.155 on, the list covers GDScript, Luau and C#. A C# exception has no line number when the export has no debug symbols. In such an export, an exception in a C# class that is not a node does not appear under its own file. In 0.9.149 and older, an error in a Luau script or an exception in C# is missing, or shows the GDScript line that called the code. Use the log for those, or [send them yourself](#send-errors).
 
 :::note Waiting in Luau
-In Blazium Engine up to 0.9.149, `wait()` does not work in the methods of a Luau script. The method stops there with the error `attempt to yield across metamethod/C-call boundary`. `await()` and `wait_signal()` use the same code, so do not rely on them either. Use a `Timer` node and connect its `timeout` signal to a method.
+`wait()`, `await()` and `wait_signal()` work in the methods of a Luau script from Blazium Engine 0.9.155 on. In 0.9.149 and older, `wait()` stops the method with the error `attempt to yield across metamethod/C-call boundary`. For these versions, use a `Timer` node and connect its `timeout` signal to a method.
 :::
 
 An error in every frame is one entry with a count. The engine counts up to 100 different places in one run.
@@ -106,7 +106,7 @@ Turn on **Ask browser players for error reports** on the listing's **Edit -> Web
 
 A report has the type, file path, line, function, stack, count and error text. The play token, emails, IP addresses and home folder names are removed. It has no player, browser or console output.
 
-A game can turn the reports off with `Blazium.analytics.setConsent({ analytics: true, errors: false })`. `setConsent(false)` and `deleteMyData()` do it too. A game cannot turn them on, because the page asks the player itself. Class playtests and supervised child accounts are never asked.
+A game can turn the reports off with `window.Blazium.godotCall("analytics.setConsent", { analytics: true, errors: false })`. `window.Blazium.godotCall("analytics.setConsent", { analytics: false })` and `window.Blazium.godotCall("analytics.deleteMyData", {})` do it too. A game cannot turn them on, because the page asks the player itself. Class playtests and supervised child accounts are never asked.
 
 ## Send errors
 

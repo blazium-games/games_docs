@@ -58,7 +58,7 @@ This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.
 | Godot plugin | `report_bug(message, client_version, os_name, arch, log_text, screenshot_path, build_id)` | Signal `bug_reported(bug_uid)`, `bug_report_failed(message)` or `bug_report_saved(report_id)` |
 | Unity | `BlaziumUser.ReportBug(message, clientVersion, osName, arch, logText, buildId, screenshotPath)` | The returned JSON. In a browser build, `BlaziumWebHost.HostReply` |
 | Unreal | `FBlaziumApi::Get().ReportBug(Message, ClientVersion, OsName, Arch, LogText, BuildId, ScreenshotPath)` | The returned JSON. In a browser build, call it again with the same values until the answer is there |
-| Defold | `blazium.games.report_bug({message, log, build_id, screenshot_path})` | `blazium.games.bug_report_result()` |
+| Defold | `blazium.games.report_bug({message = message, log = log, build_id = build_id, screenshot_path = screenshot_path})` | `blazium.games.bug_report_result()` |
 
 An empty value leaves that part out. **The last two values are the other way round in the Godot plugin.** On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot.
 

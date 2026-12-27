@@ -51,7 +51,7 @@ function help(path) {
 // section("Flags:", text) returns the lines that belong to a cobra help block.
 function block(title, text) {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
-  const start = lines.findIndex((l) => l.trim() === title);
+  const start = lines.findIndex((l) => l.trim().toLowerCase() === title.toLowerCase());
   if (start === -1) return [];
   const out = [];
   for (let i = start + 1; i < lines.length; i++) {

@@ -140,7 +140,7 @@ Changing a page to `public` runs the listing check. If anything in the errors co
 | A parent game. On a public page the parent is public, and is a game, an application or a ROM | tools, mods, plugins | error |
 | A sexual or nudity content warning | adult pages | error |
 | At least 4 gallery images | all | error |
-| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9). An image over the limit can be scaled with `chauffeur media ... --fit` | all | error |
+| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9). An image over the limit can be scaled with `chauffeur media cover cover.png --fit` | all | error |
 | At least one build that passed the virus scan | all | error |
 | A tagline of at least 50 characters | all | error |
 | A description of at least 50 characters | all | error |

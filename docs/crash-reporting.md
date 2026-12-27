@@ -31,7 +31,9 @@ Ask the player before you send a report, and never put a secret in the game or i
 | --- | --- | --- | --- |
 | Windows, Linux | Yes | Script errors | Blazium Engine, in export templates built with the crash reporter. See [Blazium Engine](#blazium-engine) |
 | Browser player | No | Uncaught errors, rejected promises, aborts, out of memory and a lost graphics context | The page asks the player. See [Errors in the browser player](./script-errors.md#errors-in-the-browser-player) |
-| macOS, Android, iOS | No | Script errors | Blazium Engine or the Godot plugin |
+| Android | From Blazium Engine 0.9.155, on Android 11 and newer. See [Android](#android) | Script errors | Blazium Engine or the Godot plugin |
+| macOS | From Blazium Engine 0.9.155. See [macOS](#macos) | Script errors | Blazium Engine or the Godot plugin |
+| iOS | No | Script errors | Blazium Engine or the Godot plugin |
 | Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
 | Unity | No | Uncaught C# exceptions in standalone players | [Unity package 2.7.0 or newer](./script-errors.md#unity) with Unity 2021.3 or newer. Requires player consent. |
 | Unreal | Only what you send | Only what you send | `ReportBug` creates a [player bug ticket](./bug-reporter.md). It does not capture crashes. |
@@ -42,7 +44,54 @@ Ask the player before you send a report, and never put a secret in the game or i
 
 For native games without built-in capture, a developer can [send a crash report](#custom-reporter) or [send script errors](./script-errors.md#send-errors). Check [which engine and plugin versions support script errors](./script-errors.md) before adding your own handler.
 
-The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `errors` or `none`. For `errors` and `none` it has no `crash_free_rate`, unless the game reported a crash itself.
+The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, or a macOS build from 0.9.155, which records crashes but no freezes. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
+
+### Android
+
+Blazium Engine 0.9.155 and newer can read Android's own record of how the last run of your game ended. It does this at the next start.
+
+1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and **Android Exit Record**, and set **Upload Mode** to **InEngine**. Android has no reporter window.
+2. Ask the player for permission, for example with the engine's consent window. Nothing is read or saved before the player agrees.
+3. Tell your players about it in your privacy policy.
+
+| What happened | Android 12 and newer | Android 11 | Android 10 and older |
+| --- | --- | --- | --- |
+| Native crash | Report with a stack | Report without a stack | Nothing |
+| Java crash | Report without a stack | Report without a stack | Nothing |
+| Not responding | Saved with a stack, sent after the player agrees | Saved with a stack, sent after the player agrees | Nothing |
+| Not enough memory | Not reported yet | Not reported yet | Nothing |
+
+A game that is closed by the player, or by Android in the background, gives no report. A game that crashes at every start before the engine runs cannot send one.
+
+A freeze is never sent by itself. Ask the player at the next start:
+
+```gdscript
+func _ready():
+    var freezes := CrashReporter.get_freeze_reports()
+    if not freezes.is_empty():
+        $AskFreeze.set_meta("id", freezes[0].id)
+        $AskFreeze.popup_centered()
+
+func _on_ask_freeze_confirmed():
+    # A crash report can be on its way at the start.
+    while CrashReporter.is_uploading():
+        await get_tree().process_frame
+    CrashReporter.upload_report($AskFreeze.get_meta("id"))
+
+func _on_ask_freeze_canceled():
+    CrashReporter.discard_report($AskFreeze.get_meta("id"))
+```
+
+The signal `freeze_report_ready` says the same shortly after the start.
+
+### macOS
+
+Blazium Engine 0.9.155 and newer save a report when your game crashes on a Mac, with Apple silicon or Intel.
+
+1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. There is no crash window for macOS yet.
+2. Ask the player for permission. The game sends the report at its next start, and only after a yes.
+
+Freezes are not reported on macOS yet. Build health shows `partial` for macOS builds from 0.9.155, so there is no crash-free share until the game sends a `crash` event. The engine sends this event itself on macOS when you turn on `application/analytics/record_crash_events` and the player agrees.
 
 ## Who sent a report
 
@@ -107,7 +156,7 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
-Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter")` and `Engine.has_singleton("Analytics")`.
+Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. From 0.9.155 on, the macOS and Android templates include `CrashReporter` too. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter") and Engine.get_singleton("CrashReporter").is_available()` for crash reports and `Engine.has_singleton("Analytics")` for analytics.
 
 Desktop official template archives also carry verified **crash reporter 0.1.13+** binaries for Windows and Linux (`x86_64` and `x86_32`). Earlier crash reporter releases (0.1.12 and older) can close as soon as they open and are rejected by the exporter.
 
@@ -519,7 +568,7 @@ The owner and accepted project managers can change the status, assign a problem 
 
 A play session is one run of the game, from start to end. It answers what crash reports alone cannot: how many runs ended without a crash, and what happened in a run before its crash.
 
-**Today a game sends play sessions only from its own code.** Blazium Engine does not send them by itself yet. This is planned for engine 0.9.150. Until your game sends sessions, the list is empty.
+**Blazium Engine 0.9.155 and newer send play sessions by themselves.** Turn on `application/analytics/enabled` and `application/analytics/install_health` in **Project Settings**, and ask the player with [the engine's consent window](./analytics/consent.md#with-the-consent-window-of-blazium-engine). A yes counts only for the current text of that window, so ask again after an update of the engine. With an older or another engine, or with a window of your own, [send them from your own code](#send-play-sessions-from-your-own-code). Until your game sends sessions, the list is empty.
 
 **Play sessions** in the row of crash views opens the list. Each session shows its start, length, version, system, last scene, crashes, errors and ending:
 

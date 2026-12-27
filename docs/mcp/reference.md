@@ -236,7 +236,7 @@ These tools read the performance metrics a game sends. All need `mcp:analytics.r
 | `compare_builds` | `uid`, `build_a`, `build_b` (a build id or a version), optional `metrics` (up to 6), `statistic`, and filters | [Launch health](../listings.md#launch-health), each metric, and the crash groups with reports only from `build_b`. Health also needs `mcp:read`, and crash groups need `mcp:crash.read`. A part the key may not read is named in `unavailable` |
 | `find_performance_issues` | `uid`, `metric`, optional `statistic`, `worst` (`highest` or `lowest`), `build`, and filters | The five worst scenes and GPU families with enough data, and the ten worst single windows of the last 7 days with the crashes of the same session |
 
-The filters are `scene`, `os`, `gpu_family`, `origin`, `attributes`, `from` and `to`. The `investigate_slow_build` prompt runs the comparison and then looks for the worst scene and hardware. Script errors and crash-free sessions are not part of the comparison yet.
+The filters are `scene`, `os`, `gpu_family`, `origin`, `attributes`, `from` and `to`. The `investigate_slow_build` prompt runs the comparison and then looks for the worst scene and hardware. The comparison includes script errors that are only in the newer build, and the share of sessions without a crash.
 
 ### Build health, symbols and bundle check
 
@@ -244,7 +244,7 @@ MCP never uploads files. Symbols and builds are uploaded with the [chauffeur CLI
 
 | Tool | Inputs | Notes |
 |------|--------|-------|
-| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days, and `verified_players` and `public_band` with no time limit, plus the listing's public band and what each band means. It counts devices, not sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
+| `get_build_health` | `uid` | The last 50 builds with `devices`, `crash_free_rate` (the share of devices without a crash), `boot_ok`, `crash_on_boot`, `median_session_seconds` and `band` over the last 30 days, and `verified_players` and `public_band` with no time limit, plus the listing's public band and what each band means. These count devices. `sessions`, `crash_free_sessions` and `crash_free_session_rate` count finished sessions of the last 30 days instead, of players who agreed to a session record. The rate needs 20 sessions. Only the public band affects the store. See [Launch health](../listings.md#launch-health) |
 | `list_build_symbols` | `uid`, `build_id` | Breakpad symbol files for a build: `module_name`, `debug_id`, `os`, `arch`, `size`, `checksum`, and the `chauffeur symbols` command to upload more |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` (optional) | Deletes one symbol file, or all of the build's symbol files when `symbol_uid` is empty. Write (`mcp:build.write`) |
 | `upload_symbols_info` | `uid`, `build_id` | The exact `chauffeur symbols` command for the build, its limits, and a link to [Symbols](../cli/symbols.md). Uploads nothing |

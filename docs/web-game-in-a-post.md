@@ -10,7 +10,7 @@ Readers can play a web game inside a post on your site. E-mail programs do not r
 
 ## 1. Get the address of the game
 
-- **On Blazium Games:** turn on the browser player and **Enable embedded game**. Copy the snippet from [Embed](./web-player.md#embed).
+- **On Blazium Games:** turn on the browser player and **Allow embeds**, and add your site to the list. Then copy the frame code. [Embed](./web-player.md#embed) has all the steps.
 - **On your own server:** export for Web with **Thread Support** off, and upload the folder to a server with HTTPS. The server must not send `X-Frame-Options`, or a `frame-ancestors` rule that leaves out your site.
 
 For your own server, use this snippet:
