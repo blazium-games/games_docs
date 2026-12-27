@@ -59,7 +59,9 @@ Blazium Engine 0.9.155 and newer can read Android's own record of how the last r
 | Native crash | Report with a stack | Report without a stack | Nothing |
 | Java crash | Report without a stack | Report without a stack | Nothing |
 | Not responding | Saved with a stack, sent after the player agrees | Saved with a stack, sent after the player agrees | Nothing |
-| Not enough memory | Not reported yet | Not reported yet | Nothing |
+| Ended by Android because memory ran out, while the player was using the game | From 0.9.NEXT, a report without a stack | From 0.9.NEXT, a report without a stack | Nothing |
+
+The report about memory is called "Out of memory". Some devices do not name this reason, and then there is no report. We have not tested it with a real lack of memory yet.
 
 A game that is closed by the player, or by Android in the background, gives no report. A game that crashes at every start before the engine runs cannot send one.
 
@@ -122,6 +124,8 @@ Turn on `application/crash_reporter/report_unclean_exits` in the project setting
 - You find it on the **Errors** page as `UNCLEAN_EXIT`, with the build, the last scene, the time, the system and the engine version. It does not say why the game ended, and it does not count as a crash.
 - It contains nothing about the player, and is sent only if the player agreed to crash reports.
 - A game that is still open when the computer shuts down can be listed too, and so can a server that you stop with a signal.
+- The report comes about half a minute after the next start. If the player closes the game sooner, a later start sends it.
+- If two copies of the game are open and one stands still for more than about 80 seconds, it can be listed by mistake.
 - Runs in the editor or with a debugger are not reported.
 
 For stock Godot, the plugin does this. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot).
