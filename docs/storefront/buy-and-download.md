@@ -29,7 +29,9 @@ Once you own the game, the panel says "You own this game." or "You own the Delux
 
 ### Upgrade to another edition
 
-If you already own an edition, the panel shows **Upgrade to** with the editions above yours. You only pay the difference. Alpha or beta access without the full game does not lower the price of the game, and a copy you got for free does not lower the price of alpha or beta access.
+If you already own an edition, the panel shows **Upgrade to** with the editions above yours. You only pay the difference. Alpha or beta access without the full game does not lower the price of the game.
+
+Alpha and beta access are not upgrades. You see them as an offer when your copy does not include them, also when your edition cost more. You pay the full price, unless the developer subtracts what you already paid.
 
 ### Donate to a free game
 

@@ -33,7 +33,7 @@ Downloads need a verified email. Paid games also need a license. Download button
 
 ## Playtime
 
-Your library shows how long you have played each game, as reported by the Blazium Games app while a game runs. Playtime matters for refunds: a purchase stops being refundable after 2 hours of play. See [Refunds](./refunds.md).
+Your library shows how long you have played each game, as reported by the Blazium Games app while a game runs. Playtime matters for refunds: a purchase stops being refundable after 2 hours of play. Only play after the purchase counts. Time you played before, for example with a free copy, does not. See [Refunds](./refunds.md).
 
 ## Purchase history
 

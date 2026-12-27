@@ -39,7 +39,7 @@ Access without the full game is paid access, not a seat:
 - You can buy the full game later at its full price. What you paid for the access is not taken off.
 - You cannot post a review until you own the game.
 
-If you got the game for free, your copy does not include a paid alpha or beta. You pay the full price of the access. When the developer also takes applications, you can apply instead.
+Owning the game does not include a paid alpha or beta, whatever your edition cost. If you got the game for free, you pay the full price of the access. If you paid for the game, you also pay the full price, unless the developer subtracts what you already paid or lets people who paid in. When the developer also takes applications, you can apply instead.
 
 ## A seat is not a purchase
 
@@ -55,6 +55,8 @@ On the project's Settings tab, set the status to **Alpha** or **Beta**. Each cha
 
 - **Sell access** puts an `alpha_access` or `beta_access` edition on sale. Set a price when you turn it on. Turning it off takes that edition off sale. A seat in alpha does not unlock a sold beta, and the reverse.
 - **Include the full game with alpha access** (or beta) is on by default: buyers also own the full game. Off: buyers get only the builds of that channel, and the store page says so before they pay. A change affects later purchases only. Agents set `alpha_access_only` or `beta_access_only` to `true` for off.
+- **Subtract what people already paid from the alpha price** (or beta) shows while access is sold, and is off by default. On: people who paid for the game pay only the difference, at least $0.50. Off: they pay the full price. People with a free copy always pay the full price. Agents set `alpha_credit_paid` or `beta_credit_paid`.
+- **Let people who paid for the game into the alpha** (or beta) is off by default. On: they get the builds without applying. If you sell access, this covers only people who paid at least its price. Off: they apply or buy access like everyone else. Agents set `alpha_for_buyers` or `beta_for_buyers`.
 - **Allow people to apply** is on for a new game. Off, together with sell off, makes that channel invite only. Apply then returns `4272`.
 - **Join without approval** grants a seat as soon as someone joins, and only while applications are on. Turning it on does not accept people who are already waiting.
 

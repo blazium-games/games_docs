@@ -29,7 +29,7 @@ A paid listing can sell up to 8 editions, added under **Editions** on the Pricin
 
 Each edition has a name (up to 80 characters), a slug (lowercase letters, digits and dashes, up to 40), a price from $0.99 to $500.00, an optional description, and a sort order.
 
-An edition includes a channel when its kind is that channel's access edition, its `channel_access` names that channel, or its price is at least the cheapest active access edition of that kind. A higher price can include the channel. The kind never includes the other channel. `4165` means the channel is sold and this account does not have it. The message names Alpha or Beta.
+An edition includes a channel when its kind is that channel's access edition or its `channel_access` names that channel, and in no other case. A more expensive edition does not include it. The kind never includes the other channel. `4165` means the channel is sold and this account does not have it. The message names Alpha or Beta.
 
 **Access without the full game.** An `alpha_access` or `beta_access` edition includes the full game by default. Turn **Include the full game with alpha access** (or beta) off, or set `access_only` to `true` with `upsert_sku`, and buyers get only the builds of that channel. They do not own the game, and they can still buy it at its full price. The store page says so before they pay. A change affects later purchases only: people who bought before keep what they bought.
 
@@ -38,7 +38,7 @@ Such an edition does not set the listing price, so a free game can stay free whi
 An access edition can be bought as soon as its own channel has a clean build. Every other edition needs a clean stable build.
 
 - **The listing price follows the editions.** It is always the cheapest active edition with the full game, donations are turned off, and `set_game_price` returns `4164` while editions exist.
-- **Upgrades.** A buyer who owns a cheaper edition pays the difference, at least $0.50. Access without the full game counts nothing toward the game: those players pay the full price. A free copy counts nothing toward alpha or beta access. Editions can only be upgraded: a cheaper edition than the one owned returns `4157`, and the same edition is refused as already owned.
+- **Upgrades.** A buyer who owns a cheaper edition pays the difference, at least $0.50. Access without the full game counts nothing toward the game: those players pay the full price. Someone who owns the game without the channel sees the alpha or beta access as an offer, also when their edition cost more. They pay its full price, unless you turn on **Subtract what people already paid from the alpha price** (or beta; `alpha_credit_paid` and `beta_credit_paid`). Then people who paid for the game pay only the difference, at least $0.50. People with a free copy always pay the full price. Editions can only be upgraded: a cheaper edition than the one owned returns `4157`, and the same edition is refused as already owned.
 - **Buying without naming an edition** buys the cheapest one with the full game, never access without it. Agents pass `sku` (slug or uid) to `quote_purchase` and `purchase_game`.
 - **Retiring an edition** (delete, or untick **On sale**) removes it from the store. Buyers keep what they bought, and existing game keys for it still work.
 

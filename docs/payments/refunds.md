@@ -8,7 +8,7 @@ description: When a game purchase can be refunded, why donations are not, and ho
 
 ## The rule
 
-A purchase can be refunded until **7 days** have passed or you have played for **2 hours**, whichever comes first. Your [library](https://blazium.games/library) shows each game's refund window and playtime.
+A purchase can be refunded until **7 days** have passed or you have played for **2 hours**, whichever comes first. Only play after the purchase counts. Time you played before, for example with a free copy, does not. Your [library](https://blazium.games/library) shows each game's refund window and playtime.
 
 **Donations are not refundable.** A donation is a gift to the developer, not a purchase. The only exceptions are where the law requires a refund, or where we reverse a donation tied to fraud.
 

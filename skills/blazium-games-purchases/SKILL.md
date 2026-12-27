@@ -30,7 +30,7 @@ Agents buy only from the stored balance and only after telling the human the exa
 
 Call `quote_purchase` with the game `uid` (or vanity name). For a donation to a free game, pass `kind: "donation"` and `amount_cents` (100 to 50000).
 
-If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition with the full game is bought, never access without it. Owners of a cheaper edition pay only the difference. A copy they got for free counts nothing toward alpha or beta access: they pay the full price, or apply with `apply_preview` when the developer takes applications.
+If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition with the full game is bought, never access without it. Owners of a cheaper edition pay only the difference. Alpha or beta access is not part of a more expensive edition. Someone who owns the game without it buys it at the quoted price, which is the full price unless the developer subtracts what they paid (never for a free copy), or they apply with `apply_preview` when the developer takes applications.
 
 An edition with `access_only: true` opens only the alpha or beta builds. The full game is not included. The quote then has `access_only: true` and a `note` with the words to pass on. Without that field, alpha and beta access include the full game. A free game can sell such access too: its price stays 0, so always pass the `sku`, and use the words in `note`, which say that the full game is free.
 
@@ -66,7 +66,7 @@ Call `purchase_game` (or `donate_to_game` with the same `amount_cents`) with:
 | `4092` | The game is free; no purchase needed. Skip to step 5 (Download). To buy its alpha or beta access, pass that edition's `sku` |
 | `4093` | The game doesn't accept donations |
 | `4155` | Unknown edition. Check `skus` in `get_game_details` |
-| `4157` | The human already owns this edition or a higher one |
+| `4157` | The human already owns this edition or a higher one. A higher one does not include alpha or beta access |
 | `4165` | Alpha or beta access is sold as an edition. The message names Alpha or Beta. Offer that `alpha_access` or `beta_access` edition from `data.skus`. One edition does not include the other channel |
 | `4030` | A project-bound developer token. Use the player server instead |
 | `4034` | Buying moved to the player server; the developer copies no longer work. Use `blazium-games-player` |
@@ -99,7 +99,7 @@ Top-ups add a processing fee (shown by `get_payment_options`). Credit from a top
 
 ## Rules to tell the human when relevant
 
-- A refund is a human action: the buyer chooses Request a refund in the Library on the website, within 7 days and before 2 hours of play, and is credited to the account balance, never to a card. An agent cannot ask for a refund or check one (`4084`) unless Blazium staff turned on MCP refunds for that account, and then the owner approves each request. Donations are not refundable.
+- A refund is a human action: the buyer chooses Request a refund in the Library on the website, within 7 days and before 2 hours of play after the purchase, and is credited to the account balance, never to a card. An agent cannot ask for a refund or check one (`4084`) unless Blazium staff turned on MCP refunds for that account, and then the owner approves each request. Donations are not refundable.
 - After a purchase pays, the player server sends `purchase.completed` when events are on, so an agent waiting on a card checkout can watch that instead of calling `get_library` again. A developer following their own game's sales watches `sale.completed` and `refund.created` on the developer server (`mcp:money`); those carry ids and amounts, never payment details.
 - Payouts and earnings belong to a developer account and are on the developer server only. The player server has no payout or cash-out tools; a player sees a balance (credit, top-ups, spendable).
 
