@@ -506,6 +506,25 @@ func _on_youtube_result(json: String) -> void:
 - Call `save_data` only after `load_data` has answered.
 - Up to engine 0.9.149, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
 
+**Ads** need an engine newer than 0.9.155. YouTube allows no ads of other services in a Playable.
+
+```gdscript
+func _on_extra_life_pressed() -> void:
+	YouTube.request_rewarded_ad("extra-life")
+
+
+# Call this from _on_youtube_result().
+func _on_ad_answer(answer: Dictionary) -> void:
+	if answer.method == "requestRewardedAd" and answer.payload.get("rewarded", false):
+		lives += 1
+	elif answer.method == "requestInterstitialAd":
+		get_tree().paused = false # Go on with the next level here.
+```
+
+- Ask for a rewarded ad only when the player wants one, and let the player go on without it. Always use the same text for the same reward, and put no data about the player in it.
+- Call `request_interstitial_ad()` only at a break, for example between two levels. Go on with the game after every answer, also after an error. Give no reward for it, because YouTube does not tell whether it showed an ad.
+- Only some players see ads. To turn the kinds of ads on or off, use YouTube's developer portal.
+
 ### Discord Activities
 
 Enter the **Client ID** of your Discord app in the preset. Host the exported folder on HTTPS and add its address under **URL Mappings** in the Discord Developer Portal.
