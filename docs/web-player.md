@@ -47,13 +47,23 @@ Send `os=web` with `web_engine`, `web_version`, and `web_variant`. Add `web_pack
 
 ## Embed
 
-The store card embed stays the store card. A separate snippet plays the game:
+The store card embed stays the store card. A separate frame code plays the game on another website:
+
+1. In **Edit > Browser player**, turn on **Allow embeds**.
+2. Under **Allowed embed domains**, add every website that may show the game, such as `example.com`. `www.example.com` is a different website, so add it too when you use it. While the list is empty, no other website can show the game.
+3. For a free game, turn on **Anonymous downloads** in **Settings**. A paid game shows its demo.
+4. Save, and copy the **Embed code**.
 
 ```html
-<iframe src="https://GAME_UID.play.blazium.online/" width="960" height="540" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+<iframe src="https://blazium.games/play/GAME_UID/embed" title="Your game" width="960" height="592" style="border:0;max-width:100%" allow="fullscreen; gamepad; autoplay" referrerpolicy="origin"></iframe>
 ```
 
-Replace `GAME_UID` with the game id. Add `allow="fullscreen"` when fullscreen is on.
+The code uses the size you set for the player, plus 52 pixels for the buttons above the game. The visitor sees the poster and presses **Click to Play**. **Full screen** is shown when the game allows it and the browser can do it.
+
+- The game must be public. A build with threads or WebGPU does not start on another website, because the browser needs isolation that the other page does not give. Use a `web_nothreads` build.
+- The visitor is not signed in there, even if they have an account.
+- On a website that is not in your list, the frame says that the game can't be played there.
+- A frame code that opens `https://GAME_UID.play.blazium.online/` is an older one. It shows the same player, but without full screen. Copy the new code to get it.
 
 ## Discord activity
 
@@ -104,7 +114,7 @@ A build you host yourself (your own domain, itch.io, or another site) is not in 
 
 The player serves official Godot web shells for every release it lists, including 4.3, and Blazium 0.9.36 and 0.6.927 alongside the earlier Blazium releases. A pack for a Godot or Blazium version the player does not host is refused at upload. A request for an engine file the player does not have is `404`.
 
-A single-thread web build (`web_nothreads`) is no longer served with cross-origin isolation. Only threaded and WebGPU builds are, and not inside Discord, Telegram or a Playables preview. The play cookie is `SameSite=None`, `Secure`, `HttpOnly` and `Partitioned` for every launch, so it works inside an embedding page. An embed on another site starts its own play session from the address of the page that embeds it, and that site is added to the frame's allowed ancestors.
+A single-thread web build (`web_nothreads`) is no longer served with cross-origin isolation. Only threaded and WebGPU builds are, and not inside Discord, Telegram or a Playables preview. The play cookie is `SameSite=None`, `Secure`, `HttpOnly` and `Partitioned` for every launch, so it works inside an embedding page. An embed on another site starts its own play session when the visitor presses **Click to Play**, and that site is added to the frame's allowed ancestors.
 
 ## Other hosts
 
@@ -124,11 +134,11 @@ Anyone can file a report: a signed-in player, or an anonymous player of a free g
 
 ## Artwork and Click to Play button
 
-When the browser player waits for a click before starting (for example in a direct embed or an unlisted share link), it fills the frame with the game's artwork and centers a **Click to Play** button on top:
+When the browser player waits for a click before starting (for example in an unlisted share link), it fills the frame with the game's artwork and centers a **Click to Play** button on top:
 
 - **Artwork fallback**: If you upload a dedicated web-player poster in **Edit → Browser Player**, the player uses that poster. Otherwise it falls back automatically to the game's cover image, and then its thumbnail.
 - **Custom Click to Play texture**: When browser player support is enabled, you can upload an optional custom Click to Play button texture (`64×32` to `1024×512`, up to `1 MB`, PNG/WebP with transparency supported) and preview how the artwork and button look together directly in **Edit → Browser Player**. Removing the custom texture restores the default **Click to Play** button.
-- **Single-click launch**: Launches from your Blazium store page (**Play in browser** / **Play demo**) and from X player cards (**Click to Play**) start the game immediately after that first click rather than showing a second click-to-play screen inside the frame.
+- **Single-click launch**: Launches from your Blazium store page (**Play in browser** / **Play demo**), from X player cards and from an embed on another website (**Click to Play**) start the game immediately after that first click rather than showing a second click-to-play screen inside the frame.
 
 ## Plays
 
