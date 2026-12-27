@@ -24,19 +24,21 @@ Agents buy only from the stored balance and only after telling the human the exa
 
 1. Call `get_account`. If `email_verified` is false, call `request_email_code`, ask the human for the code from their inbox, and call `verify_email`.
 2. Call `get_agent_policy`. `limit_mode` is `unset` (every purchase needs approval), `unlimited`, `monthly`, `yearly`, or `one_time`; `limit_cents` minus `spent_in_period_cents` is what you can spend without approval. Only the human changes it, at https://blazium.games/settings/mcp.
-3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download). A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run. A seat is enough to download: go to step 5 when they only want to play.
+3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download), unless they want alpha or beta access that their copy does not include. A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run. A seat is enough to download: go to step 5 when they only want to play. An entry with `access_only: true` is alpha or beta access they bought without the full game: they do not own the game and can still buy it at its full price.
 
 ## 2. Quote
 
 Call `quote_purchase` with the game `uid` (or vanity name). For a donation to a free game, pass `kind: "donation"` and `amount_cents` (100 to 50000).
 
-If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition is bought. Owners of a cheaper edition pay only the difference.
+If `get_game_details` lists `skus` (editions such as deluxe, beta access, or a bundle), ask the human which one and pass its slug as `sku` to both `quote_purchase` and `purchase_game`. Without `sku` the cheapest edition with the full game is bought, never access without it. Owners of a cheaper edition pay only the difference. A copy they got for free counts nothing toward alpha or beta access: they pay the full price, or apply with `apply_preview` when the developer takes applications.
+
+An edition with `access_only: true` opens only the alpha or beta builds. The full game is not included. The quote then has `access_only: true` and a `note` with the words to pass on. Without that field, alpha and beta access include the full game. A free game can sell such access too: its price stays 0, so always pass the `sku`, and use the words in `note`, which say that the full game is free.
 
 The quote returns price, `service_fee_cents` (8% + $0.25), tax, and `total_cents`. Tax depends on the human's saved address.
 
 ## 3. Confirm with the human
 
-Show the game, price, tax, and total in dollars, and say it will come from their Blazium Games balance. Wait for an explicit yes. Never buy on an assumed or earlier approval.
+Show the game, price, tax, and total in dollars, and say it will come from their Blazium Games balance. When the quote says `access_only: true`, also say: "You are buying alpha access only. The full game is not included." (or beta, or the words in `note` for a free game). Say it before they answer, for every payment method. Wait for an explicit yes. Never buy on an assumed or earlier approval.
 
 ## 4. Buy
 
@@ -61,7 +63,7 @@ Call `purchase_game` (or `donate_to_game` with the same `amount_cents`) with:
 | `4096` | Email not verified. Go back to step 1 (Check the account) |
 | `4090` | The human already owns the game. Skip to step 5 (Download) |
 | `4091` | It's the human's own game; they can't buy it |
-| `4092` | The game is free; no purchase needed. Skip to step 5 (Download) |
+| `4092` | The game is free; no purchase needed. Skip to step 5 (Download). To buy its alpha or beta access, pass that edition's `sku` |
 | `4093` | The game doesn't accept donations |
 | `4155` | Unknown edition. Check `skus` in `get_game_details` |
 | `4157` | The human already owns this edition or a higher one |
