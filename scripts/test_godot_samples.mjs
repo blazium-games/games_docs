@@ -23,7 +23,7 @@ const ENGINES = {
   },
   blazium: {
     url: "https://github.com/blazium-games/blazium/releases/download/v0.9.155/BlaziumEditor_v0.9.155_linux.x86_64.zip",
-    hash: ["sha256", "FILL-IN-AFTER-THE-RELEASE"],
+    hash: ["sha256", "7615993a1f51f86bd372ed072d7490a186ed52525d973f1d5c07e0fccb514ae5"],
   },
 };
 const GAME = "11111111-1111-4111-8111-111111111111";

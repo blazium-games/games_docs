@@ -156,7 +156,7 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
-Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. From 0.9.155 on, the macOS and Android templates include `CrashReporter` too. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter")` and `Engine.has_singleton("Analytics")`.
+Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. From 0.9.155 on, the macOS and Android templates include `CrashReporter` too. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter") and Engine.get_singleton("CrashReporter").is_available()` for crash reports and `Engine.has_singleton("Analytics")` for analytics.
 
 Desktop official template archives also carry verified **crash reporter 0.1.13+** binaries for Windows and Linux (`x86_64` and `x86_32`). Earlier crash reporter releases (0.1.12 and older) can close as soon as they open and are rejected by the exporter.
 
