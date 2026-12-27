@@ -80,7 +80,7 @@ These packages have a form that you open with one call. The player writes what h
 | Defold | 1.1.0 | The message `open_bug_form` to `/blazium_games/bug_form/bug_form.go` |
 
 - The picture and the technical details are off until the player ticks them. Nothing is sent before the player presses **Send**.
-- The technical details are the engine and its version, the system and its version, the time, the size of the game's window, the language, the last lines of the log, and text that your game adds. When your game adds a text, the checkbox also says "and a note from the game". Except in Defold, the name of the open scene goes along too.
+- The technical details are the engine and its version, the operating system and its version, the time, the size of the game's window, the language, the last lines of the log, and text that your game adds. When your game adds a text, the checkbox also says "and a note from the game". Except in Defold, the name of the open scene goes along too.
 - In Godot, Unity and Unreal the form leaves out what the engine writes into the log before the game starts, such as the graphics card. After that it removes names of the computer and the user, user folders, IDs, email and network addresses, and what looks like a token or a password. In Godot this starts with version 1.12.3. In Defold your game gives the log, and the form sends it as it is.
 - This filter helps, but it cannot know every format. Do not write names of players, passwords or other personal data into the log or into the text that your game adds.
 - The Godot plugin before 1.12.1 also sends the processor, the graphics card and how long the game has been running.
