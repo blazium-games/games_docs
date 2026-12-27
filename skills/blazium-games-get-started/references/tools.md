@@ -212,7 +212,7 @@ MCP never uploads files: builds, symbols and store images go through the chauffe
 
 | Tool | Inputs | Access | What it does |
 |------|--------|--------|--------------|
-| `get_build_health` | `uid` | | Per-build devices, share of devices without a crash (`crash_free_rate`), boot-ok and crash-on-boot counts, median session and band over 30 days, counted in devices (`excellent`, `healthy`, `mixed`, `problematic`, or `unrated` until enough devices report). `public_band` counts signed-in holders only, and is the band the store uses |
+| `get_build_health` | `uid` | | Per-build devices, share of devices without a crash (`crash_free_rate`), share of ended sessions without a crash (`crash_free_session_rate`, from 20 `sessions`), boot-ok and crash-on-boot counts, median session and band over 30 days, counted in devices (`excellent`, `healthy`, `mixed`, `problematic`, or `unrated` until enough devices report). `public_band` counts signed-in holders only, and is the band the store uses |
 | `list_build_symbols` | `uid`, `build_id` | | Breakpad symbol files for a build, plus the `chauffeur symbols` command |
 | `delete_build_symbols` | `uid`, `build_id`, `symbol_uid` | write | Delete one symbol file, or all of them when `symbol_uid` is empty |
 | `upload_symbols_info` | `uid`, `build_id` | | The exact `chauffeur symbols` command and limits for a build. Uploads nothing |
