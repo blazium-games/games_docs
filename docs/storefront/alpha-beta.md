@@ -8,7 +8,7 @@ description: Apply or join an alpha or beta listing, what a preview seat allows,
 
 Alpha and beta are listing stages. While a game is in one, play and download are closed except for the owner, an accepted admin, someone who already owns the game, or someone accepted into that stage.
 
-This is not the release channel. Alpha and beta are also real release channels. A player follows exactly one of stable, alpha, or beta. **Get alpha builds**, **Get beta builds**, **Switch to alpha builds**, **Switch to beta builds**, and **Use stable builds** change which builds they download. Those controls stay hidden until the visitor has a seat, when the listing is in a stage. A seat is not a follow: saving the listing from alpha to beta moves a seat that has not chosen a channel, and an explicit follow stays where it was. An explicit stable follow stays on stable.
+This is not the release channel. Alpha and beta are also real release channels. A player follows exactly one of stable, alpha, or beta. **Get alpha builds**, **Get beta builds**, **Switch to alpha builds**, **Switch to beta builds**, and **Use stable builds** change which builds they download. Those controls stay hidden until the visitor has a seat, when the listing is in a stage. Access opens the channel of the stage by itself, so a seat or an access edition shows its builds at once. A channel you chose before you got access does not hide them. A channel you choose afterwards stays, also when the listing moves from alpha to beta.
 
 ## Join or apply
 
@@ -17,7 +17,7 @@ On the store page, an alpha or beta game shows **Alpha** or **Beta**.
 - Signed out, the page says **Log in to apply** or **Log in to join**.
 - When the developer lets people join without approval, the button is **Join the alpha** or **Join the beta**. Joining grants a seat immediately.
 - Otherwise the button is **Apply for the alpha** or **Apply for the beta**. The page then says the application is pending. A declined person can apply again.
-- Once you are in, the page says **You're in the alpha** or **You're in the beta**. Play and download work, and you can leave. Leaving drops the seat.
+- Once you are in, the page says **You're in the alpha** or **You're in the beta**. Play and download work on the store page, in your library, and in BlaziumLauncher, and you can leave. Leaving drops the seat.
 - When applications are off and the channel is not for sale, the page says the channel is invite only. You cannot apply.
 - The owner, an accepted admin, and anyone who already owns the game do not see Apply.
 
@@ -39,7 +39,7 @@ On the project's Settings tab, set the status to **Alpha** or **Beta**. Each cha
 - **Allow people to apply** is on for a new game. Off, together with sell off, makes that channel invite only. Apply then returns `4272`.
 - **Join without approval** grants a seat as soon as someone joins, and only while applications are on. Turning it on does not accept people who are already waiting.
 
-The **Alpha / Beta applicants** section has **Invite by username**. An invite writes an accepted application and a preview seat. It is not ownership, and it does not unlock the other channel.
+The **Alpha / Beta applicants** section has **Invite by username**. An invite writes an accepted application and a preview seat. It is not ownership, and it does not unlock the other channel. You can also invite someone who owns the game but cannot use this channel. They keep the game when the stage ends.
 
 The **Alpha / Beta applicants** section lists applications: username and when they applied, and whether they hold a preview seat or now own the game. People who are waiting come first. It does not show an email. The owner or an accepted admin can **Accept**, **Decline**, **Remove**, or **Give ownership** for one person. Accept grants the seat. Decline and Remove take it away.
 

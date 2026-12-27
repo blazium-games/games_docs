@@ -1,14 +1,7 @@
 name: CLI reference coverage
 
-# Walks `chauffeur --help` from the released npm package and fails when a command or flag is
-# missing from docs/cli/reference/. It runs on changes to the reference and once a week, so a
-# chauffeur release that adds a command shows up here before readers find the gap.
 on:
   pull_request:
-    paths:
-      - "docs/cli/**"
-      - "scripts/check-cli-docs.mjs"
-      - ".github/workflows/cli-docs.yml"
   schedule:
     - cron: "30 7 * * 1"
   workflow_dispatch:
@@ -21,12 +14,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install chauffeur
-        run: npm install -g @blazium-games/cli
-      - name: Show the version
-        run: chauffeur --version
-      - name: Check the reference covers every command and flag
-        run: node scripts/check-cli-docs.mjs
+      - run: npm install -g @blazium-games/cli @blazium-engine/cli
+      - run: node scripts/check-cli-docs.mjs
+      - run: node scripts/check-cli-examples.mjs
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        if: runner.os == 'macOS'
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - run: python scripts/test_cli_install.py

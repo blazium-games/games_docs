@@ -44,7 +44,7 @@ Ask the player before you send a report, and never put a secret in the game or i
 
 For native games without built-in capture, a developer can [send a crash report](#custom-reporter) or [send script errors](./script-errors.md#send-errors). Check [which engine and plugin versions support script errors](./script-errors.md) before adding your own handler.
 
-The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.NEXT, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet.
+The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.NEXT, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
 
 ### Android
 

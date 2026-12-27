@@ -50,28 +50,28 @@ Every SDK exposes the same twenty operations using each language's native naming
 
 ### Idiomatic names by language
 
-| Canonical | GDScript / Lua | C# / Unreal | C flat API | JavaScript / TypeScript |
-| --- | --- | --- | --- | --- |
-| `track` | `track(name, fields)` | `Track(name, fields)` | `BlaziumAPI_TrackEvent` | `track(name, fields)` |
-| `level_start` | `level_start(level, fields)` | `LevelStart(level, fields)` | `BlaziumAPI_LevelStart` | `levelStart(level, fields)` |
-| `level_complete` | `level_complete(level, fields)` | `LevelComplete(level, fields)` | `BlaziumAPI_LevelComplete` | `levelComplete(level, fields)` |
-| `level_fail` | `level_fail(level, fields)` | `LevelFail(level, fields)` | `BlaziumAPI_LevelFail` | `levelFail(level, fields)` |
-| `currency_earned` | `currency_earned(currency, amount, fields)` | `CurrencyEarned(currency, amount, fields)` | `BlaziumAPI_CurrencyEarned` | `currencyEarned(currency, amount, fields)` |
-| `currency_spent` | `currency_spent(currency, amount, fields)` | `CurrencySpent(currency, amount, fields)` | `BlaziumAPI_CurrencySpent` | `currencySpent(currency, amount, fields)` |
-| `item_acquired` | `item_acquired(item_id, fields)` | `ItemAcquired(itemId, fields)` | `BlaziumAPI_ItemAcquired` | `itemAcquired(itemId, fields)` |
-| `item_used` | `item_used(item_id, fields)` | `ItemUsed(itemId, fields)` | `BlaziumAPI_ItemUsed` | `itemUsed(itemId, fields)` |
-| `purchase` | `purchase(currency, amount_cents, item_id, fields)` | `Purchase(currency, amountCents, itemId, fields)` | `BlaziumAPI_Purchase` | `purchase(currency, amountCents, itemId, fields)` |
-| `ad` | `ad(action, ad_type, fields)` | `Ad(action, adType, fields)` | `BlaziumAPI_AdEvent` | `ad(action, adType, fields)` |
-| `error` | `error(severity, message, fields)` | `Error(severity, message, fields)` | `BlaziumAPI_ErrorEvent` | `error(severity, message, fields)` |
-| `screen` | `screen(screen_name, fields)` | `Screen(screenName, fields)` | `BlaziumAPI_Screen` | `screen(screenName, fields)` |
-| `set_global_fields` | `set_global_fields(fields)` | `SetGlobalFields(fields)` | `BlaziumAPI_SetGlobalFields` | `setGlobalFields(fields)` |
-| `set_player_group` | `set_player_group(group, value)` | `SetPlayerGroup(group, value)` | `BlaziumAPI_SetPlayerGroup` | `setPlayerGroup(group, value)` |
-| `start_session` | `start_session()` | `StartSession()` | `BlaziumAPI_StartSession` | `startSession()` |
-| `end_session` | `end_session()` | `EndSession()` | `BlaziumAPI_EndSession` | `endSession()` |
-| `set_consent` | `set_consent(choices)` | `SetConsent(choices)` | `BlaziumAPI_SetConsent` | `setConsent(choices)` |
-| `flush` | `flush()` | `Flush()` | `BlaziumAPI_FlushEvents` | `flush()` |
-| `reset_install_id` | `reset_install_id()` | `ResetInstallId()` | `BlaziumAPI_ResetInstallId` | `resetInstallId()` |
-| `delete_my_data` | `delete_my_data()` | `DeleteMyData()` | `BlaziumAPI_DeleteMyData` | `deleteMyData()` |
+| Canonical | GDScript | C# | C flat API | Unreal (`FBlaziumApi`) | Defold (`blazium.games`) | Web (`analytics` action) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `track` | `track(name, fields)` | `Track(name, fields)` | `BlaziumAPI_TrackEvent` | `TrackEvent` | `track` | `track` |
+| `level_start` | `level_start(level, fields)` | `LevelStart(level, fields)` | `BlaziumAPI_LevelStart` | `LevelStart` | `level_start` | `levelStart` |
+| `level_complete` | `level_complete(level, fields)` | `LevelComplete(level, fields)` | `BlaziumAPI_LevelComplete` | `LevelComplete` | `level_complete` | `levelComplete` |
+| `level_fail` | `level_fail(level, fields)` | `LevelFail(level, fields)` | `BlaziumAPI_LevelFail` | `LevelFail` | `level_fail` | `levelFail` |
+| `currency_earned` | `currency_earned(currency, amount, fields)` | `CurrencyEarned(currency, amount, fields)` | `BlaziumAPI_CurrencyEarned` | `CurrencyEarned` | `currency_earned` | `currencyEarned` |
+| `currency_spent` | `currency_spent(currency, amount, fields)` | `CurrencySpent(currency, amount, fields)` | `BlaziumAPI_CurrencySpent` | `CurrencySpent` | `currency_spent` | `currencySpent` |
+| `item_acquired` | `item_acquired(item_id, fields)` | `ItemAcquired(itemId, fields)` | `BlaziumAPI_ItemAcquired` | `ItemAcquired` | `item_acquired` | `itemAcquired` |
+| `item_used` | `item_used(item_id, fields)` | `ItemUsed(itemId, fields)` | `BlaziumAPI_ItemUsed` | `ItemUsed` | `item_used` | `itemUsed` |
+| `purchase` | `purchase(currency, amount_cents, item_id, fields)` | `Purchase(currency, amountCents, itemId, fields)` | `BlaziumAPI_Purchase` | `Purchase` | `purchase` | `purchase` |
+| `ad` | `ad(action, ad_type, fields)` | `Ad(action, adType, fields)` | `BlaziumAPI_AdEvent` | `AdEvent` | `ad_event` | `adEvent` |
+| `error` | `error(severity, message, fields)` | `Error(severity, message, fields)` | `BlaziumAPI_ErrorEvent` | `ErrorEvent` | `error_event` | `errorEvent` |
+| `screen` | `screen(screen_name, fields)` | `Screen(screenName, fields)` | `BlaziumAPI_Screen` | `Screen` | `screen` | `screen` |
+| `set_global_fields` | `set_global_fields(fields)` | `SetGlobalFields(fields)` | `BlaziumAPI_SetGlobalFields` | `SetGlobalFields` | `set_global_fields` | `setGlobalFields` |
+| `set_player_group` | `set_player_group(group, value)` | `SetPlayerGroup(group, value)` | `BlaziumAPI_SetPlayerGroup` | `SetPlayerGroup` | `set_player_group` | `setPlayerGroup` |
+| `start_session` | `start_session()` | `StartSession()` | `BlaziumAPI_StartSession` | `StartSession` | `start_session` | `startSession` |
+| `end_session` | `end_session()` | `EndSession()` | `BlaziumAPI_EndSession` | `EndSession` | `end_session` | `endSession` |
+| `set_consent` | `set_consent(choices)` | `SetConsent(choices)` | `BlaziumAPI_SetConsent` | `SetConsent` | `set_consent` | `setConsent` |
+| `flush` | `flush()` | `Flush()` | `BlaziumAPI_FlushEvents` | `FlushEvents` | `flush` | `flush` |
+| `reset_install_id` | `reset_install_id()` | `ResetInstallId()` | `BlaziumAPI_ResetInstallId` | `ResetInstallId` | `reset_install_id` | `resetInstallId` |
+| `delete_my_data` | `delete_my_data()` | `DeleteMyData()` | `BlaziumAPI_DeleteMyData` | `DeleteMyData` | `delete_my_data` | `deleteMyData` |
 
 ### Global fields and player groups
 
@@ -298,7 +298,7 @@ What each SDK does, from the version in the table:
 | Unity 2.4.0 | On in the editor, off in builds. The Console shows the answer. | `BlaziumTestMode.GameUid` and `BlaziumTestMode.BuildId` |
 | Unreal 2.4.0 | On in the editor, off in packaged games. The Output Log shows the answer. | `TestGameUid` and `TestBuildId` under `[BlaziumGames]` in `Config/DefaultGame.ini` |
 | Godot add-on 1.6.0 | On in the editor, off in exported games. The Output panel shows the answer. `test_events_in_editor = false` turns it off. | The game and build that analytics already uses |
-| Web SDK 1.3.0 | Off until you call `Blazium.analytics.configure({ editor_test: true })`. The browser console shows the answer. | The game and build that analytics already uses |
+| Web SDK 1.3.0 | Off until you call `window.Blazium.godotCall("analytics.configure", { editor_test: true })`. The browser console shows the answer. | The game and build that analytics already uses |
 
 ```
 [Blazium test] level_1: accepted.
@@ -416,18 +416,19 @@ BlaziumAnalytics.LevelComplete("w1-3", "{\"score\":120,\"seconds\":48}");
 BlaziumAnalytics.Purchase("USD", 499, "starter_pack");
 ```
 
-- **Unreal (`UBlaziumAnalyticsSubsystem` and Blueprints):** Exposes `PascalCase` C++ methods and Blueprint nodes under `Blazium|Analytics` with automatic lifecycle hooks and browser WebGPU compatibility.
+- **Unreal (`FBlaziumApi` and Blueprints):** Exposes `PascalCase` C++ methods and Blueprint nodes under `Blazium|Analytics` with automatic lifecycle hooks and browser WebGPU compatibility.
 
 ### Web SDK, Phaser, and Defold
 
 Browser and lightweight runtime bindings follow the same API while adapting to browser unload and storage constraints:
 
-- **Web SDK (`window.Blazium.analytics`) and standalone JS/TS:** Exposes `camelCase` methods taking plain objects (`track`, `levelStart`, `levelComplete`, `levelFail`, `currencyEarned`, `currencySpent`, `itemAcquired`, `itemUsed`, `purchase`, `ad`, `error`, `screen`, `setGlobalFields`, `setPlayerGroup`, `startSession`, `endSession`, `setConsent`, `flush`, `resetInstallId`, `deleteMyData`).
+- **Web SDK (`window.Blazium.godotCall`):** Use the [analytics helper](./first-event.md#browser-game) with a method name and one object (`track`, `levelStart`, `levelComplete`, `levelFail`, `currencyEarned`, `currencySpent`, `itemAcquired`, `itemUsed`, `purchase`, `ad`, `error`, `screen`, `setGlobalFields`, `setPlayerGroup`, `startSession`, `endSession`, `setConsent`, `flush`, `resetInstallId`, `deleteMyData`).
 
 ```js
-window.Blazium.analytics.setConsent({ crashes: true, errors: true, performance: true, usage: true });
-window.Blazium.analytics.levelComplete("w1-3", { score: 120, seconds: 48 });
-window.Blazium.analytics.screen("inventory");
+// After the player has agreed to analytics
+await analytics("setConsent", { analytics: true });
+await analytics("levelComplete", { level: "w1-3", score: 120, seconds: 48 });
+await analytics("screen", { screen: "inventory" });
 ```
 
 - **Browser persistence and unload delivery:** Queues events in IndexedDB (capped at 5 MiB / 7 days). On `visibilitychange` (`hidden`) and `pagehide`, flushes up to **64 KiB** using `fetch(..., { keepalive: true })` or `navigator.sendBeacon` so an event recorded right before closing the tab is still delivered.

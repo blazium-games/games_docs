@@ -24,7 +24,7 @@ Agents buy only from the stored balance and only after telling the human the exa
 
 1. Call `get_account`. If `email_verified` is false, call `request_email_code`, ask the human for the code from their inbox, and call `verify_email`.
 2. Call `get_agent_policy`. `limit_mode` is `unset` (every purchase needs approval), `unlimited`, `monthly`, `yearly`, or `one_time`; `limit_cents` minus `spent_in_period_cents` is what you can spend without approval. Only the human changes it, at https://blazium.games/settings/mcp.
-3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download). A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run.
+3. Call `get_library` to see whether the game is already owned. If it is, skip to step 5 (Download). A preview seat from an alpha or beta is not ownership, so `quote_purchase` and `purchase_game` still run. A seat is enough to download: go to step 5 when they only want to play.
 
 ## 2. Quote
 
@@ -80,11 +80,11 @@ The result has `approval_required: true` and an `approval` with its `uid`. The h
 
 ## 5. Download
 
-1. Take `developer` and `vanity_name` (or `game_uid`) from `get_library`.
-2. Read the public page data (no auth): `GET https://api.blazium.online/api/v1/public/user/<developer>/games/<vanity_name>`. Pick the file for the human's OS and arch from `data.files[]` and keep its `uid`.
-3. Call `get_download_link` with `file_id` set to that `uid`. The link lasts 5 minutes; give it to the human right away.
+1. Call `install_build` with the game's `uid` and the human's `os` and `arch`. It picks from the files this account may download, so it also works for a game that has only alpha or beta builds. Do not pick a file from the public game page: that page leaves those builds out. Without `channel` it takes the channel the human follows, then stable, then another one they can download from. Tell them the `channel` in the answer when it is not stable.
+2. Give the human the `handoff` link, which opens the install in BlaziumLauncher, or the `download_url` with its `checksum`. The URL lasts 5 minutes; give it to them right away.
+3. When the URL has expired, call `get_download_link` with `file_id` set to the `file_uid` from step 1.
 
-Free games can be downloaded the same way without buying. If the error is `4099`, the file is still being scanned; try again later.
+Preview seats, and free games that are not in alpha or beta, work the same way without buying. If the answer says the scan is `scanning` or `pending`, or the error is `4099`, try again later. If it says `infected`, waiting does not help: tell them, and do not offer another way to download it.
 
 ## 6. Add balance
 

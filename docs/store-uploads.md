@@ -132,6 +132,7 @@ blazium-cli deploy app-store upload game.pkg --app-id 1234567890 --version 1.2.0
 
 - `--app-id` is the Apple ID of the app, a number from **App Information**.
 - The command runs on every system. Only signing the build needs a Mac.
+- C# games for iPhone and iPad can only be exported with the editor for macOS, which is not available for download yet.
 - The build appears in TestFlight. You send the version to review in App Store Connect.
 - `--wait` waits until Apple has processed the build, and shows Apple's message if it is refused.
 
