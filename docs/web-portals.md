@@ -12,7 +12,7 @@ A Web export from the Blazium Engine runs on game portals as it is. The player's
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
 - **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
-- **WeChat, Douyin and TikTok mini games:** not possible yet. The engine has export presets for them, but with 0.9.149 and older the export stops with an error. We are working on it.
+- **WeChat, Douyin and TikTok mini games:** only for first tests, from Blazium Engine 0.9.155. A game exports, starts, draws and reacts to a touch. These parts do not work yet: sound, saves in `user://`, `HTTPRequest` and `WebSocket`, and the on-screen keyboard. We tested this with a stand-in, not in the real apps. In 0.9.149 and older the export stops with an error.
 
 You need a developer account on the portal, and you upload the game there by hand.
 
