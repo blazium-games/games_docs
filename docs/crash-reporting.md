@@ -44,7 +44,7 @@ Ask the player before you send a report, and never put a secret in the game or i
 
 For native games without built-in capture, a developer can [send a crash report](#custom-reporter) or [send script errors](./script-errors.md#send-errors). Check [which engine and plugin versions support script errors](./script-errors.md) before adding your own handler.
 
-The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet.
+The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, or a macOS build from 0.9.155, which records crashes but no freezes. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet.
 
 ### Android
 
@@ -91,7 +91,7 @@ Blazium Engine 0.9.155 and newer save a report when your game crashes on a Mac, 
 1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. There is no crash window for macOS yet.
 2. Ask the player for permission. The game sends the report at its next start, and only after a yes.
 
-Freezes are not reported on macOS yet. Build health still shows `none` for macOS, so there is no crash-free share.
+Freezes are not reported on macOS yet. Build health shows `partial` for macOS builds from 0.9.155, so there is no crash-free share until the game sends a `crash` event.
 
 ## Who sent a report
 
