@@ -67,6 +67,7 @@ function finish(text) {
 
 function move(dx, dy) {
   if (over || tile(player.x + dx, player.y + dy) === "#") return;
+  if (tile(player.x, player.y) === "E") say(HINT);
   player.x += dx;
   player.y += dy;
   const here = tile(player.x, player.y);
@@ -109,6 +110,7 @@ if (mistake) {
   problem.textContent = mistake;
   problem.hidden = false;
   canvas.hidden = true;
+  document.getElementById("controls").hidden = true;
 } else {
   canvas.width = MAP[0].length * TILE;
   canvas.height = MAP.length * TILE;
