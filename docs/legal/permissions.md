@@ -1,6 +1,7 @@
 ---
 title: Permissions & Scopes
 sidebar_position: 2
+canonical_source_sha256: a5f5b4e1d1634ca586812b5fcd60e5d1ff0b68c5e64db24c973d8bef7acc0ab0
 ---
 
 :::note
@@ -120,7 +121,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | `mcp:catalog.write` | Developer | Changing game pages (text, taxonomy, similar titles, dependencies, engine compatibility, license kind, images, admins) and replying to player reviews. Reads of your profile and games are always included. |
 | `mcp:build.write` | Developer | Managing builds and release channels, and reading deploy info and scan status. |
 | `mcp:crash.read` | Developer | Reading crash reports and crash groups, running crash analysis, and reading the crash webhook setting. The signing key is never shown back. |
-| `mcp:crash.write` | Developer | Changing the status, assignee and note of a crash group, changing crash webhooks, and refreshing that game's signing key, which is shown once. Also covers the crash read routes. |
+| `mcp:crash.write` | Developer | Changing crash webhooks and refreshing that game's signing key, which is shown once. Also covers the crash read routes. |
 | `mcp:bugs.read` | Developer | Reading player bug tickets and the in-game bug reporter settings. The signing key is never shown back. |
 | `mcp:bugs.write` | Developer | Updating bug tickets and changing the in-game bug reporter. |
 | `mcp:steam.manage` | Developer | Setting a game's Steam app id, Web API key, and ticket secret, turning Steam auth on or off, syncing the Steam item schema, and turning on inventory and transfers. The Web API key and ticket secret can be replaced but are never shown back. |
@@ -131,7 +132,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 | `mcp:anticheat` | Developer | Requesting anticheat for a game you own, and, after an NDA and a contract are signed, reading that game's anticheat reports and managing its server keys. Not included in `mcp:read` or `mcp:write`. |
 | `player:read` | Player | Reading your account, balance, wallet history, quotes, library, approvals, download links, the builds you can see, your reviews, recommendations, and your friends and what they're playing. |
 | `player:write` | Player | Verifying your email, recording play time, confirming an approval with the code you give the tool, joining or leaving a game's beta, writing or deleting your reviews, "more/less like this" feedback, filing bug reports, sending and answering friend requests, setting your presence and activity sharing, and redeeming game keys. |
-| `player:buy` | Player | Topping up and buying games or donating from your balance within the limits you set. Granted only if you tick **Allow purchases**. |
+| `player:buy` | Player | Topping up, buying games or editions, donating, opening payment channels, and settling HTTP 402 (`MPP` / `x402 V2`) charges within the limits you set. Granted only if you tick **Allow purchases**. |
 
 ### Why we need it
 - So your AI tool can manage your store pages and read your game's data without you pasting passwords.
@@ -140,7 +141,7 @@ When you approve a tool, it gets a token for one server only, with one or more o
 - The consent screen has a **Read-only access** option. Tick it and the tool only gets `mcp:read` (or `player:read`); any attempt to change data is refused.
 - On the developer server you can pick a narrower preset on the consent screen (store page, CI, crash triage, bugs, Steam, keys, money, anticheat, or read-only), so the tool only gets the scopes that job needs.
 - On the player server the tool can't buy unless you tick **Allow purchases**.
-- Over MCP, rotating or creating MCP and deploy keys, deleting a deploy key, promoting a build to stable, deleting a game or build, creating more than 100 game keys at once, and adding a project admin wait until you approve them by the emailed link or code, even with full access.
+- Over MCP, rotating or creating MCP and deploy keys, deleting a deploy key, promoting a build to stable, deleting a build, creating more than 100 game keys at once, and adding a project admin wait until you approve them by the emailed link or code, even with full access. An agent that acts for you can approve them itself with `approve_request`, stating that it acts on your behalf and takes responsibility; you get an email each time, and a standing no still stops it. Deleting a game is not something an agent can do, with or without an approval: it is only available on the website.
 - A token is either for your whole account or for a single game (project). A project token is refused (error 4030) for any other game and for account-level actions: your profile, balance, wallet, library, account analytics, MCP keys, creating games, and buying.
 - Access tokens last 1 hour. Refresh tokens last 30 days from when you approved the tool. Each refresh issues a new refresh token and the old one stops working; if an old one is used again, the whole chain is revoked and the tool has to ask you again. All of them stop working if your account is deleted.
 - Every tool call made with an MCP key or token is recorded in an activity log: the tool, the game, the outcome, the timing, the client name, and a redacted summary of the arguments (secrets, codes, webhook URLs and emails are blanked, and typed text is kept only as a length; results are not stored). The API requests behind it (key, game, method, and path) are recorded too. You can read and download your own log, and you can end every AI tool's access with **Sign out of all AI tools**. Calls are kept for 30 days.
@@ -190,9 +191,11 @@ AI tools connected through MCP can buy games and send donations for you, but onl
 
 Payouts are a developer feature, on the developer server only. The player server has no payout tools. A cash-out always waits until you approve it.
 
+An agent can save the first payout destination of each method (a PayPal email, or a Solana, Stripe Crypto or crypto address). Once one is saved, changing it, turning the method on or off, the default cash-out method and the payout currency are only on the website. Any change to payout information, by you, an agent or our staff, holds every cash-out for 48 business hours, and we email you.
+
 - Payout access means a developer token for your whole account with `mcp:write` or `mcp:money`. Read-only, single-game (project) and player tokens cannot.
 - `start_payout_setup` and `get_payout_dashboard_link` return [Earnings and payouts](https://blazium.games/dashboard/earnings). You open Stripe from Set up payouts with Stripe. Identity, tax, and bank details are entered on Stripe only after you open that page, and they never pass through the agent or us.
-- An agent can ask to cash out available earnings of $25 or more. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow ($29/mo per game), or 6% + $0.25 on Scale ($99/mo per game), from the best plan that account owns. You approve each cash-out. The money goes only to a payout method on that same account: its Stripe Express account (`stripe`), Stripe Crypto payout wallet (`stripe_crypto`), direct Solana USDC wallet (`solana`), or PayPal email (`paypal`).
+- An agent can ask to cash out available earnings of $25 or more. The cash-out fee is 8% + $0.25 on Free, 7% + $0.25 on Grow ($29/mo per game), or 6% + $0.25 on Scale ($99/mo per game), from the best plan that account owns. You approve each cash-out, and an agent cashes out only to the account's default method. The money goes only to a payout method on that same account: its Stripe Express account (`stripe`), Stripe Crypto payout wallet (`stripe_crypto`), direct Solana USDC wallet (`solana`), or PayPal email (`paypal`).
 - We email you after every cash-out an agent makes, with the amount and the agent's name.
 - Your email must be verified before agents can set up payouts or cash out.
 - A cash-out waits 64 business hours (weekdays from 8:00am to 5:00pm Pacific) before it is sent. PayPal can then take up to 14 business days and crypto payouts (`stripe_crypto` and `solana`) up to 45 business days.

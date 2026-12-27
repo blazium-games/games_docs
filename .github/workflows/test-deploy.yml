@@ -7,6 +7,23 @@ on:
       - master
 
 jobs:
+  legal-pages:
+    name: Legal pages match blazium.games
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Red means: merge the open request of the branch chore/legal-pages-copy, or run npm run sync:legal-pages.
+      - name: Compare every page with the public one
+        run: node scripts/sync-legal-pages.mjs --live
+
   test-deploy:
     name: Test deployment
     runs-on: ubuntu-latest
@@ -21,8 +38,8 @@ jobs:
 
       - name: Check discovery credential scope
         run: node --test scripts/test_discovery_credentials.mjs
-      - name: Check the copy of the privacy policy
-        run: node --test scripts/test_privacy_policy_sync.mjs
+      - name: Check the copies of the legal pages
+        run: node --test scripts/test_legal_pages_sync.mjs
       - name: Install dependencies
         run: npm ci
       - name: Audit production dependencies

@@ -1,6 +1,7 @@
 ---
 title: Steam API disclosure
 sidebar_position: 5.5
+canonical_source_sha256: 730b30c6a84df7e5c1ebd04a1c58e56b3371a34e223f73fdea27992e859cf7e0
 ---
 
 :::note

@@ -1,6 +1,7 @@
 ---
 title: X API disclosure
 sidebar_position: 4
+canonical_source_sha256: d62fddc2a2e5f91124dc6ddd98d0f55da753194b14410a3c1daa21343a83fae4
 ---
 
 :::note
