@@ -99,7 +99,7 @@ function browser(sdk, page = {}) {
   window.window = window.self = window.parent = window.top = window;
   vm.createContext(window);
   vm.runInContext(sdk, window);
-  return { sent, run: code => vm.runInContext(`(async () => {\n${code}\n})()`, window) };
+  return { bridge: window.Blazium, sent, run: code => vm.runInContext(`(async () => {\n${code}\n})()`, window) };
 }
 
 const ids = text => text.replaceAll("YOUR_GAME_ID", docs["first-event"].headers["x-app-id"]).replaceAll("YOUR_BUILD_ID", docs["first-event"].headers["x-build-id"]);
@@ -133,6 +133,72 @@ test("the browser samples send the checked request, and the event list works in 
   const launch = browser(sdk);
   await launch.run(`const performance = { now: () => 1800.4 };\n${setup}${blocks(page("launch-events"), "js")[0]}\nawait analytics("flush");`);
   assert.deepEqual(launch.sent.flatMap(s => JSON.parse(s.init.body).events).map(e => [e.event, e.ms]), [["session_start", undefined], ["boot_ok", 1800]]);
+});
+
+test("Web SDK reference matches the player API, dispatch names, payloads and events", async () => {
+  const sdk = await source("web");
+  const text = read("docs/web-sdk.md");
+  const names = line => [...line.matchAll(/`([^`]+)`/g)].map(m => m[1]);
+  const rows = text.split("\n").filter(line => line.startsWith("| `"));
+  const methods = rows.flatMap(row => names(row.split("|")[1]));
+  const dispatch = sdk.slice(sdk.indexOf("async function dispatch("));
+  const routes = [...dispatch.matchAll(/case '([\w.]+\.[\w.]+)':/g)].map(m => m[1]);
+  assert.equal(methods.length, 32);
+  assert.deepEqual(methods.sort(), routes.sort());
+  const shortCalls = text.split("\n").find(line => line.startsWith("`hub`,"));
+  const [namespaces, actions] = shortCalls.split(" are `GET`")[0].split("`namespace.action`. ");
+  for (const [name, section] of [["NS", namespaces], ["GET_ACTIONS", actions]]) {
+    const declared = sdk.split(`var ${name} = { `)[1].split(" };")[0];
+    assert.deepEqual(names(section), declared.split(", ").map(item => item.split(":")[0]));
+  }
+  assert.ok(shortCalls.includes("`social.setPresence`") && sdk.includes("action !== 'setPresence'"));
+  const authRow = rows.find(row => row.startsWith("| `auth.getState`"));
+  const authSource = dispatch.split("case 'auth.getState':")[1].split("case 'auth.logout':")[0];
+  for (const field of names(authRow).slice(1).flatMap(value => value.match(/\w+/g))) {
+    assert.ok(authSource.includes(field), field);
+  }
+  const start = rows.find(row => row.startsWith("| `lifecycle.gameplayStart`"));
+  assert.equal(names(start)[1], "mode");
+  assert.ok(dispatch.includes("mode: str(params.mode)"));
+  const events = names(text.split("## Events\n")[1].split("`getInitDataJson")[0]);
+  assert.equal(events.length, 14);
+  for (const name of events) assert.ok(sdk.includes("'" + name + "'"), name);
+
+  const { bridge, sent } = browser(sdk);
+  assert.equal(bridge.version, "1.5.0");
+  const calls = names(text.split(" exposes ")[1].split("`paramsJson`")[0]);
+  assert.deepEqual(calls, ["version", "godotCall(method, paramsJson, callback)", "godotOnEvent(callback)", "getInitDataJson()", "getServerNowMs()"]);
+  for (const signature of calls.slice(1)) {
+    const [, name, params] = signature.match(/^(\w+)\((.*)\)$/);
+    assert.equal(bridge[name].length, params ? params.split(",").length : 0, name);
+  }
+  const received = [];
+  bridge.godotOnEvent((name, data) => received.push([name, JSON.parse(data)]));
+  const call = (method, params = {}) => new Promise(resolve => {
+    bridge.godotCall(method, params, body => resolve(JSON.parse(body)));
+  });
+  const auth = await call("auth.getState", "{}");
+  assert.equal(auth.data.guest, true);
+  assert.equal(auth.data.signed_in, false);
+  assert.ok(received.some(([name]) => name === "ready"));
+  assert.ok(JSON.parse(bridge.getInitDataJson()).game);
+  assert.ok(Math.abs((await call("time.now")).data.server_now_ms - bridge.getServerNowMs()) < 1000);
+  assert.ok((await call("lifecycle.gameplayStart", { mode: "story" })).ok);
+  assert.ok((await call("lifecycle.gameplayStop")).ok);
+  for (const method of ["auth.promptSignIn", "host.requestFullscreen"]) {
+    assert.equal((await call(method)).error.code, "NO_HOST");
+  }
+
+  // The bridge forwards the bug fields to the player. Mirror its request keys
+  // here and inspect the actual body without contacting the service.
+  const report = { message: "sample", log: "log", screenshot: "data:image/png;base64,AA==", engine: "custom",
+    report_id: "0123456789abcdef", build_id: "test-build", session_id: "test-session" };
+  const documented = names(rows.find(row => row.startsWith("| `bugs.report`")).split(" takes ")[1].split(". Use")[0]);
+  assert.deepEqual(documented, Object.keys(report));
+  await call("bugs.report", report);
+  const request = sent.find(s => s.url === "/blazium/bug");
+  assert.equal(request.init.method, "POST");
+  assert.deepEqual(JSON.parse(request.init.body), report);
 });
 
 test("the SDK event and error-report examples work with the deployed web bridge", async () => {

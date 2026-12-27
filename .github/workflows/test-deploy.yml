@@ -27,8 +27,8 @@ jobs:
         run: npm ci
       - name: Audit production dependencies
         run: node scripts/audit-prod.mjs
-      - name: Check analytics samples
-        run: node --test scripts/test_analytics_samples.mjs
+      - name: Check browser and analytics samples
+        run: node --test scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs
       - name: Check Unreal, native, Defold and JavaScript samples
         timeout-minutes: 5
         run: |
