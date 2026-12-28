@@ -304,7 +304,7 @@ An error that can be gone on the next try has `"retryable": true` in `err`. Othe
    ```bash
    chauffeur lobby publish --dir .
    ```
-   New lobbies run the new script. An open lobby keeps the script it started with, and that script's `blazium.json`, until it closes. At most three versions of a game run at the same time. A fourth one starts when all lobbies of an older version are closed, and until then new lobbies run the third. A script that does not load changes nothing for open lobbies.
+   New lobbies run the new script. An open lobby keeps the script it started with, and that script's `blazium.json`, until it closes. At most three versions of a game run at the same time. A fourth one starts when all lobbies of an older version are closed, and until then new lobbies run the third. A script that does not load changes nothing for open lobbies. Old and new versions use the same stored data at the same time. The new script must be able to read what the old one stored, and the old one what the new one stores.
 3. Check status, active lobbies, data, config, secrets, usage, analytics, and audit logs:
    ```bash
    chauffeur lobby status
