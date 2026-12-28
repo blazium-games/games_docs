@@ -79,8 +79,8 @@ A preview does not save changes. If a removal needs confirmation, show the calle
 | `set_presence_writers` | `uid`, `writers` | mcp:catalog.write | Replaces that list |
 | `list_server_keys` | `uid` | | Game server key names, prefixes, roles, scopes and last use. No secrets |
 | `list_items` | `uid`, optional `cursor` | mcp:read | One page of item definitions. `next` is the following page |
-| `create_item` | `uid`, `itemdef_id`, `name` | mcp:catalog.write | Creates a definition. `unique` is only set here |
-| `update_item` | `uid`, `itemdef_id`, `name` | mcp:catalog.write | Edits a definition. `unique` cannot change |
+| `create_item` | `uid`, `itemdef_id`, `name`, `platform_type` | mcp:catalog.write | Creates a definition. `unique` is only set here |
+| `update_item` | `uid`, `itemdef_id` and the fields to change | mcp:catalog.write | Edits a definition. `unique` cannot change |
 | `give_items` | `uid`, `itemdef_id`, `quantity`, `request_id`, `recipients` | mcp:catalog.write | Gives copies by handle or email. At most 100 items |
 | `list_item_sets` | `uid`, optional `cursor` | | One page of named sets. Bonuses are stored, not applied |
 | `upsert_item_set` | `uid`, `name` | mcp:catalog.write | Creates or replaces a named set |
@@ -93,7 +93,7 @@ A preview does not save changes. If a removal needs confirmation, show the calle
 | `request_server_key` | `uid`, `role`, optional `name`, `scopes` (`game`, `reports`) | | Returns a game_server or private_server secret once. `reports` lets a server send crashes, events and bug reports |
 | `revoke_server_key` | `uid`, `key_id` | | Revokes one game server key |
 | `get_web_player` | `uid` | | Browser player settings, including the Discord application id, public key, and share links |
-| `set_web_player` | `uid` | `enabled`, `full_build_id`, `demo_build_id`, `width`, `height`, `fullscreen`, `mobile`, `click_to_play`, `hide_branding`, `start_fullscreen`, `embed_enabled`, `embed_domains`, `discord_enabled`, `application_id`, `public_key`, `share_build_id`, `share_enabled` | Choose the full build, an optional demo, the player size, branding, fullscreen launch, embed settings, and Discord activity hosting. `share_build_id` and `share_enabled` together turn one web build's unlisted link on or off. Hosting stays off unless `discord_enabled` is set, and it still requires the player to be on plus both values. Needs mcp:build.write |
+| `set_web_player` | `uid` | `enabled`, `full_build_id`, `demo_build_id`, `width`, `height`, `fullscreen`, `mobile`, `click_to_play`, `hide_branding`, `start_fullscreen`, `embed_enabled`, `embed_domains`, `discord_enabled`, `application_id`, `public_key`, `share_build_id`, `share_enabled` | Choose the full build, an optional demo, the player size, branding, fullscreen launch, embed settings, and Discord activity hosting. Pair `share_build_id` with `share_enabled`. An empty string clears `full_build_id`, `demo_build_id` or `embed_domains`. To replace a build offer, send `offer_build_id`, `for_sale`, `price_cents`, `is_demo`, `embed_supported` and `platforms` together. Include false, zero and empty values explicitly. Hosting stays off unless `discord_enabled` is set, and it still requires the player to be on plus both values. Needs mcp:build.write |
 | `add_connect_host` | `uid`, `host` | `wildcard`, `port`, `scheme` | Save an outbound connect host for the browser player and return its DNS TXT verification token. Needs mcp:build.write |
 | `verify_connect_host` | `uid`, `host_id` | — | Check the DNS TXT record for a saved outbound connect host and mark it verified. Needs mcp:build.write |
 | `remove_connect_host` | `uid`, `host_id`, `confirm` | `mcp:build.write` or `mcp:write` | Remove one outbound hostname. Ask the caller first, then set `confirm` to true. Removal also requires the game owner's approval. The developer can add the host again. Requires `mcp:build.write` or `mcp:write`. |
@@ -402,20 +402,20 @@ These tools need `mcp:anticheat`. `mcp:read`, `mcp:write`, and **Full access** d
 | `request_anticheat` | `uid`, contact email, `confirm` | `mcp:anticheat` | Owner only. `confirm` must be true. Staff write to that email |
 | `get_anticheat` | `uid` | `mcp:anticheat` | Request status, then the profile and its settings after access is granted |
 | `update_anticheat` | `uid`, `profile`, settings for that profile | `mcp:anticheat` | Rejects a setting from the other profile. Shutting admins out is owner-only |
-| `list_anticheat_keys` | `uid` | `mcp:anticheat` | Names and prefixes. Never the secret |
+| `list_anticheat_keys` | `uid` | `mcp:anticheat` | The server key ID, name, prefix and revocation time. The secret stays hidden |
 | `create_anticheat_key` | `uid`, name, `confirm` | `mcp:anticheat` | `confirm` must be true. Secret once, for the dedicated server only |
 | `rotate_anticheat_key` | `uid`, key id, `confirm` | `mcp:anticheat` | `confirm` must be true. New secret once |
 | `revoke_anticheat_key` | `uid`, key id, `confirm` | `mcp:anticheat` | `confirm` must be true |
 | `list_anticheat_events` | `uid`, optional origin | `mcp:anticheat` | Reports. Origin is the client or a server key's name |
 | `list_anticheat_bans` | `uid` | `mcp:anticheat` | Bans for that game |
-| `ban_anticheat_player` | `uid`, player | `mcp:anticheat` | Ban a player on that game |
-| `unban_anticheat_player` | `uid`, player | `mcp:anticheat` | Lift that ban |
+| `ban_anticheat_player` | `uid`, `player_id`, optional `reason` | `mcp:anticheat` | Ban until explicitly lifted. Timed bans are unsupported |
+| `unban_anticheat_player` | `uid`, `player_id` | `mcp:anticheat` | Lift that ban |
 | `list_anticheat_mutes` | `uid` | `mcp:anticheat` | Mutes for that game |
-| `mute_anticheat_player` | `uid`, player | `mcp:anticheat` | Mute a player on that game |
-| `unmute_anticheat_player` | `uid`, player | `mcp:anticheat` | Lift that mute |
+| `mute_anticheat_player` | `uid`, `player_id`, optional `reason` and `minutes` | `mcp:anticheat` | Mute for 1 to 525600 whole minutes. Omit `minutes` or use zero to mute indefinitely |
+| `unmute_anticheat_player` | `uid`, `player_id` | `mcp:anticheat` | Lift that mute |
 | `list_anticheat_notes` | `uid` | `mcp:anticheat` | Notes the game's developers kept |
-| `add_anticheat_note` | `uid`, note | `mcp:anticheat` | Add a note |
-| `enqueue_anticheat_action` | `uid`, action, player id, `confirm` | `mcp:anticheat` | `confirm` must be true. Warn, mute, kick, ban, or a screenshot |
+| `add_anticheat_note` | `uid`, `body`, optional `player_id` | `mcp:anticheat` | Add a note of up to 4000 bytes |
+| `enqueue_anticheat_action` | `uid`, `key_id`, `action`, `confirm`, optional `player_id` | `mcp:anticheat` | Choose a current numeric `keys[].id` from `list_anticheat_keys` for this game. Use the exact action name, such as `Warn`. Set `confirm` to true only when the user has confirmed. |
 | `list_anticheat_audit` | `uid` | `mcp:anticheat` | Who changed settings, keys, or actions |
 
 ## More tools

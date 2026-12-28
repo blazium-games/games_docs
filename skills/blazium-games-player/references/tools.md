@@ -27,7 +27,7 @@ Server: `https://mcp.blazium.games/player`. Scopes: `player:read`, `player:write
 | `pay_with_mpp` | buy | Submit an `Authorization: Payment` credential to settle an MPP top-up |
 | `create_x402_top_up` | buy | x402 V2 payment requirements for a USDC top-up |
 | `pay_with_x402` | buy | Submit the signed x402 payment |
-| `open_payment_channel` | buy | Register a funded Solana Payment Channel (`session` / `upto`) |
+| `open_payment_channel` | buy | Register a confirmed deposit with `channel_pda`, `payer_pubkey`, `deposit_atomic`, `open_tx_sig`, `salt` and optional `close_after_hours` and `asset_uid` |
 | `list_payment_channels` | read | List your Solana Payment Channels |
 | `get_payment_channel` | read | Inspect one Solana Payment Channel and submitted vouchers |
 | `submit_channel_voucher` | buy | Submit a monotonic Ed25519 voucher on an open Solana Payment Channel |
