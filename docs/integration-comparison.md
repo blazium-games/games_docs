@@ -37,7 +37,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 
 ## Godot addon
 
-[Godot addon 1.13.0][mx-a]
+[Godot addon 1.13.1][mx-a]
 
 | Feature | Call or support | Test coverage |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Bug reports | `report_bug` | [_player_and_guest][mx-report] |
 | Lobby | `create_lobby` | [lobby_routing_test.gd][mx-lobby] (reply handling) |
 | Chat | `send_chat` | [lobby_routing_test.gd][mx-lobby] (receive only), `request_chat_token` · [_control_stale_chat][mx-account] |
-| Scripted API | `BlaziumSapi.invoke` | [sapi_retry_test.gd][mx-sapi] |
+| Scripted API | `BlaziumSapi.invoke` | [sapi_retry_test.gd][mx-sapi] checks which 504 responses can be retried in 1.13.1 |
 | Server tokens | `request_scoped_token("server")` outside browsers | [scoped_token_test.gd][mx-scoped] |
 
 ## Godot native extension
@@ -75,7 +75,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 
 ## Web
 
-[Web 1.6.2][mx-w]
+[Web 1.6.3][mx-w]
 
 | Feature | Call or support | Test coverage |
 | --- | --- | --- |
@@ -88,13 +88,13 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Crash reports | Player page only | W6 (browser failures), standalone library not tested |
 | Bug reports | `bugs.report` | W7 |
 | Lobby | `lobby.send` | W8 |
-| Chat | `lobby.chat`, `chat.token` | W9 |
-| Scripted API | `sapi.call` | W10 |
+| Chat | `lobby.chat`, `chat.token` | Not tested |
+| Scripted API | `sapi.call` | W9 |
 | Server tokens | No dedicated-server token | not tested |
 
 ## Unity
 
-[Unity 2.11.1][pc-u]
+[Unity 2.11.2][pc-u]
 
 | Feature | Call or support | Test coverage |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Bug reports | `ReportBug` 2.0.0 | [WebHostTests][pc-bug] with picture |
 | Lobby | `CreateLobby` 2.0.0 | [WebHostTests][pc-lobby] token only, room creation not tested |
 | Chat | `GetChatAccess` 2.3.0 | [PlayerSessionTests][pc-chat] IRC credentials only, sending not tested |
-| Scripted API | `BlaziumSapi.Call` 2.3.0 | [SapiTests Program][pc-us] |
+| Scripted API | `BlaziumSapi.Call` 2.3.0 | [SapiTests Program][pc-us] checks retries for a 503 reported as a 504 in 2.11.2 |
 | Server tokens | `Get("server")` 2.3.0 | [PlayerSessionTests][pc-ut] fresh tokens and [Verify][pc-uv] |
 
 ## Unreal
@@ -178,7 +178,7 @@ The linked CI runs passed for [Unity][pc-uci], [Unreal][pc-eci] and [Defold][pc-
 
 ## Web test names
 
-The W numbers identify the browser checks below. They use simulated service responses.
+The W numbers identify the browser checks below. The tests live in a private repository and use simulated service responses.
 
 W1. `auth.promptSignIn asks the host and returns its answer`
 
@@ -192,18 +192,16 @@ W5. `analytics: typed events, global fields, player group, attempts and /public/
 
 W6. `kinds: out of memory, abort, and a graphics context that stays away` (play page)
 
-W7. `bugs.report: a game without bug reports is FEATURE_OFF, an ended session AUTH_REQUIRED` (refusals), plus W9 for success
+W7. `bugs.report: a game without bug reports is FEATURE_OFF, an ended session AUTH_REQUIRED` (refusals only, success not tested)
 
 W8. `lobby.send admits with the lobby token and sends the addon envelope`
 
-W9. `chat.token and bugs.report use the signed-in play origin` and the chat assertions in W8 (local test additions)
-
-W10. `sapi.call: url, headers, body and the stable idempotency key across a 429 retry`
+W9. `sapi.call: url, headers, body and the stable idempotency key across a 429 retry` and `sapi.call: Retry-After alone or a different original status never replays a 504` (1.6.3)
 
 [mx-e]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/doc_classes/BlaziumGames.xml
-[mx-a]: https://github.com/blazium-games/games_plugin/tree/v1.13.0/addons/blazium_games
+[mx-a]: https://github.com/blazium-games/games_plugin/tree/v1.13.1/addons/blazium_games
 [mx-n]: https://github.com/blazium-games/games_godot/blob/v0.1.1/doc_classes/BlaziumLauncher.xml
-[mx-w]: https://github.com/blazium-games/games_sdk/tree/sdk-v2.4.13/web
+[mx-w]: https://github.com/blazium-games/games_sdk/tree/sdk-v2.4.14/web
 [mx-off]: https://github.com/blazium-games/blazium_games_module_tests/blob/368615b7cff64426fb7d56a5d7565004dd6215e8/tests/test_blazium_games_singleton.gd#L97
 [mx-out]: https://github.com/blazium-games/blazium_games_module_tests/blob/368615b7cff64426fb7d56a5d7565004dd6215e8/tests/test_blazium_games_singleton.gd#L140
 [mx-action]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/tests/test_blazium_games.h#L615
@@ -211,13 +209,13 @@ W10. `sapi.call: url, headers, body and the stable idempotency key across a 429 
 [mx-query]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/tests/test_blazium_games.h#L569
 [mx-bug]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/tests/test_blazium_games.h#L643
 [mx-crash]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/crash_reporter/tests/test_crash_reporter.h#L119
-[mx-account]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/account_reply_generation_test.gd
-[mx-analytics]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/analytics_plugin_test.gd#L404
-[mx-errors]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/error_reports_test.gd#L173
-[mx-report]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/bug_report_test.gd#L76
-[mx-lobby]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/lobby_routing_test.gd
-[mx-sapi]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/sapi_retry_test.gd
-[mx-scoped]: https://github.com/blazium-games/games_plugin/blob/v1.13.0/tests/scoped_token_test.gd#L46
+[mx-account]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/account_reply_generation_test.gd
+[mx-analytics]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/analytics_plugin_test.gd#L404
+[mx-errors]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/error_reports_test.gd#L173
+[mx-report]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/bug_report_test.gd#L76
+[mx-lobby]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/lobby_routing_test.gd
+[mx-sapi]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/sapi_retry_test.gd
+[mx-scoped]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/scoped_token_test.gd#L46
 [mx-dump]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L149
 [mx-server]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L224
 [mx-launcher]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L267
@@ -230,7 +228,7 @@ W10. `sapi.call: url, headers, body and the stable idempotency key across a 429 
 [mx-fixed]: https://github.com/blazium-games/games_plugin/releases/tag/v1.12.4
 [mx-native-first]: https://github.com/blazium-games/games_godot/blob/v0.1.1/CHANGELOG.md
 [mx-early-w]: https://github.com/blazium-games/games_sdk/blob/sdk-v2.3.9/web/blazium-sdk.js
-[pc-u]: https://github.com/blazium-games/games_unity/tree/v2.11.1/Runtime
+[pc-u]: https://github.com/blazium-games/games_unity/tree/v2.11.2/Runtime
 [pc-e]: https://github.com/blazium-games/games_unreal/tree/v2.10.1/Source/BlaziumGames/Public
 [pc-d]: https://github.com/blazium-games/games_defold/blob/v1.2.0/README.md#what-works-where
 [pc-u0]: https://github.com/blazium-games/games_unity/tree/v2.0.0/Runtime
@@ -240,21 +238,21 @@ W10. `sapi.call: url, headers, body and the stable idempotency key across a 429 
 [pc-d0]: https://github.com/blazium-games/games_defold/blob/v1.0.0/blazium_games/src/core/blazium_api.cpp
 [pc-d1]: https://github.com/blazium-games/games_defold/pull/13
 [pc-d2]: https://github.com/blazium-games/games_defold/pull/22
-[pc-uci]: https://github.com/blazium-games/games_unity/actions/runs/52210735490
+[pc-uci]: https://github.com/blazium-games/games_unity/actions/runs/52244568499
 [pc-eci]: https://github.com/blazium-games/games_unreal/actions/runs/52186865194
 [pc-dci]: https://github.com/blazium-games/games_defold/actions/runs/52237754648
-[pc-sign]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/PlayerSessionTests.cs#L322-L340
-[pc-owner]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/WebHostTests.cs#L291-L292
-[pc-award]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/WebHostTests.cs#L277-L278
-[pc-stat]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/contract_test.py#L48
-[pc-event]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/WebHostTests.cs#L456
-[pc-error]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/ErrorReportTests.cs
-[pc-bug]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/WebHostTests.cs#L279-L290
-[pc-lobby]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/WebHostTests.cs#L177-L185
-[pc-chat]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/PlayerSessionTests.cs#L369-L378
-[pc-us]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/Program.cs#L139-L150
-[pc-ut]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/PlayerSessionTests.cs#L346-L347
-[pc-uv]: https://github.com/blazium-games/games_unity/blob/v2.11.1/tests/SapiTests/PlayerSessionTests.cs#L442-L452
+[pc-sign]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/PlayerSessionTests.cs#L322-L340
+[pc-owner]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/WebHostTests.cs#L291-L292
+[pc-award]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/WebHostTests.cs#L277-L278
+[pc-stat]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/contract_test.py#L48
+[pc-event]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/WebHostTests.cs#L456
+[pc-error]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/ErrorReportTests.cs
+[pc-bug]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/WebHostTests.cs#L279-L290
+[pc-lobby]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/WebHostTests.cs#L177-L185
+[pc-chat]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/PlayerSessionTests.cs#L369-L378
+[pc-us]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/Program.cs#L139-L197
+[pc-ut]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/PlayerSessionTests.cs#L346-L347
+[pc-uv]: https://github.com/blazium-games/games_unity/blob/v2.11.2/tests/SapiTests/PlayerSessionTests.cs#L442-L452
 [pc-route]: https://github.com/blazium-games/games_unreal/blob/v2.10.1/tests/contract_test.py#L287-L297
 [pc-el]: https://github.com/blazium-games/games_unreal/blob/v2.10.1/tests/contract_test.py#L261-L271
 [pc-es]: https://github.com/blazium-games/games_unreal/blob/v2.10.1/tests/contract_test.py#L164-L172

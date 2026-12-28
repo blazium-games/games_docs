@@ -22,7 +22,7 @@ A logic can also answer sub-paths, `https://sapi.blazium.online/v1/{game_uid}/{l
 
 Blazium also has ten ready-made [features](./scripted-api-features.md) (daily rewards, a wheel, chests, quests, boards, competitions, a wallet, lives, ranks and a session start) that the game owner turns on one at a time.
 
-To try one script offline, install [chauffeur](./cli/index.md#install) and put the [games_sapi Linux binary](https://github.com/blazium-games/games_sapi/releases) on your `PATH` as `games_sapi`. On Windows, run both tools inside WSL. Create an empty `my-pack` folder and save just the [hello example](#write-a-pack) as `my-pack/hello.luau`. Skip ahead to [Test locally](#test-locally). You only need to turn on the service when you are ready to publish.
+Create an empty `my-pack` folder and save the [hello example](#write-a-pack) as `my-pack/hello.luau`. Install [chauffeur](./cli/index.md#install) for the command line steps. The Linux program for offline tests is not publicly available. Without it, skip to [Publish](#publish) when you are ready to test on a live channel.
 
 ## Turn it on
 
@@ -151,6 +151,8 @@ A token stops working when the login session it came from is signed out or expir
 
 ## Test locally
 
+This optional section requires a copy of the unpublished Linux program `games_sapi`. If you already have one, supply it with `--binary`, `SAPI_BINARY` or `PATH`. On Windows, run both tools inside WSL. A size check alone does not compile your script.
+
 Save this test as `my-pack/hello.test.luau` beside `hello.luau`.
 
 ```lua
@@ -182,8 +184,6 @@ return {
     end,
 }
 ```
-
-`validate` and `test` use a `games_sapi` Linux binary that you supply with `--binary`, `SAPI_BINARY`, or `PATH`; chauffeur does not download one. The CI-tested binary is published as a `sha-<commit>` release of `blazium-games/games_sapi`. On Windows, run chauffeur inside WSL to use it.
 
 ## Publish
 
@@ -310,7 +310,7 @@ If your logic returns a `503` of its own after it saved data, a repeat gets the 
 
 ## Edit a pack that is already published
 
-`chauffeur sapi pull --dir sapi` downloads the pack a channel runs (`--channel beta` for another channel, or give a checksum, `latest`) and unpacks it. It leaves a local file that differs alone unless you add `--force`. Over MCP, `get_sapi_pack_files` and `get_sapi_file` read the files of a stored pack without downloading it. Edit, run `chauffeur sapi test`, then `chauffeur sapi publish` and activate it again.
+`chauffeur sapi pull --dir sapi` downloads the pack a channel runs (`--channel beta` for another channel, or give a checksum, `latest`) and unpacks it. It leaves a local file that differs alone unless you add `--force`. Over MCP, `get_sapi_pack_files` and `get_sapi_file` read the files of a stored pack without downloading it. Edit the files, [test locally](#test-locally) if you have the runner, then run `chauffeur sapi publish` and activate it again.
 
 ## Logs, usage and analytics
 
