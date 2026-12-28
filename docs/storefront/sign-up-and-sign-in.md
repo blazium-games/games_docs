@@ -69,7 +69,9 @@ Until you accept, other pages send you back here. Support and the legal pages st
 2. Enter your email and click **Email me a code**.
 3. Enter the 6-digit code and a **New password**, then click **Reset password**.
 
-"Password reset" confirms it. Your other sessions are signed out.
+"Password reset" confirms it. Every session of the account is signed out.
+
+Still signed in but no longer know the password? Open **Settings > Password** and click **Email me a reset code**. A reset leaves your authenticator app on.
 
 ## Verify your email
 
