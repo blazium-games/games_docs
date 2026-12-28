@@ -16,7 +16,7 @@ The game opens a websocket to `wss://login.blazium.online/api/v1/connect` with p
 
 ## Lobby and connections
 
-For a first lobby, open the game’s **Lobbies** settings, turn on **Enable lobbies**, choose **Relay** and click **Save settings**. Use two signed-in players who both have access to the same game. In a desktop Blazium Engine game, after client initialization, call `BlaziumGames.create_lobby("public")` once for the first player. Use the lobby ID with `BlaziumGames.join_lobby(lobby_id)` for the second player. Check that both players reach `seated` before testing messages.
+For a first lobby, open the game’s **Lobbies** settings, turn on **Enable lobbies**, choose **Relay** and click **Save settings**. Use two signed-in players who both have access to the same game. In a desktop Blazium Engine game, after client initialization, call `BlaziumGames.create_lobby("relay")` once for the first player. Use the lobby ID with `BlaziumGames.join_lobby(lobby_id)` for the second player. Check that both players reach `seated` before testing messages.
 
 Choose Relay or Scripted. Relay seats players without a pack. Scripted runs a published Luau pack. A separate switch turns TURN and STUN on or off for that game.
 
