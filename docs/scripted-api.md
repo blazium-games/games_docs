@@ -281,7 +281,7 @@ Any other client can call the URL directly. Send `Idempotency-Key` on writes you
 
 ### Repeat a call safely
 
-The same key within 24 hours replays the first answer instead of running the logic again, and the answer then carries `Idempotent-Replayed: true`. This also holds for an error, if the logic saved data, called another host or sent something to a lobby before it. Use a new key to run the logic again after such an error.
+The same key within 24 hours replays the first answer instead of running the logic again, and the answer then carries `Idempotent-Replayed: true`. This also holds for an error, if the logic saved data, called another host or sent something to a lobby before it. Every `api.http` request counts as a call to another host, also a `GET` that only reads. So a failure after it is kept for 24 hours too. Use a new key to run the logic again after such an error.
 
 An answer of 400 or higher that left nothing behind is not kept. The same key then runs the logic again, for example after `rate_limited`, `conflict` or `db_unavailable`.
 
