@@ -97,13 +97,13 @@ A refund is a human action on the Library page of the website. `request_refund` 
 | `skip_authenticator` | `on_behalf_of_user`, `agent_assumes_responsibility`, optional `idempotency_key` | write | Records that you chose not to set up an authenticator. Both flags must be true, and only when you asked. Later sign-in uses `confirm_account` with the email code |
 | `get_wallet` | none | read | Credit and spendable balances and the fee and refund rules. A player has no pending balance, payouts or cash-outs |
 | `list_wallet_transactions` | `limit` (1-200), `before` | read | Ledger entries, newest first |
-| `get_payment_options` | none | read | Card top-up, MPP (`solana`, `tempo`, `stripe`), x402 V2 (`base`, `solana`), and Payment Channel options with fees |
+| `get_payment_options` | none | read | Card top-up, MPP (`solana`, `stripe`), x402 V2 (`base`, `solana`), and Payment Channel options with fees |
 | `create_top_up_link` | `amount_cents`, `idempotency_key` | buy | Card Checkout link for you to add balance |
 | `create_mpp_top_up` | `amount_cents`, `idempotency_key` | buy | Opens an HTTP 402 MPP top-up challenge (`challenge_id`, recipient, mint, amount) |
-| `pay_with_mpp` | `amount_cents`, `authorization`, `payment_signature`, `idempotency_key` | buy | Submits a signed MPP `authorization` or x402 `payment_signature` to settle a top-up |
+| `pay_with_mpp` | `amount_cents`, `authorization`, `payment_signature`, `idempotency_key` | buy | Submits a signed MPP `authorization` or x402 `payment_signature` to settle a top-up. `amount_cents` is the balance to add, the same number as in `create_mpp_top_up` |
 | `create_x402_top_up` | `amount_cents`, `network` | buy | x402 V2 payment requirements for a USDC top-up (`base` or `solana`) |
 | `pay_with_x402` | `top_up_id`, `payment_payload` | buy | Submits the signed x402 payment |
-| `open_payment_channel` | `channel_pda`, `payer_pubkey`, `deposit_atomic`, `open_tx_sig`, `salt`, optional `close_after_hours`, `asset_uid` | buy | Registers a confirmed deposit. Supply the payer’s public address and at least 10,000 atomic USDC units. The lifetime is 1 to 720 hours and defaults to 168 hours. |
+| `open_payment_channel` | `channel_pda`, `payer_pubkey`, `deposit_atomic`, `open_tx_sig`, `payer_signature`, `salt`, optional `close_after_hours`, `asset_uid` | buy | **Not available at the moment.** Registers a confirmed deposit of exactly `deposit_atomic`. `payer_signature` is the payer wallet's signature under [the opening text](../payments/mpp-and-x402.md#solana-payment-channels-session--upto). Supply the payer’s public address and at least 10,000 atomic USDC units. The lifetime is 1 to 720 hours and defaults to 168 hours. |
 | `list_payment_channels` | optional `status` | read | Lists your Solana Payment Channels (`open`, `settling`, `closed`) |
 | `get_payment_channel` | `channel_uid` | read | Details and submitted monotonic vouchers for one Solana Payment Channel |
 | `submit_channel_voucher` | `channel_uid`, `nonce`, `cumulative_atomic`, `signature`, optional `resource` | buy | Submits an Ed25519-signed incremental voucher for a Solana Payment Channel |

@@ -44,6 +44,10 @@ chauffeur pay https://sapi.blazium.online/v1/<game_uid>/shop --channel-id ch_123
 
 ## 4. Open and settle Solana Payment Channels
 
+**Not available at the moment:** new channels can't be opened. The other commands work for channels that exist.
+
+`channels open` signs with your local key that this wallet opens the channel for your account, and prints the account.
+
 ```bash
 chauffeur channels open --deposit-cents 500 --scope sapi --game-uid <game_uid> --tx <sig>
 chauffeur channels list --status open

@@ -21,9 +21,9 @@ An agent can create the same link with `create_top_up_link` and hand it to you. 
 USDC top-ups support both the Machine Payments Protocol (`MPP`) and [x402 V2](https://x402.org), so browsers (via wallet/QR), `chauffeur wallet top-up`, and AI agents can add credit with a 1.5% network fee.
 
 - **Over MPP (`create_mpp_top_up` / `pay_with_mpp`):**
-  1. `get_payment_options` lists supported networks (Solana USDC, Tempo `USDC.e`, Stripe SPT, Base USDC) and the 1.5% fee.
-  2. `create_mpp_top_up` with `amount_cents` and `idempotency_key` (no `network`) returns the HTTP `402` `Payment` challenge (`challenge_id`, recipient, mint, and amount).
-  3. Sign or settle the payment on-chain (`solana` or `tempo`) or create a Stripe Shared Payment Token, then call `pay_with_mpp` with `amount_cents`, `authorization`, `payment_signature`, and `idempotency_key` (or submit via `chauffeur wallet top-up --amount-cents ... --method mpp --pay`).
+  1. `get_payment_options` lists supported networks (Solana USDC, Stripe SPT, Base USDC) and the 1.5% fee.
+  2. `create_mpp_top_up` with `amount_cents` and `idempotency_key` (no `network`) returns the HTTP `402` `Payment` challenge (`challenge_id`, recipient, mint, amount, and for Solana the `reference` of your request).
+  3. Pay on Solana with the `reference` in the transfer, or create a Stripe Shared Payment Token, then call `pay_with_mpp` with the same `amount_cents` (not the total with the fee), `authorization`, `payment_signature`, and `idempotency_key` (or submit via `chauffeur wallet top-up --amount-cents ... --method mpp --pay`).
 - **Over x402 V2 (`create_x402_top_up` / `pay_with_x402`):**
   1. `create_x402_top_up` with `amount_cents` (and optionally `network`: `base` or `solana`) returns x402 V2 payment requirements.
   2. Sign a payment for those exact requirements with your wallet, then call `pay_with_x402` with `top_up_id` and `payment_payload`.
@@ -32,4 +32,4 @@ Each top-up expires if it is not paid, and a signed credential or transaction si
 
 ## Problems with a top-up
 
-If a payment went through but no credit appeared, contact [support@blazium.games](mailto:support@blazium.games) with the top-up ID from your wallet transactions.
+If a payment went through but no credit appeared, contact [support@blazium.games](mailto:support@blazium.games) with the top-up ID from your wallet transactions, or with the transaction signature for a USDC transfer. Do not send a transfer again that already left your wallet.
