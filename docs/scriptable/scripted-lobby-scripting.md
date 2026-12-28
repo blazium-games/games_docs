@@ -59,6 +59,44 @@ Define global functions in your lobby pack scripts for the callbacks your game h
 | `_on_backend_result` | `(body)` | Receives backend result body string (`20 ms` budget). |
 | Timer callbacks | `(args)` | Named by `lobby:start_timer(fn_name, delay_sec)`; receives `{ lobby_id = "..." }` with no calling player (`_lobby_get_current()` retrieves the lobby). |
 
+## Keep state in the lobby, not in a variable
+
+All lobbies of a game run in the same script environment. A global variable, or a `local` at the top of the file, is therefore **shared by every open lobby** of the game. It is also lost when the server restarts or loads the script again.
+
+```lua
+-- Wrong: one score for all lobbies of the game
+local score = 0
+
+function on_action(peer, lobby, args)
+    score = score + 1
+    lobby:broadcast("score", { score = score })
+    return { ok = true }
+end
+```
+
+Keep what belongs to a lobby in that lobby:
+
+```lua
+function _on_lobby_created(peer, lobby)
+    lobby:set_data("score", 0)
+end
+
+function _can_peer_action(peer, lobby, action_id)
+    return action_id == "score"
+end
+
+function on_action(peer, lobby, args)
+    local score = (lobby:get_data("score") or 0) + 1
+    lobby:set_data("score", score)
+    lobby:broadcast("score", { score = score })
+    return { ok = true }
+end
+```
+
+- `lobby:set_data` is **public**: players see it in the lobby list. Use it for a score, a round or a map.
+- For a secret, such as a hidden role or a deck of cards, use [`data.lobby`](#persistent-data-scopes-boards-config-and-secrets). It needs the `lobby_data` capability.
+- Variables at the top of the file are fine for things that never change, such as a table of item prices.
+
 ## `peer` and `lobby` objects
 
 ### `peer` (`User`)
