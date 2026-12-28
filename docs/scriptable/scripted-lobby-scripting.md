@@ -254,7 +254,7 @@ A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and 
 
 `create_lobby` can wait before it answers. The player gets the notice `lobby_loading` first, and then exactly one answer. Show "Opening the lobby" until that answer comes, and do not send the call again in the meantime.
 
-`join_lobby` can wait too, when many players of a game join at once and `_can_peer_join` is slow. It has no notice for that, and it also gets exactly one answer.
+Every other call can wait too, such as `join_lobby`, `game_action` and `chat_lobby`, when the callbacks of a game are slow. Calls of a game then wait in one line, so the actions and chat messages of a player keep their order. There is no notice for that, and each call gets exactly one answer.
 
 | Code or notice | When | Time limit | What to do |
 |---|---|---|---|
@@ -262,12 +262,14 @@ A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and 
 | `LOBBY_LOAD_FAILED` | The script is broken, or it took too long to load. | 30 seconds | With `retryable`, try again. Without it, the script has an error: `chauffeur lobby status` and the game's **Lobbies** settings show it. Publish a corrected script. |
 | `SCRIPT_TOO_SLOW` | `_on_lobby_created` was too slow three times in a row: it ran out of its budget or needed 100 ms or more. | No new lobbies of the game for one minute. Open lobbies go on. | Ask players to try again in a minute, and make the callback faster. A newly published script ends the wait at once. |
 | `SCRIPT_TOO_SLOW` at `join_lobby` | `_can_peer_join` was too slow three times in a row, by the same measure. | Nobody new joins a lobby of the game for one minute. Players who are inside stay. | As above, for `_can_peer_join`. |
-| `BUSY` | Too many players of the game wait to create a lobby (64) or to join one (64), or this player already waits, or the turn did not come in time. | 30 seconds | Try again after a few seconds. |
+| `BUSY` | Too many calls to the game wait (1,024, and 64 for each connection), too many players wait to create a lobby (64), this player already waits to create one, or the turn did not come in time. | 30 seconds | Try again after a few seconds. |
 | `CREATE_REJECTED` | `_on_lobby_created` refused the lobby or raised an error. | | Show the message from your script. |
 
 An error that can be gone on the next try has `"retryable": true` in `err`. Other errors do not have the field.
 
 **Find the reason.** `SCRIPT_TOO_SLOW` leaves the entry `script.too_slow` in the lobby history. You see it in the game's **Lobbies** settings, with `chauffeur lobby audit` and with the MCP tool `get_lobby_audit`. It names the slow callback and arrives about two minutes later. While the script stays slow, the entry comes at most once an hour.
+
+**Keep `on_action` and `_can_peer_chat` short.** Other players of your game wait while they run.
 
 **Keep `_on_lobby_created` and `_can_peer_join` short.** Set the start values in `_on_lobby_created` and return. Decide in `_can_peer_join` from values you have already. Build a large map in small steps in `_on_lobby_tick` or in a timer.
 
