@@ -73,7 +73,9 @@ func _ready() -> void:
 		window.open_dialog()
 ```
 
-`is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning. It does not start the addon and does not cover what the new text added, so ask again.
+`is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning and does not cover what the new text added, so ask again. The engine does not ask by itself. Your game has to check this and open the window, as in the example above. With the addon's own window, `BlaziumConsentForm`, the check is `should_ask()`.
+
+A yes to the text of 0.9.155 or newer starts the addon. A yes from an older engine does not.
 
 Blazium Engine 0.9.182 has a new text. It says that performance data can carry the number of the play session. After the update, `is_answer_outdated()` is true once more for players who said yes before. Their old yes still counts for everything that the older text named.
 

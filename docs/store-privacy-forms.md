@@ -71,7 +71,7 @@ Use these answers in App Store Connect under **App Privacy**:
 
 Apple also reads a file inside the app, `PrivacyInfo.xcprivacy`. Blazium Engine 0.9.182 and newer add crash data to it when **Application → Crash Reporter → Enabled** is on. They also add performance data when **Capture Context** or **Detect Hangs** is on. Both are marked as not linked to the player and not used for tracking.
 
-If your game has accounts, set these entries to linked yourself under **Privacy → Collected Data** in the iOS export settings. The export uses your own entries as they are.
+If your game has sign-in and a crash report can be matched to a player's account, turn on **Collected** and **Linked to User** for crash data under **Privacy → Collected Data** in the iOS export settings, choose a purpose there, and give the same answer in App Store Connect. The export uses your own entries as they are.
 
 ---
 
