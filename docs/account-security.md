@@ -72,18 +72,13 @@ If you chose **Skip for now** (or turned the authenticator off), [Settings > Aut
 
 From [Settings > Authenticator app](https://blazium.games/settings/authenticator):
 
-- **Replace the authenticator** (for example, on a new phone) needs your password and a code from the current app. The old app keeps working until you confirm the new one.
-- **Turn off the authenticator** needs your password and a code. Sign-in goes back to emailed codes, your recovery codes stop working, and the choice is recorded as skipped.
+- **Replace the authenticator** (for example, on a new phone) needs your password and a code from the current app or a recovery code. The old app keeps working until you confirm the new one.
+- **Turn off the authenticator** needs your password and an authenticator or recovery code. Sign-in goes back to emailed codes, your recovery codes stop working, and the choice is recorded as skipped.
 - **Generate recovery codes** replaces your recovery codes with 10 new ones.
 
-### Phone not with you? Use an emailed code
+### Phone not with you? Use a recovery code
 
-Wherever an authenticator code is asked for, you can use an emailed code instead:
-
-- **At sign-in:** choose **Email me a code instead** on the authenticator step.
-- **In settings:** choose **Email me a code** before replacing or turning off the authenticator.
-
-The code works for 10 minutes. You can ask for another after 30 seconds. A recovery code works too.
+Wherever an authenticator code is asked for, you can use one of your recovery codes instead. Each works once. An emailed code does not work in place of an authenticator code, at sign-in or in settings.
 
 ## Signed out once
 
@@ -111,9 +106,9 @@ Your timezone sets when daily limits and reports roll over. New accounts take it
 
 **The email with my code didn't arrive.** Check spam and any filters for `@blazium.games`. Wait 30 seconds, then ask for another code. Each new code replaces the last one. Delivery is usually under a minute. If it takes longer, check [status.blazium.games](https://status.blazium.games) for an email delay, or contact [support](https://blazium.games/support).
 
-**The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code or an emailed code.
+**The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code.
 
-**I lost my phone.** Sign in with a recovery code or an emailed code, then replace the authenticator from settings.
+**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code.
 
 **"Too many attempts".** Wait a minute and try again. Sign-in, signup, and code checks are limited per address and per network.
 
