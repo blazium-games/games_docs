@@ -34,7 +34,7 @@ Ask the player before you send a report, and never put a secret in the game or i
 | Android | From Blazium Engine 0.9.155, on Android 11 and newer. See [Android](#android) | Script errors | Blazium Engine or the Godot plugin |
 | macOS | From Blazium Engine 0.9.155. See [macOS](#macos) | Script errors. From 0.9.182 also [runs without a normal end](#runs-without-a-normal-end) | Blazium Engine or the Godot plugin |
 | iOS | From Blazium Engine 0.9.182. See [iOS](#ios) | Script errors | Blazium Engine or the Godot plugin |
-| Stock Godot | With the native extension, on Windows, Linux, macOS and Android. See [Stock Godot](#stock-godot) | Script errors and unclean exits, with the Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) | The [native extension](https://github.com/blazium-games/games_godot) and the Godot plugin |
+| Stock Godot | With the native extension, on Windows, Linux, macOS, Android and iOS. See [Stock Godot](#stock-godot) | Script errors and unclean exits, with the Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) | The [native extension](https://github.com/blazium-games/games_godot) and the Godot plugin |
 | Unity | No | Uncaught C# exceptions in standalone players | [Unity package 2.7.0 or newer](./script-errors.md#unity) with Unity 2021.3 or newer. Requires player consent. |
 | Unreal | Only what you send | Only what you send | `ReportBug` creates a [player bug ticket](./bug-reporter.md). It does not capture crashes. |
 | Defold | Only what you send | Only what you send | `error_event` records an analytics event. It does not create a report on the **Errors** page. |
@@ -46,7 +46,7 @@ For native games without built-in capture, a developer can [send a crash report]
 
 The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.182, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
 
-Build health does not know if a game made with stock Godot has the native extension. It shows `full` for Windows and Linux and `none` for macOS and Android, with and without it.
+Build health does not know if a game made with stock Godot has the native extension. It shows `full` for Windows and Linux and `none` for macOS, Android and iOS, with and without it.
 
 ### Android
 
@@ -134,7 +134,7 @@ For stock Godot, the plugin does this. See [Collect them with stock Godot](./scr
 
 ### Stock Godot {/* #stock-godot */}
 
-The [native extension](https://github.com/blazium-games/games_godot) reports crashes of games made with stock Godot 4.1 to 4.8. It works on Windows x86-64, Linux x86-64 and arm64, macOS and Android. We tested Android in an emulator, not on a real phone yet.
+The [native extension](https://github.com/blazium-games/games_godot) reports crashes of games made with stock Godot 4.1 to 4.8. It works on Windows x86-64, Linux x86-64 and arm64, macOS and Android, and on iOS from Godot 4.2. We tested Android in an emulator and iOS in the simulator, not on a real phone yet.
 
 1. Download the [latest version](https://github.com/blazium-games/games_godot/releases/latest). `blazium_games_godot-<version>.zip` also has the [Blazium Games addon](./engines.md#godot). If you have the addon already, take `blazium_games_native-<version>.zip`.
 2. Unpack it into your project folder and restart the editor.

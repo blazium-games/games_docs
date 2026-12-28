@@ -62,6 +62,8 @@ func _on_web_call_finished(method: String, result: Dictionary) -> void:
 
 Games on Windows and Linux get their answers as before.
 
+`create_lobby()` and `join_lobby()` do not work in a browser game yet. Since 0.9.193 they return the code `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
+
 ### Editor dock
 
 The editor dock Blazium Games previews Scripted API and scripted lobby packs in a sandbox. The function names match the servers. The bodies stay in memory. Publish sends source `.luau` files through `chauffeur` and a deploy key. The dock does not run a pack for players. A deploy key cannot enable a feature.
@@ -104,7 +106,7 @@ When you update to 0.9.149 or newer, delete the file. We exported a small game w
 
 The addon is [blazium-games/games_plugin](https://github.com/blazium-games/games_plugin). Download `blazium_games-<version>.zip` from a release, or copy `addons/blazium_games` from the repository. For Godot 4.1 and 4.2, choose addon 1.13.0 or newer. Extract the archive in the folder containing `project.godot`. Check that `res://addons/blazium_games/plugin.cfg` exists. In **Project → Project Settings → Plugins**, enable **Blazium Games**. Under **General**, set `blazium/game/game_uid` to the App ID. In stock Godot, add a child node of type `BlaziumGames` to your scene to use the addon.
 
-The addon signs in on the login websocket, then uses that session for the lobby and for peer connections. Sign-in and lobbies are described in [Multiplayer](./multiplayer.md). It talks to Blazium over HTTP. It does not ship the native library.
+The addon signs in on the login websocket, then uses that session for the lobby and for peer connections. Sign-in and lobbies are described in [Multiplayer](./multiplayer.md). To create or join a lobby in a browser build, use addon 1.16.0 or newer and read [Lobbies in a Godot browser game](./multiplayer.md#godot-browser). It talks to Blazium over HTTP. It does not ship the native library.
 
 Use `await` for `server_progress`, `request_scoped_token`, `request_chat_token` and `merge_status`. Other progress calls return through a signal. `record_standard_events` sends one event, `session_start`. To send others, call `record_standard_batch` with their names. See [Launch events](./analytics/launch-events.md).
 
@@ -127,7 +129,7 @@ Each [release](https://github.com/blazium-games/games_godot/releases/latest) has
 - `blazium_games_godot-<version>.zip` has the extension and the addon. Take it for a new project.
 - `blazium_games_native-<version>.zip` has only the extension. Take it when you have the addon already, or need only crash reports.
 
-It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android. There is no version for iOS and the web yet, but the addon works there. Set it up with [Crash reports in stock Godot](./crash-reporting.md#stock-godot). Blazium Engine reports crashes by itself and does not need it.
+It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android, and with Godot 4.2 to 4.8 on iOS. There is no version for the web yet, but the addon works there. Set it up with [Crash reports in stock Godot](./crash-reporting.md#stock-godot). Blazium Engine reports crashes by itself and does not need it.
 
 ## Unity
 

@@ -53,7 +53,7 @@ Define global functions in your lobby pack scripts for the callbacks your game h
 | `_on_peer_leave` | `(peer, lobby)` | Runs after a peer leaves or disconnects (already removed from `lobby:get_members()`). |
 | `_on_host_changed` | `(peer, lobby)` | Runs after `_on_peer_leave` when host transfers (`peer` is the new host; not called when the lobby closes). |
 | `_on_lobby_tick` | `(lobby, dt_ms)` | Runs for every scripted lobby on every server tick (`20 ms` execution budget). Also flushes queued broadcasts. |
-| `_can_peer_chat` | `(peer, lobby, msg, meta)` | Runs before broadcasting chat (`msg` up to `256` bytes; `meta` JSON up to `2,048` bytes, nested values arrive as `nil`). Only `true` allows (`false`/`nil`/non-boolean rejects with `CHAT_REJECTED`; script errors fail open). |
+| `_can_peer_chat` | `(peer, lobby, msg, meta)` | Runs before broadcasting chat (`msg` up to `256` bytes; `meta` JSON up to `2,048` bytes, nested values arrive as `nil`). Only `true` allows (`false`/`nil`/non-boolean rejects with `CHAT_REJECTED`; script errors fail open). In a class project the server rejects all lobby chat with `CHAT_REJECTED` and does not run this callback. |
 | `_can_peer_action` | `(peer, lobby, action_id)` | Pre-check before `on_action`. Return `true` to approve, `false`/`nil` to reject (`ACTION_NOT_ALLOWED`), or `{ error, code? }` to return that error. When omitted, only built-in engine ids (`move`, `attack`, `use_item`) continue. |
 | `on_action` | `(peer, lobby, args)` | Handles a client `game_action` (`args = { action_id = "...", params = { ... } }`; runs only while lobby state is `in_game`, except `start_game`). Nested objects/arrays in `args.params` arrive as JSON strings (decode with `system.decode_json`). Return a JSON-serializable table or `{ error = "...", code? = "..." }`. |
 | `_on_backend_result` | `(body)` | Receives backend result body string (`20 ms` budget). |
@@ -61,7 +61,7 @@ Define global functions in your lobby pack scripts for the callbacks your game h
 
 ## Keep state in the lobby, not in a variable
 
-All lobbies of a game run in the same script environment. A global variable, or a `local` at the top of the file, is therefore **shared by every open lobby** of the game. It is also lost when the server restarts or loads the script again.
+All lobbies of a game that run the same version of the script share one script environment. A global variable, or a `local` at the top of the file, is therefore **shared by these lobbies**. It is also lost when the server restarts or loads the script again.
 
 ```lua
 -- Wrong: one score for all lobbies of the game
@@ -250,23 +250,28 @@ end)
 
 A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and no `res.error`.
 
-## When a lobby does not open
+## When a lobby does not open or a player cannot join
 
 `create_lobby` can wait before it answers. The player gets the notice `lobby_loading` first, and then exactly one answer. Show "Opening the lobby" until that answer comes, and do not send the call again in the meantime.
+
+Every other call can wait too, such as `join_lobby`, `game_action` and `chat_lobby`, when the callbacks of a game are slow. Calls of a game then wait in one line, so the actions and chat messages of a player keep their order. There is no notice for that, and each call gets exactly one answer.
 
 | Code or notice | When | Time limit | What to do |
 |---|---|---|---|
 | `lobby_loading` (notice) | The lobby script or the player's stored data is loading. | The answer comes after 30 seconds at the latest for the script. | Wait. |
 | `LOBBY_LOAD_FAILED` | The script is broken, or it took too long to load. | 30 seconds | With `retryable`, try again. Without it, the script has an error: `chauffeur lobby status` and the game's **Lobbies** settings show it. Publish a corrected script. |
-| `SCRIPT_TOO_SLOW` | `_on_lobby_created` was too slow three times in a row: it ran out of its budget or needed 100 ms or more. | No new lobbies of the game for one minute. Open lobbies go on. | Ask players to try again in a minute, and make the callback faster. A newly published script ends the wait at once if nobody is in a lobby of the game. |
-| `BUSY` | Too many players of the game wait for a lobby (64), or this player already waits for one, or the turn did not come in time. | 30 seconds | Try again after a few seconds. |
+| `SCRIPT_TOO_SLOW` | `_on_lobby_created` was too slow three times in a row: it ran out of its budget or needed 100 ms or more. | No new lobbies of the game for one minute. Open lobbies go on. | Ask players to try again in a minute, and make the callback faster. A newly published script ends the wait at once. |
+| `SCRIPT_TOO_SLOW` at `join_lobby` | `_can_peer_join` was too slow three times in a row, by the same measure. | Nobody new joins a lobby of the game for one minute. Players who are inside stay. | As above, for `_can_peer_join`. |
+| `BUSY` | Too many calls to the game wait (1,024, and 64 for each connection), too many players wait to create a lobby (64), this player already waits to create one, or the turn did not come in time. | 30 seconds | Try again after a few seconds. |
 | `CREATE_REJECTED` | `_on_lobby_created` refused the lobby or raised an error. | | Show the message from your script. |
 
 An error that can be gone on the next try has `"retryable": true` in `err`. Other errors do not have the field.
 
-**Find the reason.** `SCRIPT_TOO_SLOW` leaves the entry `script.too_slow` in the lobby history. You see it in the game's **Lobbies** settings, with `chauffeur lobby audit` and with the MCP tool `get_lobby_audit`. It arrives about two minutes later.
+**Find the reason.** `SCRIPT_TOO_SLOW` leaves the entry `script.too_slow` in the lobby history. You see it in the game's **Lobbies** settings, with `chauffeur lobby audit` and with the MCP tool `get_lobby_audit`. It names the slow callback and arrives about two minutes later. While the script stays slow, the entry comes at most once an hour.
 
-**Keep `_on_lobby_created` short.** Set the start values there and return. Build a large map in small steps in `_on_lobby_tick` or in a timer.
+**Keep `on_action` and `_can_peer_chat` short.** Other players of your game wait while they run.
+
+**Keep `_on_lobby_created` and `_can_peer_join` short.** Set the start values in `_on_lobby_created` and return. Decide in `_can_peer_join` from values you have already. Build a large map in small steps in `_on_lobby_tick` or in a timer.
 
 **Slow ticks.** All lobbies of a game share `20 ms` for their ticks in each round. When the time is used up, the other lobbies come first in the next round, and their `dt_ms` includes the time they missed. So use `dt_ms` for movement and countdowns, and do not count ticks.
 
@@ -301,6 +306,7 @@ An error that can be gone on the next try has `"retryable": true` in `err`. Othe
    ```bash
    chauffeur lobby publish --dir .
    ```
+   New lobbies run the new script. An open lobby keeps the script it started with, and that script's `blazium.json`, until it closes. At most three versions of a game run at the same time. A fourth one starts when all lobbies of an older version are closed, and until then new lobbies run the third. A script that does not load changes nothing for open lobbies. Old and new versions use the same stored data at the same time. The new script must be able to read what the old one stored, and the old one what the new one stores.
 3. Check status, active lobbies, data, config, secrets, usage, analytics, and audit logs:
    ```bash
    chauffeur lobby status

@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 sidebar_position: 1.1
-canonical_source_sha256: 751b2b4a8ad0baf157007230394afd4f43632316484f403152176cf622f79046
+canonical_source_sha256: 4e917b64cbc7f2c1424f5c334eb9f0bd5608b123623fe29df40e8a4583e7719f
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: January 1, 2027**
+**Effective Date: January 2, 2027**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -86,7 +86,7 @@ We may refuse service, block a transaction, or close an account to comply with U
 - Creators retain full ownership of their uploaded Content. These Terms do not transfer it to us, to a buyer, or to any other User.
 - By uploading Content, other than private content (below), you grant us a worldwide, non-exclusive, royalty-free,
 sublicensable license to host, reproduce, transcode, cache, display, distribute, and promote the Content in connection with the Service. The license lasts while the Content is on the Service and for any copies United States law requires us to keep.
-- **Private content.** Some of what you give us is not meant for the public: source code that you store privately with us, games and builds that you have not published, debug symbols, work and marks in a class, crash and bug reports, and messages to our support. For this private content, you allow us only what we need to run the Service: to store, copy, back up, check and process it, and to make it available to you and to the people it is meant for, such as your team, your testers, your teachers, or the developer of the game that a report is about. Of our users, only the owner of the game can open its private source code. If the game gets a new owner, that owner can open it with its whole history. Publishing a game or a build does not publish its private source code and gives nobody a right to it. But everything that you put into a build, also source files, goes to the people who get that build. We do not show private content to the public, distribute it to anyone else, or promote it, unless you publish it, share it or agree to it. Our staff and the companies on our [Subprocessors](./subprocessors.md) page may handle it where that is needed to run the Service. This permission ends when the content is deleted, also from our backups, except for copies that United States law requires us to keep. The [Privacy Policy](./privacy-policy.md) says who can see what. Sections 5 and 17 still apply.
+- **Private content.** Some of what you give us is not meant for the public: source code that you store privately with us, games and builds that you have not published, debug symbols, work and marks in a class, crash and bug reports, and messages to our support. For this private content, you allow us only what we need to run the Service: to store, copy, back up, check and process it, and to make it available to you and to the people it is meant for, such as your team, your testers, your teachers, or the developer of the game that a report is about. Of our users, only the owner of the game, and anyone the owner gives an access token to, can open its private source code. If the game gets a new owner, that owner can open it with its whole history. Publishing a game or a build does not publish its private source code and gives nobody a right to it. But everything that you put into a build, also source files, goes to the people who get that build. We do not show private content to the public, distribute it to anyone else, or promote it, unless you publish it, share it or agree to it. Our staff and the companies on our [Subprocessors](./subprocessors.md) page may handle it where that is needed to run the Service. This permission ends when the content is deleted, also from our backups, except for copies that United States law requires us to keep. The [Privacy Policy](./privacy-policy.md) says who can see what. Sections 5 and 17 still apply.
 - You represent and warrant that you have the right to store your Content with us and to distribute what you publish or share, that your Content does not infringe third-party rights, that it is not unlawful, and that it complies with these Terms. You remain liable to rights holders for what you upload and sell (see section 25).
 - You are solely responsible for providing support for your Content, if any.
 - **Storage.** We host your files as-is. We do not promise a particular uptime, region, or retention period, so keep your own copies.
@@ -295,6 +295,17 @@ You will defend and indemnify us and our directors, officers, employees, and age
 - **Force majeure.** We are not liable for failures caused by events outside our reasonable control.
 - **Language.** English controls if a translation conflicts.
 
-## 29. Contact
+## 29. Ads in Games
+
+- **For everyone.** Some games show ads. The advertiser, not Blazium, is responsible for what an ad says and for the website it opens. An ad is not our recommendation. You can report an ad to [support@blazium.games](mailto:support@blazium.games).
+- **Developers choose.** We decide which games can show ads, and such a game shows them only if its developer turns them on. You can stop them at any time. You choose the places, which kinds of ads fit there, the lowest price, and the categories you do not want.
+- **Where ads are not allowed.** School class projects, games about education, and games made for children show no ads, and players who are signed in with an account of a school, a class or a teacher get none. Your game must send us the player's sign-in, or the proof from our website that nobody is signed in. Without it, it gets no ads. You must tell us truthfully if your game is made for children. Adult games get only ads whose advertiser agreed to appear in adult games.
+- **Rules for showing ads.** Show each ad whole and unchanged, mark it as an ad, and keep it away from buttons where people would click it by mistake. Do not make people click, do not reward clicks, do not click ads in your own game, and do not create views or clicks with programs. Report a view only when a person could see or hear the ad: at least half of it for one second, or two seconds of sound or video.
+- **What developers earn.** You get 90% of what the advertiser pays for ads in your game, and we keep 10%. We count each day in UTC and add it to your pending earnings, normally the next day. It becomes available 7 days later. Pending and available ad earnings are treated like those from sales, and the normal cash-out rules and fees apply (sections 9 and 10). We do not pay for test views, for views that break these rules, or for amounts below one cent. You earn nothing from ads that your own advertiser account pays for. If a day was counted wrongly, we may correct it in your balance (section 9).
+- **Advertisers.** We open advertiser accounts by hand. You must be at least 18 years old, or advertise for a company that you are allowed to act for. Every ad is read by our staff before it runs, and again after every change. We may refuse, stop or remove an ad at any time. You must have the rights to everything in your ad, your ad and the website it opens must be honest and legal, and you must tell us where you used generative AI. Not allowed are scams, malware, hate, sexual content, illegal goods, weapons, drugs, tobacco, gambling, and ads that look like messages from a game, a computer or Blazium. Accounts of a school, a class or a teacher cannot advertise. If your account joins a school or class, we stop your ads. What is not used goes back to your ad balance, and the ads do not start again by themselves.
+- **Paying for ads.** Your ad balance is separate from your account balance. It pays only for ads, and cannot be spent on games or cashed out. Today it holds only free ad credit from us, which is never paid out. We do not take card payments for ads yet. When we do, money that you paid by card and did not use can go back to the same card, if you ask us within 180 days after that payment. You set a price for 1,000 views and a budget. We take the budget out of your ad balance when you submit the ad, and what is not used goes back to your ad balance when the ad ends. We do not promise a number of views, clicks or sales. Our count decides.
+- **No personal data.** Ads are never chosen by personal data, and advertisers get only totals. An ad may not try to identify players.
+
+## 30. Contact
 
 Blazium Games is operated by Divine Games, Inc., a California corporation that runs its business from Arizona. If you have any questions or concerns about these Terms, please contact us at [support@blazium.games](mailto:support@blazium.games).

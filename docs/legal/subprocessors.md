@@ -1,7 +1,7 @@
 ---
 title: Subprocessors
 sidebar_position: 6
-canonical_source_sha256: 4ea8e8933ee151b7508db0beac984ae53a34722e77da97acd43d23914db4dc34
+canonical_source_sha256: 11f50a5147681529c2f5f5ba36c2c64c083b5e7fc5b8f942e785b152f3a17a2c
 ---
 
 :::note
@@ -10,14 +10,14 @@ Canonical version: https://blazium.games/subprocessors
 
 # Subprocessors
 
-**Effective Date: January 1, 2027**
+**Effective Date: January 2, 2027**
 
 These are the third-party services that process data on behalf of Divine Games, Inc., which operates Blazium Games.
 We will update this page before adding a new subprocessor.
 
 | Subprocessor | What it does for us | Data involved | Location |
 | --- | --- | --- | --- |
-| DigitalOcean | Cloud hosting, databases, file storage, and content delivery. | All account, game, analytics, and crash data; uploaded files and builds; private Git repositories with their history and large files, and their encrypted backups. | United States |
+| DigitalOcean | Cloud hosting, databases, file storage, and content delivery. DigitalOcean runs its network through Cloudflare, which passes on most requests to our sites and sets a cookie that tells people from bots. We have no account with Cloudflare. | All account, game, analytics, and crash data; uploaded files and builds; private Git repositories with their history and large files, and their encrypted backups. | United States |
 | GitHub | GitHub Actions for our CI, and GitHub Pages for our [documentation](https://blazium-games.github.io/games_docs/). Signing in with GitHub is covered below. | Source code and build logs. | United States |
 | Kit | Receives the form with which you ask us to move a game, and sends the email that asks you to confirm. | Your name, email address, game link, engine and message. | United States |
 | Google Analytics | Site usage statistics. **Only runs if you accept analytics cookies.** | Pages visited, device and browser details, approximate location. | United States |
@@ -27,7 +27,7 @@ We will update this page before adding a new subprocessor.
 | Coinbase (Developer Platform) | Checks and settles USDC payments made with `x402` (`x402 V2` on Base and Solana). | The signed payment from your wallet, including your public wallet address, the amount, transaction signature, and the network. | United States |
 | Solana RPC Providers | Verifies on-chain HTTP 402 (`MPP` / `x402`) transactions, payment channel openings/settlements, and dispatches or confirms direct Solana USDC payouts. | Public wallet addresses, payment channel PDAs, transaction signatures, and token mints. | United States |
 | Valve (Steam Web API) | Checks Steam session tickets and game ownership for games that turn on Steam auth verification, confirms the Steam sign-in when you link Steam, and supplies the public store page when a developer imports a game. | The Steam session ticket a game sends, Steam IDs, the app ID, and the developer's Steamworks Web API key. | United States |
-| Discord | Internal team communication and operational notifications. If you ask us to remove a lost authenticator app and a Discord account is linked to your account, our bot may also send that Discord account a message about each step, and we ask Discord whether it, or a Discord account that you unlinked earlier, has the staff role on our server. | Support tickets and emails to our mailboxes, such as support@blazium.games and dmca@blazium.games, including their full text, with email addresses hidden, and limited details from crash reports and account or payment events. For a lost authenticator app: the user IDs of the Discord accounts that are or were linked to your account, and the text of each message. | United States |
+| Discord | Internal team communication and operational notifications. If you ask us to remove a lost authenticator app and a Discord account is linked to your account, our bot may also send that Discord account a message about each step, and we ask Discord whether it, or a Discord account that you unlinked earlier, has the staff role on our server. | Support tickets and emails to our mailboxes, such as support@blazium.games and dmca@blazium.games, including their full text, with email addresses hidden, and limited details from crash reports and account or payment events. For a lost authenticator app: the user IDs of the Discord accounts that are or were linked to your account, and the text of each message. For the review of ads: the ad and the name of the advertiser account. | United States |
 
 ## What we run ourselves
 
