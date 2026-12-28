@@ -102,7 +102,7 @@ Without a connection, these forms keep up to five reports for up to seven days, 
 
 ### Keep a report without a connection in Blazium Engine
 
-In versions newer than Blazium Engine 0.9.193, `BlaziumGames.report_bug` can keep a report that finds no connection and send it later. This is off by default. To use it:
+In Blazium Engine 0.9.193 and newer, `BlaziumGames.report_bug` can keep a report that finds no connection and send it later. This is off by default. To use it:
 
 1. Turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**.
 2. Tell the player that the report is kept and sent later. The signal `bug_report_finished(result)` says so with `saved`.
@@ -127,7 +127,7 @@ func _on_report_finished(result: Dictionary):
 - **When it is not kept:** `not_saved` has the reason and `not_saved_code` a short name for it, for example `too_many_saved` for a sixth report, `restricted` or `not_standalone`. Both are empty when the setting is off or the service refused the report.
 - **What waits:** `BlaziumGames.saved_bug_report_count()` returns how many reports wait. The signal `saved_bug_report_finished(result)` tells when one of them got its answer. A report that the native library kept has no signal.
 - **What deletes it:** `clear_saved_bug_reports()` and `BlaziumGames.delete_my_data()`. When a new version of your game turns the setting off, the reports that wait are deleted at the next start.
-- **In a restricted session,** for example in a school, no report is kept, and one that already waits is not sent until the restriction ends. If your game ships the native library, use version 2.4.16 or newer.
+- **In a restricted session,** for example in a school, no report is kept, and one that already waits is not sent until the restriction ends. This is different in a game with the native library: in 0.9.193 the library can still send a report that already waits. Leave the setting off in games for schools and children.
 - **Not in the browser,** and with the native library not in a game that the launcher started.
 
 ## File a report without signing in
