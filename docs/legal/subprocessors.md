@@ -1,6 +1,7 @@
 ---
 title: Subprocessors
 sidebar_position: 6
+canonical_source_sha256: df9211652065b80b85b203ab27ac56482de77e7815bd42b02b7f90c8a546d4fe
 ---
 
 :::note
@@ -21,7 +22,7 @@ We will update this page before adding a new subprocessor.
 | Kit | Receives the form with which you ask us to move a game, and sends the email that asks you to confirm. | Your name, email address, game link, engine and message. | United States |
 | Google Analytics | Site usage statistics. **Only runs if you accept analytics cookies.** | Pages visited, device and browser details, approximate location. | United States |
 | Google STUN server | Part of the browser fingerprint used for visit analytics. **Only contacted if you accept analytics cookies.** | Your IP address, as seen by Google's server. | United States |
-| Stripe | Card payments (Checkout), sales tax calculation (Stripe Tax), refunds, disputes, Machine Payments Protocol (`MPP`) and USDC payment records, and payouts to developers through Stripe Connect and Stripe Global Payouts (USD and Crypto). | Email address, display name, an internal account ID, billing address, payment details (entered on Stripe's pages, never sent to us), purchase and top-up amounts, crypto payout wallet addresses when Stripe Crypto payouts are enabled, and for developers the identity, tax, and bank details Stripe Connect collects. For balance purchases with no billing address, your IP address is used to estimate tax. | United States |
+| Stripe | Card payments (Checkout), sales tax calculation (Stripe Tax), refunds, disputes, Machine Payments Protocol (MPP) and USDC payment records, and payouts to developers through Stripe Connect and Stripe Global Payouts (USD and Crypto). | Email address, display name, an internal account ID, billing address, payment details (entered on Stripe's pages, never sent to us), purchase and top-up amounts, crypto payout wallet addresses when Stripe Crypto payouts are enabled, and for developers the identity, tax, and bank details Stripe Connect collects. For balance purchases with no billing address, your IP address is used to estimate tax. | United States |
 | PayPal | Sends the PayPal cash-outs that developers choose. Our staff send each one from our PayPal account. | The developer's PayPal email address and the amount. | United States |
 | Coinbase (Developer Platform) | Checks and settles USDC payments made with `x402` (`x402 V2` on Base and Solana). | The signed payment from your wallet, including your public wallet address, the amount, transaction signature, and the network. | United States |
 | Solana / Tempo RPC Providers | Verifies on-chain HTTP 402 (`MPP` / `x402`) transactions, payment channel openings/settlements, and dispatches or confirms direct Solana USDC payouts. | Public wallet addresses, payment channel PDAs, transaction signatures, and token mints. | United States |

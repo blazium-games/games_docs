@@ -75,6 +75,8 @@ func _ready() -> void:
 
 `is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning. It does not start the addon and does not cover what the new text added, so ask again.
 
+Blazium Engine 0.9.182 has a new text. It says that performance data can carry the number of the play session. After the update, `is_answer_outdated()` is true once more for players who said yes before. Their old yes still counts for everything that the older text named.
+
 **With an older addon or engine,** the addon keeps its own copy of the answer. A game that uses both must pass the answer on:
 
 ```gdscript

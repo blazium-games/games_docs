@@ -132,7 +132,7 @@ These routes need a developer login. Reading needs `mcp:analytics.read` and chan
 | `GET /schemas/versions` | The last ten versions |
 | `POST /schemas/versions/{uid}/restore` | Go back to a version. Takes `dry_run` |
 | `GET /events`, `GET /events/{event_name}` | Results. Takes `days`, `build` and `origin` |
-| `GET /refusals` | What was refused, with `message` and `fix`. Takes `days`, `build`, `origin` (default `all`) and `kind` (`event`, `crash`, `bug` or `metric`) |
+| `GET /refusals` | What was refused, with `message` and `fix`. Takes `days`, `build`, `origin` (default `all`) and `kind` (`event`, `crash`, `error`, `bug` or `metric`) |
 | `GET /today`, `GET /setup` | Today by hour, and the setup check |
 
 `GET /api/v1/private/games/{game}/events` lists single events, newest first. It takes `event`, `build`, `platform`, `origin`, `sent_via`, `session`, `player`, `from`, `to` and `limit` (at most 200). Here `origin` is `all` unless you set it. Send `next` from the answer as `before` to read older events. With `own_first=1` your own runs are in `own_runs`. Without `from`, a search by session, player, platform or `sent_via` covers the last seven days.

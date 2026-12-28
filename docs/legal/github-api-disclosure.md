@@ -1,6 +1,7 @@
 ---
 title: GitHub API disclosure
 sidebar_position: 3
+canonical_source_sha256: 97c7b3dc5d3396bde6264ae7996b86fac1f7226b37c7d0e7c53aeffe0712ffef
 ---
 
 :::note

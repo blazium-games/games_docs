@@ -12,7 +12,11 @@ A Web export from the Blazium Engine runs on game portals as it is. The player's
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
 - **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
-- **WeChat, Douyin and TikTok mini games:** only for first tests, from Blazium Engine 0.9.155. A game exports, starts, draws and reacts to a touch. These parts do not work yet: sound, saves in `user://`, `HTTPRequest` and `WebSocket`, and the on-screen keyboard. We tested this with a stand-in, not in the real apps. In 0.9.149 and older the export stops with an error.
+- **WeChat, Douyin and TikTok mini games:** from Blazium Engine 0.9.182. A game exports, starts, draws, reacts to touch, plays sound, keeps its saves, reaches a server and takes text from the keyboard. We tested this with a stand-in for the platforms, not in the real apps. In 0.9.155, a game only starts, draws and reacts to touch. In 0.9.149 and older the export stops with an error.
+    - **Size:** WeChat and TikTok allow 30 MB for the whole exported folder, and Douyin 20 MB. About 10 MB of that is the engine. The export warns you when the folder is too large.
+    - **Saves:** WeChat allows 200 MB for each game. We found no number for Douyin and TikTok mini games. The saves are on the device of the player and are gone when the player removes the game or clears its data.
+    - **Servers:** register the address of your server with the platform first. WeChat accepts only `https://` and `wss://` addresses, and Douyin accepts only `https://` for requests. WeChat allows 10 requests and 5 WebSocket connections at the same time.
+    - **Keyboard:** the player types into a line that the platform shows above its keyboard. Text in a password field is readable there.
 
 You need a developer account on the portal, and you upload the game there by hand.
 
@@ -506,6 +510,25 @@ func _on_youtube_result(json: String) -> void:
 - Call `save_data` only after `load_data` has answered.
 - Up to engine 0.9.149, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
 
+**Ads** need Blazium Engine 0.9.182 or newer. YouTube allows no ads of other services in a Playable.
+
+```gdscript
+func _on_extra_life_pressed() -> void:
+	YouTube.request_rewarded_ad("extra-life")
+
+
+# Call this from _on_youtube_result().
+func _on_ad_answer(answer: Dictionary) -> void:
+	if answer.method == "requestRewardedAd" and answer.payload.get("rewarded", false):
+		lives += 1
+	elif answer.method == "requestInterstitialAd":
+		get_tree().paused = false # Go on with the next level here.
+```
+
+- Ask for a rewarded ad only when the player wants one, and let the player go on without it. Always use the same text for the same reward, and put no data about the player in it.
+- Call `request_interstitial_ad()` only at a break, for example between two levels. Go on with the game after every answer, also after an error. Give no reward for it, because YouTube does not tell whether it showed an ad.
+- Only some players see ads. To turn the kinds of ads on or off, use YouTube's developer portal.
+
 ### Discord Activities
 
 Enter the **Client ID** of your Discord app in the preset. Host the exported folder on HTTPS and add its address under **URL Mappings** in the Discord Developer Portal.
@@ -528,5 +551,20 @@ Meta must approve your company before the launch. Then upload the exported folde
 
 - Facebook no longer gives games the player's name and photo, so `get_player_name()` and `get_player_photo()` are empty.
 - Up to engine 0.9.149, `paused` and `resumed` are never sent, and the loading screen of Facebook closes before the game is downloaded.
+
+## 6. Settings and code for one platform
+
+A game from one of the export presets knows its platform by the name of the preset in small letters: `discord`, `youtube`, `telegram`, `reddit`, `newgrounds`, `crazygames`, `poki`, `meta`, `gamedistribution`, `betacade`, `playgama`, `wechat`, `douyin` or `tiktok`. The last three also have the name `minigame`.
+
+Use the name in your code:
+
+```gdscript
+if OS.has_feature("youtube"):
+	$ShareButton.hide()
+```
+
+Or add it to a project setting, such as `analytics/enabled.reddit=false` in `project.godot`. The setting then counts only on that platform.
+
+Up to engine 0.9.155, the game does not know these names by itself. Write the name into **Custom Features** of the export preset, for example `reddit`. You can leave it there after an update.
 
 Official documentation: [Kongregate](https://docs.kongregate.com/docs/javascript-api), [Y8](https://docs.y8.com/sdk/intro/), [Armor Games](https://developers.armorgames.com/docs/introduction/overview/), [Poki](https://developers.poki.com/guide), [CrazyGames](https://docs.crazygames.com/), [Arkadium](https://arkadiumsdk.z19.web.core.windows.net/docs/getting-started), [Newgrounds.io](https://www.newgrounds.io/help/), [GameMonetize](https://gamemonetize.com/sdk), [Lagged](https://lagged.dev/sdk), [GameDistribution](https://gamedistribution.com/developers/faq/), [Playgama](https://wiki.playgama.com/), [GamePush](https://docs.gamepush.com/), [YouTube](https://developers.google.com/youtube/gaming/playables/reference/sdk), [Discord](https://docs.discord.com/developers/activities/overview), [Telegram](https://core.telegram.org/bots/webapps), [Facebook](https://developers.facebook.com/documentation/games/sdk-reference/v8.0).

@@ -7,6 +7,7 @@ canonical_source_sha256: b2522be511228d93710c1e0f10a06793084207f17ba709704faeda8
 :::note
 Canonical version: https://blazium.games/privacy-policy
 :::
+
 # Privacy Policy
 
 **Effective Date: December 30, 2026**

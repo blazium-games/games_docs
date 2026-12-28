@@ -103,7 +103,7 @@ A refund is a human action on the Library page of the website. `request_refund` 
 | `pay_with_mpp` | `amount_cents`, `authorization`, `payment_signature`, `idempotency_key` | buy | Submits a signed MPP `authorization` or x402 `payment_signature` to settle a top-up |
 | `create_x402_top_up` | `amount_cents`, `network` | buy | x402 V2 payment requirements for a USDC top-up (`base` or `solana`) |
 | `pay_with_x402` | `top_up_id`, `payment_payload` | buy | Submits the signed x402 payment |
-| `open_payment_channel` | `channel_pda`, `mint`, `escrow_ata`, `deposit_atomic`, `open_tx_sig`, `salt`, optional `close_after_hours`, `asset_uid` | buy | Registers a funded Solana Payment Channel after on-chain confirmation |
+| `open_payment_channel` | `channel_pda`, `payer_pubkey`, `deposit_atomic`, `open_tx_sig`, `salt`, optional `close_after_hours`, `asset_uid` | buy | Registers a confirmed deposit. Supply the payer’s public address and at least 10,000 atomic USDC units. The lifetime is 1 to 720 hours and defaults to 168 hours. |
 | `list_payment_channels` | optional `status` | read | Lists your Solana Payment Channels (`open`, `settling`, `closed`) |
 | `get_payment_channel` | `channel_uid` | read | Details and submitted monotonic vouchers for one Solana Payment Channel |
 | `submit_channel_voucher` | `channel_uid`, `nonce`, `cumulative_atomic`, `signature`, optional `resource` | buy | Submits an Ed25519-signed incremental voucher for a Solana Payment Channel |
