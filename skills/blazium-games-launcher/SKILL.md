@@ -8,7 +8,7 @@ license: MIT
 
 The download is https://blazium.games/app. The version, platforms, filenames, sizes, and checksums come from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 (`BlaziumLauncher-Setup-<version>.exe`) and Linux x86_64 (`blazium-games_<version>_amd64.deb`). macOS is not supported. There is no arm64 launcher package. The Linux package is a `.deb` only.
 
-This is not BlaziumHub. `blazium://install`, `blazium://game`, `blazium://buy`, and chat links open this program. No account is required to download. Sign in inside the app. The website Library lists owned games. The app installs and launches them. An installed app updates itself from the catalog.
+This is not BlaziumHub. `blazium://install`, `blazium://game`, `blazium://buy`, and chat links open this program. No account is required to download. Sign in inside the app. The website Library lists owned games. The app installs and launches them. On Windows, an installed app updates itself from the catalog. On Linux, it tells you about a new version, and you download and install the new `.deb`.
 
 Windows: run the signed setup. Linux: `sudo apt install ./blazium-games_<version>_amd64.deb`.
 
