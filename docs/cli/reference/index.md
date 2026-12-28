@@ -22,6 +22,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 |------|----------|
 | [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
 | [Upload login](./login.md) | `login`, `logout` |
+| [Game repositories](./game-repositories.md) | `auth`, `repo` |
 | [Symbols](./symbols.md) | `symbols` |
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
