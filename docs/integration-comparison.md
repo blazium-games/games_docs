@@ -14,6 +14,8 @@ The version above each table identifies the source reviewed. Versions beside ind
 
 For a lobby, check both the lobby and chat rows. If you need cloud saves, check whether your game has to supply a Scripted API route. For crashes, distinguish native dumps, unclean exits and script errors. They capture different failures.
 
+On a small screen, swipe across each table to see the tests and limitations.
+
 ## Blazium Engine
 
 [Blazium Engine 0.9.182][mx-e]
@@ -132,7 +134,7 @@ For a lobby, check both the lobby and chat rows. If you need cloud saves, check 
 
 [Defold 1.2.0][pc-d]
 
-Prefix the calls below with `blazium.`.
+For example, call `blazium.games.start_login` to begin sign-in.
 
 | Feature | Call or support | Test coverage |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ The browser adapters for Blazium Engine, Unity, Unreal and Defold were checked a
 - **Native Godot extension.** [0.1.0][mx-native-first] introduced the native launcher interface on Windows and Linux x86-64, crash reporting and a separate server helper. The 0.1.1 combined ZIP includes addon 1.13.0. “Via addon” means the GDScript addon implements that feature. Its tests do not establish native support. A crash dump, an unclean exit and an error caught by a web page provide different evidence.
 - **Web.** [1.2.0][mx-early-w] already routed the listed web calls, including `player.event` and `cloudSave.save`. The latter calls the game's `profile` script. Your game must supply the logic for saving and reading data. These checks do not prove persistence. The play page supplies the sign-in prompt and browser failure reporting.
 
-Unity and Unreal numbers in cells show the earliest published tag inspected with that API ([Unity 2.0][pc-u0], [2.3][pc-u3], [Unreal 2.0][pc-e0], [2.3][pc-e3]). They do not establish that today's tests passed on older releases. Defold exposed some Lua names in [1.0.0][pc-d0] before the [native library corrections][pc-d1] and [socket and Scripted API changes][pc-d2]. Its HTML5 host and native libraries differ. In 1.2.0, use the desktop library for sign-in and a signed-in session for room creation. Prefix Defold calls with `blazium.`.
+Unity and Unreal numbers in cells show the earliest published tag inspected with that API ([Unity 2.0][pc-u0], [2.3][pc-u3], [Unreal 2.0][pc-e0], [2.3][pc-e3]). They do not establish that today's tests passed on older releases. Defold exposed some Lua names in [1.0.0][pc-d0] before the [native library corrections][pc-d1] and [socket and Scripted API changes][pc-d2]. Its HTML5 host and native libraries differ. In 1.2.0, use the desktop library for sign-in and a signed-in session for room creation.
 
 The linked CI runs passed for [Unity][pc-uci], [Unreal][pc-eci] and [Defold][pc-dci]. Unreal CI checked source contracts only. The linked Unreal editor tests are separate test definitions. A route or binding test checks the request a plugin makes. It cannot establish that a player was granted a licence, a score persisted or a message arrived.
 
