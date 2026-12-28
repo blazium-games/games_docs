@@ -14,6 +14,12 @@ The public repository has [web/blazium-sdk.js](https://github.com/blazium-games/
 
 Leave `blazium-sdk.js` out of the game zip. The play origin only allows that same-origin script. [BlaziumLauncher](./storefront/desktop-app.md) does not install a browser pack. A desktop game uses the [native SDK](./sdk.md) instead.
 
+## Updating a browser game
+
+The play page supplies the bridge. Remove any older copy from the game and reload the page to pick up the new one. Check `window.Blazium.version`. If you use the optional JavaScript wrapper, update that dependency in your project too. Keep the same game origin and App ID. Clearing site data removes saved answers and queued events.
+
+If the game requires consent, configure analytics with `require_consent: true` before tracking. Read `analytics.getState` after configuration. Keep a saved refusal. If the bridge has no saved answer and the game kept its own, restore it with `analytics.setConsent`. An older yes to analytics does not give permission for play sessions. Keep your own draft reports until the player sends or discards them.
+
 ## Calls
 
 `window.Blazium` exposes `version`, `godotCall(method, paramsJson, callback)`, `godotOnEvent(callback)`, `getInitDataJson()`, and `getServerNowMs()`. `paramsJson` is a JSON string or an object. The callback receives one JSON string. `godotOnEvent` receives `(name, json)`.

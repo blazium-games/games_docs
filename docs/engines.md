@@ -10,6 +10,8 @@ description: Blazium Engine, Godot, Unity, Unreal, Defold, and Phaser bindings f
 
 [Compare features and tests across seven game integrations](./integration-comparison.md).
 
+[Try a Godot project in Blazium and return to Godot](./godot-round-trip.md).
+
 A Blazium Engine game uses the public `BlaziumGames` singleton. A game on Godot, Unity, or Unreal uses the binding for that engine. The Godot addon is a different object and does not load the native library. The private launcher host is the class `Blazium`, and it is not part of the public engine.
 
 | Engine | Package | Download |
@@ -112,6 +114,10 @@ The `BlaziumSapi` node calls the game's [Scripted API](./scripted-api.md) logic 
 
 Inside a Discord activity, the addon proxies login, lobby, API, and Scripted API calls.
 
+**Updating the addon.** Back up the project and close the editor. Move the old `addons/blazium_games` folder outside the project before extracting the new one. Keep any changes you made there separately. Check for one copy of `plugin.cfg` for this addon. Keep `project.godot`, the App ID, the user data directory and the player's files under `user://`. Reopen the project and check that the plugin is enabled. If you already have the addon, choose the native-only ZIP when adding the extension.
+
+For a game that requires consent, turn on `blazium/analytics/require_user_consent` before the first launch. Check `form.should_ask(games)` before opening the consent form. A refusal stays in place. A previous yes may need a new answer when the text covers more data. If your game kept its own answer before the addon offered consent, restore it before starting analytics. Do not mark it as agreement to a newer notice.
+
 ### Native extension {/* #godot-native-extension */}
 
 **Take the addon for sign-in, lobbies, analytics, script errors and bug reports. Add the [native extension](https://github.com/blazium-games/games_godot) when you want reports of native crashes.** The extension also checks players on your dedicated server and has tools for Luau scripts in the editor. It does not replace the addon.
@@ -145,12 +151,18 @@ In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `T
 
 `ReportBug` always sends the in-game report. An empty build id and an empty screenshot path omit those parts. The screenshot path check lives in the engine host, not in the plugin. This plugin does not proxy a Discord activity.
 
+### Updating an existing project
+
+Close Unreal Editor and back up the project. Move the old `Plugins/BlaziumGames` folder outside the project, then copy the new folder from the release ZIP into its place. Check that you have a single `Plugins/BlaziumGames/BlaziumGames.uplugin`. Keep your project's `Config` and `Saved` folders. Rebuild for your Unreal version and package to an empty output folder so a library copied by hand for 2.0.0 cannot shadow the bundled one. Put your existing `game.blaze` beside the packaged game executable, keep the game UID and consent requirement, and update the build ID.
+
+Version 2.0.0 handed events and reports to the native library. If your game kept its own drafts or event queue, keep that storage separate from the plugin. Updating the plugin does not import those files. Test the update offline with a saved refusal and a waiting report. Check that the refusal still applies before reconnecting. Keep report submission separate from permission to record gameplay.
+
 ## Defold
 
 Use the [Blazium Games native extension](https://github.com/blazium-games/games_defold) with [official Defold](https://defold.com/). If you used an engine with Blazium built in, switch to the official editor and remove the old engine override and any copied Blazium sources first. Loading both copies can register the same Lua functions twice.
 
 1. Copy the link to [blazium-games.zip for v1.2.0](https://github.com/blazium-games/games_defold/releases/download/v1.2.0/blazium-games.zip) or choose another version from [the extension releases](https://github.com/blazium-games/games_defold/releases). Keep the version pinned so everyone on the team builds with the same files.
-2. In `game.project`, open **Project → Dependencies**, click **+**, paste the link and save.
+2. In `game.project`, open **Project → Dependencies**. For a first install, click **+** and paste the link. For an update, replace the existing Blazium link in its current slot. Keep one copy, save and keep the same App ID and save directory so the game can find previous answers, queued events and any reports waiting to be sent.
 3. Choose **Project → Fetch Libraries**. Check that `blazium_games` appears in the project. Build the game with an internet connection so Defold can compile the [native extension](https://defold.com/manuals/extensions/).
 4. Add this check to a script attached to a game object in the collection that loads at startup. Run the game and check the console for the assertion message. If you already have an `init` function, add just the assertion inside it.
 

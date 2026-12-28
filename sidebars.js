@@ -185,6 +185,7 @@ const sidebars = {
       link: { type: 'doc', id: 'engines' },
       items: [
         'integration-comparison',
+        'godot-round-trip',
         {
           type: 'category',
           label: 'MCP',
