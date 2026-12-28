@@ -46,11 +46,7 @@ Every analytics report is free on every plan. The plan only sets how far back yo
 
 | Engine or language | How it sends events | Keeps unsent events and tries again |
 |---|---|---|
-<<<<<<< Updated upstream
 | Godot 4.1 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 or newer. Godot 4.1 and 4.2 need 1.13.0 or newer | Yes, on disk |
-=======
-| Godot 4.3 or newer, and Blazium Engine | [Blazium Games addon](https://github.com/blazium-games/games_plugin/releases) 1.3.0 or newer. Godot 4.1 and 4.2 need 1.13.0 | Yes, on disk |
->>>>>>> Stashed changes
 | Browser games | `window.Blazium`, which is already in the page of a game on Blazium Games | Yes, unless the browser blocks storage |
 | Unity | [`BlaziumAnalytics`](./first-event.md#unity) in the Unity package 2.6.0 or newer, on every platform | Yes, on disk. In a browser game the page does it |
 | Unreal | `FBlaziumApi` in the plugin 2.5.0 or newer, on Windows, Linux and in browser games. On other platforms an HTTP request from your code | Yes, on Windows and Linux and in browser games |
