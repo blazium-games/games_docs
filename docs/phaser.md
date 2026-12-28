@@ -12,9 +12,29 @@ Phaser is an official web player engine. A Phaser game plays in the browser. Pla
 
 ## Upload
 
+Copy the exported game into a folder called `web`. Check that `web/index.html` and all the scripts and assets it loads are there. The example uses Phaser 3.90.0. Replace it with the version in your game.
+
+From the folder containing `web`, use [chauffeur](./cli/index.md#install) to list the files locally.
+
+```bash
+chauffeur setfiles --files ./web --os web --arch wasm32 --version 1.0.0
+```
+
+In `addfiles.yml`, put these lines under `asset` at the same indentation as `arch`. Keep the generated `files` list.
+
+```yaml
+web_engine: phaser
+web_version: "3.90.0"
+web_variant: browser
+```
+
+When you are ready to upload, [set the deploy key](./cli/authentication.md) for this game and run the following command from the same folder.
+
 ```bash
 chauffeur addfiles --asset addfiles.yml
 ```
+
+Wait for the scan to pass, [promote the build to stable](./storefront/builds-and-reports.md#release-channels) and [enable the web player](./web-player.md).
 
 `addfiles.yml` sets `os: web`, `arch: wasm32`, `web_engine: phaser`, `web_version` to the Phaser version you ship (3.60 or newer, including 4.x), and `web_variant: browser`. Quote a numeric `web_version`. The zip has exactly one `index.html` at its root, plus the scripts and assets the page loads. The older triple `web` / `1` / `phaser` still uploads. A plain page that is not Phaser is `web` / `"1"` / `custom`.
 

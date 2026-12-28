@@ -58,7 +58,7 @@ If the DLL is missing, `BlaziumApi.Init` and `BlaziumGameServer.Init` return `Fa
 
 ## Configure `game.blaze`
 
-UTF-8 JSON beside the player executable. The library checks the working directory only when the executable directory has no file. Unity does not write this file. The schema allows no other keys. `game_uid` is the project id on blazium.games, the same value as `BLAZIUM_GAMES_APP_ID`.
+UTF-8 JSON beside the player executable. The library checks the working directory only when the executable directory has no file. Unity does not write this file. The example shows the one required key. Check the [optional settings](./engines.md#gameblaze) against your library version. `game_uid` is the project id on blazium.games, the same value as `BLAZIUM_GAMES_APP_ID`.
 
 ```json
 {
@@ -69,6 +69,8 @@ UTF-8 JSON beside the player executable. The library checks the working director
 ## Initialize
 
 Add one `BlaziumTick` to one object. It calls `RunCallbacks` from `Update`. Do not also call `RunCallbacks` every frame.
+
+For a desktop client, create a MonoBehaviour script named `GameStartup.cs` and attach it to the same object in the first scene. Put `using UnityEngine;` and `using Blazium.Games;` at the top of the file. Paste the code below inside `void Start()` in the `GameStartup` class. The default launcher mode needs a signed-in player with access to the game. The separate **Client** sample creates a lobby and sends a bug report after sign-in, so leave it out of this scene.
 
 Do not call `BlaziumApi.Init` and `BlaziumGameServer.Init` in the same process. The second call returns `FailedGeneric` and the error `Do not call client init and dedicated-server init in the same process.`
 

@@ -10,7 +10,9 @@ The reporter is off until you turn it on for that game. A Blazium Engine game fi
 
 ## Turn it on
 
-On the listing's **Edit -> Webhooks** tab (under **In-game bug reporter**), or with `set_bug_reporter`:
+Open **Edit → Webhooks → In-game bug reporter** on the listing. Turn on **Accept player reports**, check **Daily cap per player** and click **Save bug reporter**. Look for **Enabled** on the card.
+
+To set this up with `set_bug_reporter`, use these fields:
 
 - `enabled`
 - `daily_cap`, from 1 to 10000, default 10. The store route and the in-game route share this cap, per game and per reporter.

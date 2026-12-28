@@ -87,7 +87,9 @@ Source builds can print a development version. Use the Git tag above to identify
 
 ## Quickstart
 
-Get a deploy key from your game's edit page (**Deploy keys** tab) and export it, then:
+For this Windows example, export the game into `export/windows` inside an empty working folder. Include the executable and all files it needs. Open a terminal in the working folder. Use a new version number throughout if you already uploaded 1.0.0.
+
+The owner must verify their email before upload. Get a deploy key from **Edit → Deploy keys** and follow [Authentication](./authentication.md) to set the two variables in your shell. The example below uses Bash. Steps 2 and 4 only write local files. Step 3 registers a build and step 5 uploads the files.
 
 ```bash
 export BLAZIUM_ACCESS_TOKEN=...   # access token; it stays on the Deploy keys tab
@@ -104,7 +106,7 @@ Add release notes before step 3 with `chauffeur addchangelog --title "Launch" --
 
 `build` and `addfiles` print the `build_id` as `BLAZIUM_GAMES_BUILD_ID`. Put it in your game's crash reporter settings (see [Crash reporting](../crash-reporting.md)) and upload the build's [debug symbols](./symbols.md).
 
-The game owner's email must be verified before any upload is accepted.
+Open **Edit → Builds** and check the version and files. To make the build available on stable, wait for a clean scan and [promote the build](../storefront/builds-and-reports.md#release-channels) to **stable**. Uploading with a deploy key leaves the current stable build in place.
 
 ## Global flags
 

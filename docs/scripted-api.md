@@ -22,6 +22,8 @@ A logic can also answer sub-paths, `https://sapi.blazium.online/v1/{game_uid}/{l
 
 Blazium also has ten ready-made [features](./scripted-api-features.md) (daily rewards, a wheel, chests, quests, boards, competitions, a wallet, lives, ranks and a session start) that the game owner turns on one at a time.
 
+To try one script offline, install [chauffeur](./cli/index.md#install) and put the [games_sapi Linux binary](https://github.com/blazium-games/games_sapi/releases) on your `PATH` as `games_sapi`. On Windows, run both tools inside WSL. Create an empty `my-pack` folder and save just the [hello example](#write-a-pack) as `my-pack/hello.luau`. Skip ahead to [Test locally](#test-locally). You only need to turn on the service when you are ready to publish.
+
 ## Turn it on
 
 Open the game in the editor and choose the **Scripted API** tab. Turn it on, and choose whether logic marked `auth = "anonymous"` may run without a signed-in player. Add the browser origins of any web page that calls it directly, such as `https://example.com`. The web player and Discord activities do not need an origin.
@@ -149,15 +151,26 @@ A token stops working when the login session it came from is signed out or expir
 
 ## Test locally
 
-`chauffeur sapi validate` and `chauffeur sapi test` run the same engine on your machine, and `chauffeur sapi dev` tries the pack on a channel of the live game:
+Save this test as `my-pack/hello.test.luau` beside `hello.luau`.
+
+```lua
+return {
+    hello_world = function()
+        local r = t.call("hello", { method = "GET" })
+        t.eq(r.status, 200)
+        t.eq(r.body.hello, "world")
+    end,
+}
+```
+
+From the folder containing `my-pack`, run both local checks. With only these two files, look for one passing test. If `validate` reports that Luau was not compiled, check the path to `games_sapi` before continuing.
 
 ```bash
 chauffeur sapi validate --dir my-pack --plan free
 chauffeur sapi test --dir my-pack
-chauffeur sapi dev --dir my-pack --channel beta
 ```
 
-`validate` checks the pack against a plan's limits. `test` runs every `*.test.luau` file:
+`validate` checks the pack against a plan's limits. `test` runs every `*.test.luau` file. Only add this next test if your pack also contains `submit_score.luau`.
 
 ```lua
 -- scores.test.luau
@@ -170,11 +183,19 @@ return {
 }
 ```
 
-`dev` checks the pack, publishes it with your game's deploy key, and activates it on the channel you name, so players on that channel get it. Name a release channel meant for testing, such as `beta`. It writes real data to the game's store for that channel, and you call it at `https://sapi.blazium.online/v1/{game_uid}/{logic}` like any published pack. There is no local server, port, test token or in-memory data.
-
 `validate` and `test` use a `games_sapi` Linux binary that you supply with `--binary`, `SAPI_BINARY`, or `PATH`; chauffeur does not download one. The CI-tested binary is published as a `sha-<commit>` release of `blazium-games/games_sapi`. On Windows, run chauffeur inside WSL to use it.
 
 ## Publish
+
+### Try a live channel
+
+`dev` checks the pack, publishes it with your game's deploy key, and activates it on the channel you name, so players on that channel get it. Name a release channel meant for testing, such as `beta`. It writes real data to the game's store for that channel, and you call it at `https://sapi.blazium.online/v1/{game_uid}/{logic}` like any published pack. There is no local server, port, test token or in-memory data.
+
+```bash
+chauffeur sapi dev --dir my-pack --channel beta
+```
+
+### Publish a version
 
 Publishing uses the game's [deploy key](./deploy.md):
 

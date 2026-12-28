@@ -19,7 +19,7 @@ A game identifies itself with two values. Neither is a secret, so both can ship 
 | `X-App-Id` | The app ID (game uid) |
 | `X-Build-Id` | The build's `build_id`, or the `external_id` you registered for that target |
 
-Copy both from your listing's **Edit -> Builds** tab. They are also in the upload response, `get_deploy_info` and `list_game_builds`. If you use an `external_id` such as a version or a commit, send the original `os`, `arch` and `channel` with each report, so the service can find the right build. The report is stored under that build's `build_id`.
+Open **Edit → Builds** on the listing. Under **Crash reports**, copy **App ID**. Under **Uploaded builds**, choose **Manage** on the build you are testing and copy **Build ID**. If the list is empty, [register a build](./cli/index.md#quickstart) first. Both IDs are also in the upload response, `get_deploy_info` and `list_game_builds`. If you use an `external_id` such as a version or a commit, send the original `os`, `arch` and `channel` with each report, so the service can find the right build. The report is stored under that build's `build_id`.
 
 A build that is not registered to that app is refused with `4030`. Every OS, arch and channel is its own build.
 
