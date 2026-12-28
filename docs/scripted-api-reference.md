@@ -26,7 +26,7 @@ Inside a Discord activity the same path is under `https://{applicationId}.discor
 | `X-Sapi-User` | With `X-Sapi-Key`, the player id the call acts for (at most 64 characters). |
 | `X-Sapi-Timestamp`, `X-Sapi-Nonce`, `X-Sapi-Signature` | A [signed request](#signed-requests). |
 | `X-Blazium-Channel` | Release channel. `?channel=` works too. Default `stable`. |
-| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. |
+| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. A refusal or an error that [changed nothing](./scripted-api.md#repeat-a-call-safely) is not kept. |
 
 Every answer carries `X-Request-Id` and `X-Blazium-Server-Time`, the server clock in Unix seconds. A replayed answer adds `Idempotent-Replayed: true`. `429` and most `503` answers carry `Retry-After` in seconds.
 
@@ -75,7 +75,7 @@ An unknown field, scope, use or method fails validation.
 | `req.method`, `req.logic`, `req.action`, `req.game`, `req.channel`, `req.request_id`, `req.ip` | The call. |
 | `req.caller` | `anonymous`, `user`, `service`, `signed`, `schedule`, `admin` or `test`. |
 | `req.plan` | The game's plan slug (`"free"` on Free, or the tier slug for Grow and Scale). |
-| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-protocol`, `x-payment-network`, `x-payment-amount-cents`, `x-payment-payer`, `x-payment-channel-id`, and `x-payment-tx` carry the verified settlement details. |
+| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-verified`, `x-payment-price-cents`, `x-payment-protocol`, `x-payment-channel`, `x-payment-method`, and `x-payment-ref` carry the [verified payment](./payments/mpp-and-x402.md#metered-scripted-api-endpoints-games_sapi). |
 | `req.body`, `req.raw` | Decoded JSON and the raw text. |
 | `req.user` | `{ id, username, avatar_url, owns_game }` for a signed-in player, or `nil`. |
 
