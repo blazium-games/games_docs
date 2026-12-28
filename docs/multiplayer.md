@@ -52,7 +52,7 @@ func _on_create_pressed() -> void:
 - **A lost connection** arrives as `lobby_failed` with "Connection lost".
 - **Script presence:** when your lobby script sets a player's presence, a browser game passes it on with one [Scripted API](./scripted-api.md) call each time.
 
-Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`. In Blazium Engine, add the addon too: `BlaziumGames.create_lobby` of the engine itself does not make a lobby in a browser yet.
+Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`. In Blazium Engine, add the addon too: `create_lobby` and `join_lobby` of the engine's own `BlaziumGames` do not work in a browser yet. Since 0.9.193 they return `ok` as `false` with the code `NOT_SUPPORTED`. Before that they returned a lobby token, although there was no lobby. If your game used that token, call `BlaziumGames.request_token("lobby")` instead.
 
 ### Relay, STUN, TURN and ICE in plain words
 

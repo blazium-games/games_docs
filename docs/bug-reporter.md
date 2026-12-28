@@ -64,7 +64,7 @@ This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.
 
 An empty value leaves that part out. **The last two values are the other way round in the Godot plugin.** On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot.
 
-- **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB.
+- **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB. A Blazium Engine game that the launcher started can send a picture from its own `user://` folder since 0.9.193. We have not tried this with the public launcher yet.
 - **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. A Unity or Unreal game does this when it [signs players in without the launcher](./standalone-sign-in.md), on Windows and Linux.
 - **Defold on macOS and iOS** keeps the login on the device by default. For direct reports, pass the app ID and build ID to `configure_analytics` even for a signed-in player. See [macOS and iOS](https://github.com/blazium-games/games_defold/tree/v1.2.0#macos-and-ios).
 - **Defold 1.2.0 with the launcher** can send a picture from the temporary folder. Its bug form may omit a picture saved elsewhere without showing you the reason. Games SDK 2.4.11 and Launcher 0.2.71 or newer reuse the launcher report ID when you retry the same message and build before delivery.
@@ -94,7 +94,11 @@ These packages have a form that you open with one call. The player writes what h
 
 In Blazium Engine, the form pauses the game while it is open. Turn this off with `pause_game`. In a school or child session it sends a report only for a signed-in player.
 
-Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unity and Unreal this works in a game that signs players in without the launcher. It does not work in the browser. In Blazium Engine this is off until you turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**.
+- **Every report carries** the name of the operating system, the architecture, the version of the game and its build, even when the player ticks nothing. The number of the play session goes along when the player allowed usage data.
+- **The outcome** is in the signal `finished(result)`. If the player closes the form while the report still waits for an earlier one, the report is not sent and `finished` does not come.
+- **Not tested yet:** we have not sent a report from this form to the live service. Send one yourself before you publish your game.
+
+Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unity and Unreal this works in a game that signs players in without the launcher. It does not work in the browser. In Blazium Engine this is off until you turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**. Leave it off in games for schools and children. `BlaziumGames.clear_saved_bug_reports()` deletes the reports that wait. `Analytics.delete_my_data()` does not delete them.
 
 ## File a report without signing in
 
