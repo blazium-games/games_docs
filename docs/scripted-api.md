@@ -277,7 +277,15 @@ yield return sapi.Call("submit_score", "POST", "{\"score\":1200}", result);
 
 `Channel` and `MaxRetries` are fields of `BlaziumSapi`. A native build asks the host through the SDK (`BlaziumApi.RequestToken("sapi")`), and a WebGL build asks `POST /blazium/token`. The C++ call for the Unreal Blueprint node is `UBlaziumSapi::CallLogic(this, Logic, Method, BodyJson, bAnonymous)` with `OnSuccess` and `OnFailure`. Both retry a `429` or `503` with the same `Idempotency-Key` and ask for a fresh token once after a `401`. The native SDK needs library version 2.1.0 or newer (an older library fails with `sdk_too_old` in Unity) and a Blazium engine build that can request tokens (an older build fails with `host_too_old`).
 
-Any other client can call the URL directly. Send `Idempotency-Key` on writes you might retry; the same key within 24 hours replays the first answer instead of running the logic again.
+Any other client can call the URL directly. Send `Idempotency-Key` on writes you might retry.
+
+### Repeat a call safely
+
+The same key within 24 hours replays the first answer instead of running the logic again, and the answer then carries `Idempotent-Replayed: true`. This also holds for an error, if the logic saved data, called another host or sent something to a lobby before it. Use a new key to run the logic again after such an error.
+
+An answer of 400 or higher that left nothing behind is not kept. The same key then runs the logic again, for example after `rate_limited`, `conflict` or `db_unavailable`.
+
+If your logic returns a `503` of its own after it saved data, a repeat gets the same `503`. Return a `503` before you change anything if the caller should try again.
 
 ## Edit a pack that is already published
 

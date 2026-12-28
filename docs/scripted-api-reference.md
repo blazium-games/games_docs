@@ -26,7 +26,7 @@ Inside a Discord activity the same path is under `https://{applicationId}.discor
 | `X-Sapi-User` | With `X-Sapi-Key`, the player id the call acts for (at most 64 characters). |
 | `X-Sapi-Timestamp`, `X-Sapi-Nonce`, `X-Sapi-Signature` | A [signed request](#signed-requests). |
 | `X-Blazium-Channel` | Release channel. `?channel=` works too. Default `stable`. |
-| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. |
+| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. A refusal or an error that [changed nothing](./scripted-api.md#repeat-a-call-safely) is not kept. |
 
 Every answer carries `X-Request-Id` and `X-Blazium-Server-Time`, the server clock in Unix seconds. A replayed answer adds `Idempotent-Replayed: true`. `429` and most `503` answers carry `Retry-After` in seconds.
 
