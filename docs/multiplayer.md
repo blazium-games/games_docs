@@ -50,6 +50,7 @@ func _on_create_pressed() -> void:
 - **The lobby has the type set for your game.** A type in the second argument changes nothing in a browser.
 - **Do not only `await lobby.lobby_created`.** A create or join that still waits gets no answer any more when the game calls `leave_lobby` (only `lobby_left` fires) or another player signs in. A failure arrives as `lobby_failed`. Connect the signals as above, or set your own time limit and call `leave_lobby` when it is over.
 - **A lost connection** arrives as `lobby_failed` with "Connection lost".
+- **A class project has no lobby chat.** `send_chat` then gives `lobby_failed` with "Chat is off for class projects". The player stays in the lobby.
 - **Script presence:** when your lobby script sets a player's presence, a browser game passes it on with one [Scripted API](./scripted-api.md) call each time.
 
 Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`. In Blazium Engine, add the addon too: `BlaziumGames.create_lobby` of the engine itself does not make a lobby in a browser yet.

@@ -29,7 +29,7 @@ In a [class](../schools.md), the class lead and staff have the rights of a revie
 | **Multiplayer and Scripted API** | Play | Play | Play | Play and manage | Play and manage |
 
 - An AI tool never gets more rights than the person it works for, and [some actions always need a person](../mcp/approvals.md).
-- Projects of a class have no project chat.
+- Projects of a class have no project chat and no [lobby chat](../multiplayer.md).
 - No limited role sees keys, prices, payouts or the raw memory file of a crash.
 
 ## Admins
