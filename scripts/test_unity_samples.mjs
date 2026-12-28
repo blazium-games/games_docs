@@ -39,6 +39,14 @@ function wrap({ name, line, code }, index) {
   return `namespace DocsSample${index} { ${using}public class Sample : MonoBehaviour { ${returns} Run() {\n${source}} } }\n`;
 }
 
+test("no page tells a game to create a lobby with a type of its own", () => {
+  // The lobby server takes an empty text or the type that is set for the game.
+  for (const name of readdirSync("docs", { recursive: true }).filter(file => file.endsWith(".md"))) {
+    const text = readFileSync(join("docs", name), "utf8");
+    assert.doesNotMatch(text, /CreateLobby\((TEXT\()?"[^"]|create_lobby\([^)\n]*"(?!relay"|scripted")[^"\n]+"\)|type `public`|passes `public`/, name);
+  }
+});
+
 test("the C# samples compile with the released Unity package", () => {
   const found = samples();
   assert.ok(found.length >= 10, `only ${found.length} samples found`);
