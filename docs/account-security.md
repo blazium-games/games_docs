@@ -108,7 +108,7 @@ Your timezone sets when daily limits and reports roll over. New accounts take it
 
 **The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code.
 
-**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code.
+**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code. No recovery codes left? Contact [support](https://blazium.games/support).
 
 **"Too many attempts".** Wait a minute and try again. Sign-in, signup, and code checks are limited per address and per network.
 
