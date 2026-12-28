@@ -59,15 +59,20 @@ Configure your game's public IDs (never put secrets in Project Settings):
 #### 2. Show the ready-made consent dialog on first run and in settings
 
 ```gdscript
-extends Control
+extends Node
 
 var _consent_dialog: TelemetryConsentDialog
 
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	_consent_dialog = TelemetryConsentDialog.new()
+	_consent_dialog.hide()
 	_consent_dialog.privacy_policy_url = "https://blazium.games/privacy-policy"
 	_consent_dialog.choices_saved.connect(_on_consent_saved)
-	add_child(_consent_dialog)
+	layer.add_child(_consent_dialog)
 
 	# First start: ask once before collecting anything.
 	if not Analytics.has_consent_choice():

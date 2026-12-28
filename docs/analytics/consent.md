@@ -66,12 +66,18 @@ Blazium Engine has its own window, `TelemetryConsentDialog`.
 
 ```gdscript
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	var window := TelemetryConsentDialog.new()
 	window.hide()
-	add_child(window)
+	layer.add_child(window)
 	if not Analytics.has_consent_choice() or window.is_answer_outdated():
 		window.open_dialog()
 ```
+
+**In a 2D game, always use the `CanvasLayer`.** Directly under a `Node2D` the window sits at the top left, without its dark background, and the player can still click the game behind it.
 
 `is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning and does not cover what the new text added, so ask again. The engine does not ask by itself. Your game has to check this and open the window, as in the example above. With the addon's own window, `BlaziumConsentForm`, the check is `should_ask()`.
 
@@ -79,13 +85,28 @@ A yes to the text of 0.9.155 or newer starts the addon. A yes from an older engi
 
 Blazium Engine 0.9.182 has a new text. It says that performance data can carry the number of the play session. After the update, `is_answer_outdated()` is true once more for players who said yes before. Their old yes still counts for everything that the older text named.
 
+Blazium Engine 0.9.193 has new words for three of the four choices. They name more exactly what is sent. Players who said yes to the text of 0.9.182 are not asked again.
+
+| Choice | Text since 0.9.193 |
+|---|---|
+| Crash reports | After a crash or a freeze, send the crash dump, cleaned log lines and details about your computer: language, window size and whether the window was in front, processor, graphics card and driver. Also report when the game did not close properly. |
+| Script errors | Send script error reports with the recent scene. They can include the same details about your computer. |
+| Performance metrics | Send summaries of frame rate, memory and other measurements of the game, with your graphics card family and driver version, to help find slowdowns. If you also allow usage and launch health, the measurements carry the number of the play session and can carry the random ID of this installation. |
+
+**If your game translates this window, translate these three texts again.** The old translations no longer match, so the window shows these texts in English.
+
 **With an older addon or engine,** the addon keeps its own copy of the answer. A game that uses both must pass the answer on:
 
 ```gdscript
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	var window := TelemetryConsentDialog.new()
+	window.hide()
 	window.choices_saved.connect(share_answer)
-	add_child(window)
+	layer.add_child(window)
 	if Analytics.has_consent_choice():
 		share_answer(Analytics.get_telemetry_consent())
 	else:

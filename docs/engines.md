@@ -62,6 +62,8 @@ func _on_web_call_finished(method: String, result: Dictionary) -> void:
 
 Games on Windows and Linux get their answers as before.
 
+`create_lobby()` and `join_lobby()` do not work in a browser game yet. Since 0.9.193 they return the code `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
+
 ### Editor dock
 
 The editor dock Blazium Games previews Scripted API and scripted lobby packs in a sandbox. The function names match the servers. The bodies stay in memory. Publish sends source `.luau` files through `chauffeur` and a deploy key. The dock does not run a pack for players. A deploy key cannot enable a feature.
@@ -127,7 +129,7 @@ Each [release](https://github.com/blazium-games/games_godot/releases/latest) has
 - `blazium_games_godot-<version>.zip` has the extension and the addon. Take it for a new project.
 - `blazium_games_native-<version>.zip` has only the extension. Take it when you have the addon already, or need only crash reports.
 
-It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android. There is no version for iOS and the web yet, but the addon works there. Set it up with [Crash reports in stock Godot](./crash-reporting.md#stock-godot). Blazium Engine reports crashes by itself and does not need it.
+It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android, and with Godot 4.2 to 4.8 on iOS. There is no version for the web yet, but the addon works there. Set it up with [Crash reports in stock Godot](./crash-reporting.md#stock-godot). Blazium Engine reports crashes by itself and does not need it.
 
 ## Unity
 
