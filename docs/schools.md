@@ -58,7 +58,7 @@ School administrators find both on the school card in [Schools](https://blazium.
 2. Check the name, username and message of each person under **Applications**. **Uses a school email address** is a hint, not proof of who somebody is.
 3. For a student, choose a class. Select **Accept** or **Decline**. The person gets an email.
 
-An accepted student takes a place in the class for 14 days and has to join in that time. A class lead who is not an administrator sees only student applications, and can accept them into their own classes. Only administrators can decline.
+The invitation of an accepted student is valid for 14 days. The place stays reserved until the student joins or the class lead removes the invitation. A class lead who is not an administrator sees only student applications, and can accept them into their own classes. Only administrators can decline.
 
 **Replace link** stops the old link. **Turn off** stops new applications, and you can still answer the open ones.
 
