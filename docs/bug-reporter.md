@@ -68,7 +68,7 @@ An empty value leaves that part out. **The last two values are the other way rou
 - **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. A Unity or Unreal game does this when it [signs players in without the launcher](./standalone-sign-in.md), on Windows and Linux.
 - **Defold on macOS and iOS** keeps the login on the device by default. For direct reports, pass the app ID and build ID to `configure_analytics` even for a signed-in player. See [macOS and iOS](https://github.com/blazium-games/games_defold/tree/v1.2.0#macos-and-ios).
 - **Defold 1.2.0 with the launcher** can send a picture from the temporary folder. Its bug form may omit a picture saved elsewhere without showing you the reason. Games SDK 2.4.11 and Launcher 0.2.71 or newer reuse the launcher report ID when you retry the same message and build before delivery.
-- **Without a connection**, the report can wait on the device. See the next section.
+- **Without a connection**, the report can wait on the device. The [ready forms](#a-ready-form) do this by themselves. In Blazium Engine, [turn it on](#keep-a-report-without-a-connection-in-blazium-engine).
 
 See [Engines](./engines.md).
 
@@ -99,6 +99,36 @@ In Blazium Engine, the form pauses the game while it is open. Turn this off with
 - **Not tested yet:** we have not sent a report from this form to the live service. Send one yourself before you publish your game.
 
 Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unity and Unreal this works in a game that signs players in without the launcher. It does not work in the browser. In Blazium Engine this is off until you turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**. Leave it off in games for schools and children. `BlaziumGames.clear_saved_bug_reports()` deletes the reports that wait. `Analytics.delete_my_data()` does not delete them.
+
+### Keep a report without a connection in Blazium Engine
+
+In Blazium Engine 0.9.193 and newer, `BlaziumGames.report_bug` can keep a report that finds no connection and send it later. This is off by default. To use it:
+
+1. Turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**.
+2. Tell the player that the report is kept and sent later. The signal `bug_report_finished(result)` says so with `saved`.
+3. Offer a way to delete it, with `BlaziumGames.clear_saved_bug_reports()`.
+
+```gdscript
+func _ready():
+	BlaziumGames.bug_report_finished.connect(_on_report_finished)
+
+func _on_report_finished(result: Dictionary):
+	if result.get("ok", false):
+		$Status.text = "Thank you. Your report has arrived."
+	elif result.get("saved", false):
+		$Status.text = "There is no connection. Your report is kept on this device for up to seven days and sent later."
+	else:
+		$Status.text = "Your report could not be sent."
+		print(result.get("not_saved_code", ""), " ", result.get("not_saved", ""))
+```
+
+- **When it is sent:** at the next start, after a sign-in, or after another report that arrived. It keeps its ID, so the service makes one ticket. It goes only with the account of the player who wrote it, or without an account if nobody was signed in.
+- **Limits:** up to five reports for up to seven days, each with a picture of up to 2 MiB. The file holds no token and no play session.
+- **When it is not kept:** `not_saved` has the reason and `not_saved_code` a short name for it, for example `too_many_saved` for a sixth report, `restricted` or `not_standalone`. Both are empty when the setting is off or the service refused the report.
+- **What waits:** `BlaziumGames.saved_bug_report_count()` returns how many reports wait. The signal `saved_bug_report_finished(result)` tells when one of them got its answer. A report that the native library kept has no signal.
+- **What deletes it:** `clear_saved_bug_reports()` and `BlaziumGames.delete_my_data()`. When a new version of your game turns the setting off, the reports that wait are deleted at the next start.
+- **In a restricted session,** for example in a school, no report is kept, and one that already waits is not sent until the restriction ends. This is different in a game with the native library: in 0.9.193 the library can still send a report that already waits. Leave the setting off in games for schools and children.
+- **Not in the browser,** and with the native library not in a game that the launcher started.
 
 ## File a report without signing in
 

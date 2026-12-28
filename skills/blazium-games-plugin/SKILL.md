@@ -8,7 +8,7 @@ license: MIT
 
 Public repo [blazium-games/games_plugin](https://github.com/blazium-games/games_plugin). Install `blazium_games-<version>.zip` from a release, or copy `addons/blazium_games`. Enable the plugin and set the project setting `blazium/game/game_uid` to the project id.
 
-Take the addon for sign-in, lobbies, analytics, script errors and bug reports. Add the native extension [blazium-games/games_godot](https://github.com/blazium-games/games_godot) when the user wants reports of native crashes. It does not replace the addon. A [release](https://github.com/blazium-games/games_godot/releases/latest) has `blazium_games_godot-<version>.zip` with both, for a new project, and `blazium_games_native-<version>.zip` with only the extension. It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android, not on iOS or the web. Blazium Engine reports crashes by itself.
+Take the addon for sign-in, lobbies, analytics, script errors and bug reports. Add the native extension [blazium-games/games_godot](https://github.com/blazium-games/games_godot) when the user wants reports of native crashes. It does not replace the addon. A [release](https://github.com/blazium-games/games_godot/releases/latest) has `blazium_games_godot-<version>.zip` with both, for a new project, and `blazium_games_native-<version>.zip` with only the extension. It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android, and with Godot 4.2 to 4.8 on iOS. It does not work on the web. Blazium Engine reports crashes by itself.
 
 The addon talks to Blazium over HTTP. It does not ship or load `blazium_api64.dll` or `libblazium_api.so`.
 
