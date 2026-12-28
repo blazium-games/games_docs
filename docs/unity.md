@@ -29,6 +29,14 @@ Package Manager can import these samples:
 
 A push to `master` publishes the UPM tarball. A `templates-*` tag is the engine host, not this library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag.
 
+### Updating an existing project
+
+Back up the project before updating. Use the same installation method as before. In Package Manager, replace the old tarball dependency with the new tarball. For an embedded package, close Unity and move the old `Packages/com.blazium.games` folder outside the project before copying the new one into place. Keep just one installation. If you copied a player library into `Assets/Plugins/x86_64` by hand for 2.0.0, remove that copy when switching to the bundled library.
+
+Keep your application identifier, game UID, player preferences and saved data. Keep any changes you made to imported samples separately and check that the scene still has just one callback driver. The Analytics sample reads `analytics_allowed` from PlayerPrefs. If your game stores answers elsewhere, restore those answers before recording anything. Preserve a refusal and only use an earlier yes for the choices the player saw.
+
+Version 2.0.0 handed events and reports to the native library. If your game kept its own drafts or event queue, keep that storage separate from the plugin. Updating the plugin does not import those files. Test the update offline with a saved refusal and a waiting report. Check that the refusal still applies before reconnecting. Keep report submission separate from permission to record gameplay.
+
 ## The native library
 
 The package includes `blazium_api64.dll` and `libblazium_api.so` in `Plugins/x86_64` since 2.3.0, and Unity copies the right one into the build. You do not add it by hand. If you added a copy to `Assets/Plugins/x86_64` for an older version, remove it, because Unity refuses a build with two copies.
