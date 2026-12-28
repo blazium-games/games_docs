@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_preview"]
+
+[node name="Preview" type="VBoxContainer"]
+visible = false
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 416.0
+offset_bottom = 196.0
+script = ExtResource("1_preview")

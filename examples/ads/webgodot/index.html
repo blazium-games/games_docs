@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text ad test</title>
+<style>
+  body { background: #f1f5f7; color: #172f40; font: 17px/1.5 system-ui; max-width: 28rem; margin: 10vh auto; padding: 0 20px }
+  small, strong { color: #15614e; font-weight: 700 }
+  h1 { margin: 0 0 24px }
+  aside { padding: 22px; border: 1px solid #cbdbde; border-radius: 16px; background: white }
+  button { float: right; font: inherit; padding: 6px 16px; background: #e2f3ec; color: #145546; border: 0; border-radius: 8px; cursor: pointer }
+  h2 { clear: both; margin: 32px 0 4px }
+  p { margin: 0 }
+  :focus-visible { outline: 3px solid #1855a2; outline-offset: 3px }
+  @media (max-width: 360px) {
+    aside { padding: 16px }
+    h2 { margin-top: 38px }
+  }
+</style>
+<small>Local text ad test</small>
+<h1 tabindex="-1">Main menu</h1>
+<aside aria-busy="true" hidden aria-label="Sponsored message">
+  <strong></strong> <button type="button">Close</button>
+  <h2></h2><p></p>
+</aside>
+<script type="module">
+const card = document.querySelector("aside");
+function hide() {
+  const moveFocus = card.contains(document.activeElement);
+  card.hidden = true;
+  if (moveFocus) document.querySelector("h1").focus();
+}
+card.querySelector("button").onclick = hide;
+const text = value => typeof value === "string" && value.trim().length > 0;
+function expiry(value) {
+  const at = Date.parse(value);
+  return Number.isFinite(at) && new Date(at).toISOString().replace(".000Z", "Z") === value ? at : 0;
+}
+
+async function call(path, body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2000);
+  try {
+    const response = await fetch(path, {
+      method: body ? "POST" : "GET", credentials: "omit", redirect: "error",
+      cache: "no-store", referrerPolicy: "no-referrer", signal: controller.signal,
+      headers: body ? {"Content-Type": "application/json"} : {},
+      body: JSON.stringify(body)
+    });
+    if (path === "/v1/decide" && response.status === 403) return;
+    if (response.status !== 200) throw Error();
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function testPass() {
+  const pass = await call("/api/v1/public/ads/pass", {app: "demo"});
+  if (pass.allowed !== true || pass.test !== true || !text(pass.pass) ||
+      expiry(pass.expires_at) <= Date.now()) throw Error();
+  return pass;
+}
+
+async function preview() {
+  if (location.hostname !== "127.0.0.1" || location.protocol !== "http:") return;
+  let pass = await testPass();
+  const cfg = await call("/v1/apps/demo/config");
+  if (cfg.enabled !== true || !cfg.placements.some(p => p.key === "main_menu" &&
+      Array.isArray(p.formats) && p.formats.includes("text"))) return;
+  const request = {
+    app: "demo", placement: "main_menu", formats: ["text"], platform: "web",
+    language: "en", session: crypto.randomUUID(), pass: pass.pass, no_ads: false
+  };
+  let ad = await call("/v1/decide", request);
+  if (ad === undefined) { // Only the decision endpoint's HTTP 403.
+    pass = await testPass();
+    request.pass = pass.pass;
+    ad = await call("/v1/decide", request);
+  }
+  if (ad?.fill !== true || ad.test !== true) return;
+  const c = ad.creative;
+  const remaining = Math.min(expiry(pass.expires_at), expiry(ad.expires_at)) - Date.now();
+  if (ad.label !== "Sponsored" || !text(ad.delivery) || !(remaining > 0) ||
+      c?.format !== "text" || !text(c.headline) || !text(c.body)) return;
+  card.querySelector("strong").textContent = ad.label;
+  card.querySelector("h2").textContent = c.headline;
+  card.querySelector("p").textContent = c.body;
+  setTimeout(hide, remaining);
+  card.hidden = false;
+}
+preview().catch(hide).finally(() => card.setAttribute("aria-busy", "false"));
+</script>
+</html>

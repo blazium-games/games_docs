@@ -74,6 +74,7 @@ const sidebars = {
         'reddit',
         'web-game-in-a-post',
         'download-analytics',
+          'advertising',
         {
           type: 'category',
           label: 'Analytics',

@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Local text preview"
+run/main_scene="res://Main.tscn"
+
+[display]
+window/size/viewport_width=440
+window/size/viewport_height=220
+
+[debug]
+file_logging/enable_file_logging=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
