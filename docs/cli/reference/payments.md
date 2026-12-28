@@ -305,7 +305,7 @@ chauffeur channels show ch_1234 --json
 
 ### `chauffeur channels open`
 
-Register a Solana Payment Channel (with confirmed open transaction signature).
+Register a Solana Payment Channel (with confirmed open transaction signature). **Not available at the moment.** The command signs with `--key` that this wallet opens the channel for the signed-in account.
 
 ```bash
 chauffeur channels open [flags]
