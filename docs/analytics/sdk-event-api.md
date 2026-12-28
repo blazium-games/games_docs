@@ -388,7 +388,7 @@ Analytics.purchase("USD", 499, "starter_pack", {"store": "blazium"})
 
 ### Godot plugin
 
-The [games_plugin](https://github.com/blazium-games/games_plugin) addon targets stock Godot 4.3+ and exposes the same `snake_case` methods on the `BlaziumGames` node:
+The [games_plugin](https://github.com/blazium-games/games_plugin) addon targets stock Godot 4.1+ and exposes the same `snake_case` methods on the `BlaziumGames` node. Godot 4.1 and 4.2 need addon 1.13.0 or newer:
 
 ```gdscript
 blazium.set_consent({"crashes": true, "errors": true, "performance": true, "usage": true})
