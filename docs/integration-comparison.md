@@ -37,7 +37,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 
 ## Godot addon
 
-[Godot addon 1.13.1][mx-a]
+[Godot addon 1.15.0][mx-a]
 
 | Feature | Call or support | Test coverage |
 | --- | --- | --- |
@@ -49,9 +49,9 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Events | `level_complete` | [_test_free_game_no_signin_level_complete][mx-analytics] |
 | Crash reports | `start_error_reports` | [error_reports_test.gd][mx-errors] (unclean exit only) |
 | Bug reports | `report_bug` | [_player_and_guest][mx-report] |
-| Lobby | `create_lobby` | [lobby_routing_test.gd][mx-lobby] (reply handling) |
+| Lobby | `create_lobby`, `join_lobby`, in browsers from 1.15.0 | [lobby_routing_test.gd][mx-lobby] (reply handling), [_web_lobby_node][mx-weblobby] (browser, simulated page) |
 | Chat | `send_chat` | [lobby_routing_test.gd][mx-lobby] (receive only), `request_chat_token` · [_control_stale_chat][mx-account] |
-| Scripted API | `BlaziumSapi.invoke` | [sapi_retry_test.gd][mx-sapi] checks which 504 responses can be retried in 1.13.1 |
+| Scripted API | `BlaziumSapi.invoke` | [sapi_retry_test.gd][mx-sapi] checks which 504 responses can be retried in 1.15.0 |
 | Server tokens | `request_scoped_token("server")` outside browsers | [scoped_token_test.gd][mx-scoped] |
 
 ## Godot native extension
@@ -87,7 +87,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Events | `analytics.track` | W5 |
 | Crash reports | Player page only | W6 (browser failures), standalone library not tested |
 | Bug reports | `bugs.report` | W7 |
-| Lobby | `lobby.send` | W8 |
+| Lobby | `lobby.send`, `lobby.create` and `lobby.join` from 1.7.0 | W8, W10 (1.7.1) |
 | Chat | `lobby.chat`, `chat.token` | Not tested |
 | Scripted API | `sapi.call` | W9 |
 | Server tokens | No dedicated-server token | not tested |
@@ -168,7 +168,7 @@ The browser adapters for Blazium Engine, Unity, Unreal and Defold were checked a
 ## Versions and test scope
 
 - **Engine.** [0.9.83][mx-early-e] already listed the game methods above, including `record_event`. [0.9.125][mx-analytics-e] added the typed analytics interface including `track_event`. Use **0.9.182** or later for answers to browser calls. Check `pending` before `ok` and listen for `web_call_finished`. A scoped token authorizes a request. The game still has to send the request to its Scripted API. Authoring a script in the editor is separate from invoking it in a game.
-- **Godot addon.** [1.0.0][mx-early-a] already exposed sign-in, ownership, achievements, stats, events and bug reports, plus [lobbies][mx-early-l]. [1.3.0][mx-middle-a] includes chat, scoped tokens and Scripted API calls. [1.4.0][mx-errors-a] includes unclean exit reporting. A fresh server token is requested each time from 1.12.2. Use [1.12.4 or later][mx-fixed] to read the service's wrapped token response outside browsers. Godot 4.1 and 4.2 support starts at 1.13.0.
+- **Godot addon.** [1.0.0][mx-early-a] already exposed sign-in, ownership, achievements, stats, events and bug reports, plus [lobbies][mx-early-l]. [1.3.0][mx-middle-a] includes chat, scoped tokens and Scripted API calls. [1.4.0][mx-errors-a] includes unclean exit reporting. A fresh server token is requested each time from 1.12.2. Use [1.12.4 or later][mx-fixed] to read the service's wrapped token response outside browsers. Godot 4.1 and 4.2 support starts at 1.13.0. Creating and joining a lobby in a browser starts at [1.15.0][mx-browser]. It needs the `BlaziumBridge` autoload there, and no setup from 1.16.0. It has not been tried in a real browser with a signed-in player yet.
 - **Native Godot extension.** [0.1.0][mx-native-first] introduced the native launcher interface on Windows and Linux x86-64, crash reporting and a separate server helper. The 0.1.1 combined ZIP includes addon 1.13.0. “Via addon” means the GDScript addon implements that feature. Its tests do not establish native support. A crash dump, an unclean exit and an error caught by a web page provide different evidence.
 - **Web.** [1.2.0][mx-early-w] already routed the listed web calls, including `player.event` and `cloudSave.save`. The latter calls the game's `profile` script. Your game must supply the logic for saving and reading data. These checks do not prove persistence. The play page supplies the sign-in prompt and browser failure reporting.
 
@@ -198,8 +198,10 @@ W8. `lobby.send admits with the lobby token and sends the addon envelope`
 
 W9. `sapi.call: url, headers, body and the stable idempotency key across a 429 retry` and `sapi.call: Retry-After alone or a different original status never replays a 504` (1.6.3)
 
+W10. `lobby.create waits for the answer of the lobby server, and later calls use the new lobby` and `lobby.join passes a refusal on, and says when to try again`
+
 [mx-e]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/doc_classes/BlaziumGames.xml
-[mx-a]: https://github.com/blazium-games/games_plugin/tree/v1.13.1/addons/blazium_games
+[mx-a]: https://github.com/blazium-games/games_plugin/tree/v1.15.0/addons/blazium_games
 [mx-n]: https://github.com/blazium-games/games_godot/blob/v0.1.1/doc_classes/BlaziumLauncher.xml
 [mx-w]: https://github.com/blazium-games/games_sdk/tree/sdk-v2.4.14/web
 [mx-off]: https://github.com/blazium-games/blazium_games_module_tests/blob/368615b7cff64426fb7d56a5d7565004dd6215e8/tests/test_blazium_games_singleton.gd#L97
@@ -209,13 +211,14 @@ W9. `sapi.call: url, headers, body and the stable idempotency key across a 429 r
 [mx-query]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/tests/test_blazium_games.h#L569
 [mx-bug]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/blazium_games/tests/test_blazium_games.h#L643
 [mx-crash]: https://github.com/blazium-games/blazium/blob/v0.9.182/modules/crash_reporter/tests/test_crash_reporter.h#L119
-[mx-account]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/account_reply_generation_test.gd
-[mx-analytics]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/analytics_plugin_test.gd#L404
-[mx-errors]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/error_reports_test.gd#L173
-[mx-report]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/bug_report_test.gd#L76
-[mx-lobby]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/lobby_routing_test.gd
-[mx-sapi]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/sapi_retry_test.gd
-[mx-scoped]: https://github.com/blazium-games/games_plugin/blob/v1.13.1/tests/scoped_token_test.gd#L46
+[mx-account]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/account_reply_generation_test.gd
+[mx-analytics]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/analytics_plugin_test.gd#L404
+[mx-errors]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/error_reports_test.gd#L173
+[mx-report]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/bug_report_test.gd#L86
+[mx-lobby]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/lobby_routing_test.gd
+[mx-weblobby]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/blazium_service_test.gd#L529
+[mx-sapi]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/sapi_retry_test.gd
+[mx-scoped]: https://github.com/blazium-games/games_plugin/blob/v1.15.0/tests/scoped_token_test.gd#L50
 [mx-dump]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L149
 [mx-server]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L224
 [mx-launcher]: https://github.com/blazium-games/games_godot/blob/v0.1.1/tests/run_tests.py#L267
@@ -226,6 +229,7 @@ W9. `sapi.call: url, headers, body and the stable idempotency key across a 429 r
 [mx-middle-a]: https://github.com/blazium-games/games_plugin/tree/v1.3.0/addons/blazium_games
 [mx-errors-a]: https://github.com/blazium-games/games_plugin/blob/v1.4.0/addons/blazium_games/blazium_games.gd
 [mx-fixed]: https://github.com/blazium-games/games_plugin/releases/tag/v1.12.4
+[mx-browser]: https://github.com/blazium-games/games_plugin/releases/tag/v1.15.0
 [mx-native-first]: https://github.com/blazium-games/games_godot/blob/v0.1.1/CHANGELOG.md
 [mx-early-w]: https://github.com/blazium-games/games_sdk/blob/sdk-v2.3.9/web/blazium-sdk.js
 [pc-u]: https://github.com/blazium-games/games_unity/tree/v2.11.2/Runtime

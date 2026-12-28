@@ -64,7 +64,7 @@ This section is for versions newer than Blazium Engine 0.9.83, Godot plugin 1.3.
 
 An empty value leaves that part out. **The last two values are the other way round in the Godot plugin.** On the native library, `ReportInGameBug` sends every field and `ReportBug` sends the log without a build id or screenshot.
 
-- **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB.
+- **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB. A Blazium Engine game that the launcher started can send a picture from its own `user://` folder since 0.9.193. We have not tried this with the public launcher yet.
 - **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. A Unity or Unreal game does this when it [signs players in without the launcher](./standalone-sign-in.md), on Windows and Linux.
 - **Defold on macOS and iOS** keeps the login on the device by default. For direct reports, pass the app ID and build ID to `configure_analytics` even for a signed-in player. See [macOS and iOS](https://github.com/blazium-games/games_defold/tree/v1.2.0#macos-and-ios).
 - **Defold 1.2.0 with the launcher** can send a picture from the temporary folder. Its bug form may omit a picture saved elsewhere without showing you the reason. Games SDK 2.4.11 and Launcher 0.2.71 or newer reuse the launcher report ID when you retry the same message and build before delivery.
@@ -78,6 +78,7 @@ These packages have a form that you open with one call. The player writes what h
 
 | Engine | From version | Open the form |
 |---|---|---|
+| Blazium Engine | 0.9.193 | Add a `BlaziumBugReportForm` node and call `open()` on it. No addon is needed |
 | Godot plugin | 1.5.0 | `BlaziumBugForm`, see its README |
 | Unity | 2.10.0 | `bugForm.Open()` on the component **Blazium > Bug Report Form** |
 | Unreal | 2.8.0 | `UBlaziumBugForm::OpenBugForm(this, Options)`, or **Open Bug Form** in Blueprints |
@@ -85,13 +86,19 @@ These packages have a form that you open with one call. The player writes what h
 
 - The picture and the technical details are off until the player ticks them. Nothing is sent before the player presses **Send**.
 - The technical details are the engine and its version, the operating system and its version, the time, the size of the game's window, the language, the last lines of the log, and text that your game adds. When your game adds a text, the checkbox also says "and a note from the game". Except in Defold, the name of the open scene goes along too.
-- In Godot, Unity and Unreal the form leaves out what the engine writes into the log before the game starts, such as the graphics card. After that it removes names of the computer and the user, user folders, IDs, email and network addresses, and what looks like a token or a password. In Godot this starts with version 1.12.3. In Defold your game gives the log, and the form sends it as it is.
+- In Blazium Engine, Godot, Unity and Unreal the form leaves out what the engine writes into the log before the game starts, such as the graphics card. After that it removes names of the computer and the user, user folders, IDs, email and network addresses, and what looks like a token or a password. In Godot this starts with version 1.12.3. In Defold your game gives the log, and the form sends it as it is.
 - This filter helps, but it cannot know every format. Do not write names of players, passwords or other personal data into the log or into the text that your game adds.
 - The Godot plugin before 1.12.1 also sends the processor, the graphics card and how long the game has been running.
 - After a failure the text stays, so the player can try again.
-- You can change the texts, the colors and the font. The README of each package shows how.
+- You can change the texts, the colors and the font. The README of each package shows how. In Blazium Engine, use the text properties and `form_theme` of the node.
 
-Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unity and Unreal this works in a game that signs players in without the launcher. It does not work in the browser.
+In Blazium Engine, the form pauses the game while it is open. Turn this off with `pause_game`. In a school or child session it sends a report only for a signed-in player.
+
+- **Every report carries** the name of the operating system, the architecture, the version of the game and its build, even when the player ticks nothing. The number of the play session goes along when the player allowed usage data.
+- **The outcome** is in the signal `finished(result)`. If the player closes the form while the report still waits for an earlier one, the report is not sent and `finished` does not come.
+- **Not tested yet:** we have not sent a report from this form to the live service. Send one yourself before you publish your game.
+
+Without a connection, these forms keep up to five reports for up to seven days, each with a picture of up to 2 MiB, and send them later. A report goes only with the account of the player who wrote it. In Unity and Unreal this works in a game that signs players in without the launcher. It does not work in the browser. In Blazium Engine this is off until you turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**. Leave it off in games for schools and children. `BlaziumGames.clear_saved_bug_reports()` deletes the reports that wait. `Analytics.delete_my_data()` does not delete them.
 
 ### Keep a report without a connection in Blazium Engine
 
