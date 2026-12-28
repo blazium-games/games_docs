@@ -94,7 +94,8 @@ def verify(work):
             if not super().parse_request():
                 return False
             route = (self.command, self.path)
-            if "Authorization" in self.headers or "Cookie" in self.headers:
+            expected = "Bearer local-preview-account" if route == PASS else None
+            if self.headers.get("Authorization") != expected or "Cookie" in self.headers:
                 self.server.calls.append("credentials")
             self.server.calls.append(route if route in (PASS, CONFIG, DECIDE) else "unexpected")
             return True
@@ -123,7 +124,7 @@ def verify(work):
             for case in mock.CASES:
                 server.case = case
                 expected = [PASS]
-                if case not in ("deny", "live", "expired-pass", "error", "timeout"):
+                if case not in ("school", "stale", "other-app", "signed-out", "deny", "live", "expired-pass", "error", "timeout"):
                     expected.append(CONFIG)
                     if case not in ("disabled", "wrong-placement"):
                         expected.append(DECIDE)

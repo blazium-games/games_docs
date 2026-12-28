@@ -84,7 +84,11 @@ func api(path: String, body := {}) -> Dictionary:
 	last_status = 0
 	var method := HTTPClient.METHOD_GET if body.is_empty() else HTTPClient.METHOD_POST
 	var payload := "" if body.is_empty() else JSON.stringify(body)
-	if http.request(BASE + path, ["Content-Type: application/json"], method, payload) != OK:
+	var headers := PackedStringArray(["Content-Type: application/json"])
+	# Only a fictional signed-in user on the local desktop preview.
+	if path == "/api/v1/public/ads/pass":
+		headers.append("Authorization: Bearer local-preview-account")
+	if http.request(BASE + path, headers, method, payload) != OK:
 		return {}
 	var reply: Array = await http.request_completed
 	last_status = reply[1] if reply[0] == HTTPRequest.RESULT_SUCCESS else 0

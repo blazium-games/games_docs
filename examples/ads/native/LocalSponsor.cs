@@ -63,6 +63,9 @@ public sealed class LocalSponsor
     {
         using (var request = new HttpRequestMessage(json == null ? HttpMethod.Get : HttpMethod.Post, path))
         {
+            // This marker represents a signed-in desktop player on loopback only.
+            if (path == "api/v1/public/ads/pass")
+                request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", "local-preview-account");
             if (json != null)
                 request.Content = new StringContent(json, Encoding.UTF8, "application/json");
             using (var response = await client.SendAsync(request).ConfigureAwait(false))

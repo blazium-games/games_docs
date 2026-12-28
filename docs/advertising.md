@@ -40,9 +40,12 @@ The report groups impressions, clicks and earnings by day. Check whether the day
 
 Use your engine's HTTP client. These calls need no additional advertising SDK.
 
-**Check the player's sign-in before requesting a pass.** In a browser game, send the signed-in player's token for this game in the `Authorization` header using the `Bearer` scheme. With the Godot addon, request the token with `request_scoped_token("sapi")`. Send it only to Blazium Games when requesting a pass. Never send it to the ad server or an advertiser.
+**Check the player's sign-in before requesting a pass.** Every request needs proof from Blazium Games, even for a guest. This lets the service exclude school and class accounts. If proof is missing, expired, rejected or for a different game, leave the slot empty. Never retry a signed-in player as a guest.
 
-Omit the header only for a guest. If the sign-in state is unknown or a signed-in player's token is unavailable or rejected, leave the slot empty. Never retry as a guest. The service needs the player's sign-in to exclude school and class accounts.
+- **In a browser**, send the game's player token in the `Authorization` header using the `Bearer` scheme. With the Godot addon, use `request_scoped_token("sapi")`. Guests also need a token. Blazium Games issues guest tokens only on its own play pages for free games that allow guests and have the Scripted API enabled. Adult games cannot have guests.
+- **On desktop**, use the player's existing sign-in through the addon. Players who are signed out get no ads.
+
+Send sign-in information only to Blazium Games. Never send it to the ad server or an advertiser. Keep a valid pass in memory until `expires_at` (six hours) or a change of player. Never share a pass between accounts. The service limits pass requests to 30 per minute from one address.
 
 1. Request a pass from Blazium Games with `POST /api/v1/public/ads/pass`. Send the app UID in the `app` field. Stop on refusal, an expired pass or an unexpected response. If the player has disabled ads, leave the placement empty.
 2. Read `GET /v1/apps/{app_uid}/config` from the ad server. Check that both the placement and your format are enabled. Refresh within 60 seconds. A disabled response means the slot stays empty.
@@ -56,7 +59,7 @@ Before release, tell players where sponsored content can appear, how to dismiss 
 
 ## Try the examples locally
 
-Use the [four example projects](https://github.com/blazium-games/games_docs/tree/master/examples/ads) from the same revision. The local server plays the part of both Blazium Games and the ad server. It offers one fictional text placement on your computer. You do not need an SDK, an account or an advertising budget. Keep these examples separate from the game you ship.
+Use the [four example projects](https://github.com/blazium-games/games_docs/tree/master/examples/ads) from the same revision. The local server plays the part of both Blazium Games and the ad server. It offers one fictional text placement on your computer. You do not need an SDK, an account or an advertising budget. Each preview sends a fixed local marker to simulate a guest token or desktop sign-in. Never put a real token in these examples. Keep them separate from the game you ship.
 
 From `examples/ads`, start the server with Python 3.
 
@@ -68,7 +71,7 @@ Leave the terminal open. The server listens only on `127.0.0.1:8090`. Each previ
 
 ### Web
 
-Open `http://127.0.0.1:8090/`. The [browser example](https://github.com/blazium-games/games_docs/blob/master/examples/ads/webgodot/index.html) uses a fictional guest and requests a test pass without cookies. It renders the two lines as plain text. Press Tab and then Enter to dismiss the card with the keyboard.
+Open `http://127.0.0.1:8090/`. The [browser example](https://github.com/blazium-games/games_docs/blob/master/examples/ads/webgodot/index.html) uses a fictional guest token to request a test pass without cookies. It renders the two lines as plain text. Press Tab and then Enter to dismiss the card with the keyboard.
 
 ### Godot
 

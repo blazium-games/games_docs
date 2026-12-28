@@ -1,6 +1,6 @@
 # Preview a text ad on your computer
 
-These examples use the version 2 contract and a fictional app. The mock returns a **test** pass. Use only this local server. The examples send no credentials or events, open no links, and save no player information.
+These examples use the version 3 contract and a fictional app. The mock returns a **test** pass. Use only this local server. The browser simulates a guest token. Godot simulates a signed-in desktop account. Both send only fictional proof to the local pass route, never to the configuration or decision routes. Missing or invalid proof gets no pass. Do not use real credentials. The examples send no events, open no links and save no player information.
 
 Start Python 3 in the folder containing the examples and run `python mock_ads.py --case fill`. Keep it running while you try each example.
 
@@ -16,6 +16,7 @@ Stop the server with Ctrl+C, change the value after `--case`, start it again and
 
 | Case | Expected behavior |
 | --- | --- |
+| `school`, `signed-out`, `stale`, `other-app` | The pass issuer refuses a school account, a missing sign-in, an expired token or a token for a different game. No decision follows. |
 | `deny`, `live`, `expired-pass`, `error`, `timeout` | Stop at the pass check. The `live` fixture only returns a fictional answer with `test` set to false. |
 | `disabled`, `wrong-placement` | Stop after the configuration check. |
 | `no-fill`, `expired-ad`, `missing-label`, `wrong-format` | Leave the card hidden after requesting a decision. |

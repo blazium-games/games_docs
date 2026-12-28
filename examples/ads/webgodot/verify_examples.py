@@ -1,5 +1,6 @@
 """Local verification only. Run with python -B verify_examples.py --output PATH."""
 import argparse
+from http.client import HTTPConnection
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,7 @@ HOST = "http://127.0.0.1:8090"
 PASS = "POST /api/v1/public/ads/pass"
 CONFIG = "GET /v1/apps/demo/config"
 DECIDE = "POST /v1/decide"
-PASS_ONLY = {"deny", "live", "expired-pass", "error", "timeout"}
+PASS_ONLY = {"school", "stale", "other-app", "signed-out", "deny", "live", "expired-pass", "error", "timeout"}
 NO_DECISION = {"disabled", "wrong-placement"}
 VISIBLE = {"fill", "refresh-ok"}
 EDITOR = Path(shutil.which("godot") or "godot")
@@ -72,6 +73,9 @@ class Traced(mock_ads.Example):
     def record(self):
         if self.path not in ("/", "/favicon.ico"):
             path = self.command + " " + self.path
+            expected = self.server.proof if path == PASS else None
+            if self.headers.get("Authorization") != expected or "Cookie" in self.headers:
+                self.server.steps.append("wrong proof or destination")
             self.server.steps.append(path if path in (PASS, CONFIG, DECIDE) else "unexpected")
 
     def do_GET(self):
@@ -145,6 +149,7 @@ def verify_steps(server, client):
 
 
 def browser_check(browser, server, width, output):
+    server.proof = "Bearer local-preview-guest"
     reset_steps(server)
     case = server.case
     context = browser.new_context(viewport={"width": width, "height": 780}, service_workers="block")
@@ -207,6 +212,7 @@ def prepare_godot(root):
 
 
 def godot_check(editor, root, server):
+    server.proof = "Bearer local-preview-account"
     reset_steps(server)
     case = server.case
     try:
@@ -225,6 +231,24 @@ def godot_check(editor, root, server):
                                if "ERROR" in line or "FAIL" in line or "res://" in line)
         raise AssertionError(f"Godot {case} exit {result.returncode}\n{diagnostic}")
     return verify_steps(server, "godot-4.3")
+
+
+def check_pass_boundary():
+    # No account, browser cookies or external connection. Both invalid and
+    # missing proof must fail. The two synthetic identities can preview.
+    for proof, allowed in ((None, False), ("invalid", False), ("local-preview-account", True), ("local-preview-guest", True)):
+        client = HTTPConnection("127.0.0.1", 8090, timeout=3)
+        try:
+            headers = {"Content-Type": "application/json"}
+            if proof:
+                headers["Authorization"] = "Bearer " + proof
+            client.request("POST", "/api/v1/public/ads/pass", '{"app":"demo"}', headers)
+            response = client.getresponse()
+            reply = json.loads(response.read())
+            check(response.status == 200 and reply.get("allowed") is allowed, "unexpected pass response")
+            check(("pass" in reply) is allowed, "unexpected pass issuance")
+        finally:
+            client.close()
 
 
 def main():
@@ -246,6 +270,9 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
+            server.case, server.proof, server.statuses = "fill", None, []
+            check_pass_boundary()
+            print("Passed 4 local pass boundary checks", flush=True)
             if args.only != "godot":
                 with sync_playwright() as pw:
                     browser = pw.chromium.launch(headless=True, args=[

@@ -43,7 +43,11 @@ JsonObject Read(HINTERNET connection, const wchar_t* path, std::string body = {}
     Require(request && WinHttpSetOption(request.get(), WINHTTP_OPTION_DISABLE_FEATURE,
         &disabled, sizeof(disabled)));
     const auto length = static_cast<DWORD>(body.size());
-    Require(WinHttpSendRequest(request.get(), L"Content-Type: application/json\r\n", -1L,
+    // This marker represents a signed-in desktop player on loopback only.
+    const wchar_t* headers = std::wcscmp(path, L"/api/v1/public/ads/pass") == 0
+        ? L"Content-Type: application/json\r\nAuthorization: Bearer local-preview-account\r\n"
+        : L"Content-Type: application/json\r\n";
+    Require(WinHttpSendRequest(request.get(), headers, -1L,
         length ? body.data() : nullptr, length, length, 0) && WinHttpReceiveResponse(request.get(), nullptr));
     DWORD status = 0, size = sizeof(status);
     Require(WinHttpQueryHeaders(request.get(), WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,

@@ -2,7 +2,7 @@
 
 Use a temporary editor scene and the local mock. Each manual preview simulates one new play session. The mock serves the pass route from games_service and the configuration and decision routes from games_ads on a single loopback port. It returns a made-up owner test pass. The examples use only the `demo` app on `127.0.0.1:8090`. Leave `ADS_LIVE` off and keep these files out of player builds.
 
-Never use ads in school or class projects, educational games or games for children. In adult games the server must also confirm the advertiser opted in. This example assumes an eligible, non-adult project. It has no account, sign-in, payment, media, tracking, click handling or event reporting.
+Never use ads in school or class projects, educational games or games for children. In adult games the server must also confirm the advertiser opted in. This example assumes an eligible, non-adult project. A fixed local marker simulates a desktop sign-in only on the pass route. Never put real credentials in these clients. A signed-out desktop player gets no pass. No payment, media, tracking, click handling or event reporting is involved.
 
 1. Request the pass. Stop unless it is present, allowed, unexpired and marked `test: true`.
 2. Check that ads are enabled and `main_menu` offers text.
@@ -17,7 +17,7 @@ On Windows x64, use Python 3, the .NET Framework 4.8 C# compiler, MSVC with C++2
 python -B verify_native.py
 ```
 
-The script compiles copies in a temporary folder, imports the adjacent `../webgodot/mock_ads.py` and starts its own server on `127.0.0.1:8090`. It checks the request sequence and output of both clients across 16 scenarios. Only `fill` and `refresh-ok` may print `Sponsored | Pocket Orchard | Grow a tiny garden.` The other cases must print `NO_AD`, including `refresh-denied`, `mismatched-test` and `missing-test`. Both refresh cases must request a new pass exactly once, reuse the session and skip a second configuration request.
+The script compiles copies in a temporary folder, imports the adjacent `../webgodot/mock_ads.py` and starts its own server on `127.0.0.1:8090`. It checks the request sequence and output of both clients across 20 scenarios. Only `fill` and `refresh-ok` may print `Sponsored | Pocket Orchard | Grow a tiny garden.` The other cases must print `NO_AD`, including `refresh-denied`, `mismatched-test` and `missing-test`. Both refresh cases must request a new pass exactly once, reuse the session and skip a second configuration request.
 
 The standalone entry points use the same C# and C++ request and validation code as the editor examples. The script also compiles the C++ static library. Pass `--unity "C:\path\to\Editor\Unity.exe"` to compile the Unity UI branch against the installed Unity 6 managed assemblies. This uses the .NET Framework reference profile in the editor's data directory. Neither check launches an engine, builds the Unreal UI module, renders the card or tests the Close button.
 

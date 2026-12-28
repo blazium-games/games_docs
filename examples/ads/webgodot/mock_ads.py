@@ -1,4 +1,4 @@
-"""Local examples for contract v2. No event, click or account API."""
+"""Local examples for contract v3. No event, click or account API."""
 import argparse
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,6 +8,7 @@ from time import sleep
 from uuid import UUID
 
 CASES = (
+    "school", "stale", "other-app", "signed-out",
     "fill", "deny", "live", "expired-pass", "disabled", "wrong-placement",
     "no-fill", "expired-ad", "missing-label", "wrong-format", "error", "timeout",
     "refresh-ok", "refresh-denied", "mismatched-test", "missing-test",
@@ -15,8 +16,8 @@ CASES = (
 REFRESH = ("refresh-ok", "refresh-denied")
 
 
-def expiry(expired=False):
-    delta = timedelta(seconds=-60 if expired else 900)
+def expiry(expired=False, lifetime=900):
+    delta = timedelta(seconds=-60 if expired else lifetime)
     return (datetime.now(timezone.utc) + delta).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -61,6 +62,8 @@ class Example(BaseHTTPRequestHandler):
             pass  # Expected when a client has timed out.
 
     def do_GET(self):
+        if "Authorization" in self.headers or "Cookie" in self.headers:
+            return self.respond({}, 400)
         if self.path == "/":
             return self.respond(Path(__file__).with_name("index.html").read_bytes(), html=True)
         if self.path != "/v1/apps/demo/config":
@@ -74,7 +77,7 @@ class Example(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path not in ("/api/v1/public/ads/pass", "/v1/decide"):
             return self.respond({}, 404)
-        if "Authorization" in self.headers or "Cookie" in self.headers:
+        if "Cookie" in self.headers or ("Authorization" in self.headers and self.path != "/api/v1/public/ads/pass"):
             return self.respond({}, 400)
         try:
             size = int(self.headers.get("Content-Length", "0"))
@@ -92,14 +95,17 @@ class Example(BaseHTTPRequestHandler):
                 return self.respond({}, 504)
             if case == "error":
                 return self.respond({}, 503)
-            if case == "deny":
+            # Fictional local markers only. Never accept an actual login.
+            if self.headers.get_all("Authorization") not in (["Bearer local-preview-guest"], ["Bearer local-preview-account"]):
+                return self.respond({"allowed": False})
+            if case in ("deny", "school", "stale", "other-app", "signed-out"):
                 return self.respond({"allowed": False})
             # One local client at a time. Remember only that a refresh is due.
             fresh = case in REFRESH and getattr(self.server, "refresh", False)
             self.server.refresh = False
             return self.respond({"allowed": True, "test": case != "live",
                                  "pass": "demo-fresh" if fresh else "demo-pass",
-                                 "expires_at": expiry(case == "expired-pass")})
+                                 "expires_at": expiry(case == "expired-pass", 21600)})
         if not valid_decision(data):
             return self.respond({}, 400)
         self.decide(data)

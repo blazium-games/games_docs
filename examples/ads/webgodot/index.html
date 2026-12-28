@@ -41,10 +41,13 @@ async function call(path, body) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 2000);
   try {
+    const headers = body ? {"Content-Type": "application/json"} : {};
+    // Only a fictional guest on the local preview. Never paste a real token.
+    if (path === "/api/v1/public/ads/pass") headers.Authorization = "Bearer local-preview-guest";
     const response = await fetch(path, {
       method: body ? "POST" : "GET", credentials: "omit", redirect: "error",
       cache: "no-store", referrerPolicy: "no-referrer", signal: controller.signal,
-      headers: body ? {"Content-Type": "application/json"} : {},
+      headers,
       body: JSON.stringify(body)
     });
     if (path === "/v1/decide" && response.status === 403) return;
