@@ -19,7 +19,7 @@ Blazium Games is a game publishing platform, with an infrastructure focus. A tok
 | [blazium-games-performance](skills/blazium-games-performance/SKILL.md) | Compare two builds, and find slow scenes and hardware | `compare_builds`, `find_performance_issues`, `query_metrics` |
 | [blazium-games-keys](skills/blazium-games-keys/SKILL.md) | Inspect and rotate credentials, create redeemable game keys | `list_mcp_keys`, `request_mcp_key`, `request_deploy_key`, `grant_keys` |
 | [blazium-games-module](skills/blazium-games-module/SKILL.md) | Private launcher host. Public engine games use `BlaziumGames` | engine module |
-| [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon for other engines | `games_plugin` |
+| [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon, and the native extension for crash reports | `games_plugin`, `games_godot` |
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` | `games_unity` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` | `games_unreal` |
 | [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 web player plugin. Verified connect hosts and turned-on staff services are allowed too. The play session stays in the HttpOnly cookie | `games_phaser` |

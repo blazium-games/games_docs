@@ -11,8 +11,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 RELEASES = {
-    "games_unreal": ("v2.9.0", "6d742622db1eb79ee4b72c598dd9016a0ca27824"),
-    "games_defold": ("v1.1.1", "ccd59f09cdf758e7288fafe95b11598ea204ad21"),
+    "games_unreal": ("v2.10.1", "ee0ca503f8d22d42b7d8bff1b2db932bd03d8583"),
+    "games_defold": ("v1.2.0", "fac1f7caa0328dd0b97dc6870299386249b4d162"),
     "games_sdk": ("sdk-v2.4.10", "66641709417951b61d107b1a66d4620fb15427ed"),
 }
 FIXTURES = Path("scripts/testdata")

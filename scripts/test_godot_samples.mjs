@@ -15,7 +15,7 @@ import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The releases that the docs describe. Change them together with the pages.
-const ADDON = { tag: "v1.9.0", commit: "65d10fd" };
+const ADDON = { tag: "v1.13.0", commit: "701d57e" };
 const ENGINES = {
   godot: {
     url: "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
