@@ -136,7 +136,7 @@ function init(self)
 end
 ```
 
-This checks that the bindings loaded without submitting a report. Existing Lua calls to `blazium.games`, `blazium.lobby`, `blazium.ice`, `blazium.sapi` and `blazium.service` keep their names. See [bug reports](./bug-reporter.md) and [analytics events](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold) for setup.
+This checks that the bindings loaded without submitting a report. Existing Lua calls to `blazium.games`, `blazium.lobby`, `blazium.ice`, `blazium.sapi` and `blazium.service` keep their names. The [Scripted API](https://github.com/blazium-games/games_defold#scripted-api) works on every platform. On macOS and iOS, calls for a signed-in player are off until you turn them on. In the browser, calls are [answered later](https://github.com/blazium-games/games_defold#answers-in-the-browser). The table [What works where](https://github.com/blazium-games/games_defold#what-works-where) lists the calls that do not work on desktop and phones yet. See [bug reports](./bug-reporter.md) and [analytics events](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold) for setup.
 
 On desktop, signed-in launcher features use `blazium_api64.dll` on Windows or `libblazium_api.so` on Linux alongside the executable. The HTML5 extension uses the browser player's bridge. You can also publish a game without any Blazium calls. Upload its HTML5 bundle as a [plain web build](./web-player.md) with `web_variant: defold`.
 
