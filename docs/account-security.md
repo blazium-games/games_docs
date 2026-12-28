@@ -84,6 +84,24 @@ From [Settings > Authenticator app](https://blazium.games/settings/authenticator
 
 Wherever an authenticator code is asked for, you can use one of your recovery codes instead. Each works once. An emailed code does not work in place of an authenticator code, at sign-in or in settings.
 
+### Lost your phone and your recovery codes
+
+Sign in with your password. When the page asks for an authenticator code, choose **Ask us to remove the app**.
+
+1. Enter your password again, then the 6-digit code we email you.
+2. Prove that the account is yours. If you linked GitHub, Discord or X to it at least 30 days ago, start by signing in with that account. Somebody on our staff may still have to approve the request. If you have no such account, or set a new password in the last 30 days, write to [support@blazium.games](mailto:support@blazium.games) with the reference from the page, such as `AR-12`. Two people on our staff check the request. We never ask for an ID, a photo, a password or a card number.
+3. We remove the app seven days after the request is approved.
+
+We email you at every step. If your Discord account is linked, we may also send you a message there. Each email before the removal has a link that stops the request. You can also stop it on any page while you are signed in, or by signing in with your app or a recovery code.
+
+When we remove the app:
+
+- all your sessions end, and MCP keys, connected agents and personal upload keys stop working. Keys that belong to a project keep working.
+- your password stops working. Set a new one with **Forgot password**, then sign in with an emailed code. You can set up a new app right after that.
+- cash-outs wait for 48 business hours.
+
+You can't ask for this if your email address was confirmed or changed in the last 30 days, if a request was stopped or refused in the last 30 days, if your app or a recovery code was used in the last day, or if the account is banned. Accounts of schools, teachers and students, and accounts with earnings, need one more approval. A request that nobody approves ends after 30 days.
+
 ## Signed out once
 
 Session cookies are now limited to the exact site that set them (blazium.games, each developer's store page, and the MCP server each have their own). Everyone was signed out once when this changed. Sign in again and the store pages and MCP connections pick up your session as you visit them. The cookies are listed under [Permissions & Scopes > Cookies](./legal/permissions.md#cookies).
@@ -112,7 +130,7 @@ Your timezone sets when daily limits and reports roll over. New accounts take it
 
 **The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code.
 
-**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code. No recovery codes left? Contact [support](https://blazium.games/support).
+**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code. No recovery codes left? See [Lost your phone and your recovery codes](#lost-your-phone-and-your-recovery-codes).
 
 **"Too many attempts".** Wait a minute and try again. Sign-in, signup, and code checks are limited per address and per network.
 
