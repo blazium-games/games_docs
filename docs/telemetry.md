@@ -111,7 +111,7 @@ For player-submitted bug tickets with an optional log and screenshot, call `Blaz
 2. Turn on `blazium/analytics/require_user_consent` in Project Settings. Without it, events are sent before the player has chosen.
 3. Call `set_consent(...)` on your `BlaziumGames` node with the player's choices, for example `{"crashes": true, "errors": true, "performance": false, "usage": true}`. The addon saves them. When `usage` is declined it deletes the events that wait on the device. See [Consent and children](./analytics/consent.md).
 4. Send standard launch events with `record_standard_batch(build_id, events, anonymous)` and in-game bug reports with `report_bug(...)`.
-5. Send crash reports over HTTP to `POST https://api.blazium.online/api/v1/public/crashes` only after the player agrees to `crashes` (see [Crash reporting](./crash-reporting.md#custom-reporter)).
+5. For crash reports, add the [native extension](./crash-reporting.md#stock-godot). It reads the same `crashes` choice and sends nothing before a yes.
 
 ### Unity
 

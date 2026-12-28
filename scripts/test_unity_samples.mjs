@@ -12,8 +12,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The release that the docs describe. Change both together with the pages.
-const TAG = "v2.9.0";
-const COMMIT = "db9098d";
+const TAG = "v2.11.1";
+const COMMIT = "0937931";
 
 const docs = fileURLToPath(new URL("../docs/", import.meta.url));
 

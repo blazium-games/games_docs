@@ -51,7 +51,7 @@ The engine leaves these checks out of release builds to run faster. Use a debug 
 Use the [Godot plugin](https://github.com/blazium-games/games_plugin) 1.4.0 or newer, and turn on `blazium/errors/report` in **Project Settings**. It is off by default.
 
 - **Script errors** need Godot 4.5 or newer. Debug exports report every script error. Release exports report `push_error()` and errors the engine prints while a script runs, because the engine leaves out the other checks there. Turn on `debug/settings/gdscript/always_track_call_stacks` for release exports.
-- **Unclean exits** work in every supported version. A run that crashed, was ended from outside or lost power is one `UNCLEAN_EXIT` at the next start, with its last scene and build. There is no stack.
+- **Unclean exits** work in every supported version. A run that crashed, was ended from outside or lost power is one `UNCLEAN_EXIT` at the next start, with its last scene and build. There is no stack. For the stack of a native crash, add the [native extension](./crash-reporting.md#stock-godot).
 - Script errors follow the `errors` choice of the player, and unclean exits follow `crashes`. The text of an error is sent only after the player accepted `errors` with `set_consent()`.
 
 ## Unity

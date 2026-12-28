@@ -10,6 +10,15 @@ description: Blazium Engine, Godot, Unity, Unreal, Defold, and Phaser bindings f
 
 A Blazium Engine game uses the public `BlaziumGames` singleton. A game on Godot, Unity, or Unreal uses the binding for that engine. The Godot addon is a different object and does not load the native library. The private launcher host is the class `Blazium`, and it is not part of the public engine.
 
+| Engine | Package | Download |
+| --- | --- | --- |
+| Godot 4.1 and newer | [Blazium Games addon](#godot), in GDScript | [Latest version](https://github.com/blazium-games/games_plugin/releases/latest) |
+| Godot 4.1 to 4.8 | [Native extension](#godot-native-extension) for crash reports, with or without the addon | [Latest version](https://github.com/blazium-games/games_godot/releases/latest) |
+| Unity 2021.3 and newer | [Unity package](#unity) | [Latest version](https://github.com/blazium-games/games_unity/releases/latest) |
+| Unreal Engine | [Unreal plugin](#unreal) | [Latest version](https://github.com/blazium-games/games_unreal/releases/latest) |
+| Defold | [Native extension](#defold) | [Latest version](https://github.com/blazium-games/games_defold/releases/latest) |
+| Blazium Engine | [Built in](#blazium-engine) | [blazium.app](https://blazium.app) |
+
 macOS has no player build of the native library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag. A `templates-*` tag publishes the engine host, not the player library.
 
 | Zip | Contents |
@@ -98,6 +107,17 @@ The addon signs in on the login websocket, then uses that session for the lobby 
 The `BlaziumSapi` node calls the game's [Scripted API](./scripted-api.md) logic with a short-lived token for this game, not the login session. `invoke` returns through `call_completed` and `call_failed`. `call_logic` is the same method under the old name.
 
 Inside a Discord activity, the addon proxies login, lobby, API, and Scripted API calls.
+
+### Native extension {/* #godot-native-extension */}
+
+**Take the addon for sign-in, lobbies, analytics, script errors and bug reports. Add the [native extension](https://github.com/blazium-games/games_godot) when you want reports of native crashes.** The extension also checks players on your dedicated server and has tools for Luau scripts in the editor. It does not replace the addon.
+
+Each [release](https://github.com/blazium-games/games_godot/releases/latest) has two packages:
+
+- `blazium_games_godot-<version>.zip` has the extension and the addon. Take it for a new project.
+- `blazium_games_native-<version>.zip` has only the extension. Take it when you have the addon already, or need only crash reports.
+
+It works with Godot 4.1 to 4.8 on Windows, Linux, macOS and Android. There is no version for iOS and the web yet, but the addon works there. Set it up with [Crash reports in stock Godot](./crash-reporting.md#stock-godot). Blazium Engine reports crashes by itself and does not need it.
 
 ## Unity
 

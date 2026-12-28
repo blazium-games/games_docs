@@ -45,7 +45,7 @@ Skills, indexed in [SKILL_TREE.md](SKILL_TREE.md):
 | [blazium-games-performance](skills/blazium-games-performance/SKILL.md) | Compares builds and finds slow scenes and hardware |
 | [blazium-games-keys](skills/blazium-games-keys/SKILL.md) | Inspects and rotates MCP and deploy keys |
 | [blazium-games-module](skills/blazium-games-module/SKILL.md) | Blazium engine login, lobby, and ICE |
-| [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon for other engines |
+| [blazium-games-plugin](skills/blazium-games-plugin/SKILL.md) | Godot addon, and the native extension for crash reports |
 | [blazium-games-unity](skills/blazium-games-unity/SKILL.md) | Unity package `com.blazium.games` |
 | [blazium-games-unreal](skills/blazium-games-unreal/SKILL.md) | Unreal plugin `BlaziumGames` |
 | [blazium-games-phaser](skills/blazium-games-phaser/SKILL.md) | Phaser 3 and 4 game that plays in the web player |
