@@ -95,7 +95,7 @@ Without a connection, these forms keep up to five reports for up to seven days, 
 
 ### Keep a report without a connection in Blazium Engine
 
-In versions newer than Blazium Engine 0.9.182, `BlaziumGames.report_bug` can keep a report that finds no connection and send it later. This is off by default. To use it:
+In versions newer than Blazium Engine 0.9.193, `BlaziumGames.report_bug` can keep a report that finds no connection and send it later. This is off by default. To use it:
 
 1. Turn on `blazium_games/keep_unsent_bug_reports` in **Project Settings**.
 2. Tell the player that the report is kept and sent later. The signal `bug_report_finished(result)` says so with `saved`.
