@@ -30,9 +30,9 @@ Inside a Discord activity, the module and the Godot addon send API calls to `htt
 
 ### Lobbies in a Godot browser game {/* #godot-browser */}
 
-Use version 1.15.0 or newer of the [Godot addon](./engines.md#godot). `create_lobby` and `join_lobby` of its `BlaziumLobby` node then work in the [browser player](./web-player.md). The page that runs your game makes or joins the lobby, and the same signals report the result as in a desktop build.
+Use version 1.15.1 or newer of the [Godot addon](./engines.md#godot). `create_lobby` and `join_lobby` of its `BlaziumLobby` node then work in the [browser player](./web-player.md). The page that runs your game makes or joins the lobby, and the same signals report the result as in a desktop build.
 
-The addon reaches the page through one more node, and the plugin does not add it for you. In **Project Settings > Globals > Autoload**, add `res://addons/blazium_games/blazium_service.gd` with the name `BlaziumBridge`. Without it, every lobby call in a browser ends in `lobby_failed` with `NO_HOST`.
+There is nothing else to set up. The addon makes the node that talks to the page itself, once for the whole game. With 1.15.0 your game has to add it: in **Project Settings > Globals > Autoload**, add `res://addons/blazium_games/blazium_service.gd` with the name `BlaziumBridge`. Without it, every lobby call in a browser ends in `lobby_failed` with `NO_HOST`. If your game has this autoload already, keep it. The addon uses it.
 
 ```gdscript
 @onready var lobby: BlaziumLobby = $BlaziumLobby
