@@ -22,8 +22,8 @@ const ENGINES = {
     hash: ["sha512", "3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"],
   },
   blazium: {
-    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.155/BlaziumEditor_v0.9.155_linux.x86_64.zip",
-    hash: ["sha256", "7615993a1f51f86bd372ed072d7490a186ed52525d973f1d5c07e0fccb514ae5"],
+    url: "https://github.com/blazium-games/blazium/releases/download/v0.9.182/BlaziumEditor_v0.9.182_linux.x86_64.zip",
+    hash: ["sha256", "532fb4d40c49711d9f7c2bd621276fca8093a6d3760256a7c580909044ba2994"],
   },
 };
 const GAME = "11111111-1111-4111-8111-111111111111";
@@ -69,7 +69,7 @@ function samples() {
 }
 
 // These need the classes of Blazium Engine. All others must work in both.
-const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames|Newgrounds|GameDistribution|Playgama|YouTube|Discord|Telegram|Meta)\b/.test(code);
+const needsBlazium = code => /\b(Analytics|CrashReporter|TelemetryConsentDialog|Poki|CrazyGames|Newgrounds|GameDistribution|Playgama|YouTube|Discord|Telegram|Meta)\b|\bBlaziumGames\.web_call_finished\b/.test(code);
 
 // A sample is a whole script, some functions, or some lines of a function.
 function wrap(code) {
