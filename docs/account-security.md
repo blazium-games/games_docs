@@ -23,7 +23,7 @@ These rules apply when you sign up, finish setting up an account made through Gi
 
 - 10 to 128 characters. A password that matches your email or username is refused.
 - Passwords that have appeared in known data breaches are refused. Only the first 5 characters of the password's SHA-1 hash leave our servers for that check (the [Have I Been Pwned](https://haveibeenpwned.com/Passwords) range API), never the password itself.
-- Change it at [Settings > Password](https://blazium.games/settings/password). If you forget it, use **Forgot password** on the login page.
+- Change it at [Settings > Password](https://blazium.games/settings/password). If you forget it, use **Forgot password** on the login page, or **Email me a reset code** on the password settings page if you are still signed in.
 
 ### Changing or setting a password
 
@@ -35,9 +35,13 @@ Saving signs out every session, including the one you used, so log in again with
 
 ### Resetting a forgotten password
 
+You do not need the current password for this, and it works whether you are signed in or not.
+
 1. On [blazium.games/password/forgot](https://blazium.games/password/forgot), enter your email and choose **Email me a code**.
-2. We email a 6-digit password reset code, valid for 10 minutes. Enter it on the same page, or open **Reset your password** in the email, which takes you back to that page with your email filled in.
-3. Choose a new password and select **Reset password**. Your other sessions are signed out.
+2. We email a 6-digit password reset code, valid for 10 minutes. Enter it on the same page, or open **Reset your password** in the email, which takes you back to that page, where you enter your email again.
+3. Choose a new password and select **Reset password**. Every session of the account is signed out, including the one you used.
+
+A reset does not turn off your authenticator app. The next sign-in still asks for its code or a recovery code. Recovery codes stand in for the app and cannot reset a password.
 
 The page answers the same way whether or not the email has an account, so it never reveals who has one. An account that only signed in through GitHub, X, or Discord and never had a password gets a code too; the reset sets its first password. If no code arrives, check your spam folder for mail from noreply@blazium.games, then use **Send a new code**. A code meant for a password reset doesn't work as a sign-in code.
 
