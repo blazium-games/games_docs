@@ -12,7 +12,7 @@ There is no open revenue share, no pay-any-amount-above-a-minimum, and no separa
 
 ## Editions and bundles
 
-A listing can have editions: standard, deluxe, beta access, and a bundle of 1 to 10 of your own listings. Someone who already owns a cheaper edition can pay the difference. Details are on [Selling](../payments/selling.md).
+A listing can have editions: standard, deluxe, alpha access, beta access, and a bundle of 1 to 10 of your own listings. Alpha and beta access include the full game unless you turn that off. Someone who already owns a cheaper edition can pay the difference. Alpha or beta access is added to the copy they have, at its own price. Details are on [Selling](../payments/selling.md).
 
 ## Patron tiers
 
