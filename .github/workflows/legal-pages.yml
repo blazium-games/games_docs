@@ -4,7 +4,8 @@ name: Legal pages copy
 # pull request with the new copy. A person merges it. The run fails when it cannot do that.
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    # Often, because every docs request is red while a page differs. A run without a difference takes about 15 seconds.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 
 concurrency:
