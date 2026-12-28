@@ -100,7 +100,7 @@ For a lobby, check both the lobby and chat rows. If you need cloud saves, check 
 | Licence check | `Ownership` 2.0.0 | [WebHostTests][pc-owner] host call |
 | Achievements | `UnlockAchievement` 2.0.0 | [WebHostTests][pc-award] host call |
 | Stats | `SetStat` 2.0.0 | [contract_test.py][pc-stat] symbol only, write not tested |
-| Cloud data | No dedicated save API found | not tested |
+| Cloud data | Custom [Scripted API](./scripted-api.md) route via `BlaziumSapi.Call` | Save and reload not tested |
 | Events | `RecordEvent` 2.0.0 | [WebHostTests][pc-event] |
 | Crash reports | No native crash uploader found | not tested. [ErrorReportTests][pc-error] covers C# exceptions from 2.7.0 |
 | Bug reports | `ReportBug` 2.0.0 | [WebHostTests][pc-bug] with picture |
@@ -119,7 +119,7 @@ For a lobby, check both the lobby and chat rows. If you need cloud saves, check 
 | Licence check | `Ownership` 2.0.0 | [contract_test.py][pc-route] route only |
 | Achievements | `UnlockAchievement` 2.0.0 | [contract_test.py][pc-route] route only |
 | Stats | `SetStat` 2.0.0 | [contract_test.py][pc-route] route only |
-| Cloud data | No dedicated save API found | not tested |
+| Cloud data | Custom [Scripted API](./scripted-api.md) route via `CallLogic` | Save and reload not tested |
 | Events | `RecordEvent` 2.0.0 | [Blazium.Web.Events][pc-ee] |
 | Crash reports | No native crash uploader found | not tested |
 | Bug reports | `ReportBug` 2.0.0 | [Blazium.BugForm][pc-eb] response handling from 2.8.0, upload not tested by this test |
@@ -140,7 +140,7 @@ Prefix the calls below with `blazium.`.
 | Licence check | `games.ownership` 1.1.1 native | [test_library.cpp][pc-lib] binding only |
 | Achievements | `games.unlock_achievement` 1.1.1 native | [test_library.cpp][pc-lib] binding only |
 | Stats | `games.set_stat` 1.1.1 native | [test_library.cpp][pc-lib] 64-bit binding |
-| Cloud data | No dedicated save API found | not tested |
+| Cloud data | Custom [Scripted API](./scripted-api.md) route via `sapi.invoke` | Save and reload not tested |
 | Events | `games.record_event` 1.0.0 | [test_core.cpp][pc-de] |
 | Crash reports | No native crash uploader found | not tested |
 | Bug reports | `games.report_bug` 1.0.0 | [test_core.cpp][pc-db] |
@@ -148,6 +148,20 @@ Prefix the calls below with `blazium.`.
 | Chat | `lobby.send_chat` 1.2.0 socket | [test_lobby.cpp][pc-dc] |
 | Scripted API | `sapi.invoke` 1.2.0 native | [test_sapi.py][pc-ds] local server |
 | Server tokens | `games.request_scoped_token` 1.1.1 native | [test_library.cpp][pc-lib] server audience only, verification not tested |
+
+## Browser checks shared by five integrations
+
+The browser adapters for Blazium Engine, Unity, Unreal and Defold were checked alongside the web library against the same simulated service. Seven checks passed for each adapter. The fixture starts at the JavaScript boundary. It does not launch a game, complete sign-in or test the Godot integrations.
+
+| Check | Expected result |
+| --- | --- |
+| Sign-in prompt | The host acknowledges the request. |
+| Licence refresh | The next lookup reflects a change in ownership. |
+| Achievement and stat writes | Repeated unlocks and concurrent writes keep their own replies. |
+| Progress event | The service receives the event once. |
+| Bug report | Unicode text survives and an unapproved session ID is absent. |
+| Chat | The host returns a chat endpoint. |
+| Expired session | A rejected write leaves the score unchanged. |
 
 ## Versions and test scope
 

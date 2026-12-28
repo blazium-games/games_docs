@@ -66,6 +66,8 @@ An empty value leaves that part out. **The last two values are the other way rou
 
 - **A picture that cannot be sent does not stop the report.** `screenshot_missing` in the answer has the reason. The Godot plugin has the signal `bug_report_incomplete(part, reason)`. In the browser a picture can be 2 MiB.
 - **Without the launcher**, Blazium Engine, the Godot plugin and Defold send the report themselves: for the signed-in player, or as a guest with the game's app id and build id. A Unity or Unreal game does this when it [signs players in without the launcher](./standalone-sign-in.md), on Windows and Linux.
+- **Defold on macOS and iOS** keeps the login on the device by default. For direct reports, pass the app ID and build ID to `configure_analytics` even for a signed-in player. See [macOS and iOS](https://github.com/blazium-games/games_defold/tree/v1.2.0#macos-and-ios).
+- **Defold 1.2.0 with the launcher** can send a picture from the temporary folder. Its bug form may omit a picture saved elsewhere without showing you the reason. Games SDK 2.4.11 and Launcher 0.2.71 or newer reuse the launcher report ID when you retry the same message and build before delivery.
 - **Without a connection**, the report can wait on the device. See the next section.
 
 See [Engines](./engines.md).
