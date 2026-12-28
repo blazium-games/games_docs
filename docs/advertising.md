@@ -11,13 +11,15 @@ A placement is a spot where your game can show a sponsor. Start with a small tex
 
 Blazium Games currently supports its own games and games approved by staff. The owner chooses whether to turn on ads. An accepted game administrator can inspect the settings and report. A person reviews each campaign before it can run.
 
-**Never show ads in education or class projects, in games made for children, or to school or class accounts.** A former class project stays ineligible even after the school removes its records. Locked games and games with ads turned off cannot show them either. Adult games can show only campaigns whose advertiser has explicitly opted in to adult games. Always honor the service decision, even if the same player saw an ad in a previous session.
+**Never show ads in education or class projects, in games made for children, or to school, class or teacher accounts.** A former class project stays ineligible even after the school removes its records. Locked games and games with ads turned off cannot show them either. Adult games can show only campaigns whose advertiser has explicitly opted in to adult games. Always honor the service decision, even if the same player saw an ad in a previous session.
+
+Show the whole ad unchanged and label it as an ad. Keep it away from controls to prevent accidental clicks. Never require or reward clicks, click your own ads or generate artificial views. See [section 29 of the Terms of Service](https://blazium.games/terms-of-service#29-ads-in-games).
 
 ## Set up a placement
 
 1. Open your game's advertising settings and check its eligibility. Review the audience and block any categories you want to exclude.
 2. Choose a placement name and a stable key, such as `main_menu`. Use 1 to 40 lowercase letters, digits or underscores. Enable only the formats your game can present and dismiss.
-3. Choose the minimum price per thousand qualifying impressions (CPM). The amount is in whole US cents. Check the current minimum for each format in the settings.
+3. Enter the lowest price in US dollars per 1,000 qualifying impressions. For a 25-cent minimum, enter 0.25. Check the current minimum for each format in the settings.
 4. Test with the owner or an accepted administrator. Test impressions earn nothing and do not appear in the revenue report. Keep a way to stop all ads for the game while you investigate a problem.
 
 | Format | What to display | When an impression qualifies |
