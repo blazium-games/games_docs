@@ -50,8 +50,8 @@ return {
     },
     handler = function(req)
         local protocol = req.headers["x-payment-protocol"]
-        local payer = req.headers["x-payment-payer"]
-        return { ok = true, protocol = protocol, payer = payer }
+        local payment = req.headers["x-payment-ref"] -- not set for a payment channel
+        return { ok = true, protocol = protocol, payment = payment, player = req.user.id }
     end,
 }
 ```
@@ -60,6 +60,6 @@ When `payment.price_cents > 0`, `games_sapi` enforces payment before running the
 
 - Unpaid requests receive `402 Payment Required` with both MPP (`WWW-Authenticate: Payment`) and x402 V2 (`PAYMENT-REQUIRED`) challenges.
 - Paid requests are verified and settled atomically; if the Scripted API handler then fails without changing anything, a repeat with the same `Idempotency-Key` runs it again without a second charge, up to three times. The game, logic, body, query, channel and price have to be the same. The payment is remembered for up to 24 hours, but not after a restart of the service.
-- Verified handlers receive `x-payment-protocol`, `x-payment-network`, `x-payment-amount-cents`, `x-payment-payer`, `x-payment-channel-id`, and `x-payment-tx` headers injected by `games_sapi`.
+- Verified handlers receive the headers `x-payment-verified` (`true`), `x-payment-price-cents` and `x-payment-protocol` from `games_sapi`. A call paid from a payment channel also has `x-payment-channel`, and every other paid call has `x-payment-method` and `x-payment-ref`.
 
 See [Scripted API Reference](../scripted-api-reference.md) and [CLI Payment Commands](../cli/payments.md) for exact flags and payloads.

@@ -75,7 +75,7 @@ An unknown field, scope, use or method fails validation.
 | `req.method`, `req.logic`, `req.action`, `req.game`, `req.channel`, `req.request_id`, `req.ip` | The call. |
 | `req.caller` | `anonymous`, `user`, `service`, `signed`, `schedule`, `admin` or `test`. |
 | `req.plan` | The game's plan slug (`"free"` on Free, or the tier slug for Grow and Scale). |
-| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-protocol`, `x-payment-network`, `x-payment-amount-cents`, `x-payment-payer`, `x-payment-channel-id`, and `x-payment-tx` carry the verified settlement details. |
+| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-verified`, `x-payment-price-cents`, `x-payment-protocol`, `x-payment-channel`, `x-payment-method`, and `x-payment-ref` carry the [verified payment](./payments/mpp-and-x402.md#metered-scripted-api-endpoints-games_sapi). |
 | `req.body`, `req.raw` | Decoded JSON and the raw text. |
 | `req.user` | `{ id, username, avatar_url, owns_game }` for a signed-in player, or `nil`. |
 
