@@ -12,7 +12,7 @@ A Web export from the Blazium Engine runs on game portals as it is. The player's
 - **Poki, CrazyGames, Newgrounds, GameDistribution and Playgama:** the engine has an export preset for each, with the SDK already in it. See [below](#4-portals-with-an-export-preset).
 - **YouTube, Discord, Telegram and Facebook:** also with an export preset. See [below](#5-youtube-discord-telegram-and-facebook).
 - **GamePush and GamePix:** they have their own plugin.
-- **WeChat, Douyin and TikTok mini games:** from Blazium Engine 0.9.NEXT. A game exports, starts, draws, reacts to touch, plays sound, keeps its saves, reaches a server and takes text from the keyboard. We tested this with a stand-in for the platforms, not in the real apps. In 0.9.155, a game only starts, draws and reacts to touch. In 0.9.149 and older the export stops with an error.
+- **WeChat, Douyin and TikTok mini games:** from Blazium Engine 0.9.182. A game exports, starts, draws, reacts to touch, plays sound, keeps its saves, reaches a server and takes text from the keyboard. We tested this with a stand-in for the platforms, not in the real apps. In 0.9.155, a game only starts, draws and reacts to touch. In 0.9.149 and older the export stops with an error.
     - **Size:** WeChat and TikTok allow 30 MB for the whole exported folder, and Douyin 20 MB. About 10 MB of that is the engine. The export warns you when the folder is too large.
     - **Saves:** WeChat allows 200 MB for each game. We found no number for Douyin and TikTok mini games. The saves are on the device of the player and are gone when the player removes the game or clears its data.
     - **Servers:** register the address of your server with the platform first. WeChat accepts only `https://` and `wss://` addresses, and Douyin accepts only `https://` for requests. WeChat allows 10 requests and 5 WebSocket connections at the same time.
@@ -510,7 +510,7 @@ func _on_youtube_result(json: String) -> void:
 - Call `save_data` only after `load_data` has answered.
 - Up to engine 0.9.149, you cannot upload the export: the file `index.wasm` is larger than the 30 MiB that YouTube allows for one file. `audio_enabled` is never sent either, and `get_language()` is always empty.
 
-**Ads** need Blazium Engine 0.9.NEXT or newer. YouTube allows no ads of other services in a Playable.
+**Ads** need Blazium Engine 0.9.182 or newer. YouTube allows no ads of other services in a Playable.
 
 ```gdscript
 func _on_extra_life_pressed() -> void:

@@ -29,11 +29,11 @@ Ask the player before you send a report, and never put a secret in the game or i
 
 | Platform | Crashes with a stack | Errors | How |
 | --- | --- | --- | --- |
-| Windows, Linux | Yes | Script errors. From 0.9.NEXT also [runs without a normal end](#runs-without-a-normal-end) | Blazium Engine, in export templates built with the crash reporter. See [Blazium Engine](#blazium-engine) |
+| Windows, Linux | Yes | Script errors. From 0.9.182 also [runs without a normal end](#runs-without-a-normal-end) | Blazium Engine, in export templates built with the crash reporter. See [Blazium Engine](#blazium-engine) |
 | Browser player | No | Uncaught errors, rejected promises, aborts, out of memory and a lost graphics context | The page asks the player. See [Errors in the browser player](./script-errors.md#errors-in-the-browser-player) |
 | Android | From Blazium Engine 0.9.155, on Android 11 and newer. See [Android](#android) | Script errors | Blazium Engine or the Godot plugin |
-| macOS | From Blazium Engine 0.9.155. See [macOS](#macos) | Script errors. From 0.9.NEXT also [runs without a normal end](#runs-without-a-normal-end) | Blazium Engine or the Godot plugin |
-| iOS | From Blazium Engine 0.9.NEXT. See [iOS](#ios) | Script errors | Blazium Engine or the Godot plugin |
+| macOS | From Blazium Engine 0.9.155. See [macOS](#macos) | Script errors. From 0.9.182 also [runs without a normal end](#runs-without-a-normal-end) | Blazium Engine or the Godot plugin |
+| iOS | From Blazium Engine 0.9.182. See [iOS](#ios) | Script errors | Blazium Engine or the Godot plugin |
 | Stock Godot | No | Script errors and unclean exits | The Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) |
 | Unity | No | Uncaught C# exceptions in standalone players | [Unity package 2.7.0 or newer](./script-errors.md#unity) with Unity 2021.3 or newer. Requires player consent. |
 | Unreal | Only what you send | Only what you send | `ReportBug` creates a [player bug ticket](./bug-reporter.md). It does not capture crashes. |
@@ -44,7 +44,7 @@ Ask the player before you send a report, and never put a secret in the game or i
 
 For native games without built-in capture, a developer can [send a crash report](#custom-reporter) or [send script errors](./script-errors.md#send-errors). Check [which engine and plugin versions support script errors](./script-errors.md) before adding your own handler.
 
-The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.NEXT, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
+The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.182, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
 
 ### Android
 
@@ -59,7 +59,7 @@ Blazium Engine 0.9.155 and newer can read Android's own record of how the last r
 | Native crash | Report with a stack | Report without a stack | Nothing |
 | Java crash | Report without a stack | Report without a stack | Nothing |
 | Not responding | Saved with a stack, sent after the player agrees | Saved with a stack, sent after the player agrees | Nothing |
-| Ended by Android because memory ran out, while the player was using the game | From 0.9.NEXT, a report without a stack | From 0.9.NEXT, a report without a stack | Nothing |
+| Ended by Android because memory ran out, while the player was using the game | From 0.9.182, a report without a stack | From 0.9.182, a report without a stack | Nothing |
 
 The report about memory is called "Out of memory". Some devices do not name this reason, and then there is no report. We have not tested it with a real lack of memory yet.
 
@@ -97,7 +97,7 @@ Freezes are not reported on macOS yet. Build health shows `partial` for macOS bu
 
 ### iOS
 
-Blazium Engine 0.9.NEXT and newer save a report when your game crashes on iOS. The game sends it at the next start. We tested this in the iOS simulator, not on an iPhone or iPad yet.
+Blazium Engine 0.9.182 and newer save a report when your game crashes on iOS. The game sends it at the next start. We tested this in the iOS simulator, not on an iPhone or iPad yet.
 
 1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. An app on iOS cannot open a crash window.
 2. Ask the player for permission, for example with the engine's consent window. With the default settings, nothing is saved before the player agrees.
@@ -117,7 +117,7 @@ If several threads abort at the same moment, the report can be lost. Reports wai
 
 ### Runs without a normal end
 
-A game can end without a crash report, for example when memory runs out, the power fails or the player ends it in a task manager. From Blazium Engine 0.9.NEXT, a game on Windows, Linux or macOS can tell you about this at its next start.
+A game can end without a crash report, for example when memory runs out, the power fails or the player ends it in a task manager. From Blazium Engine 0.9.182, a game on Windows, Linux or macOS can tell you about this at its next start.
 
 Turn on `application/crash_reporter/report_unclean_exits` in the project settings. It is off by default. Crash reports must be on too, with an **Upload Mode** other than **Disabled**.
 
@@ -193,7 +193,7 @@ If sending fails, the report stays on the computer. **Discard** deletes the loca
 
 ## Blazium Engine
 
-Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. From 0.9.155 on, the macOS and Android templates include `CrashReporter` too, and from 0.9.NEXT on the iOS templates. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter") and Engine.get_singleton("CrashReporter").is_available()` for crash reports and `Engine.has_singleton("Analytics")` for analytics.
+Official export templates from **0.9.125+** (Blazium 4.8 line) include both `CrashReporter` and `Analytics` on Windows and Linux, and `Analytics` on Web, macOS, Android, and iOS. From 0.9.155 on, the macOS and Android templates include `CrashReporter` too, and from 0.9.182 on the iOS templates. Both modules stay off until you enable them, so a project that leaves crash reporting and analytics unchecked writes and sends nothing. The Blazium 4.3 line has no public release with both modules. To verify any exported game at runtime, check `Engine.has_singleton("CrashReporter") and Engine.get_singleton("CrashReporter").is_available()` for crash reports and `Engine.has_singleton("Analytics")` for analytics.
 
 Desktop official template archives also carry verified **crash reporter 0.1.13+** binaries for Windows and Linux (`x86_64` and `x86_32`). Earlier crash reporter releases (0.1.12 and older) can close as soon as they open and are rejected by the exporter.
 

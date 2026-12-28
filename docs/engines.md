@@ -27,7 +27,7 @@ Scoped tokens come from `BlaziumGames.request_token`. The audience is `sapi`, `l
 
 ### Answers in a browser game
 
-On the play page, the page answers a call of `BlaziumGames` a little later. Up to Blazium Engine 0.9.155, the game never got that answer, only `TIMEOUT`. From 0.9.NEXT on, a call first returns `pending` as `true`. `ok` is `true` then as well, so check `pending` first.
+On the play page, the page answers a call of `BlaziumGames` a little later. Up to Blazium Engine 0.9.155, the game never got that answer, only `TIMEOUT`. From 0.9.182 on, a call first returns `pending` as `true`. `ok` is `true` then as well, so check `pending` first.
 
 - **Questions**, such as `login_state()`: ask again in a later frame until `pending` is gone. The answer is kept for ten seconds.
 - **Actions**, such as `unlock_achievement()`: call them once. A second call sends the action again. The signal `web_call_finished` has the outcome.
