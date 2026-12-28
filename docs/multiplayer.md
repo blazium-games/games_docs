@@ -28,6 +28,32 @@ The lobby socket is `wss://lobby.blazium.online/`. ICE servers come from `https:
 
 Inside a Discord activity, the module and the Godot addon send API calls to `https://{applicationId}.discordsays.com/.proxy/blazium/api` and open `wss://{applicationId}.discordsays.com/.proxy/blazium/login/api/v1/connect` and `wss://{applicationId}.discordsays.com/.proxy/blazium/lobby/` instead of the public hosts. Turn lobbies on as Relay or Scripted, and leave the TURN switch off. Discord does not carry WebRTC. A Discord player still has to sign in and own the game or hold a license before the lobby socket accepts them. Unity and Unreal do not open these sockets. A Telegram Mini App uses `api.blazium.online`, `login.blazium.online`, and `lobby.blazium.online` directly. The same sign-in and license rule applies before the lobby socket accepts them. STUN and TURN are not offered.
 
+### Lobbies in a Godot browser game {/* #godot-browser */}
+
+Use version 1.15.0 or newer of the [Godot addon](./engines.md#godot). `create_lobby` and `join_lobby` of its `BlaziumLobby` node then work in the [browser player](./web-player.md). The page that runs your game makes or joins the lobby, and the same signals report the result as in a desktop build.
+
+The addon reaches the page through one more node, and the plugin does not add it for you. In **Project Settings > Globals > Autoload**, add `res://addons/blazium_games/blazium_service.gd` with the name `BlaziumBridge`. Without it, every lobby call in a browser ends in `lobby_failed` with `NO_HOST`.
+
+```gdscript
+@onready var lobby: BlaziumLobby = $BlaziumLobby
+
+func _ready() -> void:
+    lobby.lobby_created.connect(func(lobby_id: String): print("Created ", lobby_id))
+    lobby.lobby_joined.connect(func(lobby_id: String): print("Joined ", lobby_id))
+    lobby.lobby_failed.connect(func(message: String): print("No lobby: ", message))
+
+func _on_create_pressed() -> void:
+    lobby.create_lobby("", "")
+```
+
+- **The player must be signed in.** A guest gets `lobby_failed`. The page uses its own sign-in, so the first argument is not used in a browser. In a desktop build it is the player's session or a `lobby` token.
+- **The lobby has the type set for your game.** A type in the second argument changes nothing in a browser.
+- **Do not only `await lobby.lobby_created`.** A create or join that still waits gets no answer any more when the game calls `leave_lobby` (only `lobby_left` fires) or another player signs in. A failure arrives as `lobby_failed`. Connect the signals as above, or set your own time limit and call `leave_lobby` when it is over.
+- **A lost connection** arrives as `lobby_failed` with "Connection lost".
+- **Script presence:** when your lobby script sets a player's presence, a browser game passes it on with one [Scripted API](./scripted-api.md) call each time.
+
+Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`. In Blazium Engine, add the addon too: `BlaziumGames.create_lobby` of the engine itself does not make a lobby in a browser yet.
+
 ### Relay, STUN, TURN and ICE in plain words
 
 - **Relay:** a server in the middle that passes data from one player to another, so the players do not need a direct connection. In the lobby settings, **Relay** is also the name of the mode without your own script.
