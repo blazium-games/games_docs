@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 sidebar_position: 1.1
-canonical_source_sha256: 42be954b7c42e492d23f0f7851683115252e22375b6baef94597584cc90c9413
+canonical_source_sha256: c2b3ee1c315edf7def5328bbbd804ba742a05f9a935d195a907d89bbc32ec820
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: December 28, 2026**
+**Effective Date: December 31, 2026**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -84,9 +84,10 @@ We may refuse service, block a transaction, or close an account to comply with U
 ## 6. Creator Content and Ownership
 
 - Creators retain full ownership of their uploaded Content. These Terms do not transfer it to us, to a buyer, or to any other User.
-- By uploading Content, you grant us a worldwide, non-exclusive, royalty-free,
+- By uploading Content, other than private content (below), you grant us a worldwide, non-exclusive, royalty-free,
 sublicensable license to host, reproduce, transcode, cache, display, distribute, and promote the Content in connection with the Service. The license lasts while the Content is on the Service and for any copies United States law requires us to keep.
-- You represent and warrant that you have the right to distribute your Content, that it does not infringe third-party rights, that it is not unlawful, and that it complies with these Terms. You remain liable to rights holders for what you upload and sell (see section 25).
+- **Private content.** Some of what you give us is not meant for the public: source code that you store privately with us, games and builds that you have not published, debug symbols, work and marks in a class, crash and bug reports, and messages to our support. For this private content, you allow us only what we need to run the Service: to store, copy, back up, check and process it, and to make it available to you and to the people it is meant for, such as your team, your testers, your teachers, or the developer of the game that a report is about. Of our users, only the owner of the game can open its private source code. If the game gets a new owner, that owner can open it with its whole history. Publishing a game or a build does not publish its private source code and gives nobody a right to it. But everything that you put into a build, also source files, goes to the people who get that build. We do not show private content to the public, distribute it to anyone else, or promote it, unless you publish it, share it or agree to it. Our staff and the companies on our [Subprocessors](./subprocessors.md) page may handle it where that is needed to run the Service. This permission ends when the content is deleted, also from our backups, except for copies that United States law requires us to keep. The [Privacy Policy](./privacy-policy.md) says who can see what. Sections 5 and 17 still apply.
+- You represent and warrant that you have the right to store your Content with us and to distribute what you publish or share, that your Content does not infringe third-party rights, that it is not unlawful, and that it complies with these Terms. You remain liable to rights holders for what you upload and sell (see section 25).
 - You are solely responsible for providing support for your Content, if any.
 - **Storage.** We host your files as-is. We do not promise a particular uptime, region, or retention period, so keep your own copies.
 - **Unlisting.** You can unlist or remove your Content at any time. Unlisting stops new sales but does not revoke licenses already granted (section 7).
@@ -150,6 +151,7 @@ Your account can hold money in three parts:
 - A refund of a purchase is credited to your account balance as store credit. You can spend it on the Service, but it cannot be cashed out.
 - When a purchase is refunded, the license is revoked and the Creator's earnings from that sale are taken back. The service fee is not returned.
 - If you dispute a card payment with your bank (a chargeback), the license is revoked while the dispute is open and the Creator's earnings from that sale are held. We may suspend accounts that file chargebacks in bad faith.
+- If the bank decides a dispute in your favor, we also take back later purchases that were cheaper because of that payment, and return what you paid for them to your balance, without service and processing fees. This is store credit, like any other refund, and the limits of 7 days and 2 hours do not apply to it. You keep such a purchase if another copy that you own would have made it just as cheap.
 - Nothing in these Terms limits refund rights you have under the law where you live.
 
 ## 12. Taxes

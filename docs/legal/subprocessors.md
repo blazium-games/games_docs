@@ -1,7 +1,7 @@
 ---
 title: Subprocessors
 sidebar_position: 6
-canonical_source_sha256: df9211652065b80b85b203ab27ac56482de77e7815bd42b02b7f90c8a546d4fe
+canonical_source_sha256: 7058ff141f91e3d8352b5ea8be6a780301f0717e3e2082c02f6011fbf607fceb
 ---
 
 :::note
@@ -10,14 +10,14 @@ Canonical version: https://blazium.games/subprocessors
 
 # Subprocessors
 
-**Effective Date: December 30, 2026**
+**Effective Date: December 31, 2026**
 
 These are the third-party services that process data on behalf of Divine Games, Inc., which operates Blazium Games.
 We will update this page before adding a new subprocessor.
 
 | Subprocessor | What it does for us | Data involved | Location |
 | --- | --- | --- | --- |
-| DigitalOcean | Cloud hosting, databases, file storage, and content delivery. | All account, game, analytics, and crash data; uploaded files and builds. | United States |
+| DigitalOcean | Cloud hosting, databases, file storage, and content delivery. | All account, game, analytics, and crash data; uploaded files and builds; private Git repositories with their history and large files, and their encrypted backups. | United States |
 | GitHub | GitHub Actions for our CI, and GitHub Pages for our [documentation](https://blazium-games.github.io/games_docs/). Signing in with GitHub is covered below. | Source code and build logs. | United States |
 | Kit | Receives the form with which you ask us to move a game, and sends the email that asks you to confirm. | Your name, email address, game link, engine and message. | United States |
 | Google Analytics | Site usage statistics. **Only runs if you accept analytics cookies.** | Pages visited, device and browser details, approximate location. | United States |
@@ -27,7 +27,7 @@ We will update this page before adding a new subprocessor.
 | Coinbase (Developer Platform) | Checks and settles USDC payments made with `x402` (`x402 V2` on Base and Solana). | The signed payment from your wallet, including your public wallet address, the amount, transaction signature, and the network. | United States |
 | Solana / Tempo RPC Providers | Verifies on-chain HTTP 402 (`MPP` / `x402`) transactions, payment channel openings/settlements, and dispatches or confirms direct Solana USDC payouts. | Public wallet addresses, payment channel PDAs, transaction signatures, and token mints. | United States |
 | Valve (Steam Web API) | Checks Steam session tickets and game ownership for games that turn on Steam auth verification, confirms the Steam sign-in when you link Steam, and supplies the public store page when a developer imports a game. | The Steam session ticket a game sends, Steam IDs, the app ID, and the developer's Steamworks Web API key. | United States |
-| Discord | Internal team communication and operational notifications. | Support tickets and emails to our mailboxes, such as support@blazium.games and dmca@blazium.games, including their full text, with email addresses hidden, and limited details from crash reports and account or payment events. | United States |
+| Discord | Internal team communication and operational notifications. If you ask us to remove a lost authenticator app and a Discord account is linked to your account, our bot may also send that Discord account a message about each step. | Support tickets and emails to our mailboxes, such as support@blazium.games and dmca@blazium.games, including their full text, with email addresses hidden, and limited details from crash reports and account or payment events. For the messages about a lost authenticator app: your Discord user ID and the text of the message. | United States |
 
 ## What we run ourselves
 
