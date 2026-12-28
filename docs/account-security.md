@@ -85,7 +85,7 @@ Wherever an authenticator code is asked for, you can use one of your recovery co
 Sign in with your password. When the page asks for an authenticator code, choose **Ask us to remove the app**.
 
 1. Enter your password again, then the 6-digit code we email you.
-2. Prove that the account is yours. If you linked GitHub, Discord or X to it at least 30 days ago, start by signing in with that account. That is enough for most accounts. Otherwise, write to [support@blazium.games](mailto:support@blazium.games) with the reference from the page, such as `AR-12`. Two people on our staff check the request. We never ask for an ID, a photo, a password or a card number.
+2. Prove that the account is yours. If you linked GitHub, Discord or X to it at least 30 days ago, start by signing in with that account. Somebody on our staff may still have to approve the request. If you have no such account, or set a new password in the last 30 days, write to [support@blazium.games](mailto:support@blazium.games) with the reference from the page, such as `AR-12`. Two people on our staff check the request. We never ask for an ID, a photo, a password or a card number.
 3. We remove the app seven days after the request is approved.
 
 We email you at every step. If your Discord account is linked, we may also send you a message there. Each email before the removal has a link that stops the request. You can also stop it on any page while you are signed in, or by signing in with your app or a recovery code.
@@ -96,7 +96,7 @@ When we remove the app:
 - your password stops working. Set a new one with **Forgot password**, then sign in with an emailed code. You can set up a new app right after that.
 - cash-outs wait for 48 business hours.
 
-You can't ask for this if your email address was confirmed or changed in the last 30 days, if a request was stopped or refused in the last 30 days, or if the account is banned. Accounts of schools, teachers and students, and accounts with earnings, need one more approval. A request that nobody approves ends after 30 days.
+You can't ask for this if your email address was confirmed or changed in the last 30 days, if a request was stopped or refused in the last 30 days, if your app or a recovery code was used in the last day, or if the account is banned. Accounts of schools, teachers and students, and accounts with earnings, need one more approval. A request that nobody approves ends after 30 days.
 
 ## Signed out once
 
