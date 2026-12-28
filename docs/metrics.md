@@ -95,7 +95,7 @@ FBlaziumMetrics::Distribution(TEXT("level_load_time"), 840, TEXT("ms"));
 ```
 
 - **Attributes** set once, such as the difficulty, go with every value. Use a few fixed values, up to 8 attributes for each metric.
-- **Consent:** all of them follow `performance`, and a no deletes what waits on the device. Blazium Engine, Unity and Unreal keep nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
+- **Consent:** all of them follow `performance`, and a no deletes what waits on the device. Since Blazium Engine 0.9.193, `Analytics.reset_install_id()` and `Analytics.delete_my_data()` delete it as well. Blazium Engine, Unity and Unreal keep nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
 - **Devices:** a comparison of two builds needs [20 devices in each](#how-sure-is-the-answer). In Godot, set `anonymous_analytics = false` to send the install ID of players who accept `usage`. Unity and Unreal send it on Android, iOS and macOS, but not on Windows and Linux.
 - **Not counted?** A call returns `false`, and the Output panel, the Console or the Output Log says why.
 - `flush_metrics()` in Godot and `BlaziumMetrics.Flush()` in Unity and `FBlaziumMetrics::Flush()` in Unreal send at once, which helps in a test.
@@ -133,7 +133,7 @@ Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the sam
 ```
 
 - `id` is a new random 32-character lowercase hex value for each window. Keep it when you send a window again. A repeated window is stored once.
-- `session_id` is a random value for one run of the game. Send the same one in your crash report's `metadata`, and a slow window leads you to its crash.
+- `session_id` is a random value for one run of the game. Send the same one in your crash report's `metadata`, and a slow window leads you to its crash. Blazium Engine adds it when the player allowed both usage data and performance data, since 0.9.193 also with **Capture Context** off. If the player allows usage data later in the same run, the number changes at that moment, and what was measured before keeps the old one.
 - `start` and `end` are Unix seconds. A window covers at most one hour, is at most seven days old and cannot be in the future.
 - `session_id`, `scene`, `gpu_family` and `attributes` can also be set on one window. It then ignores the batch's value.
 - A batch holds up to 200 windows and 512 KiB. A batch or window can have up to 16 attributes.
