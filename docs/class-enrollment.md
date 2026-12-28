@@ -9,7 +9,7 @@ Students join a class from [Schools](https://blazium.games/schools). A [school i
 
 ## Join as a student
 
-1. Open **Schools** and find **Join a class**. Paste the code or link your teacher shared into **Class code or link**.
+1. Open the class link your teacher shared. If you have only a code, open [Schools](https://blazium.games/schools), select **I have a class code** if it is shown, and paste the code into **Class code or link**. With a school link, [apply to the school](./schools.md#apply-with-a-school-link) instead.
 2. If signed out, select **Sign in to join** or **Create an account to join**. Verify your email. If you received a roster invitation, use the address your teacher invited. Stay in the same browser tab. If the browser blocks tab storage, paste the code again after signing in.
 3. Read the notice about what staff can see. Review the Terms of Service, Privacy Policy and developer terms. The checkboxes ask you to confirm that you are at least 18, accept the terms, confirm you read the privacy policy and enable developer tools for class projects. If you are under 18 or cannot agree, ask your teacher for another way to take part.
 4. Select **Join class**. You have to choose this even if you opened an invitation link. To discard a saved code before joining, select **Forget this code** if shown.

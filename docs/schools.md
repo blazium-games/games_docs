@@ -5,12 +5,13 @@ description: Join a school on Blazium Games, invite teachers, keep personal clas
 
 # Schools and teaching
 
-Open [Schools](https://blazium.games/schools) from **Settings** or your dashboard. Your teacher status belongs to your account. Each school separately controls access to its own classes.
+Schools are by invitation. **Schools** appears in **Settings** and on your dashboard once a school invited you, you applied to one, or you joined a class. Members can open [Schools](https://blazium.games/schools) from there. Your teacher status belongs to your account. Each school separately controls access to its own classes.
 
 Choose where to start.
 
 - **I have an invitation.** [Join the school](#join-a-school) with the invited account.
-- **I teach here and need access.** [Request school access](#request-school-access) with a verified account.
+- **My school gave me its school link.** [Apply to the school](#apply-with-a-school-link).
+- **My school is not on Blazium Games yet.** [Request school access](#request-school-access) with a verified account.
 - **I am planning a class event.** [Prepare a showcase](#run-a-class-showcase) and check who can open it.
 - **I am a student.** [Join a class](./class-enrollment.md#join-as-a-student) with the details your teacher gave you.
 - **I want to try a lesson first.** Use the [lesson kit](./lesson-kit.md) without student accounts. For an Unreal course, see [Teach with Unreal Engine](./unreal-course.md).
@@ -19,7 +20,7 @@ Before using a computer lab, share the [campus network guide](./campus-network.m
 
 ## Request school access
 
-1. Sign in with your verified account. Open [Request school access](https://blazium.games/schools#access-request) and select **Start a request**.
+1. Sign in with your verified account. Open [Request school access](https://blazium.games/schools/start) and select **Start a request**.
 2. Enter the school name, HTTPS website, two-letter country code and school type. Add your role, course, game engine, expected student count and start date. Leave out student names and identity documents.
 3. Answer the age question. Requests involving students under 18 go on hold. Those students cannot enrol.
 4. If the school already exists, you can allow staff to share your verified email address with its administrators for an invitation. This checkbox is optional.
@@ -37,6 +38,29 @@ After approval, select **Manage school**. [Invite other teachers](#invite-and-ma
 4. Select **Accept invitation**. You and the inviter receive a confirmation. A link works once and expires after 14 days. A replacement link invalidates the earlier one.
 
 If an invitation is unavailable, check the account you used and ask an administrator to resend it. For individual teaching access or an ownership transfer, [contact support](mailto:support@blazium.games).
+
+## Apply with a school link
+
+1. Open the school link. Sign in, or create an account and verify your email address. The name of the school appears after you sign in.
+2. Choose **Student** or **Teacher** and enter the name the school knows you by. You can add a short message, such as your course or group. Leave out private details.
+3. Students confirm that they are 18 or older. If you are younger, ask your teacher how to take part.
+4. Select **Send application**. You get an email when the school answers.
+
+Follow the answer under **Your applications** on [Schools](https://blazium.games/schools). To take an open application back, select **Withdraw**. An accepted teacher gets an invitation to [review](#join-a-school). An accepted student confirms the terms and selects **Join class**.
+
+If the school declines, you can apply again after 30 days. An application without an answer is deleted after 90 days. Your name and message are deleted from the application when the school answers or you withdraw.
+
+## Share your school link and answer applications
+
+School administrators find both on the school card in [Schools](https://blazium.games/schools).
+
+1. Select **Create school link**, then **Copy link**. Share it with the people who belong to your school. The link lets nobody in by itself.
+2. Check the name, username and message of each person under **Applications**. **Uses a school email address** is a hint, not proof of who somebody is.
+3. For a student, choose a class. Select **Accept** or **Decline**. The person gets an email.
+
+The invitation of an accepted student is valid for 14 days. The place stays reserved until the student joins or the class lead removes the invitation. A class lead who is not an administrator sees only student applications, and can accept them into their own classes. Only administrators can decline.
+
+**Replace link** stops the old link. **Turn off** stops new applications, and you can still answer the open ones.
 
 ## Manage your profile and classes
 
