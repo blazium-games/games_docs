@@ -11,7 +11,7 @@ A placement is a spot where your game can show a sponsor. Start with a small tex
 
 Blazium Games currently supports its own games and games approved by staff. The owner chooses whether to turn on ads. An accepted game administrator can inspect the settings and report. A person reviews each campaign before it can run.
 
-**Never show ads in education or class projects, in games made for children, or to school or class accounts.** Locked games and games with ads turned off cannot show them either. Adult games can show only campaigns whose advertiser has explicitly opted in to adult games. Always honor the service decision, even if the same player saw an ad in a previous session.
+**Never show ads in education or class projects, in games made for children, or to school or class accounts.** A former class project stays ineligible even after the school removes its records. Locked games and games with ads turned off cannot show them either. Adult games can show only campaigns whose advertiser has explicitly opted in to adult games. Always honor the service decision, even if the same player saw an ad in a previous session.
 
 ## Set up a placement
 
@@ -34,7 +34,7 @@ Keep **Sponsored** visible throughout the ad. A player must be able to close or 
 
 Only a qualifying impression costs money. For example, 1,000 qualifying impressions at a CPM of $1.00 cost $1.00. The developer earns $0.90 and Blazium keeps $0.10. Clicks, requests, skipped impressions below the threshold and test ads earn nothing.
 
-The report groups impressions, clicks and earnings by day. Check whether the day has settled before reconciling the amount. The developer's 90% share remains pending for 168 hours after it is booked. It then becomes available.
+The report groups impressions, clicks and earnings by UTC day. If traffic looks unusual, staff can review a day's charges before the game earns anything from them. A canceled charge earns nothing. For an approved charge, the developer's 90% share stays pending for 168 hours from the time it is booked. It then becomes available.
 
 ## Request and display one card
 
@@ -52,6 +52,7 @@ Send sign-in information only to Blazium Games. Never send it to the ad server o
 3. Call `POST /v1/decide` with the app, placement, supported formats, platform, language, pass, a fresh random UUID for this play session and the player's `no_ads` choice. Keep the UUID in memory. Never substitute a player ID, device ID, contact details or a saved identifier.
 4. If the decision returns HTTP 403, request a new pass once. Retry the decision with the same session UUID and a valid replacement pass. Stop if the new pass is refused or the retry fails. Show the card only when `fill: true`, the `test` flag matches the pass, and the creative, label and delivery are valid. Treat errors, missing fields and timeouts as an empty slot. Media links expire after 15 minutes. Load the media promptly and discard it when the delivery expires.
 5. For a live delivery, send qualifying events to `POST /v1/events` in batches of at most 100. Each event has an `id`, the `delivery` and a `type`. Retry the same event with the same ID. Count an impression once. Use the supplied click URL only when the player chooses to visit the sponsor. A **Close** button must never open a link.
+6. When a live creative includes a `report_url`, offer a separate **Report ad** button. Check that the URL matches the ad server's HTTPS address and `/v1/report/{delivery}` for this delivery. Open that page only when the player asks to report the ad. Do not count a report as a sponsor click. Test ads have no report link.
 
 ## Tell players and stores
 
