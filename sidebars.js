@@ -184,6 +184,7 @@ const sidebars = {
       label: 'Platform',
       link: { type: 'doc', id: 'engines' },
       items: [
+        'integration-comparison',
         {
           type: 'category',
           label: 'MCP',

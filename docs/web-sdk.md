@@ -53,6 +53,45 @@ To send analytics events, see [Send your first event](./analytics/first-event.md
 
 ## Ship a browser pack
 
+For a first plain JavaScript pack, create a folder called `web`. Save these two files as `web/index.html` and `web/game.js`, then open `index.html` locally. It should show **Local preview**. On the play page, with the SDK enabled, it shows the SDK version instead.
+
+```html
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>First game</title></head>
+<body>
+<p id="status">Local preview</p>
+<script src="game.js"></script>
+</body>
+</html>
+```
+
+```js
+if (window.Blazium) {
+  document.getElementById("status").textContent = "SDK " + window.Blazium.version;
+}
+```
+
+From the folder containing `web`, use [chauffeur](./cli/index.md#install) to list the files locally.
+
+```bash
+chauffeur setfiles --files ./web --os web --arch wasm32 --version 1.0.0
+```
+
+In `addfiles.yml`, put these lines under `asset` at the same indentation as `arch`. Keep the generated `files` list.
+
+```yaml
+web_engine: web
+web_version: "1"
+web_variant: custom
+```
+
+When you are ready to upload, [set the deploy key](./cli/authentication.md) for this game and run the following command from the same folder.
+
+```bash
+chauffeur addfiles --asset addfiles.yml
+```
+
 Upload with [chauffeur](./cli/index.md) as `os=web` plus `web_engine`, `web_version`, and `web_variant`. A plain page is `web_engine: web`, `web_version: "1"`, `web_variant: custom`, `os: web`, and `arch: wasm32`. three.js is `three` and PixiJS is `pixi`. Promote that build to stable. A deploy-key upload does not create the stable pointer by itself. Turn the [web player](./web-player.md) on with that build, then open the play origin. The file flags are in [builds and files](./cli/reference/builds-and-files.md).
 
 Leave `blazium-sdk.js` out of the zip. A `web` or `phaser` pack may name `https` and `wss` on `blazium.games` or `blazium.online`, that game's verified and grandfathered connect hosts, the staff services it turned on, and the fixed `http://www.w3.org` namespace strings. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it zips the files or registers the build. A URL that exists only inside a JavaScript, CSS, or HTML comment is not that refusal. A scanned text file may be up to 4 MiB. The play session stays in the `HttpOnly` cookie. The page cannot read it, and the document does not contain it. Free is 1 host, Grow is 5, and Scale is 10. A staff service does not use a slot. The page may call `/blazium/token` for a lobby or Scripted API token, and the same-origin player routes (`/blazium/bugs/notices`, `/blazium/patch/notices`, `/blazium/ownership`, `/blazium/progress`, `/blazium/items/transfer`, `/blazium/chat/token`, `/blazium/logout`). Those routes use the play cookie. That token is not the play session, and a `server` audience is refused.
