@@ -40,7 +40,11 @@ The report groups impressions, clicks and earnings by day. Check whether the day
 
 Use your engine's HTTP client. These calls need no additional advertising SDK.
 
-1. Request a pass from Blazium Games with `POST /api/v1/public/ads/pass`. Send the app UID in the `app` field and use the game's existing sign-in if available. Stop on refusal, an expired pass or an unexpected response. If the player has disabled ads, leave the placement empty.
+**Check the player's sign-in before requesting a pass.** In a browser game, send the signed-in player's token for this game in the `Authorization` header using the `Bearer` scheme. With the Godot addon, request the token with `request_scoped_token("sapi")`. Send it only to Blazium Games when requesting a pass. Never send it to the ad server or an advertiser.
+
+Omit the header only for a guest. If the sign-in state is unknown or a signed-in player's token is unavailable or rejected, leave the slot empty. Never retry as a guest. The service needs the player's sign-in to exclude school and class accounts.
+
+1. Request a pass from Blazium Games with `POST /api/v1/public/ads/pass`. Send the app UID in the `app` field. Stop on refusal, an expired pass or an unexpected response. If the player has disabled ads, leave the placement empty.
 2. Read `GET /v1/apps/{app_uid}/config` from the ad server. Check that both the placement and your format are enabled. Refresh within 60 seconds. A disabled response means the slot stays empty.
 3. Call `POST /v1/decide` with the app, placement, supported formats, platform, language, pass, a fresh random UUID for this play session and the player's `no_ads` choice. Keep the UUID in memory. Never substitute a player ID, device ID, contact details or a saved identifier.
 4. If the decision returns HTTP 403, request a new pass once. Retry the decision with the same session UUID and a valid replacement pass. Stop if the new pass is refused or the retry fails. Show the card only when `fill: true`, the `test` flag matches the pass, and the creative, label and delivery are valid. Treat errors, missing fields and timeouts as an empty slot. Media links expire after 15 minutes. Load the media promptly and discard it when the delivery expires.
@@ -64,7 +68,7 @@ Leave the terminal open. The server listens only on `127.0.0.1:8090`. Each previ
 
 ### Web
 
-Open `http://127.0.0.1:8090/`. The [browser example](https://github.com/blazium-games/games_docs/blob/master/examples/ads/webgodot/index.html) requests a pass without cookies. It renders the two lines as plain text. Press Tab and then Enter to dismiss the card with the keyboard.
+Open `http://127.0.0.1:8090/`. The [browser example](https://github.com/blazium-games/games_docs/blob/master/examples/ads/webgodot/index.html) uses a fictional guest and requests a test pass without cookies. It renders the two lines as plain text. Press Tab and then Enter to dismiss the card with the keyboard.
 
 ### Godot
 
