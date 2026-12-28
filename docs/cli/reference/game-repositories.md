@@ -144,7 +144,9 @@ Configure the game's existing deploy key through the runner's private environmen
 chauffeur repo watch --game GAME_UID --pipeline runner.yml --deploy
 ```
 
-Leave this command running. Use Ctrl+C to stop. Restart after changing the runner file. One local watcher runs per game. For each target, the container gets a clean snapshot and a writable temporary workspace. It gets no Git credentials, deploy key, Docker socket or host folder. Each target has 2 CPUs, 4 GiB RAM, a 3 GiB workspace and 30 minutes. Use up to 32 distinct targets, a source snapshot up to 2 GiB, up to 2 GiB of output per target and up to 5 GiB of ZIPs combined.
+Leave this command running. Git access lasts up to 24 hours. When it ends, run `chauffeur auth login --game GAME_UID` again and restart the watcher.
+
+Use Ctrl+C to stop. Restart after changing the runner file. One local watcher runs per game. For each target, the container gets a clean snapshot and a writable temporary workspace. It gets no Git credentials, deploy key, Docker socket or host folder. Each target has 2 CPUs, 4 GiB RAM, a 3 GiB workspace and 30 minutes. Use up to 32 distinct targets, a source snapshot up to 2 GiB, up to 2 GiB of output per target and up to 5 GiB of ZIPs combined.
 
 All targets must build before uploads start. Staging proceeds one target at a time. A clean scan and a matching file checksum are required for each target. If a newer commit arrives or an upload fails, some files can already be on dev. Check the complete target list before promotion. A retry checks the existing files and stops on mismatched bytes. Make your exports reproducible. After three failures on a commit the watcher waits for a new push. Restart it to try that commit again.
 
