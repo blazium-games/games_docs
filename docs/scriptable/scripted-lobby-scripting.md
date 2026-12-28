@@ -250,6 +250,26 @@ end)
 
 A non-2xx HTTP response sets `res.ok = false` with the numeric `res.status` and no `res.error`.
 
+## When a lobby does not open
+
+`create_lobby` can wait before it answers. The player gets the notice `lobby_loading` first, and then exactly one answer. Show "Opening the lobby" until that answer comes, and do not send the call again in the meantime.
+
+| Code or notice | When | Time limit | What to do |
+|---|---|---|---|
+| `lobby_loading` (notice) | The lobby script or the player's stored data is loading. | The answer comes after 30 seconds at the latest for the script. | Wait. |
+| `LOBBY_LOAD_FAILED` | The script is broken, or it took too long to load. | 30 seconds | With `retryable`, try again. Without it, the script has an error: `chauffeur lobby status` and the game's **Lobbies** settings show it. Publish a corrected script. |
+| `SCRIPT_TOO_SLOW` | `_on_lobby_created` was too slow three times in a row: it ran out of its budget or needed 100 ms or more. | No new lobbies of the game for one minute. Open lobbies go on. | Ask players to try again in a minute, and make the callback faster. A newly published script ends the wait at once if nobody is in a lobby of the game. |
+| `BUSY` | Too many players of the game wait for a lobby (64), or this player already waits for one, or the turn did not come in time. | 30 seconds | Try again after a few seconds. |
+| `CREATE_REJECTED` | `_on_lobby_created` refused the lobby or raised an error. | | Show the message from your script. |
+
+An error that can be gone on the next try has `"retryable": true` in `err`. Other errors do not have the field.
+
+**Find the reason.** `SCRIPT_TOO_SLOW` leaves the entry `script.too_slow` in the lobby history. You see it in the game's **Lobbies** settings, with `chauffeur lobby audit` and with the MCP tool `get_lobby_audit`. It arrives about two minutes later.
+
+**Keep `_on_lobby_created` short.** Set the start values there and return. Build a large map in small steps in `_on_lobby_tick` or in a timer.
+
+**Slow ticks.** All lobbies of a game share `20 ms` for their ticks in each round. When the time is used up, the other lobbies come first in the next round, and their `dt_ms` includes the time they missed. So use `dt_ms` for movement and countdowns, and do not count ticks.
+
 ## Limits
 
 ### Room, runtime, and execution limits
