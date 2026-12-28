@@ -23,7 +23,7 @@ Package Manager can import these samples:
 
 | Sample | What it does |
 | --- | --- |
-| Client | Calls `BlaziumApi.Init`, reads the logged-on user, creates a lobby with type `public`, sends one bug report, and shuts down. A shipping scene does not shut down in `Start`. |
+| Client | Calls `BlaziumApi.Init`, reads the logged-on user, creates a lobby, sends one bug report, and shuts down. A shipping scene does not shut down in `Start`. |
 | Analytics | Asks the player for consent, runs a session and sends level events. Works on every platform. See [Send your first event](./analytics/first-event.md#unity). |
 | Dedicated server | Calls `BlaziumGameServer.Init(27015, "1.0.0")`, `LogOn`, reads the server id and one progress row, and shuts down. |
 
@@ -156,11 +156,11 @@ The library asks the host for the token and the host asks the platform. The pack
 
 ## Lobbies
 
-These return the library's JSON string. The client sample passes `public` to `CreateLobby`.
+These return the library's JSON string. The client sample passes an empty text to `CreateLobby`. An empty text uses the lobby type that is set for your game. `relay` or `scripted` is accepted only when it is that type, and the lobby server refuses every other text.
 
 | Method | Argument |
 | --- | --- |
-| `CreateLobby(lobbyType)` | Lobby type string |
+| `CreateLobby(lobbyType)` | Empty, or the lobby type of your game |
 | `JoinLobby(lobbyId)` | Lobby id |
 | `LobbyStatus(lobbyId)` | Lobby id |
 | `FetchIce(sessionId)` | Session id |
