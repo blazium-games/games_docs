@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 sidebar_position: 1.1
-canonical_source_sha256: c2b3ee1c315edf7def5328bbbd804ba742a05f9a935d195a907d89bbc32ec820
+canonical_source_sha256: 751b2b4a8ad0baf157007230394afd4f43632316484f403152176cf622f79046
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/terms-of-service
 
 # Terms of Service
 
-**Effective Date: December 31, 2026**
+**Effective Date: January 1, 2027**
 
 These Terms of Service ("Terms") are a contract between you and Divine Games, Inc.,
 a California corporation that runs its business from Arizona ("Divine Games," "we," "us," or "our").
@@ -109,7 +109,7 @@ license to use the Content as permitted by the Creator's settings (e.g., for per
 - **What Creators receive.** The full price of each sale, donation, or membership is credited to the Creator's balance, on every plan. Creators pay a fee only when they cash out (section 10).
 - **Donations.** A donation is a voluntary gift to a Creator, not a purchase, and it is not refundable (section 11). If a "donation" is really payment for something, it is a sale and must be treated as one.
 - **Player item sales.** When a player sells an in-game item to another player in a game's Items section, the buyer pays from their balance. We keep 5% of the price and the game's owner receives 10%, each at least one cent; at the lowest price of $0.03 the split is one cent each. The rest is credited to the seller's balance. Games cannot change this split.
-- **Payment processing.** Card payments, tax calculation, and Stripe payouts (including Stripe USD and Stripe Crypto payouts) are handled by Stripe. HTTP 402 `x402 V2` payments and USDC top-ups on Base and Solana are settled through Coinbase's x402 facilitator and Stripe. Machine Payments Protocol (`MPP`) payments, direct HTTP 402 purchases, Solana payment channels, and metered Scripted API calls are verified on Solana, Tempo, or Stripe and settled through Stripe or our treasury accounts. PayPal cash-outs are sent through PayPal, and direct Solana USDC cash-outs are sent from our own Solana payout wallet. Your use of these payment methods is also subject to their terms.
+- **Payment processing.** Card payments, tax calculation, and Stripe payouts (including Stripe USD and Stripe Crypto payouts) are handled by Stripe. HTTP 402 `x402 V2` payments and USDC top-ups on Base and Solana are settled through Coinbase's x402 facilitator and Stripe. Machine Payments Protocol (`MPP`) payments, direct HTTP 402 purchases, Solana payment channels, and metered Scripted API calls are verified on Solana or by Stripe and settled through Stripe or our treasury accounts. PayPal cash-outs are sent through PayPal, and direct Solana USDC cash-outs are sent from our own Solana payout wallet. Your use of these payment methods is also subject to their terms.
 - Buyers are responsible for reading the listing, including the license, supported platforms, and engine compatibility.
 - We may change fees with at least 30 days' notice. Changes do not apply to purchases made before they take effect.
 

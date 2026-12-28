@@ -1,7 +1,7 @@
 ---
 title: Permissions & Scopes
 sidebar_position: 2
-canonical_source_sha256: 1c823e54d8e5317d4ce49c90bfde8007f48c515be8f88118215d02a843faee1a
+canonical_source_sha256: 72f17c3d3a786f75adc2e9c3a6c5b123f3432e3d842fa94f4f3c712cf48c02a5
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: December 28, 2026**
+**Effective Date: January 1, 2027**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
 It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
@@ -21,8 +21,8 @@ You can link GitHub, X, and Discord from [Linked accounts](https://blazium.games
 
 - Signing in with GitHub, X, or Discord always continues on Blazium Games. A provider proof alone does not log you in.
 - If the service is already linked, you enter your password, then an authenticator code if you have set one up, or an emailed code if you have not. You can send another emailed code 30 seconds after the last one. A remembered browser does not skip this step.
-- If it is not linked and a verified GitHub or Discord email matches an existing account, you enter that account's password. A match links the service. A wrong password links nothing and creates nothing.
-- If it is not linked and there is no matching verified email, you set a username, email, and password, confirm a code sent to that inbox, then set up an authenticator app or skip it and confirm another emailed code. X does not provide an email, so that path always starts with the email you type. The account is created only after the inbox code matches.
+- If it is not linked and a verified GitHub or Discord email matches an existing account, you enter that account's password and then confirm the second step. The service is linked only after both match. A wrong password links nothing and creates nothing.
+- If it is not linked and there is no matching verified email, you set a username, email, and password, confirm a code sent to that inbox, then set up an authenticator app or skip it and confirm another emailed code. X does not provide an email, so that path always starts with the email you type. The account is created only after the inbox code matches. If the email you typed already has an account, we tell you so only after the code matches. You then enter that account's password and confirm the second step before the service is linked.
 - Linking while you are already signed in, at Linked accounts, only attaches the service. It does not create an account.
 - Once you unlink an account, it can no longer be used to log in.
 - If your account has no password, you must keep at least one account linked.
@@ -211,7 +211,7 @@ An agent can save the first payout destination of each method (a PayPal email, o
 
 ## Cookies
 
-Sign-in cookies are always on because the site does not work without them. They are HTTPS-only, hidden from page scripts, and `SameSite=Lax`, so other sites can't make signed-in requests with them. Cookies whose names start with `__Host-` belong to the exact host that set them: no other blazium.games site, including people's profile and project sites, can read or replace them. Analytics cookies are only set if you accept them in the cookie banner.
+Sign-in cookies are always on because the site does not work without them. They are HTTPS-only, hidden from page scripts except for `BG_REV`, and `SameSite=Lax`, so other sites can't make signed-in requests with them. Cookies whose names start with `__Host-` belong to the exact host that set them: no other blazium.games site, including people's profile and project sites, can read or replace them. Analytics cookies are only set if you accept them in the cookie banner.
 
 | Cookie | Purpose | Lifetime | Needs consent |
 | --- | --- | --- | --- |
@@ -225,9 +225,21 @@ Sign-in cookies are always on because the site does not work without them. They 
 | `__Host-BG_SETUP` | Finishes setup for an email account that has not completed it. | 15 minutes | No |
 | `__Host-BG_ENROLL` | Carries a sign-in until you finish your password and a second step. | 15 minutes | No |
 | `__Host-BG_FACTOR` | Finishes authenticator setup, then shows recovery codes once. | 15 minutes | No |
+| `__Host-BG_NONCE` | Checks, together with `__Host-BG_STATE`, that a sign-in ends in the browser that started it. | 15 minutes | No |
+| `__Host-BG_SWITCH` | Remembers that you asked to use another account. | 15 minutes | No |
+| `__Host-BG_HANDOFF` | On store pages: ties the one-time code for `__Host-BG_STORE` to your browser. | 2 minutes | No |
+| `__Host-BG_RELAY_PENDING` | Holds the sign-in of a game or app whose code you typed, until you confirm it. | 10 minutes | No |
+| `__Host-BG_RELAY` | Holds the sign-in of a game or app that you confirmed, until it is finished. | 30 minutes | No |
+| `__Host-BG_RELAY_FLOW` | Ties a sign-in with GitHub, X, or Discord to the game or app you are signing in to. | 15 minutes | No |
+| `__Host-BG_RETURN`, `__Host-BG_RETURN_PENDING` | The address that a game or app asked us to send you back to after its sign-in. | 30 minutes | No |
+| `__Host-BG_RELAY_SITE` | Marks a website session that was opened only to finish an account step for a game's or app's sign-in, so that it ends afterwards. | 30 minutes | No |
+| `__Host-BG_RELAY_PREV` | Keeps the website session you had before such a step, so that you get it back afterwards. | 30 minutes | No |
+| `BG_REV` | A random value that changes when you sign in or out or change your profile, so that other open tabs notice. It holds no credential. | 7 days | No |
 | `BG_IN` | Tells other blazium.games hosts that you are signed in, so store pages know to fetch their own session. It is set for the whole blazium.games domain and holds no credential. | 7 days | No |
 | `BG_CONSENT` | Remembers your cookie banner choice. | 1 year | No |
 | `__Host-BG_MCP` | On mcp.blazium.games only: a pass that lets you approve an AI agent's access. It can only read your account and project list, is signed by the MCP server, and is not your blazium.games session. Signing out of blazium.games ends it. | 7 days | No |
+| `__Host-bgdl-` and a random value | On guest download pages: tells the page that your download has started. | 1 minute | No |
+| `__Host-play` | On play.blazium.online only: lets the game you opened in the browser load its files. | 5 minutes | No |
 | `_ga`, `_ga_*` | Google Analytics. | Up to 2 years (set by Google) | Yes |
 
 Game pages also keep a visit session ID in your browser's session storage. It is cleared when you close the tab.
