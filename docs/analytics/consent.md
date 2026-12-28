@@ -66,12 +66,18 @@ Blazium Engine has its own window, `TelemetryConsentDialog`.
 
 ```gdscript
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	var window := TelemetryConsentDialog.new()
 	window.hide()
-	add_child(window)
+	layer.add_child(window)
 	if not Analytics.has_consent_choice() or window.is_answer_outdated():
 		window.open_dialog()
 ```
+
+**In a 2D game, always use the `CanvasLayer`.** Directly under a `Node2D` the window sits at the top left, without its dark background, and the player can still click the game behind it.
 
 `is_answer_outdated()` is true when the player said yes to an older text of the window. That yes keeps its old meaning and does not cover what the new text added, so ask again. The engine does not ask by itself. Your game has to check this and open the window, as in the example above. With the addon's own window, `BlaziumConsentForm`, the check is `should_ask()`.
 
@@ -93,9 +99,14 @@ Blazium Engine 0.9.193 has new words for three of the four choices. They name mo
 
 ```gdscript
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	var window := TelemetryConsentDialog.new()
+	window.hide()
 	window.choices_saved.connect(share_answer)
-	add_child(window)
+	layer.add_child(window)
 	if Analytics.has_consent_choice():
 		share_answer(Analytics.get_telemetry_consent())
 	else:
