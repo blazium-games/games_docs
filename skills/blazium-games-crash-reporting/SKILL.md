@@ -37,7 +37,8 @@ Set these in Project Settings under `application/crash_reporter/`:
 | Setting | Value |
 |---------|-------|
 | `enabled` | `true` |
-| `upload_mode` | `InEngine`, `Sidecar`, or `Both` |
+| `upload_mode` | `Both` (3) for all systems, `InEngine` (1), or `Sidecar` (2), which only sends from Windows and Linux |
+| `android_exit_record` | `true` for crash reports on Android 11 and newer |
 | `endpoint` | `https://api.blazium.online/api/v1/public/crashes` |
 | `app_id` | the game uid (`X-App-Id`) |
 | `build_id` | the build UID (`X-Build-Id`) |

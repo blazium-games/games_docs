@@ -52,7 +52,7 @@ Build health does not know if a game made with stock Godot has the native extens
 
 Blazium Engine 0.9.155 and newer can read Android's own record of how the last run of your game ended. It does this at the next start.
 
-1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and **Android Exit Record**, and set **Upload Mode** to **InEngine**. Android has no reporter window.
+1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and **Android Exit Record**, and set **Upload Mode** to **InEngine** or **Both**. Android has no reporter window.
 2. Ask the player for permission, for example with the engine's consent window. Nothing is read or saved before the player agrees.
 3. Tell your players about it in your privacy policy.
 
@@ -92,7 +92,7 @@ The signal `freeze_report_ready` says the same shortly after the start.
 
 Blazium Engine 0.9.155 and newer save a report when your game crashes on a Mac, with Apple silicon or Intel.
 
-1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. There is no crash window for macOS yet.
+1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine** or **Both**. There is no crash window for macOS yet.
 2. Ask the player for permission. The game sends the report at its next start, and only after a yes.
 
 Freezes are not reported on macOS yet. Build health shows `partial` for macOS builds from 0.9.155, so there is no crash-free share until the game sends a `crash` event. The engine sends this event itself on macOS when you turn on `application/analytics/record_crash_events` and the player agrees.
@@ -101,7 +101,7 @@ Freezes are not reported on macOS yet. Build health shows `partial` for macOS bu
 
 Blazium Engine 0.9.182 and newer save a report when your game crashes on iOS. The game sends it at the next start. We tested this in the iOS simulator, not on an iPhone or iPad yet.
 
-1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine**. An app on iOS cannot open a crash window.
+1. In **Project Settings → Application → Crash Reporter**, turn on **Enabled** and set **Upload Mode** to **InEngine** or **Both**. An app on iOS cannot open a crash window.
 2. Ask the player for permission, for example with the engine's consent window. With the default settings, nothing is saved before the player agrees.
 3. Tell your players about it in your privacy policy, and fill in Apple's form. See [Store privacy forms](./store-privacy-forms.md#apple-app-privacy-app-store-connect).
 4. Archive the game in Xcode and [upload its `.dSYM`](./cli/symbols.md). Reports need it to show the names of functions.
@@ -215,11 +215,14 @@ Desktop official template archives also carry verified **crash reporter 0.1.13+*
 ### Connect a game in the Hub
 
 1. Close the project in the Editor. In Blazium Hub, open **Connect Project to Blazium Games**, select your game, and tick **Set up reporting for this project**. New projects start with both reporting boxes unchecked.
-2. Choose **Offer crash reports on desktop**, **Allow anonymous analytics after player consent**, or both, and enter your game's HTTPS privacy policy URL.
+2. Choose **Offer crash reports**, **Allow anonymous analytics after player consent**, or both, and enter your game's HTTPS privacy policy URL.
+   - Crash reports set `upload_mode` to `Both` and turn on `android_exit_record`. On Windows and Linux, the crash window asks the player before it sends. macOS, Android and iOS have no crash window, so the game sends the report itself at its next start. In both cases, your game must first ask the player for permission, for example with the engine's consent window.
    - Under crash reports, **Include scene and recent actions** (`capture_context` and `include_scene_tree`) adds the active scene path, scene tree outline, and recent breadcrumbs before the crash (no screenshots).
    - **Include the log** (`include_logs`) adds the last 64 KB of the game log, redacted for tokens, emails, and secrets.
    - Analytics asks for player consent in game before you call `Analytics.set_consent(true)` and leaves installation tracking off by default.
 3. Click **Connect Project** and reopen the project in Blazium Editor. If `application/config/version` was blank, the Hub sets it to `0.1.0`. Leave `build_id` empty so exports inherit the current project version.
+
+If an older Hub connected your game, it only sends crash reports from Windows and Linux. Open **Connect Project to Blazium Games** again, tick **Also send crash reports from macOS, Android and iOS**, and click **Connect Project**. The Hub changes `upload_mode` to `Both` and turns on `android_exit_record`. Your other reporting settings stay as they are. Then export the game again.
 
 ### Export and register the build
 
@@ -275,7 +278,8 @@ If you configure settings by hand or in CI instead of the Hub wizard, set these 
 | Setting | Value |
 |---------|-------|
 | `enabled` | `true` |
-| `upload_mode` | `InEngine`, `Sidecar`, or `Both` |
+| `upload_mode` | `Both` (3) for all systems, `InEngine` (1) to always send from the game, or `Sidecar` (2) for the crash window only, which exists on Windows and Linux |
+| `android_exit_record` | `true` for crash reports on Android 11 and newer. See [Android](#android) |
 | `endpoint` | `https://api.blazium.online/api/v1/public/crashes` |
 | `app_id` | The game uid |
 | `build_id` | Leave blank to inherit `application/config/version`, or set a registered build UUID / external ID |
@@ -286,7 +290,7 @@ If you configure settings by hand or in CI instead of the Hub wizard, set these 
 | `capture_context` / `include_scene_tree` | Optional (`true` to include active scene path, outline, and recent breadcrumbs) |
 | `include_logs` | Optional (`true` to include redacted 64 KB log tail) |
 
-For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. Nothing is uploaded until the player confirms.
+For the sidecar consent UI without the auto-bundle option, place [crash reporter](https://github.com/blazium-games/blazium_crash_reporter) **0.1.13 or later** next to the game executable. With `Sidecar`, nothing is uploaded until the player confirms. With `Both`, the game sends the report itself if the crash window is missing or does not start, and only if the player agreed to crash reports.
 
 ### Desktop crash capture in 0.9.149
 
