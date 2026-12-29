@@ -52,6 +52,8 @@ If **Web editor** appears on the game’s edit page, the owner can review the se
 
 To withdraw permission, check **End editor access for this project.** and choose **Turn off web editing**. The owner can do this even when the site cannot check Git.
 
+Turning on web editing does not open a room. If your project is in the private trial, see [Edit a 2D scene together](./web-editor.md) to share moves and save them to Git.
+
 ## Admins
 
 Admins can edit the project, upload builds and manage keys. They can open the store page before it is public, at the owner's address (`owner.blazium.games/game`). Only the owner can delete the project or change who may use MCP.
