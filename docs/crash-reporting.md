@@ -36,7 +36,7 @@ Ask the player before you send a report, and never put a secret in the game or i
 | iOS | From Blazium Engine 0.9.182. See [iOS](#ios) | Script errors | Blazium Engine or the Godot plugin |
 | Stock Godot | With the native extension, on Windows, Linux, macOS, Android and iOS. See [Stock Godot](#stock-godot) | Script errors and unclean exits, with the Godot plugin. See [Collect them with stock Godot](./script-errors.md#collect-them-with-stock-godot) | The [native extension](https://github.com/blazium-games/games_godot) and the Godot plugin |
 | Unity | No | Uncaught C# exceptions in standalone players | [Unity package 2.7.0 or newer](./script-errors.md#unity) with Unity 2021.3 or newer. Requires player consent. |
-| Unreal | Only what you send | Only what you send | `ReportBug` creates a [player bug ticket](./bug-reporter.md). It does not capture crashes. |
+| Unreal | Windows x64 with a reduced dump | Only what you send | [Native crash reports](#unreal-on-windows) are optional in plugin 2.12.0 and later. `ReportBug` creates a separate [player bug ticket](./bug-reporter.md). |
 | Defold | Only what you send | Only what you send | `error_event` records an analytics event. It does not create a report on the **Errors** page. |
 | Other engines | Only what you send | Only what you send | [Custom reporter](#custom-reporter) or [Send errors](./script-errors.md#send-errors) |
 
@@ -47,6 +47,19 @@ For native games without built-in capture, a developer can [send a crash report]
 The crash-free share needs crash capture. Build health returns `crash_capture` for each build: `full`, `partial`, `errors` or `none`. `partial` is an Android build that can record crashes, but not on every device and not always with a stack, a macOS build from 0.9.155, which records crashes but no freezes, or an iOS build from 0.9.182, which cannot tell when iOS ends the game itself. For `partial`, `errors` and `none` it has no `crash_free_rate`, unless the game sent a `crash` event itself. On Android the engine sends crash reports, but not this event yet. The share of sessions without a crash (`crash_free_session_rate`) follows the same rule: without a recorded crash it is left out for these builds.
 
 Build health does not know if a game made with stock Godot has the native extension. It shows `full` for Windows and Linux and `none` for macOS, Android and iOS, with and without it.
+
+### Unreal on Windows
+
+The [Unreal plugin](./engines.md#unreal) can ask about a crash the next time the player opens the same packaged Windows x64 build. This feature is off by default. It requires plugin 2.12.0 or later and runs outside the editor. Keep it off for class projects and whenever you cannot confirm that the player is an adult playing outside a class. Permission to record gameplay or send a bug ticket does not give permission to send a crash report.
+
+1. **Start the session.** Restore the current player first. Call **Begin Native Crash Session** once on startup with the [app ID and registered build ID](#what-your-game-needs), a local player GUID and a numeric release version such as `1.0.0`. Generate a random GUID once for each local player, keep it on the device and reuse it for that player. Supply three separate answers. Has the project enabled reporting? Is this player an eligible adult outside a class? Has this player opted in to crash reporting? Treat an unknown answer as no.
+2. **Ask about this crash.** On **Awaiting Decision**, call **Show Native Crash Form** with the same local player GUID. Bind **Check Permission** to a function that confirms the GUID still belongs to the current player and all three answers are still yes. The form checks again before showing and before sending. It asks once about a matching crash in the previous run, up to seven days later. **No thanks** is the default. Escape or Back declines. **Send report** shares the details of this crash. **Include a reduced crash dump** starts unchecked and applies only to this report.
+3. **Check the result.** Read **Native Crash State** while the request is pending. **Sent Details** confirms the report alone. This can happen when the player left the box unchecked, the plugin could not make the smaller file or the upload was never confirmed. **Sent With Dump** confirms both. The plugin does not retry a failed send.
+4. **End the session.** Call **End Native Crash Session** before switching players, signing out, turning off reporting or changing eligibility. This clears the plugin's local record. Unreal Engine can write its own crash files even if the player declines. The plugin leaves those files on the device. Configure any separate Unreal crash uploader independently.
+
+In C++, include `BlaziumNativeCrashes.h` and use `UBlaziumNativeCrashes`. If you build your own form, use `AnswerNativeCrash` instead of the built-in form. Recheck the local player and all three permissions, then pass the two choices separately. Start both choices off and decline both if the player closes the form.
+
+The anonymous report includes a random report ID, the game and build IDs, game and engine versions, build type, operating system, processor architecture, crash and submission times and whether a reduced dump is available to send. The optional dump adds the exception code, the game executable’s name and size in memory, symbol identifiers and code locations on the crashing thread. The plugin sends no player ID, original dump, raw memory, paths or logs. See [Unreal symbols on Windows](./cli/symbols.md#unreal-on-windows) to read native function names.
 
 ### Android
 

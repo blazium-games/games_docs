@@ -157,6 +157,8 @@ In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `T
 
 `ReportBug` always sends the in-game report. An empty build id and an empty screenshot path omit those parts. The screenshot path check lives in the engine host, not in the plugin. This plugin does not proxy a Discord activity.
 
+For a packaged Windows x64 game, plugin 2.12.0 or later can ask the player about a crash on the next launch. Follow [Unreal on Windows](./crash-reporting.md#unreal-on-windows) to check eligibility, show the consent form and handle a player change. Keep this feature off for class projects. The ordinary bug form still sends a ticket without a native stack.
+
 ### Updating an existing project
 
 Close Unreal Editor and back up the project. Move the old `Plugins/BlaziumGames` folder outside the project, then copy the new folder from the release ZIP into its place. Check that you have a single `Plugins/BlaziumGames/BlaziumGames.uplugin`. Keep your project's `Config` and `Saved` folders. Rebuild for your Unreal version and package to an empty output folder so a library copied by hand for 2.0.0 cannot shadow the bundled one. Put your existing `game.blaze` beside the packaged game executable, keep the game UID and consent requirement, and update the build ID.

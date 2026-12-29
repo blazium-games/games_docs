@@ -40,6 +40,20 @@ chauffeur symbols --build-id "$env:BLAZIUM_GAMES_BUILD_ID" .\symbols
 
 **Reading a native stack.** With IL2CPP, you may see generated names for your C# functions. With Mono, use a script error report to investigate C# code. A native function name can appear without a source line. Uploading symbols does not send a crash report.
 
+### Unreal on Windows
+
+For [native crash reports](../crash-reporting.md#unreal-on-windows), keep the PDB from the exact Windows x64 build you shipped. A voluntary Blueprint bug report has no native stack. Uploading symbols cannot add one.
+
+1. Identify the program that ran the game. The program at the top of the package can start a second executable. For example, a Shipping build might run `MyGame/Binaries/Win64/MyGame-Win64-Shipping.exe`.
+2. Match the executable and PDB by debug ID and age. In this example, check `MyGame-Win64-Shipping.pdb`. A Development PDB or a file from a later build can have the wrong ID even if the name matches. Keep the matching PDB private and out of the player download.
+3. Install `dump_syms` as described below. In PowerShell, set `$env:BLAZIUM_GAMES_BUILD_ID` to the original build ID and run this from the folder containing the PDB.
+
+```powershell
+chauffeur symbols --build-id "$env:BLAZIUM_GAMES_BUILD_ID" .\MyGame-Win64-Shipping.pdb
+```
+
+After a patch or rollback, open the original report and check its build ID before choosing symbols. Two maps can share an executable and PDB but have different build IDs. A native function name can appear without a source line and may not identify the Blueprint node that ran.
+
 ## 2. Install dump_syms once
 
 chauffeur turns your debug files into Breakpad `.sym` files with Mozilla's `dump_syms`. This happens on your computer; your debug files are not uploaded. Install the tool with Rust's `cargo`, or take a ready program from its [releases](https://github.com/mozilla/dump_syms/releases):
