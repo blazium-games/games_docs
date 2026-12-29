@@ -53,7 +53,7 @@ Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal
 
 ## BlaziumLauncher
 
-- [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux (x86_64, Debian package). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
+- [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux x86_64 (.deb or AppImage). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
 
 ## Skills for agents
 
