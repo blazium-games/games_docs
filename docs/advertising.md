@@ -34,9 +34,13 @@ Keep **Sponsored** visible throughout the ad. A player must be able to close or 
 
 ## How payments work
 
-Only a qualifying impression costs money. For example, 1,000 qualifying impressions at a CPM of $1.00 cost $1.00. The developer earns $0.90 and Blazium keeps $0.10. Clicks, requests, skipped impressions below the threshold and test ads earn nothing.
+Only a qualifying impression costs money. For example, if another advertiser pays $1.00 for 1,000 qualifying impressions in your game, you earn $0.90 and Blazium keeps $0.10.
+
+Requests, clicks, test ads and views below the threshold earn nothing. The same applies to views that break the rules and ads you pay for from your own advertiser account. Blazium credits whole cents. Fractions can carry over between days for the same campaign, game and payee.
 
 The report groups impressions, clicks and earnings by UTC day. If traffic looks unusual, staff can review a day's charges before the game earns anything from them. A canceled charge earns nothing. For an approved charge, the developer's 90% share stays pending for 168 hours from the time it is booked. It then becomes available.
+
+Blazium can correct a day’s earnings if the count was wrong. The usual cash-out rules and fees apply. See [section 29 of the Terms of Service](https://blazium.games/terms-of-service#29-ads-in-games).
 
 ## Request and display one card
 
@@ -61,6 +65,28 @@ Copy the **App ID** from your game’s Advertising page. The game UID identifies
 ## Tell players and stores
 
 Before release, tell players where sponsored content can appear, how to dismiss it and what happens when they follow a link. Explain which request fields your game sends and what its session identifier is used for. Keep school, class and child-directed experiences ad-free. Check that your public privacy notice, audience settings and store disclosures match the game you actually ship. Include audio, video and in-world placements when answering questions about advertising.
+
+Blazium checks eligibility separately from ad selection. It discards the random session ID and keeps delivery records, including view and click times, for two days without a player or device ID. Developers and advertisers see daily totals. A sponsor’s site has its own privacy policy. See [Blazium’s Privacy Policy](https://blazium.games/privacy-policy) for details about reports and request logs.
+
+### Check each store listing
+
+Review what each build and its third-party tools send. Include optional features such as sign-in, chat, purchases, [telemetry and bug reports](./store-privacy-forms.md) wherever they ship.
+
+**Google Play**
+
+- If the game can show these ads, choose **Yes** under [App content → Ads](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en).
+- In [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en), review all versions currently distributed on Google Play. Include ad views and clicks under **App activity → App interactions** for **Advertising or marketing**. Check sharing separately.
+- Mark collection optional only if every player can prevent it and still play. Dismissing an ad comes too late to prevent its request.
+
+**Apple App Store**
+
+- Declare paid ads in the [age rating questionnaire](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). Keep ads age-appropriate. Let players see how each ad was chosen and [report inappropriate ads in the app](https://developer.apple.com/app-store/review/guidelines/#software-requirements).
+- In [App Privacy](https://developer.apple.com/app-store/app-privacy-details/), include retained views under **Advertising Data** and clicks under **Product Interaction**. Choose **Third-Party Advertising** for outside sponsors or **Developer’s Advertising or Marketing** for your own promotions.
+- Check whether you or your partners link data to a player or use it for tracking. Get [App Tracking Transparency permission](https://developer.apple.com/app-store/user-privacy-and-data-use/) before tracking or accessing Apple’s advertising identifier.
+
+**Steam**
+
+Remove these paid placements and their requests from your Steam build, including in-world ads. Never require or reward ad views. [Steam distinguishes paid advertising from appropriate product placement](https://partner.steamgames.com/doc/marketing/advertising).
 
 ## Try the examples locally
 
