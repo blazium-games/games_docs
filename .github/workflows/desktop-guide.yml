@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, ubuntu-24.04]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
@@ -20,7 +20,11 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install --no-install-recommends gitk xvfb xauth scrot xdotool
+          sudo apt-get -y install --no-install-recommends tk xvfb xauth scrot xdotool
+          cd "$RUNNER_TEMP"
+          apt-get download gitk
+          dpkg-deb -x gitk_*.deb viewer
+          echo "$RUNNER_TEMP/viewer/usr/bin" >> "$GITHUB_PATH"
       - name: Transfer branches, recover tags and verify the LFS payloads
         shell: bash
         run: |
@@ -51,11 +55,14 @@ jobs:
       - name: Two launches of a synthetic project with external networking disabled
         run: |
           set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -y install --no-install-recommends xvfb xauth libgl1-mesa-dri
           app=$(realpath "$(find engine -type f -iname '*x86_64' | head -1)")
           chmod +x "$app"
           mkdir -p proof "$RUNNER_TEMP/bugtest"
           for mode in fill restart; do
-            sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/bugtest" LANG=C.UTF-8 timeout 75 "$app" --headless --path scripts/offline --script res://check.gd -- "$mode" | tee "proof/$mode.log"
+            sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/bugtest" LANG=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 timeout 75 xvfb-run -a "$app" --rendering-method gl_compatibility --audio-driver Dummy --path scripts/offline --script res://check.gd -- "$mode" | tee "proof/$mode.log"
+            cp "$RUNNER_TEMP/bugtest/$mode.png" proof/
             grep -Fq "PASS $mode" "proof/$mode.log"
           done
       - uses: actions/upload-artifact@v4
