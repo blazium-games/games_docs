@@ -9,6 +9,8 @@ description: Compare six Linux demo exports in Godot 4.8 and Blazium 0.9.182, ch
 
 Blazium is built on Godot. Start with a copy of your project so you can try both editors without changing the original.
 
+In a follow-up with Blazium Engine 0.9.198, Control Gallery opened in the editor and ran as an exported Linux game. The original six-demo comparison below used 0.9.182.
+
 **Five of six Linux demos launched in both engines.** Control Gallery crashed in Blazium 0.9.182 even though the export succeeded. All six launched again in Godot 4.8.
 
 ## Try your own project
