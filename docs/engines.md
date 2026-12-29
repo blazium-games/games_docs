@@ -147,6 +147,8 @@ The public `ReportBug` method always sends the in-game report. An empty build id
 
 ## Unreal
 
+Browser support is experimental. We tested a packaged Unreal Engine 5.9.0 game in Edge using Epic’s Wasm target and Emscripten 6.0.10. The game sent one event and one chat message to a local test page. Unreal received one chat rejection. We haven’t verified builds for the older HTML5 or community WebGPU targets.
+
 The plugin is [blazium-games/games_unreal](https://github.com/blazium-games/games_unreal). Copy the `BlaziumGames` folder from `BlaziumGames-<version>.zip` into a `Plugins` folder beside your `.uproject` file. Check that `Plugins/BlaziumGames/BlaziumGames.uplugin` exists. Reopen the project and check **Blazium Games** under **Edit → Plugins**. The plugin includes C++ source, so have the C++ build tools for your Unreal version ready even for a Blueprint project. Windows (`Win64`) and Linux are the targets for the native library. The player session (`UBlaziumPlayerSession`) needs no native library, so the module also loads on Mac, Android, and iOS, and on a console once you add its platform name to `PlatformAllowList` in `BlaziumGames.uplugin`. See [Sign-in without the launcher](./standalone-sign-in.md).
 
 The plugin includes `blazium_api64.dll` and `libblazium_api.so`, and packaging a game copies the right one. For a [packaged Windows game](./unreal-course.md#package-the-game), put `game.blaze` beside the game executable in your project’s `Binaries/Win64` folder. Start the game from the top of the package. `UBlaziumSubsystem` calls `RunCallbacks` while a session is open. Do not also call it every frame. Blueprint nodes are in the Blazium category.
