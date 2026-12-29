@@ -12,7 +12,7 @@ from threading import Thread
 proof = Path(sys.argv[1])
 mode = sys.argv[2]
 assert mode in ("old", "fixed")
-assert os.getuid() != 0 and set(os.listdir("/sys/class/net")) == {"lo"}
+assert os.getuid() != 0 and {name for _, name in socket.if_nameindex()} == {"lo"}
 marker = Path.cwd() / "normal-session"
 requests = []
 summary = []
