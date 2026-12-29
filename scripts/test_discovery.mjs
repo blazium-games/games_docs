@@ -31,7 +31,8 @@ test("the root llms.txt keeps its identity and drops stale wording", () => {
   assert.ok(!txt.includes("First-Stage Storefront"));
   assert.ok(!txt.includes("native desktop app"), "the launcher is BlaziumLauncher");
   assert.ok(txt.includes("BlaziumLauncher"));
-  for (const word of ["Pricing", "Publishing", "Education", "skill.md", "agent-skills/index.json", "title_line2", "chauffeur blog", "rss.xml"]) {
+  assert.ok(!txt.includes("https://blazium.games/publishing"), "retired application link");
+  for (const word of ["Pricing", "Education", "skill.md", "agent-skills/index.json", "title_line2", "chauffeur blog", "rss.xml"]) {
     assert.ok(txt.includes(word), `missing ${word}`);
   }
 });
