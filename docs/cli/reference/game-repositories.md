@@ -20,7 +20,20 @@ If you accepted a [Developer invitation](../../storefront/team-and-keys.md#devel
 
 You can push signed commits to any branch, including `main`. Use fast-forward updates. Force pushes and deleting `main` are blocked. A push can trigger a matching webhook. The Developer role gives no permission to publish a build.
 
-Device approval lasts up to 24 hours. It ends sooner if your sign-in or Developer access ends. To disconnect a computer, choose **Revoke access** under **Approved devices**. Removing access cannot take back existing clones.
+When you approve a device, choose [how long it can connect](#device-access-time). Access also ends when your Developer access ends. To disconnect a computer, choose **Revoke access** under **Approved devices**. Removing access cannot take back existing clones.
+
+## Device access time
+
+You choose the time on the Source page when you approve a device.
+
+- **24 hours** is for your own computer and is already selected. Access also ends when you sign out of the browser session that approved it.
+- **90 days** is for a build computer that you trust. Access stays when you sign out of the browser. You can have 20 of these devices for each game.
+
+Both end sooner when you revoke the device, change your password or email address, sign out everywhere, or the game gets a new owner. A device stops at once if your account is blocked or if the game or your account is deleted. If the Terms of Service or the Privacy Policy change, devices pause until you accept the new version on the website.
+
+The time cannot be extended. Run `chauffeur auth login --game GAME_UID` again before it runs out, and approve the device again. `chauffeur auth status --game GAME_UID --json` shows the end as `expires_at`. A device that you connected before this choice existed keeps its 24 hours.
+
+If your build computer only reads the code, prefer a read-only [Git access token](#external-git-workflows). A connected device can also push.
 
 ## External Git workflows
 
@@ -75,7 +88,7 @@ git fsck --full
 gitk --all
 ```
 
-**End the transfer.** In **Source → Git access tokens**, choose **Revoke token** for the transfer token. A device approval lasts up to 24 hours. A token lasts up to 90 days unless revoked earlier. Signing out of one browser does not revoke a token.
+**End the transfer.** In **Source → Git access tokens**, choose **Revoke token** for the transfer token. A device approval lasts [24 hours or 90 days](#device-access-time). A token lasts up to 90 days unless revoked earlier. Signing out of one browser does not revoke a token.
 
 **Invite a teammate.** If **Developer** is available, choose **invite a project member** in the game settings. Enter their username, select **Developer**, review the access and choose **Send invitation email**. They need developer mode and the current developer terms before accepting. They can clone the full history, pull and push to all branches. Each person connects their own device. To end access, select **Remove → Remove access** on the members page. Removing access cannot recall copies. If the role is unavailable, keep the repository owner-only and never share your token.
 
@@ -205,7 +218,7 @@ Manage this computer’s access to a game’s source. Use the same `--game` valu
 
 ### `chauffeur auth login`
 
-Request browser approval and prepare a local SSH signing key. Use `--name` to label the device. The default is `Chauffeur`. Use `--device` to show the code without opening a browser. Compare fingerprints before approval. Access lasts up to 24 hours and depends on the approving browser session.
+Request browser approval and prepare a local SSH signing key. Use `--name` to label the device. The default is `Chauffeur`. Use `--device` to show the code without opening a browser. Compare fingerprints before approval. On the Source page, choose [how long the device can connect](#device-access-time).
 
 ### `chauffeur auth status`
 
