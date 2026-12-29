@@ -1,7 +1,7 @@
 ---
 title: Permissions & Scopes
 sidebar_position: 2
-canonical_source_sha256: 22794884dd97b145d1ff9c2baf7f6f761d447864773bf25caa41d95a96c8e82c
+canonical_source_sha256: 02df10ab6732b548b8d62e30bef6df9e8cd8a0532ba73a5178e81d00bee0e117
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/permissions
 
 # Permissions & Scopes
 
-**Effective Date: January 2, 2027**
+**Effective Date: January 5, 2027**
 
 This page lists every permission Blazium Games asks for, why we need it, and what we will never do with it.
 It sits alongside our [Privacy Policy](./privacy-policy.md), [Subprocessors](./subprocessors.md), and the API disclosures for [GitHub](./github-api-disclosure.md), [X](./x-api-disclosure.md), [Discord](./discord-api-disclosure.md), and [Steam](./steam-api-disclosure.md).
@@ -211,7 +211,7 @@ An agent can save the first payout destination of each method (a PayPal email, o
 
 ## Cookies
 
-Sign-in cookies are always on because the site does not work without them. They are HTTPS-only, hidden from page scripts except for `BG_REV`, and `SameSite=Lax`, so other sites can't make signed-in requests with them. Cookies whose names start with `__Host-` belong to the exact host that set them: no other blazium.games site, including people's profile and project sites, can read or replace them. Analytics cookies are only set if you accept them in the cookie banner. One cookie comes from Cloudflare and helps to keep bots away. It is always on too.
+Sign-in cookies are always on because the site does not work without them. They are HTTPS-only, hidden from page scripts except for `BG_REV`, and `SameSite=Lax` or stricter, so other sites can't make signed-in requests with them. Cookies whose names start with `__Host-` belong to the exact host that set them: no other blazium.games site, including people's profile and project sites, can read or replace them. Analytics cookies are only set if you accept them in the cookie banner. One cookie comes from Cloudflare and helps to keep bots away. It is always on too.
 
 | Cookie | Purpose | Lifetime | Needs consent |
 | --- | --- | --- | --- |
@@ -244,9 +244,12 @@ Sign-in cookies are always on because the site does not work without them. They 
 | `__Host-bgdl-` and a random value | On guest download pages: tells the page that your download has started. | 1 minute | No |
 | `__Host-play` | On play.blazium.online only: lets the game you opened in the browser load its files. | 5 minutes | No |
 | `_ga`, `_ga_*` | Google Analytics. | Up to 2 years (set by Google) | Yes |
+| Staff cookies of our status page (names not listed) | Keep our own staff signed in there, and protect that sign-in. You don't get them by reading the status page. | Up to 8 hours | No |
 | `__cf_bm` | Tells people from bots. It is set by Cloudflare, whose network our hosting provider DigitalOcean uses, not by us. Each of our addresses gets its own. Page scripts cannot read it. | 30 minutes after your last visit | No |
 
 Game pages also keep a visit session ID in your browser's session storage. It is cleared when you close the tab.
+
+If you choose **Not now** on the reminder to set a password, your browser's local storage keeps the date until which we don't remind you, which is 180 days later. It stays on your device until you clear the data of our website in your browser.
 
 You can change your choice at any time with **Cookie settings** in the site footer. Declining removes the Google Analytics cookies.
 
