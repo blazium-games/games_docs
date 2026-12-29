@@ -87,4 +87,4 @@ Keep the signing key and provider token on the receiver. It needs no checkout or
 
 ## Test the example itself
 
-From this folder, run `python3 -B test_example.py -v` with Python 3.11+, Git and Git LFS. The tests use temporary repositories, signed loopback requests and simulated provider responses. On a clean Linux x86-64 runner with Chauffeur 0.1.88 on PATH, `TEST_LINUX_EXPORT=1 python3 -B test_example.py -v` also downloads the pinned editor and Linux template, checks the LFS asset inside the exported pack and inspects a real upload to a local fixture. No personal credentials are needed.
+From this folder, run `python3 -B test_example.py -v` with Python 3.11+, Git and Git LFS. The tests use temporary repositories, signed loopback requests and simulated provider responses. On a clean Linux x86-64 runner, `TEST_LINUX_EXPORT=1 python3 -B test_example.py -v` also downloads and checks Chauffeur 0.1.88, the pinned editor and Linux template, checks the LFS asset inside the exported pack and inspects a real upload to a local fixture. No personal credentials are needed.

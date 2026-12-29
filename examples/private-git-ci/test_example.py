@@ -188,7 +188,7 @@ class Runner(Fixture):
                 self.assertIn(asset, Path("export/Game.pck").read_bytes())
                 self.upload_to_fixture(sha)
 
-    @unittest.skipUnless(os.getenv("TEST_LINUX_EXPORT") == "1", "needs Chauffeur on PATH")
+    @unittest.skipUnless(os.getenv("TEST_LINUX_EXPORT") == "1", "Linux package test")
     def test_scoped_credential_helper(self):
         token = "bgg_auto_" + GAME + "_" + "01" * 41
         for suffix in ("", "/info/lfs", "/info/lfs/objects/" + "a"*64, "/other"):
@@ -252,4 +252,7 @@ class Runner(Fixture):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    with tempfile.TemporaryDirectory() as tools:
+        if os.getenv("TEST_LINUX_EXPORT") == "1":
+            pipeline.install_chauffeur(Path(tools))
+        unittest.main()

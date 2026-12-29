@@ -1,4 +1,5 @@
 """Commands run from the root of the trusted automation repository."""
+import base64
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 from urllib.request import urlopen
 from uuid import UUID
@@ -58,6 +60,25 @@ def checkout(game, sha, source, url):
     if any(" - " in line[:13] for line in git("lfs", "ls-files").splitlines()):
         raise SystemExit("An LFS pointer is still present")
     (source / ".git").unlink()
+
+
+def install_chauffeur(root):
+    # dist.integrity from @blazium-games/cli-linux-x64@0.1.88.
+    url = "https://registry.npmjs.org/@blazium-games/cli-linux-x64/-/cli-linux-x64-0.1.88.tgz"
+    digest = "lePZ8O2OkoNI1JR9MCxIRIBbm84nAsXmvU45ku+YZGb9XU7rDrqQGx8gIgkZCvI9SMP/EF+gCqEMcAwlOe8WBg=="
+    archive = root / "chauffeur.tgz"
+    with urlopen(url, timeout=90) as response, archive.open("wb") as out:
+        shutil.copyfileobj(response, out)
+    with archive.open("rb") as f:
+        if hashlib.file_digest(f, "sha512").digest() != base64.b64decode(digest):
+            raise SystemExit("Checksum mismatch for Chauffeur")
+    exe = root / "chauffeur"
+    with tarfile.open(archive, "r:gz") as package:
+        with package.extractfile("package/bin/chauffeur") as binary, exe.open("wb") as out:
+            shutil.copyfileobj(binary, out)
+    exe.chmod(0o755)
+    os.environ["PATH"] = str(root) + os.pathsep + os.environ["PATH"]
+    print(command("chauffeur", "--version"), flush=True)
 
 
 def install_editor(root):
@@ -152,4 +173,6 @@ def deploy(game, sha):
 
 
 if __name__ == "__main__":
-    {"build": build, "deploy": deploy}[sys.argv[1]](*inputs())
+    with tempfile.TemporaryDirectory() as tmp:
+        install_chauffeur(Path(tmp))
+        {"build": build, "deploy": deploy}[sys.argv[1]](*inputs())

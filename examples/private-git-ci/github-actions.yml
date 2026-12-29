@@ -35,11 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Install build tools
-        run: |
-          git lfs version
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @blazium-games/cli@0.1.88
-          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: git lfs version
       - name: Fetch main and LFS, then export Linux
         run: python3 pipeline.py build
         env:
@@ -68,9 +64,6 @@ jobs:
         with:
           name: game-${{ github.run_id }}
           path: export
-      - run: |
-          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @blazium-games/cli@0.1.88
-          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Check main and deploy to dev
         run: python3 pipeline.py deploy
         env:
