@@ -12,6 +12,63 @@ You can use an [HTTPS token](#external-git-workflows) with ordinary Git or Chauf
 
 ## External Git workflows
 
+### Move a game from GitHub
+
+As the owner, use **Edit game → Source → Create private repository**. Start with an empty destination. These steps use Git and Git LFS on Windows or Linux. They copy branches and large files. Blazium accepts branch pushes only, so keep a separate private Git bundle for tags. Issues, pull requests, release attachments and GitHub Actions stay on GitHub. Pushing does not publish a build. You can [connect an external build](#signed-push-webhooks) later.
+
+Pause pushes while you copy. Get permission to transfer the history, including commit names and email addresses. Review it for secrets first. Keep the original and a separate backup until you have checked the new copy. Submodules have their own repositories.
+
+**Check the size.** Open **Storage** on the Source page. Git and LFS together have limits of 10 GiB per repository and 25 GiB per owner. One Git push can be up to 1 GiB and one LFS file up to 5 GiB. Use this example for a repository with a `main` branch and up to 1,000 new commits per branch. For a larger history, stop and plan smaller fast-forward pushes first.
+
+**Sign in.** Use [Create and store a token](#create-and-store-a-token) below. Choose **Read and push** for existing history signed by different authors or containing unsigned commits. Use a short expiry. When Git asks for the Blazium username, enter `chauffeur` and provide the token at the password prompt. Use your usual GitHub sign-in for the source. Never put either credential in a command or URL.
+
+**Copy the history.** Start in a new private folder. Replace `GITHUB_URL` with the source clone URL and `BLAZIUM_URL` with the HTTPS URL from Source. Run one command at a time. Stop on any error.
+
+```sh
+git clone --bare -c credential.useHttpPath=true GITHUB_URL transfer.git
+cd transfer.git
+git lfs install --local
+git lfs fetch --all origin
+git show-ref --tags
+```
+
+If you have tags, run these two commands. With no tags, `git show-ref --tags` prints nothing and exits with status 1. In that case skip the bundle commands, tag fetch and second tag listing. The bundle contains history, which may include commits reachable only from tags. Protect it like your source. LFS file contents are separate, so keep the transfer folder too.
+
+```sh
+git bundle create ../release-tags.bundle --tags
+git bundle verify ../release-tags.bundle
+```
+
+**Send the files and branches.** Send `main` first. The second push includes all the other branches. Compare both lists of branch names and commit IDs.
+
+```sh
+git remote add blazium BLAZIUM_URL
+git lfs push --all blazium
+git -c push.followTags=false push blazium refs/heads/main:refs/heads/main
+git -c push.followTags=false push blazium --all
+git ls-remote --heads origin
+git ls-remote --heads blazium
+```
+
+**Check a fresh copy.** Restore tags locally from the bundle in each clone that needs them. Compare the tag names and IDs with the first list. Fetch all large files and open a few assets from different branches. In Git's graphical history viewer, check the branch labels and tags against GitHub.
+
+```sh
+cd ..
+git clone -c credential.useHttpPath=true BLAZIUM_URL check
+cd check
+git fetch ../release-tags.bundle "refs/tags/*:refs/tags/*"
+git show-ref --tags
+git lfs fetch --all origin
+git fsck --full
+gitk --all
+```
+
+**End the transfer.** In **Source → Git access tokens**, choose **Revoke token** for the transfer token. A device approval lasts up to 24 hours. A token lasts up to 90 days unless revoked earlier. Signing out of one browser does not revoke a token.
+
+**Invite a teammate.** If **Developer** is available, choose **invite a project member** in the game settings. Enter their username, select **Developer**, review the access and choose **Send invitation email**. They need developer mode and the current developer terms before accepting. They can clone the full history, pull and push to all branches. Each person connects their own device. To end access, select **Remove → Remove access** on the members page. Removing access cannot recall copies. If the role is unavailable, keep the repository owner-only and never share your token.
+
+**Delete only if you intend to remove the repository.** Finish transfers, back up the history and fetch all LFS files first. Under **Source → Delete repository → Review deletion**, type the game name and choose **Permanently delete repository**. This removes live Git and LFS data, webhooks and Git access for the game. Published builds remain. Deleting a game alone can leave its repository in storage. Encrypted backups normally expire in about seven days, or later if a backup fails. A deletion record stays for 90 days to prevent restoration. See [retention](https://blazium.games/privacy-policy#5-retention).
+
 ### Create and store a token
 
 1. In **Edit game → Source → Git access tokens**, select **Create an access token**. Give each integration a separate name.
