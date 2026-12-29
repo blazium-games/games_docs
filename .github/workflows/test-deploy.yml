@@ -24,6 +24,26 @@ jobs:
       - name: Compare every page with the public one
         run: node scripts/sync-legal-pages.mjs --live
 
+  private-git-example:
+    name: Private Git workflow examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Run the local receiver, Git LFS and deployment fixtures
+        run: |
+          if ! git diff --quiet HEAD^ HEAD -- examples/private-git-ci; then
+            npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @blazium-games/cli@0.1.88
+            export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+            export TEST_LINUX_EXPORT=1
+          fi
+          python3 -B examples/private-git-ci/test_example.py -v
+
   test-deploy:
     name: Test deployment
     runs-on: ubuntu-latest

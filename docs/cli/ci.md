@@ -6,7 +6,25 @@ description: Run chauffeur in GitHub Actions, GitLab CI or any shell, parse its 
 
 # CI
 
-Store the deploy key as two secrets, `BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, and expose them as environment variables to the job. Never print them or pass them with `--secret`.
+Store the deploy key as two secrets, `BLAZIUM_ACCESS_TOKEN` and `BLAZIUM_SECRET_KEY`, and expose them only to the upload job. Never print them or pass them with `--secret`.
+
+## Deploy a private game on push
+
+Use the [ready-to-run examples](https://github.com/blazium-games/games_docs/tree/master/examples/private-git-ci) to build on your own CI service. A [signed webhook](./reference/game-repositories.md#signed-push-webhooks) starts a build when you push to `main`. The example exports a Blazium game for Linux x86-64 and uploads it to **dev**. Stable stays unchanged.
+
+| Provider | Copy to a separate private automation repository on `main` |
+| --- | --- |
+| [GitHub Actions](https://github.com/blazium-games/games_docs/tree/master/examples/private-git-ci#github-actions) | [github-actions.yml](https://github.com/blazium-games/games_docs/blob/master/examples/private-git-ci/github-actions.yml) → `.github/workflows/blazium.yml` |
+| [GitLab CI](https://github.com/blazium-games/games_docs/tree/master/examples/private-git-ci#gitlab-ci) | [gitlab-ci.yml](https://github.com/blazium-games/games_docs/blob/master/examples/private-git-ci/gitlab-ci.yml) → `.gitlab-ci.yml` |
+
+1. Copy [pipeline.py](https://github.com/blazium-games/games_docs/blob/master/examples/private-git-ci/pipeline.py) to the root of the automation repository. In the game repository, commit a `Linux` export preset with **Embed PCK** off. The example includes a starter preset.
+2. Follow the [setup guide](https://github.com/blazium-games/games_docs/tree/master/examples/private-git-ci#2-set-up-one-provider) to store a read-only Git token for checkout and a deploy key in the separate **development** environment. Use trusted writers and fresh runners. The build runner handles private source and large files.
+3. Run [receiver.py](https://github.com/blazium-games/games_docs/blob/master/examples/private-git-ci/receiver.py) behind HTTPS on your host. It verifies each signature and sends just the game UID, commit and delivery ID to your chosen provider. Keep the signing key on that host.
+4. On **Edit game → Source**, choose **Test and enable**. The signed ping checks the receiver without building. Push to `main`, then match the delivery ID on Source with the CI run.
+
+The job checks out the expected commit, downloads and verifies Git LFS files and exports the game. Only the executable and pack go to the upload job. That job rechecks `main` and the game UID before uploading with Chauffeur.
+
+The following tag examples are for projects that already use their CI provider's Git hosting.
 
 ## GitHub Actions
 

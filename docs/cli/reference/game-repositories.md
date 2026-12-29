@@ -35,6 +35,8 @@ A new repository has no commits. Push `main` first with `git push origin HEAD:ma
 
 ### Signed push webhooks
 
+For **GitHub Actions** or **GitLab CI**, use the [working receiver and build examples](../ci.md#deploy-a-private-game-on-push). They fetch a private commit with Git LFS and deploy a Linux build to the dev channel.
+
 Start your external workflow as soon as a branch changes. You need a public HTTPS receiver on port 443 that supports [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md). If your CI provider expects a different format, use a small receiver under your control to verify the request and call the provider’s workflow API. Blazium does not run your build.
 
 1. As the owner, open your game’s **Source** page and choose **Push webhooks → Add a webhook**. Enter the final URL without sign-in details or a fragment. Redirects are blocked.

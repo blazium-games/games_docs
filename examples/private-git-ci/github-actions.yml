@@ -1,0 +1,79 @@
+name: Blazium dev build
+run-name: Blazium ${{ inputs.commit }} · ${{ inputs.delivery }}
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Blazium game UID
+        type: string
+        required: true
+      commit:
+        description: Full main commit ID
+        type: string
+        required: true
+      delivery:
+        description: Signed webhook delivery ID
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GAME_UID: ${{ vars.GAME_UID }}
+  PUSH_GAME: ${{ inputs.game }}
+  PUSH_COMMIT: ${{ inputs.commit }}
+  DELIVERY: ${{ inputs.delivery }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    environment: source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          git lfs version
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @blazium-games/cli@0.1.88
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Fetch main and LFS, then export Linux
+        run: python3 pipeline.py build
+        env:
+          BLAZIUM_GIT_TOKEN: ${{ secrets.BLAZIUM_GIT_TOKEN }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: game-${{ github.run_id }}
+          path: |
+            export/Game.x86_64
+            export/Game.pck
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: development
+    concurrency: blazium-dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: game-${{ github.run_id }}
+          path: export
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @blazium-games/cli@0.1.88
+          echo "$RUNNER_TEMP/tools/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Check main and deploy to dev
+        run: python3 pipeline.py deploy
+        env:
+          BLAZIUM_GIT_TOKEN: ${{ secrets.BLAZIUM_GIT_TOKEN }}
+          BLAZIUM_ACCESS_TOKEN: ${{ secrets.BLAZIUM_ACCESS_TOKEN }}
+          BLAZIUM_SECRET_KEY: ${{ secrets.BLAZIUM_SECRET_KEY }}
