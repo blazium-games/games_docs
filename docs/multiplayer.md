@@ -53,7 +53,13 @@ func _on_create_pressed() -> void:
 - **A class project has no lobby chat.** `send_chat` then gives `chat_rejected` since addon 1.17.0, and `lobby_failed` with the same text "Chat is off for class projects" in every version. The player stays in the lobby.
 - **Script presence:** when your lobby script sets a player's presence, a browser game passes it on with one [Scripted API](./scripted-api.md) call each time.
 
-Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`. In Blazium Engine, add the addon too: `create_lobby` and `join_lobby` of the engine's own `BlaziumGames` do not work in a browser yet. Since 0.9.193 they return `ok` as `false` with the code `NOT_SUPPORTED`. Before that they returned a lobby token, although there was no lobby. If your game used that token, call `BlaziumGames.request_token("lobby")` instead.
+Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`.
+
+**`BlaziumGames.create_lobby` and `BlaziumGames.join_lobby`**
+
+In a browser, Blazium Engine 0.9.198 and newer can create and join lobbies without the Godot addon. Use web SDK 1.7.0 or newer. Wait for `web_call_finished` with `lobby.create` or `lobby.join` and check `ok`. Listen for `web_lobby_event` for lobby messages.
+
+In 0.9.193 these calls returned `NOT_SUPPORTED`. Before that they returned a lobby token, although there was no lobby. If your game used that token, call `BlaziumGames.request_token("lobby")` instead.
 
 ### Relay, STUN, TURN and ICE in plain words
 

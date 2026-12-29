@@ -62,7 +62,11 @@ func _on_web_call_finished(method: String, result: Dictionary) -> void:
 
 Games on Windows and Linux get their answers as before.
 
-`create_lobby()` and `join_lobby()` do not work in a browser game yet. Since 0.9.193 they return the code `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
+**`create_lobby()` and `join_lobby()`**
+
+In a browser, Blazium Engine 0.9.198 and newer can create and join lobbies without the Godot addon. Use web SDK 1.7.0 or newer. Wait for `web_call_finished` with `lobby.create` or `lobby.join` and check `ok`. Listen for `web_lobby_event` for lobby messages.
+
+In 0.9.193 these calls returned `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
 
 ### Editor dock
 
