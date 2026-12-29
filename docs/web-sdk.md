@@ -40,7 +40,9 @@ A result is `{ ok: true, data }` or `{ ok: false, error: { code, message, retrya
 | `lobby.config` | The lobby settings from the play session. |
 | `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. It authorizes `POST /api/v1/private/lobbies`, `POST /api/v1/private/lobbies/{game_uid}/join`, and `GET /api/v1/private/lobbies/{game_uid}`. The `ticket` in that response is what `auth` sends on `wss://lobby.blazium.online/`. |
 | `lobby.iceServers` | Relay servers. Discord and Telegram return `NOT_SUPPORTED`. |
-| `lobby.forget` | Drop the cached lobby token and relay list. |
+| `lobby.forget` | Leave the lobby, and drop the cached lobby token and relay list. A `lobby.create` or `lobby.join` that still waits ends with `NETWORK`. |
+| `lobby.create` | Make a lobby and enter it. `name`, `password`, `max_players`, `sealed` and `tags` are optional. The answer comes from the lobby server and has `lobby_id`. It can take 30 seconds while the lobby script loads. |
+| `lobby.join` | Join the lobby `lobby_id`, with `password` if it has one. The answer comes from the lobby server and can take 30 seconds. When `retryable` is `true`, try again later. |
 | `lobby.send`, `lobby.start`, `lobby.ready`, `lobby.kick`, `lobby.chat`, `lobby.data` | Live lobby socket ops. The SDK opens `wss://lobby.blazium.online` after the lobby token. A Discord activity uses the proxy host. Discord and Telegram still return `NOT_SUPPORTED` for `lobby.iceServers`. In a class project the server refuses `lobby.chat` with `CHAT_REJECTED`. See [When the server refuses a chat message](./multiplayer.md#chat-rejected). |
 | `bugs.report`, `bugs.notices`, `bugs.ack` | File a bug and read or ack the notices for this player. `bugs.report` takes `message`, `log`, `screenshot` (a data URL, up to 2 MiB), `engine`, and optionally `report_id`, `build_id` and `session_id`. Use a new random `report_id` of 16 to 128 characters for each report and the same one for a retry: the retry returns the same ticket. |
 | `patches.notices`, `patches.ack` | Read or ack patch notices. |
