@@ -22,6 +22,24 @@ The binary you ship can be stripped, but you need the debug information from the
 
 For Blazium and Godot, use export templates built with debug symbols (for example `debug_symbols=yes`, and `separate_debug_symbols=yes` to keep them out of the shipped binary). Symbols must come from the exact binary you ship; a rebuild of the same source won't match.
 
+### Unity on Windows
+
+Keep the symbols from the exact Windows build you ship. A second build of the same project can have different debug IDs.
+
+1. Select Windows in [Build Settings for Unity 2021.3](https://docs.unity3d.com/2021.3/Documentation/Manual/WindowsStandaloneBinaries.html) or [Build Profiles for Unity 6](https://docs.unity.com/en-us/engine/6000.0/manual/platform-specific/windows/standalone-binaries). Turn on **Copy PDB files**, turn off **Development Build** and build the game.
+2. Before packaging the game, move the `.pdb` files and any folder ending in `BackUpThisFolder_ButDontShipItWithYourGame` outside the player folder. Keep them private. Include only files you have permission to share in the next step.
+3. Start with an empty `symbols` folder. Copy in one matching native PDB for each executable or DLL, including `UnityPlayer.dll`. For IL2CPP, include `GameAssembly.pdb` once, even if the backup has an identical copy. Leave out managed portable PDBs and old `.sym` files.
+
+If Unity gives you both `name.pdb` and `name_s.pdb` for the same module and debug ID, use the full `name.pdb`. The smaller file can lack source lines. When converting a folder, chauffeur keeps the first match and gives existing `.sym` files priority.
+
+Install `dump_syms` as shown in the next section. Upload the game and keep the build ID that chauffeur prints. In PowerShell, set `$env:BLAZIUM_GAMES_BUILD_ID` to that ID and run this from the folder containing `symbols`.
+
+```powershell
+chauffeur symbols --build-id "$env:BLAZIUM_GAMES_BUILD_ID" .\symbols
+```
+
+**Reading a native stack.** With IL2CPP, you may see generated names for your C# functions. With Mono, use a script error report to investigate C# code. A native function name can appear without a source line. Uploading symbols does not send a crash report.
+
 ## 2. Install dump_syms once
 
 chauffeur turns your debug files into Breakpad `.sym` files with Mozilla's `dump_syms`. This happens on your computer; your debug files are not uploaded. Install the tool with Rust's `cargo`, or take a ready program from its [releases](https://github.com/mozilla/dump_syms/releases):
