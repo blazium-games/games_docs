@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 sidebar_position: 1.2
-canonical_source_sha256: 737dbbeb641957830934003146f072e255f019b996355996e48ee1697294c873
+canonical_source_sha256: c116cc0829c8713f12df1f2ce2c2f8271872c280b925ddcc33f13d1d42a53a4b
 ---
 
 :::note
@@ -10,7 +10,7 @@ Canonical version: https://blazium.games/privacy-policy
 
 # Privacy Policy
 
-**Effective Date: January 5, 2027**
+**Effective Date: January 6, 2027**
 
 This Privacy Policy describes how Divine Games, Inc. ("we," "us," or "our"), which operates Blazium Games, collects,
 uses, and discloses information when you use blazium.games, its game pages on
@@ -23,7 +23,10 @@ Related pages: [Terms of Service](./terms-of-service.md), [Permissions & Scopes]
 
 ### Information you provide
 - **Account information:** username, email address, password (stored as a hash), display name, avatar, and bio.
-- **Uploaded content:** game pages, descriptions, images, builds, and changelogs you publish. For managed delivery previews, we store the game, owner, destination, channel and dates, and link the latest check result to the uploaded file. We don’t collect store credentials or send builds to other platforms in this preview. Removing the preview, transferring the game or deleting the game or account clears the saved settings and results.
+- **Uploaded content:** game pages, descriptions, images, builds, and changelogs you publish. For managed delivery, we store the game, owner, destination, channel, dates and latest check result. If you enable packaging, we send eligible scanned builds to an isolated signing worker. We store your signing profile, package status and checksums. The signed package includes your account and game IDs. Only the game owner can download it from Blazium, for up to 24 hours. We do not submit builds to stores.
+
+  If you choose to save a store credential, we encrypt it separately from signing keys. You can replace or remove it. We never show it again. Stopping packaging keeps the credential. Removing the delivery setting, changing its channel, transferring the game or deleting the game or account removes its live settings, credentials and results. Temporary package copies are cleared automatically. Our usual backup rules apply.
+
 - **Communications:** messages you send to our email addresses or through support.
 - **Support tickets:** when you send a ticket from the [Support](https://blazium.games/support) page or from a class page, we keep the topic, the subject, your message, the best plan of your games or that you teach, and when you sent it. We post the topic, the subject and a short part of your message to a private Discord channel that only our staff can read. We do not add your name, email address or IP address to that post. When a staff member opens your ticket, Discord shows that person your full message, your account ID and, for a class, the class ID. We hide email addresses in the text and do not show yours. When a staff member answers, we store the answer in your ticket with the time and the Discord ID of the staff member, and our mail system sends it to the email address of your account. If you answer that email from the same address, we add your answer to the ticket.
 - **Email to support:** when you write to [support@blazium.games](mailto:support@blazium.games), we give your email a number and keep it in a log that only our staff can read: the subject, your message, the names of attached files, and when it arrived. The log has no end date. We remove your email address from it after 30 days. We do not change anything else that you wrote, so a name or another address in your message stays. We post the subject and your message or a short part of it to a private Discord channel that only our staff can read, with email addresses hidden, and delete that post after 30 days. A staff member can turn your email into a support ticket. We then also keep your email address in encrypted form, so that we can answer you even if you have no account, and remove it 30 days after the ticket is closed. If our mail server can prove that the email comes from the verified address of an account, we link the ticket to that account. The ticket is kept like other support tickets. You can ask us to delete your email from the log at [privacy@blazium.games](mailto:privacy@blazium.games).
