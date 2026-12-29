@@ -6,6 +6,8 @@ sidebar_position: 12
 
 A game or application can play in the browser. Upload a web build, then open **Edit project → Web player**. The player hosts Godot and Blazium single-pack shells, Godot and Blazium HTML5, Unreal 4.23, Unreal 5.8 and 5.9 WebGPU, Unity WebGL, and a browser pack for BabylonJS, Cocos, Construct, Defold, Flutter, melonJS, Phaser, PixiJS, PlayCanvas, React, three.js, Kaplay, p5, GDevelop, GameMaker, or a custom page.
 
+A Construct game is a plain web build with `web_variant: construct`. Export it as HTML5 and zip the folder with `index.html` at the top.
+
 A Unity WebGL build is `web_engine: unity` and `web_variant: webgl`, with your Unity version as `web_version`.
 
 A plain `index.html` is `web_engine: web`, `web_version: "1"`, and `web_variant: custom`, with `os: web` and `arch: wasm32`. three.js is `three`. PixiJS is `pixi`. The other slugs are `babylon`, `cocos`, `construct`, `defold`, `flutter`, `melon`, `phaser`, `playcanvas`, `react`, `kaplay`, `p5`, `gdevelop`, and `gamemaker`. Phaser itself stays `phaser`, the version you ship, and `browser`. Quote `web_version` so `1` stays a string. Scripts, images, audio, video, and fonts are files in the zip. A `web` or `phaser` pack may name `https` and `wss` on `blazium.games` or `blazium.online`, that game's verified and grandfathered connect hosts, the staff services it turned on, and the fixed `http://www.w3.org` namespace strings. `chauffeur addfiles` refuses any other URL, and a page that reads the play session, before it zips the files or registers the build. A URL that exists only inside a JavaScript, CSS, or HTML comment is not that refusal. A scanned text file may be up to 4 MiB. The play session stays in the `HttpOnly` cookie. The page cannot read it, and the document does not contain it. Free is 1 host, Grow is 5, and Scale is 10. A staff service does not use a slot. The page may call `/blazium/token` for a lobby or Scripted API token. That token is not the play session. Posting the game URL can show a play button on X when the signed-out build plays and is not a threaded or WebGPU pack.
@@ -45,13 +47,23 @@ Send `os=web` with `web_engine`, `web_version`, and `web_variant`. Add `web_pack
 
 ## Embed
 
-The store card embed stays the store card. A separate snippet plays the game:
+The store card embed stays the store card. A separate frame code plays the game on another website:
+
+1. In **Edit > Browser player**, turn on **Allow embeds**.
+2. Under **Allowed embed domains**, add every website that may show the game, such as `example.com`. `www.example.com` is a different website, so add it too when you use it. While the list is empty, no other website can show the game.
+3. For a free game, turn on **Anonymous downloads** in **Settings**. A paid game shows its demo.
+4. Save, and copy the **Embed code**.
 
 ```html
-<iframe src="https://GAME_UID.play.blazium.online/" width="960" height="540" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+<iframe src="https://blazium.games/play/GAME_UID/embed" title="Your game" width="960" height="592" style="border:0;max-width:100%" allow="fullscreen; gamepad; autoplay" referrerpolicy="origin"></iframe>
 ```
 
-Replace `GAME_UID` with the game id. Add `allow="fullscreen"` when fullscreen is on.
+The code uses the size you set for the player, plus 52 pixels for the buttons above the game. The visitor sees the poster and presses **Click to Play**. **Full screen** is shown when the game allows it and the browser can do it.
+
+- The game must be public. A build with threads or WebGPU does not start on another website, because the browser needs isolation that the other page does not give. Use a `web_nothreads` build.
+- The visitor is not signed in there, even if they have an account.
+- On a website that is not in your list, the frame says that the game can't be played there.
+- A frame code that opens `https://GAME_UID.play.blazium.online/` is an older one. It shows the same player, but without full screen. Copy the new code to get it.
 
 ## Discord activity
 
@@ -73,7 +85,11 @@ There is no mapping for `stun.blazium.online` or `turn.blazium.online`. Leave th
 
 ## Telegram Mini App
 
-Telegram is a launch of the same browser pack, not a second profile. A Telegram Mini App needs [Grow](./plans.md#publishing-to-other-platforms). On Free it does not start, and your settings stay saved until you upgrade. Turn it on with the numeric bot id and paste `https://{uid}.play.blazium.online/` into the bot menu or an inline button. No bot token is stored. The page loads `https://telegram.org/js/telegram-web-app.js`, then calls `Telegram.WebApp.ready()` and `Telegram.WebApp.expand()`. games_service checks `initData` with Telegram's published Ed25519 key and the bot id, and rejects `auth_date` older than one hour. That check is not a Blazium sign-in. The play cookie is `SameSite=None` and `Partitioned`. The launch plays the build assigned to Telegram. That build cannot be priced, and the launch does not charge or grant a license. `connect-src` adds `api.blazium.online`, `login.blazium.online`, and `lobby.blazium.online`, plus `sapi.blazium.online` when this game's Scripted API is on. There is no URL-mapping proxy. Threaded and WebGPU packs are refused. Adult listings and hidden pages are not offered.
+Telegram is a launch of the same browser pack, not a second profile. A Telegram Mini App needs [Grow](./plans.md#publishing-to-other-platforms). On Free it does not start, and your settings stay saved until you upgrade. Turn it on with the numeric bot id and paste `https://{uid}.play.blazium.online/` into the bot menu or an inline button. No bot token is stored. A free game also needs **Anonymous downloads**, because nobody signs in to Blazium in Telegram. Until the game can start in Telegram, the address answers 404.
+
+The address first shows a small start page. It loads `https://telegram.org/js/telegram-web-app.js` and hands in Telegram's signed `initData`. games_service checks it with Telegram's published Ed25519 key and the bot id, and rejects an `auth_date` older than one hour. The same `initData` starts a game a few times, so a player can reload the page, and then no longer. That check is not a Blazium sign-in. The game page loads Telegram's script too and calls `Telegram.WebApp.ready()` and `Telegram.WebApp.expand()`. In an ordinary browser the address only says that the game opens from its page on Blazium Games or from its bot in Telegram.
+
+The play cookie is `SameSite=None` and `Partitioned`. The launch plays the build assigned to Telegram. That build cannot be priced, and the launch does not charge or grant a license. `connect-src` adds `api.blazium.online`, `login.blazium.online`, and `lobby.blazium.online`, plus `sapi.blazium.online` when this game's Scripted API is on. There is no URL-mapping proxy. Threaded and WebGPU packs are refused. Adult listings and hidden pages are not offered.
 
 ## Scripted API and lobbies in the browser
 
@@ -88,7 +104,9 @@ Content-Type: application/json
 
 `audience` is `sapi` for the [Scripted API](./scripted-api.md#tokens), `lobby` for the game's lobby, or `events` for [launches that count for the store](./crash-reporting.md#launches-that-count-for-the-store). The reply is `token`, `audience`, `game_uid`, `expires_at` and `expires_in`, with `Cache-Control: no-store`. The token is for that one game and audience and is short-lived, so the game asks again when it expires. In a browser it is tied to the play session, not to a login: it stops when the player is banned, the game stops being playable for them, or the play session is a day old. The Godot addon and the Unity WebGL client do this for you with `sapi` and `lobby`, and the web SDK with `events`. The same cookie authorizes the player routes on this origin: bug notices, patch notices, ownership, progress, one item transfer, a chat token, and logout. A browser game still never holds a login JWT, and a `server` audience is refused. Mini-game packs and pixel or Playables documents do not get `window.Blazium`. `ads`, `commerce`, and `ugc` stay refused.
 
-The route answers only a same-origin request that carries the play cookie (`__Host-play`) of that game. A request without the cookie, from another origin, or with the cookie of another game gets `404`. A visitor who is not signed in, such as a share or embed session, has no token to give. Inside a Discord activity the same path is reached through the `/` mapping at `https://{application id}.discordsays.com/.proxy/blazium/token`. A file in the pack called `blazium/token` is never served.
+To make or join a lobby from the page, call `lobby.create` or `lobby.join` of the web SDK 1.7.0 or newer. Both wait for the answer of the lobby server, and the player must be signed in. The Godot addon uses them from 1.15.0. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
+
+The route answers only a same-origin request that carries the play cookie (`__Host-play`) of that game. A request without the cookie, from another origin, or with the cookie of another game gets `404`. A visitor who is not signed in gets only a guest token for the Scripted API, and only on our own pages, in a free game with anonymous downloads. A share, embed, Discord or Telegram session gets no token for a guest. Inside a Discord activity the same path is reached through the `/` mapping at `https://{application id}.discordsays.com/.proxy/blazium/token`. A file in the pack called `blazium/token` is never served.
 
 When Blazium Games gives no answer, the other player routes reply `503` with the code `no_service` and a `Retry-After` header. The game and the play session are still there, so try again. The web SDK returns this as `SERVER_ERROR` with `retryable: true`.
 
@@ -102,7 +120,7 @@ A build you host yourself (your own domain, itch.io, or another site) is not in 
 
 The player serves official Godot web shells for every release it lists, including 4.3, and Blazium 0.9.36 and 0.6.927 alongside the earlier Blazium releases. A pack for a Godot or Blazium version the player does not host is refused at upload. A request for an engine file the player does not have is `404`.
 
-A single-thread web build (`web_nothreads`) is no longer served with cross-origin isolation. Only threaded and WebGPU builds are, and not inside Discord, Telegram or a Playables preview. The play cookie is `SameSite=None`, `Secure`, `HttpOnly` and `Partitioned` for every launch, so it works inside an embedding page. An embed on another site starts its own play session from the address of the page that embeds it, and that site is added to the frame's allowed ancestors.
+A single-thread web build (`web_nothreads`) is no longer served with cross-origin isolation. Only threaded and WebGPU builds are, and not inside Discord, Telegram or a Playables preview. The play cookie is `SameSite=None`, `Secure`, `HttpOnly` and `Partitioned` for every launch, so it works inside an embedding page. An embed on another site starts its own play session when the visitor presses **Click to Play**, and that site is added to the frame's allowed ancestors.
 
 ## Other hosts
 
@@ -110,7 +128,7 @@ Playables, Devvit, itch, Newgrounds, Yandex, CrazyGames, Poki, Meta Instant Game
 
 Mark the browser demo with `is_demo` in the upload, with `chauffeur addfiles --demo`, on the Builds page, or with `set_web_player`. The store then shows a **Browser demo** tag on the card and **Play demo** on the game page.
 
-Each build can record its own price. A demo cannot be priced. A web demo is the browser demo. Any other demo is the downloadable demo. Only one build is the demo. A build marked embeddable, or designated for a launch host, cannot be priced. A store shelf (Steam, GOG, Epic, itch, Google Play, or the Apple App Store) says where else the file is published and can still have a Blazium price. One build holds each host. Assigning that host to a second build removes it from the first. Send `designations`, `for_sale`, `price_cents`, `is_demo`, and `embed_supported` with the upload, or set them later on the Builds page. A designation does not run an export check. TikTok, Douyin, and WeChat need that host's mini-game pack. Discord, Telegram, and the other launch hosts need a browser pack. The recorded price is not a separate buy button. The game is still bought at the listing price.
+Each build can record its own price. A demo cannot be priced. A web demo is the browser demo. Any other demo is the downloadable demo. Only one build is the demo. A build marked embeddable, or designated for a launch host, cannot be priced. A store shelf (Steam, GOG, Epic, itch, Google Play, or the Apple App Store) says where else the file is published and can still have a Blazium price. One build holds each host. Assigning that host to a second build removes it from the first. Send `designations`, `for_sale`, `price_cents`, `is_demo`, and `embed_supported` with the upload, or set them later on the Builds page. A designation does not run an export check. TikTok, Douyin, and WeChat need that host's mini-game pack. Blazium 0.9.149 and older cannot export one yet. Discord, Telegram, and the other launch hosts need a browser pack. The recorded price is not a separate buy button. The game is still bought at the listing price.
 
 ## Report a bug from the player
 
@@ -122,11 +140,11 @@ Anyone can file a report: a signed-in player, or an anonymous player of a free g
 
 ## Artwork and Click to Play button
 
-When the browser player waits for a click before starting (for example in a direct embed or an unlisted share link), it fills the frame with the game's artwork and centers a **Click to Play** button on top:
+When the browser player waits for a click before starting (for example in an unlisted share link), it fills the frame with the game's artwork and centers a **Click to Play** button on top:
 
 - **Artwork fallback**: If you upload a dedicated web-player poster in **Edit → Browser Player**, the player uses that poster. Otherwise it falls back automatically to the game's cover image, and then its thumbnail.
 - **Custom Click to Play texture**: When browser player support is enabled, you can upload an optional custom Click to Play button texture (`64×32` to `1024×512`, up to `1 MB`, PNG/WebP with transparency supported) and preview how the artwork and button look together directly in **Edit → Browser Player**. Removing the custom texture restores the default **Click to Play** button.
-- **Single-click launch**: Launches from your Blazium store page (**Play in browser** / **Play demo**) and from X player cards (**Click to Play**) start the game immediately after that first click rather than showing a second click-to-play screen inside the frame.
+- **Single-click launch**: Launches from your Blazium store page (**Play in browser** / **Play demo**), from X player cards and from an embed on another website (**Click to Play**) start the game immediately after that first click rather than showing a second click-to-play screen inside the frame.
 
 ## Plays
 

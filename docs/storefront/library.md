@@ -12,7 +12,7 @@ Open your library from the account menu: **Library**, under the player items. It
 
 - The developer.
 - Your play time, or "Not played yet".
-- **Bought**, **Granted**, **Alpha access**, or **Beta access**, and the date (UTC). Alpha access and Beta access are a [preview seat](./alpha-beta.md), not a purchase.
+- **Bought**, **Granted**, **Alpha access**, or **Beta access**, and the date (UTC). Alpha access and Beta access are a [preview seat](./alpha-beta.md), not a purchase. **Alpha or beta access** means that you [bought access](./alpha-beta.md#buy-access) without the full game.
 - "Refundable until ... UTC. Contact support" while a refund is still possible. See [Refunds](../payments/refunds.md).
 
 ## Filter the list

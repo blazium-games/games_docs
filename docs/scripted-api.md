@@ -22,6 +22,8 @@ A logic can also answer sub-paths, `https://sapi.blazium.online/v1/{game_uid}/{l
 
 Blazium also has ten ready-made [features](./scripted-api-features.md) (daily rewards, a wheel, chests, quests, boards, competitions, a wallet, lives, ranks and a session start) that the game owner turns on one at a time.
 
+Create an empty `my-pack` folder and save the [hello example](#write-a-pack) as `my-pack/hello.luau`. Install [chauffeur](./cli/index.md#install) for the command line steps. The Linux program for offline tests is not publicly available. Without it, skip to [Publish](#publish) when you are ready to test on a live channel.
+
 ## Turn it on
 
 Open the game in the editor and choose the **Scripted API** tab. Turn it on, and choose whether logic marked `auth = "anonymous"` may run without a signed-in player. Add the browser origins of any web page that calls it directly, such as `https://example.com`. The web player and Discord activities do not need an origin.
@@ -149,15 +151,28 @@ A token stops working when the login session it came from is signed out or expir
 
 ## Test locally
 
-`chauffeur sapi validate` and `chauffeur sapi test` run the same engine on your machine, and `chauffeur sapi dev` tries the pack on a channel of the live game:
+This optional section requires a copy of the unpublished Linux program `games_sapi`. If you already have one, supply it with `--binary`, `SAPI_BINARY` or `PATH`. On Windows, run both tools inside WSL. A size check alone does not compile your script.
+
+Save this test as `my-pack/hello.test.luau` beside `hello.luau`.
+
+```lua
+return {
+    hello_world = function()
+        local r = t.call("hello", { method = "GET" })
+        t.eq(r.status, 200)
+        t.eq(r.body.hello, "world")
+    end,
+}
+```
+
+From the folder containing `my-pack`, run both local checks. With only these two files, look for one passing test. If `validate` reports that Luau was not compiled, check the path to `games_sapi` before continuing.
 
 ```bash
 chauffeur sapi validate --dir my-pack --plan free
 chauffeur sapi test --dir my-pack
-chauffeur sapi dev --dir my-pack --channel beta
 ```
 
-`validate` checks the pack against a plan's limits. `test` runs every `*.test.luau` file:
+`validate` checks the pack against a plan's limits. `test` runs every `*.test.luau` file. Only add this next test if your pack also contains `submit_score.luau`.
 
 ```lua
 -- scores.test.luau
@@ -170,11 +185,17 @@ return {
 }
 ```
 
+## Publish
+
+### Try a live channel
+
 `dev` checks the pack, publishes it with your game's deploy key, and activates it on the channel you name, so players on that channel get it. Name a release channel meant for testing, such as `beta`. It writes real data to the game's store for that channel, and you call it at `https://sapi.blazium.online/v1/{game_uid}/{logic}` like any published pack. There is no local server, port, test token or in-memory data.
 
-`validate` and `test` use a `games_sapi` Linux binary that you supply with `--binary`, `SAPI_BINARY`, or `PATH`; chauffeur does not download one. The CI-tested binary is published as a `sha-<commit>` release of `blazium-games/games_sapi`. On Windows, run chauffeur inside WSL to use it.
+```bash
+chauffeur sapi dev --dir my-pack --channel beta
+```
 
-## Publish
+### Publish a version
 
 Publishing uses the game's [deploy key](./deploy.md):
 
@@ -275,13 +296,21 @@ var result = new BlaziumSapiResult();
 yield return sapi.Call("submit_score", "POST", "{\"score\":1200}", result);
 ```
 
-`Channel` and `MaxRetries` are fields of `BlaziumSapi`. A native build asks the host through the SDK (`BlaziumApi.RequestToken("sapi")`), and a WebGL build asks `POST /blazium/token`. Unreal has the Blueprint node `UBlaziumSapi::CallLogic(Logic, Method, BodyJson, bAnonymous)` with `OnSuccess` and `OnFailure`. Both retry a `429` or `503` with the same `Idempotency-Key` and ask for a fresh token once after a `401`. The native SDK needs library version 2.1.0 or newer (an older library fails with `sdk_too_old` in Unity) and a Blazium engine build that can request tokens (an older build fails with `host_too_old`).
+`Channel` and `MaxRetries` are fields of `BlaziumSapi`. A native build asks the host through the SDK (`BlaziumApi.RequestToken("sapi")`), and a WebGL build asks `POST /blazium/token`. The C++ call for the Unreal Blueprint node is `UBlaziumSapi::CallLogic(this, Logic, Method, BodyJson, bAnonymous)` with `OnSuccess` and `OnFailure`. Both retry a `429` or `503` with the same `Idempotency-Key` and ask for a fresh token once after a `401`. The native SDK needs library version 2.1.0 or newer (an older library fails with `sdk_too_old` in Unity) and a Blazium engine build that can request tokens (an older build fails with `host_too_old`).
 
-Any other client can call the URL directly. Send `Idempotency-Key` on writes you might retry; the same key within 24 hours replays the first answer instead of running the logic again.
+Any other client can call the URL directly. Send `Idempotency-Key` on writes you might retry.
+
+### Repeat a call safely
+
+The same key within 24 hours replays the first answer instead of running the logic again, and the answer then carries `Idempotent-Replayed: true`. This also holds for an error, if the logic saved data, called another host or sent something to a lobby before it. Every `api.http` request counts as a call to another host, also a `GET` that only reads. So a failure after it is kept for 24 hours too. Use a new key to run the logic again after such an error.
+
+An answer of 400 or higher that left nothing behind is not kept. The same key then runs the logic again, for example after `rate_limited`, `conflict` or `db_unavailable`.
+
+If your logic returns a `503` of its own after it saved data, a repeat gets the same `503`. Return a `503` before you change anything if the caller should try again.
 
 ## Edit a pack that is already published
 
-`chauffeur sapi pull --dir sapi` downloads the pack a channel runs (`--channel beta` for another channel, or give a checksum, `latest`) and unpacks it. It leaves a local file that differs alone unless you add `--force`. Over MCP, `get_sapi_pack_files` and `get_sapi_file` read the files of a stored pack without downloading it. Edit, run `chauffeur sapi test`, then `chauffeur sapi publish` and activate it again.
+`chauffeur sapi pull --dir sapi` downloads the pack a channel runs (`--channel beta` for another channel, or give a checksum, `latest`) and unpacks it. It leaves a local file that differs alone unless you add `--force`. Over MCP, `get_sapi_pack_files` and `get_sapi_file` read the files of a stored pack without downloading it. Edit the files, [test locally](#test-locally) if you have the runner, then run `chauffeur sapi publish` and activate it again.
 
 ## Logs, usage and analytics
 
@@ -310,6 +339,6 @@ Lines are stored in the database, so they survive a restart and a move of the ga
 | Internal calls (`api.call`, `lobby.*`) per request / per hour* | 16 / 20,000 | 64 / 500,000 | 256 / 5,000,000 |
 | Log retention | 1 day | 7 days | 30 days |
 
-\* Internal calls are counted separately from third-party outbound calls and are currently tracked in log-only mode without blocking normal games. The [reference](./scripted-api-reference.md#limits) lists every limit, including per-scope data sizes and outbound calls.
+\* Internal calls are counted separately from third-party outbound calls. A call over an allowance fails with `over_plan_limit` (per request) or `rate_limited` (per hour). The [reference](./scripted-api-reference.md#limits) lists every limit, including per-scope data sizes and outbound calls.
 
 Staff can turn the Scripted API off for a game that abuses it. The tab then shows the reason, and calls return `4306`.

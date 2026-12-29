@@ -41,6 +41,8 @@ A screensaver or live wallpaper is a zip with its `.scr` or `.exe` file at the t
 
 Every new project starts as a draft. Launch it on the **Launch** tab of the edit page, which also has the listing check, the release date and who can open the page before launch. Agents pass `visibility` to `create_game` or `update_game`.
 
+For projects outside a class, these settings decide who can open the page.
+
 | Visibility | Who can open the store page |
 |---|---|
 | `draft` | You and the project's admins who accepted their invite |
@@ -48,7 +50,9 @@ Every new project starts as a draft. Launch it on the **Launch** tab of the edit
 | `invisible` | Anyone with the link. It stays out of search, browse and the sitemap |
 | `public` | Everyone. It needs the [listing check](#listing-check) to pass |
 
-Draft and owner pages show a notice saying who can see them, ask search engines not to index them, and can't be bought. Everyone else gets "not found", the same answer as for a page that doesn't exist.
+Draft and owner pages show a notice saying who can see them, ask search engines not to index them, and can't be bought. Visitors without access get the same response as for a missing page.
+
+**Class projects.** Students on the [assigned team](./class-enrollment.md#work-on-your-team-project) and their teachers can open the private page without becoming project admins. The owner can [enable a browser build](./schools.md#let-the-class-play-a-browser-build) while keeping the page private. [Downloading a desktop build](./unreal-course.md#play-and-mark-a-desktop-build) has separate rules.
 
 ### Schedule a release
 
@@ -77,6 +81,10 @@ The child's page links back under **For**. `GET https://api.blazium.online/api/v
 ### Mod settings
 
 Mods and plugins can add install details, shown on their store page under **Install**: an `install_path` relative to the game folder (for example `mods/my-mod`, no absolute paths or `..`), a `loader` slug such as `bepinex`, and markdown `instructions` up to 8000 characters. Fill them in on the **Mod settings** tab or with the `set_mod_settings` MCP tool. Invalid values return `4234`.
+
+You can also say which versions of the parent game the mod was made for, with **Made for game version, from** and **To** on the same tab (`game_min_version` and `game_max_version`). Both are optional and take digits and dots, such as `1.2`. The store page shows them under **Made for**, and [Works with](#works-with) checks them against the game's current build. Choosing another parent game clears both. When the parent is a game elsewhere, the page shows the versions but nothing checks them.
+
+How a game made with Blazium Engine or Godot loads a mod is on [Mods for your game](./mods.md).
 
 ## Taxonomy
 
@@ -132,7 +140,7 @@ Changing a page to `public` runs the listing check. If anything in the errors co
 | A parent game. On a public page the parent is public, and is a game, an application or a ROM | tools, mods, plugins | error |
 | A sexual or nudity content warning | adult pages | error |
 | At least 4 gallery images | all | error |
-| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9). An image over the limit can be scaled with `chauffeur media ... --fit` | all | error |
+| A cover image (1024x576 to 2048x1152, 16:9) and a thumbnail (960x540 to 1920x1080, 16:9). An image over the limit can be scaled with `chauffeur media cover cover.png --fit` | all | error |
 | At least one build that passed the virus scan | all | error |
 | A tagline of at least 50 characters | all | error |
 | A description of at least 50 characters | all | error |
@@ -188,6 +196,16 @@ A mod that `supports` a game is checked against that game's current builds. The 
 | `compatible` | The build's engine version is inside one of the mod's ranges |
 | `incompatible` | The mod has ranges for this engine and platform, and none cover the build |
 | `unknown` | The build has no engine version, or the mod has no range for this engine or platform |
+
+When the mod says [which versions of its parent game](#mod-settings) it was made for, the version of that game's build is checked as well:
+
+| The version of the build | Status |
+|---|---|
+| Outside the versions the mod names | `incompatible` |
+| One of the versions the mod names | `compatible`, unless the engine check says `incompatible` |
+| Not a number, such as a commit hash | `unknown`, unless the engine check says `incompatible` |
+
+An upper version of `1.4` also covers `1.4.1` and later 1.4 versions. A suffix such as `-beta` in the version of a build is ignored. Other games that the mod supports are checked by engine only. `reason` says what decided the status: `engine` or `game_version`. The check only informs. It never blocks a download.
 
 A game's overall status is the worst across its platforms. The mod's store page shows it for each supported game's stable build, and `GET /api/v1/public/games/{uid}` returns it as `mod_compat`. The mod's developers can see the stable and beta builds per platform with the MCP `mod_compat` tool or `GET /api/v1/private/games/{uid}/mod-compat`.
 

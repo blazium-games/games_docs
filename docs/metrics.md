@@ -41,6 +41,66 @@ Analytics.set_performance_filter(func(batch):
 
 Return `null` to drop the batch. Set the filter in an autoload, so that it is still there when the last batch is stored.
 
+## Measure your own numbers
+
+Blazium Engine from version 0.9.149, the Godot addon from version 1.7.0, the Unity package from version 2.8.0 and the Unreal plugin from version 2.7.0 have three calls for numbers of your own. They add the values up, send them every 5 minutes and try again after a failed request. The other engines [send the windows themselves](#send-windows).
+
+| Call | Use it for |
+| --- | --- |
+| count | Things that add up, such as shots fired |
+| gauge | A level that goes up and down, such as enemies alive |
+| distribution | Anything you want percentiles of, such as a loading time |
+
+In Blazium Engine, turn on `application/analytics/enabled` and `application/analytics/performance/custom` in **Project Settings**. Then call:
+
+```gdscript
+Analytics.set_metric_attributes({"difficulty": "hard"})
+Analytics.count("shots_fired", 1, "count", {"weapon": "bow"})
+Analytics.gauge("enemies_alive", 12)
+Analytics.distribution("level_load_time", 840, "ms")
+```
+
+In Godot, with the `BlaziumGames` node in the scene:
+
+```gdscript
+$BlaziumGames.set_metric_attributes({"difficulty": "hard"})
+$BlaziumGames.count("shots_fired", 1, "count", {"weapon": "bow"})
+$BlaziumGames.gauge("enemies_alive", 12)
+$BlaziumGames.distribution("level_load_time", 840, "ms")
+```
+
+In Unity:
+
+```csharp
+BlaziumAnalytics.Configure("<game_uid>", "<build_id>");
+BlaziumMetrics.Enable();
+BlaziumAnalytics.SetConsent(crashes: false, errors: false, performance: true, usage: true);   // after you asked the player
+BlaziumMetrics.SetAttributes("{\"difficulty\":\"hard\"}");
+
+BlaziumMetrics.Count("shots_fired", 1, "count", "{\"weapon\":\"bow\"}");
+BlaziumMetrics.Gauge("enemies_alive", 12);
+BlaziumMetrics.Distribution("level_load_time", 840, "ms");
+```
+
+In Unreal, also as Blueprint nodes under **Blazium > Metrics**:
+
+```cpp
+FBlaziumMetrics::Enable(TEXT("<game_uid>"), TEXT("<build_id>"));
+FBlaziumApi::Get().SetConsent(TEXT("{\"crashes\":false,\"errors\":false,\"performance\":true,\"usage\":true}"));   // after you asked the player
+FBlaziumMetrics::SetAttributes(TEXT("{\"difficulty\":\"hard\"}"));
+
+FBlaziumMetrics::Count(TEXT("shots_fired"), 1, TEXT("count"), TEXT("{\"weapon\":\"bow\"}"));
+FBlaziumMetrics::Gauge(TEXT("enemies_alive"), 12);
+FBlaziumMetrics::Distribution(TEXT("level_load_time"), 840, TEXT("ms"));
+```
+
+- **Attributes** set once, such as the difficulty, go with every value. Use a few fixed values, up to 8 attributes for each metric.
+- **Consent:** all of them follow `performance`, and a no deletes what waits on the device. Since Blazium Engine 0.9.193, `Analytics.reset_install_id()` and `Analytics.delete_my_data()` delete it as well. Blazium Engine, Unity and Unreal keep nothing before the player answers. In Godot, turn on `require_analytics_consent` for that.
+- **Devices:** a comparison of two builds needs [20 devices in each](#how-sure-is-the-answer). In Godot, set `anonymous_analytics = false` to send the install ID of players who accept `usage`. Unity and Unreal send it on Android, iOS and macOS, but not on Windows and Linux.
+- **Not counted?** A call returns `false`, and the Output panel, the Console or the Output Log says why.
+- `flush_metrics()` in Godot and `BlaziumMetrics.Flush()` in Unity and `FBlaziumMetrics::Flush()` in Unreal send at once, which helps in a test.
+- The Unity and Unreal calls do not work in a browser game.
+
 ## Send windows
 
 Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the same `X-App-Id` and `X-Build-Id` headers as [crash reports](./crash-reporting.md#what-your-game-needs). An unregistered build is refused.
@@ -73,7 +133,7 @@ Send a `POST` to `https://api.blazium.online/api/v1/public/metrics` with the sam
 ```
 
 - `id` is a new random 32-character lowercase hex value for each window. Keep it when you send a window again. A repeated window is stored once.
-- `session_id` is a random value for one run of the game. Send the same one in your crash report's `metadata`, and a slow window leads you to its crash.
+- `session_id` is a random value for one run of the game. Send the same one in your crash report's `metadata`, and a slow window leads you to its crash. Blazium Engine adds it when the player allowed both usage data and performance data, since 0.9.193 also with **Capture Context** off. If the player allows usage data later in the same run, the number changes at that moment, and what was measured before keeps the old one.
 - `start` and `end` are Unix seconds. A window covers at most one hour, is at most seven days old and cannot be in the future.
 - `session_id`, `scene`, `gpu_family` and `attributes` can also be set on one window. It then ignores the batch's value.
 - A batch holds up to 200 windows and 512 KiB. A batch or window can have up to 16 attributes.
@@ -136,14 +196,14 @@ One network address can send at most half of a game's daily windows, and 120 req
 
 If a plan ends, older days are hidden at once and deleted 30 days later.
 
-A game can use 64 metric names, 8 attribute names, 32 values for each attribute, 200 scenes and 64 GPU families in 45 days. Further values are stored as `other`. Use a few fixed values, such as `low`, `medium` and `high`.
+A game can use 64 metric names, 8 attribute names, 32 values for each attribute, 200 scenes and 64 GPU families in 45 days. The attribute names that Blazium Engine sends by itself do not count towards the 8. Further values are stored as `other`. Use a few fixed values, such as `low`, `medium` and `high`.
 
 ## Read your metrics
 
 New windows appear within an hour. Use one of these:
 
 - **A developer login or MCP token** with `mcp:analytics.read`: `GET /api/v1/private/games/{game_id}/metrics`
-- **A deploy key**, for CI: `GET /api/v1/tool/metrics`, which always reads the key's own game
+- **A deploy key**, for CI: `GET /api/v1/tool/metrics`, which always reads the key's own game. [`chauffeur metrics`](./cli/reference/health-and-performance.md) reads the same
 
 Add the rest of the path to either one.
 
@@ -162,6 +222,7 @@ GET /api/v1/tool/metrics/compare?metric=frame_time&build_a=BUILD_1&build_b=BUILD
 - `statistic` is `average`, `min`, `max`, `sum`, `count`, `p50`, `p75`, `p90`, `p95` or `p99`.
 - `step` is `day` or `hour`. `from` and `to` are dates or RFC 3339 times. Without them you get 30 days, or one day by the hour.
 - Filter with `build`, `scene`, `os`, `gpu_family`, `sent_via`, `origin` or `attributes.quality`. Group by any one of them with `group_by`.
+- To compare versions of the graphics driver, group by `attributes.gpu_driver`. Blazium Engine 0.9.155 or newer sends it when you turn on `application/analytics/performance/gpu_driver` and the player accepted performance metrics in the engine's consent window. It is off by default. The list of the worst windows never shows it, and you cannot filter that list by it.
 - Without an `origin` you get players and testers. Your own editor and debug runs, setup tests and servers are left out. Use `origin=all` to include them. The origins are the same as for [crash reports](./crash-reporting.md#who-sent-a-report).
 
 ### How sure is the answer?

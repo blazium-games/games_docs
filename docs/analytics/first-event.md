@@ -58,7 +58,9 @@ On Windows, run it in Git Bash. PowerShell and the command prompt read the quote
 ```gdscript
 extends Node
 
-var blazium := BlaziumGames.new()
+const Games := preload("res://addons/blazium_games/blazium_games.gd")
+
+var blazium := Games.new()
 
 func _ready() -> void:
 	blazium.prefer_engine_analytics = false # Only needed in Blazium Engine.
@@ -66,14 +68,37 @@ func _ready() -> void:
 	blazium.events_flushed.connect(func(count: int): print("Accepted: ", count))
 	blazium.progress_failed.connect(func(reason: String): print("Not sent: ", reason))
 	add_child(blazium)
+	# Ask the player first. See "Consent and children".
+	blazium.set_consent({"usage": true})
 	blazium.level_complete("1-1", 120)
 ```
 
-The Output panel shows `Accepted: 1`.
+The Output panel shows `Accepted: 1`. If it shows nothing, the player has not agreed yet: Blazium Engine 0.9.125 and newer waits for `set_consent` by default. Addon 1.7.2 and newer prints a warning about it while you develop.
 
 ### Unity
 
-Add this script to an object in your scene and press Play. It needs no package.
+1. Install the [Unity package](../unity.md) 2.6.0 or newer.
+2. Add **Blazium > Analytics Session** to an object in your first scene. Enter your game ID and build ID.
+3. Add this script to the same object and press Play.
+
+```csharp
+using Blazium.Games;
+using UnityEngine;
+
+public class FirstEvent : MonoBehaviour
+{
+    void Start()
+    {
+        // Ask the player first. See "Consent and children".
+        BlaziumAnalytics.SetConsent("{\"usage\":true}");
+        BlaziumAnalytics.LevelComplete("1-1", "{\"score\":120}");
+    }
+}
+```
+
+In the editor the event goes out at once as a test, and the Console shows `[Blazium test] level_complete: accepted.` In a build the package keeps events on the device and sends them every 30 seconds, when 50 wait, or when the player leaves the app. On Windows and Linux, call `BlaziumApi.Init` first.
+
+**Without the package,** send an HTTP request:
 
 ```csharp
 using System.Collections;
@@ -195,16 +220,17 @@ If you get something else:
 ## 3. See it on Blazium Games
 
 1. Open your game's **Analytics** page.
-2. Choose **Events**.
-3. Set **Sent by** to **Everyone** and apply it.
+2. Choose **Live events**.
 
-`level_complete` is in the list with a count of 1. Reload the page if you sent the event after you opened it. With **Players** the test event is hidden, so your tests never mix with real players.
+`level_complete` appears a few seconds after you sent it. Open it to see its fields. If it is not there, look under **Refused** on the same page: it names the reason and the fix. See [Live events](../custom-events.md#live-events).
+
+To see how often an event was sent, choose **Events** and set **Sent by** to **Everyone**. With **Players** the test event is hidden, so your tests never mix with real players.
 
 ## Before you release
 
 - Remove the test setting: `analytics_test_mode` or `editor_test`.
 - Decide [when to ask players](./consent.md), and send nothing for a player who said no.
-- In Unity, Unreal and your own code, send several events in one request. One request holds up to 100 events, and one network address can send 300 requests a minute.
+- In your own code, send several events in one request. One request holds up to 100 events, and one network address can send 300 requests a minute.
 - Use the build ID of the build you release. Each platform has its own.
 
 Next: [choose what to track](./what-to-track.md).

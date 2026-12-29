@@ -37,7 +37,7 @@ The player server acts for one player. It sees the account, wallet, and library,
 |---|---|
 | Buy, donate, or top up | `blazium-games-purchases` |
 | See what they own | `get_library` |
-| Payouts or earnings | The player server has none: a player has a balance for top-ups and purchases, and no earnings, payouts or cash-out. A developer account collects money on the developer server (Stripe USD, Stripe Crypto up to 45 business days, Direct Solana up to 45 business days, or PayPal up to 14 business days). Never enter anyone's payment details yourself |
+| Payouts or earnings | The player server has none: a player has a balance for top-ups and purchases, and no earnings, payouts or cash-out. A developer account collects money on the developer server (Stripe USD, Direct Solana up to 45 business days, or PayPal up to 14 business days). Never enter anyone's payment details yourself |
 | Something to play, and they haven't said what | `get_shelf` with `tonight`, `unheard_of` when they want something new, or `browser_playable` when they can't install anything, before a wide `recommend` |
 | Something to play right now | `recommend` with what they told you (`minutes`, `party_size`, `intent` in their words, `like_uid`, `os`). Give each pick with its `reasons` and `cautions`; don't add reasons of your own. If the results are empty, relay the `hint` and ask for one more constraint |
 | Why a game was or wasn't suggested | `why_this` with the same inputs; its `blockers` say what kept it out |
@@ -53,11 +53,11 @@ The player server acts for one player. It sees the account, wallet, and library,
 | Read a game's chat without talking | After signing in, `LFGSUB <game uid>` spectates (no voice, up to 10 games); `LFGUNSUB <game uid>` leaves. Same access rules as joining |
 | Revoke a leaked chat token | `revoke_chat_token` with `confirm: true` when they ask |
 | Redeem a key or gift link | `redeem_key` with the code or link they gave you. `4084` means they already own it and the key is still unused |
-| Install a game they own or a free game | `why_should_i_trust_this` first. Pass its facts on, and do not call a file safe. Then `install_build` and give them the `blazium://install/<uid>` link. If it fails because the scan isn't clean, don't offer another way to download that file |
+| Install a game they own, a free game that is not in alpha or beta, or an alpha or beta they have a seat in | `why_should_i_trust_this` first. Pass its facts on, and do not call a file safe. Then `install_build` and give them the `handoff` link exactly as it came, because it names the channel. If it fails because the scan isn't clean, don't offer another way to download that file |
 | Follow newer builds | `set_channel` (`stable`, `alpha`, or `beta`), then `install_build`. One call replaces the other follow. This switches builds. It does not join a listing. A seat does not unlock the other sold channel |
-| Join or leave an alpha or beta listing | `apply_preview` joins or applies. `leave_preview` drops the seat. A preview seat is not ownership. A review waits until they own it, and they can still buy. Guide: https://docs.blazium.games/docs/storefront/alpha-beta |
+| Join or leave an alpha or beta listing | `apply_preview` joins or applies. `leave_preview` drops the seat. Alpha or beta access they bought (`access_only: true`) is not a seat: there is nothing to leave, and it stays after release. A preview seat is not ownership. A review waits until they own it, and they can still buy. Guide: https://docs.blazium.games/docs/storefront/alpha-beta |
 | Play a game | `launch_game`, then give them the `blazium://game/<uid>` link. BlaziumLauncher runs on Windows and Linux and listens on port 39220. Hand over `blazium://` links. If they ask for the installer, use `blazium-games-launcher` and do not fetch the file yourself. `blazium://buy/<uid>` opens the store page and does not install. Game chat is IRC on `irc.blazium.online` port 6697 |
-| Download a game they own or a free game | Step 5 (Download) of `blazium-games-purchases` |
+| Download a game they own, a free game that is not in alpha or beta, or an alpha or beta they have a seat in | Step 5 (Download) of `blazium-games-purchases` |
 | Hear about a paid purchase, a decided approval, a friend request, or an update to a library game | When `initialize` lists `io.modelcontextprotocol/events`: `events/poll` (start with `cursor: null`) or `events/stream` for `purchase.completed`, `approval.decided`, `friend.request`, or `library.game_updated`. Needs `player:read`. Answer a friend request only when they ask |
 
 ## Errors

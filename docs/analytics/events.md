@@ -300,12 +300,12 @@ await analytics("purchase", { currency: "USD", amount: 499, item_id: "starter_pa
 
 ### ad_event
 
-Something happens with an ad.
+Something happens with an ad. The [ad report](./ads.md) counts these events.
 
 | Field | Type | Needed | Meaning |
 |---|---|---|---|
-| `action` | one of | Yes | `request`, `loaded`, `shown` or `clicked` |
-| `ad_type` | one of | Yes | `banner`, `interstitial`, `rewarded_video`, `playable` or `app_open` |
+| `action` | one of | Yes | `request`, `loaded`, `shown`, `clicked`, `reward` or `failed` |
+| `ad_type` | one of | Yes | `banner`, `interstitial`, `rewarded_video`, `playable`, `offerwall`, `app_open` or `native` |
 | `network` | text | No | Ad network |
 | `placement` | text | No | Where in the game the ad is |
 | `revenue` | number | No | What the ad earned |
@@ -324,6 +324,8 @@ await analytics("adEvent", { action: "shown", ad_type: "rewarded_video", placeme
 ```json
 { "event": "ad_event", "anonymous": true, "properties": {"action": "shown", "ad_type": "rewarded_video", "placement": "end_of_level"} }
 ```
+
+Our native SDK names three values differently: `reward_received`, `failed_show` and `offer_wall`. They count as `reward`, `failed` and `offerwall`.
 
 ### ui_action
 

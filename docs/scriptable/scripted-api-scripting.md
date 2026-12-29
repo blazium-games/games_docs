@@ -125,7 +125,7 @@ For custom internal helpers, either dispatch under `actions["CALL:<action>"]` wi
 | Internal calls per request | 16 | 64 | 256 |
 | Internal calls per hour | 20,000 | 500,000 | 5,000,000 |
 
-Internal calls are counted separately from third-party outbound calls. During the current log-only period, calls exceeding the internal allowances are counted and logged without blocking normal games. Cross-service chains (`api.call` and `lobby.call` / `sapi.call`) are also bounded to a maximum nesting depth of 4 and a request deadline (`4324` `deadline_exceeded`).
+Internal calls are counted separately from third-party outbound calls. A call over an internal allowance fails before it is sent, with `over_plan_limit` (per request) or `rate_limited` (per hour). Catch it with `pcall` when your script can go on without the answer. Cross-service chains (`api.call` and `lobby.call` / `sapi.call`) are also bounded to a maximum nesting depth of 4 and a request deadline (`4324` `deadline_exceeded`).
 
 All pack, storage, CPU, memory, schedule, leaderboard, and log limits are listed in [Scripted API reference → Limits](../scripted-api-reference.md#limits).
 

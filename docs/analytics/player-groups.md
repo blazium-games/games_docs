@@ -6,11 +6,7 @@ description: Save a group of players by what they did, use it as a filter on you
 
 # Player groups
 
-:::note[Not turned on yet]
-Player groups are not turned on yet. Until then the page is not in the row of your analytics, and the routes and tools answer that this is not available yet.
-:::
-
-Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events** and **Explore**.
+Save who you mean once, such as "played two hours and finished three matches", and use that group as a filter on **Players**, **Retention**, **Cohorts**, **Events**, **Funnels** and **Explore**.
 
 Open your game's **Analytics** page and choose **Player groups**. The link in the row at the top appears when the daily player numbers of your game are worked out. Until then no group has players. Groups are on every [plan](../plans.md), with no limit that you pay to raise. The plan only decides how many days the rules look at.
 
@@ -63,13 +59,40 @@ A small group can say something about one person. So:
 
 You do not get a list of the players in a group, in the page, in a CSV or in the API.
 
+## Give a group other settings
+
+A rule of [remote config](./remote-config.md) and an [A/B test](./ab-tests.md) can be for one group. Choose it under **Group of players** in the editor. Everybody who is not in the group gets the normal value.
+
+A player only counts as a member when all of this is true:
+
+- The player is signed in to Blazium Games in your game and agreed to usage events.
+- The player confirmed to us that they are 18 or older. Not many players have done that yet, so expect to reach fewer players than the size of the group says.
+- It is not a [class project](../schools.md), and the account is not a child's or a school's.
+- The group has 20 players or more, and it is not hidden for another reason above.
+
+A group with a rule on spending cannot be used, and a group cannot decide a price.
+
+This works in browser games with the [web SDK](../web-sdk.md), and in games with one of these versions or newer:
+
+| Package | Version | How the player signs in |
+|---|---|---|
+| Godot addon | 1.11.0 | In the game, or on the page of a browser game |
+| Unity package | 2.11.0 | In the game, on the page of a browser game, or through the launcher |
+| Unreal plugin | 2.9.0 | In the game, on the page of a browser game, or through the launcher |
+
+On Windows and Linux, the Unity package and the Unreal plugin use version 2.4.10 or newer of the [native library](../sdk.md), which they include. A sign-in through the launcher also needs an up-to-date launcher. With an older version of either, the player gets the normal value. Games that sign in through the engine's own `BlaziumGames` also get the normal value for now.
+
+The value of a group is never saved on the device. It ends when the player signs out or says no to usage events. Without network the game uses the last normal values, or your fallback. Your game sees the value, so it can tell that this player is in the group. Do not use that to find out who somebody is.
+
 A [class project](../schools.md) has no groups.
 
 A player who deletes their account leaves every group at once. Deleting a game deletes its groups.
 
 ## What a group cannot filter
 
-Store page visits, downloads, plays from the browser player and sales are not kept for each player of the game, so they cannot follow a group. Purchases that belong to a player are kept with that player, so a rule and a cohort table can use them. A histogram cannot follow one yet.
+Store page visits, downloads, plays from the browser player and sales are not kept for each player of the game, so they cannot follow a group. Purchases that belong to a player are kept with that player, so a rule and a cohort table can use them. For the same reason the funnel **Store to first play** has no group. A funnel of one group cannot compare two builds at the same time.
+
+A histogram of playtime or sessions can follow a group. Ranges with too few players of the group are joined into wider ones. A histogram of earnings or of an event field cannot follow one yet.
 
 ## Limits
 
@@ -103,6 +126,6 @@ curl https://api.blazium.online/api/v1/private/games/<game_uid>/analytics/segmen
 
 Time is in seconds and money in US cents. "Did not do an event" is `at_most` 0.
 
-Send the `uid` of a group as `segment` to `POST /api/v1/private/analytics/query` or `POST /api/v1/private/analytics/cohorts`. The answer names the group, its size and its day. A hidden number is `null` and has `hidden` with `too_few_players` or `too_close`. `hidden_groups` counts the rows of the whole game that are left out because too few players of the group are in them, or none.
+Send the `uid` of a group as `segment` to `POST /api/v1/private/analytics/query` or `POST /api/v1/private/analytics/cohorts`, and to `/analytics/funnels/query` or `/analytics/histogram` of one game. The answer names the group, its size and its day. A hidden number is `null` and has `hidden` with `too_few_players` or `too_close`. `hidden_groups` counts the rows of the whole game that are left out because too few players of the group are in them, or none.
 
-An agent uses `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_retention` and `query_cohorts`. See the [MCP reference](../mcp/reference.md).
+An agent uses `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_analytics_histogram`, `query_funnel`, `query_retention` and `query_cohorts`. See the [MCP reference](../mcp/reference.md).

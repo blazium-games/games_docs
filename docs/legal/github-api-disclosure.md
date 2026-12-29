@@ -1,6 +1,7 @@
 ---
 title: GitHub API disclosure
 sidebar_position: 3
+canonical_source_sha256: cace249e50f51edf1c7012624e4835a1e24bb535efd38800b126cf8eeb9359a9
 ---
 
 :::note
@@ -9,7 +10,7 @@ Canonical version: https://blazium.games/github-api-disclosure
 
 # GitHub API Disclosure
 
-**Effective Date: September 30, 2026**
+**Effective Date: January 1, 2027**
 
 Blazium Games uses the GitHub API only to link GitHub to your account and let you log in with it.
 This page explains what we access and the commitments we make about it.
@@ -26,7 +27,7 @@ GitHub also returns your name and avatar with your profile. We ignore them.
 ## How we use it
 
 - **Account linking:** when you are signed in and link GitHub at [Linked accounts](https://blazium.games/settings/connections), we attach your GitHub user ID to your account.
-- **Sign-in:** we look for the account your GitHub user ID is linked to. If it is linked, you confirm your password and then an authenticator code or an emailed code. If it is not linked and the verified email matches an account, that account's password links GitHub. Otherwise you finish a new account, confirm the emailed code, and then set up an authenticator app or confirm another emailed code. The new account is created only after that inbox code matches.
+- **Sign-in:** we look for the account your GitHub user ID is linked to. If it is linked, you confirm your password and then an authenticator code or an emailed code. If it is not linked and the verified email matches an account, you enter that account's password and then confirm the second step, and only then is GitHub linked. Otherwise you finish a new account, confirm the emailed code, and then set up an authenticator app or confirm another emailed code. The new account is created only after that inbox code matches.
 - **No pre-filling:** a verified email can be shown on the create form. We do not copy your GitHub name or avatar, and we do not save the GitHub email until you confirm the address you submit.
 
 That is the only use. We do not call the GitHub API again after sign-in or linking.

@@ -14,6 +14,12 @@ description: The formula, the days, the delay and the limits behind each number 
 - **Your plan sets how far back you can read:** 45 days on Free, 1 year on Grow and 5 years on Scale. Every report is on every plan. Older events are kept until they are 5 years old, so you can read them again after an upgrade.
 - **"Could not be loaded" is not 0.** When a number could not be worked out, the page says so, and the API returns `complete: false`.
 
+## Marks on the charts
+
+The numbered lines on the charts of **Overview** are what changed in the game: a build that went live on your stable channel, a new price, and published [remote config](../mcp/reference.md) settings. The list **Releases and changes in this period** says what each number is.
+
+A line shows when something happened. It does not say that it caused the change in the chart. Price changes are recorded since the end of December 2026, so older ones are missing.
+
 ## Events
 
 These are on your game's **Analytics** page, under **Events**.

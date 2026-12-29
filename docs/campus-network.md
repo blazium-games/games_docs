@@ -59,7 +59,16 @@ Give each student their own account on the computer. `chauffeur login` saves its
 - Choose the shortest access time when you approve the login.
 - `chauffeur logout --game YOUR_PROJECT_ID` erases the key from the computer. A copy that somebody made before still works until the time ends.
 - **Revoke access** in **Manage upload devices** ends the key everywhere. Use it if a student forgot to sign out.
-- In the desktop app, IT can turn on the setting for shared computers. The app then keeps no library list on the disk.
+- In the desktop app, select **This is a shared computer** before signing in. IT can require this setting for the room. Closing the app signs you out of the app and clears the offline library. Sign out of the browser separately.
+
+## Plan for a shared network
+
+A whole room can share one public IP address. If 30 students each request one signed-out download link, the room has used 30 of the 60 requests available that minute. One retry each would use the remaining 30.
+
+- **Joining a class.** Give students the [class invitation](./class-enrollment.md#join-as-a-student) before they create an account. Ask them to stay in the same tab while they verify their email.
+- **Downloads.** Signed-out download links and redirects share the same limit across files. Count requests to the API. A request for a link can count even if the file transfer never finishes.
+- **Browser play.** The public player display allows 60 requests per minute. Starting signed-out play sessions has its own limit of 60 requests per minute. Spread starts across groups if students need to reload. If a download or player request returns [HTTP 429](./api-reference.md#rate-limits), wait a minute before trying again.
+- **Feedback.** Outside a class playtest, the [signed-out browser form](./web-player.md#report-a-bug-from-the-player) accepts three reports per game from that address in 24 hours. To collect feedback from the whole class, [schedule a class playtest](./schools.md#run-a-class-playtest) and share its link.
 
 ## Without internet
 

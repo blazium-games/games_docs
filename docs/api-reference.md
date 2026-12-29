@@ -78,7 +78,9 @@ Unless a row says otherwise, these limits are per IP address, per minute. Past a
 |---|---|
 | Asset library browsing (`configure`, `asset`, `asset/{asset_id}`) | 300 |
 | Asset library download | 60 |
-| Signed-out downloads (`/downloads/{file_uid}` and `/redirect`) | 60 |
+| Signed-out downloads (`/downloads/{file_uid}` and its `/redirect` route) | 60 shared across both routes and all files |
+| Public browser player display (`GET /games/{game_id}/web-player`) | 60 |
+| Signed-out browser play sessions (`POST /games/{game_id}/web-player/session`) | 60 |
 | OpenAPI document | 120 |
 | Press kit zip | 30 |
 | Events (`POST /api/v1/public/events`) | 300, and 200,000 events a day per game |

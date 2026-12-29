@@ -53,17 +53,25 @@ Use these answers in App Store Connect under **App Privacy**:
 - **Linked to User:**
   - Select **Data Not Linked to You** when `application/analytics/anonymous = true` and players are not required to sign in for telemetry.
   - Select **Data Linked to You** for `Product Interaction` / `User ID` only if your game sends identified events (`anonymous = false`) or signed-in bug tickets tied to a Blazium account.
+  - For crash data, select **Data Not Linked to You** if your game has no accounts. If players sign in to your game, select **Data Linked to You**.
 
 ### Categories by telemetry toggle
 
 | Blazium toggle enabled | App Store Connect Category -> Data Type | Used for Tracking? | Linked to User? | Purpose |
 | --- | --- | --- | --- | --- |
-| `crashes` | **Diagnostics -> Crash Data** | No | No (anonymous by default) | App Functionality |
+| `crashes` | **Diagnostics -> Crash Data** | No | No, unless your game has accounts | App Functionality |
 | `errors` | **Diagnostics -> Other Diagnostic Data** | No | No | App Functionality |
 | `performance` | **Diagnostics -> Performance Data** | No | No | Analytics / App Functionality |
 | `usage` (standard or custom events) | **Usage Data -> Product Interaction** | No | No when `anonymous = true`; Yes if identified | Analytics |
 | `usage` (`install_health = true`) | **Identifiers -> Device ID** *(note: random resettable per-game ID hashed server-side, not IDFV/IDFA)* | No | No when `anonymous = true` | Analytics |
+| `crashes` with **Capture Context** or **Detect Hangs** on (iOS) | **Diagnostics -> Performance Data** | No | No, unless your game has accounts | App Functionality |
 | In-game bug reporter | **User Content -> Customer Support** (and **Other Diagnostic Data** if logs attached) | No | Yes if player is signed in; No for anonymous public reports | App Functionality |
+
+### Privacy manifest
+
+Apple also reads a file inside the app, `PrivacyInfo.xcprivacy`. Blazium Engine 0.9.182 and newer add crash data to it when **Application → Crash Reporter → Enabled** is on. They also add performance data when **Capture Context** or **Detect Hangs** is on. Both are marked as not linked to the player and not used for tracking.
+
+If your game has sign-in and a crash report can be matched to a player's account, turn on **Collected** and **Linked to User** for crash data under **Privacy → Collected Data** in the iOS export settings, choose a purpose there, and give the same answer in App Store Connect. The export uses your own entries as they are.
 
 ---
 

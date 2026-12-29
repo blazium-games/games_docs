@@ -37,23 +37,24 @@ A project cannot charge money until its owner has a way to collect it. Any one o
 
 ## Payout methods
 
-On [Earnings](https://blazium.games/dashboard/earnings), a developer chooses between four separate payout rails:
+On [Earnings](https://blazium.games/dashboard/earnings), a developer chooses between three payout methods:
 
 | Method | Setup | How long it can take |
 | --- | --- | --- |
 | **Stripe USD** (`stripe`) | Stripe Connect Express onboarding (USD bank payouts, US accounts). | Processed on weekdays from 8:00am to 5:00pm Pacific |
-| **Stripe Crypto** (`stripe_crypto`) | Stripe Global Payouts / Connect USDC payouts on supported chains (`solana`, `base`, `tempo`, `ethereum`, `polygon`, `arbitrum`, `optimism`, `avalanche`, `stellar`). Requires Stripe onboarding and a verified wallet address. | Up to **45 business days** |
 | **Direct Solana USDC** (`solana`) | Direct SPL USDC payout sent from Blazium's Solana payout wallet to your verified Solana address. | Up to **45 business days** |
 | **PayPal** (`paypal`) | Turn on **PayPal payouts** and save the PayPal email the money is sent to. | Up to **14 business days** |
 
-Legacy `crypto` (`usdc`) settings remain supported for accounts migrating to `stripe_crypto` or `solana` and also carry a **45-business-day** arrival SLA. Any one ready rail satisfies the payment requirement so your projects can charge money. Turn a rail off and it stops counting. A cash-out names `method` (`stripe`, `stripe_crypto`, `solana`, `paypal`, or `crypto`) or uses the account's default. PayPal and crypto cash-outs display a `due_by` date.
+**Stripe Crypto (`stripe_crypto`) is not available at the moment.** Earnings does not offer it, and turning it on answers `5032`. Use another method.
 
-Stripe USD and Stripe Crypto cash-outs go through [Stripe Connect](https://stripe.com/connect) / Stripe Global Payouts. PayPal and Direct Solana USDC payouts do not use Stripe.
+The old `crypto` (`usdc`) setting stays readable for accounts that used it. Choose `solana` for USDC. Any one ready rail satisfies the payment requirement so your projects can charge money. Turn a rail off and it stops counting. A cash-out names `method` (`stripe`, `solana`, or `paypal`) or uses the account's default. PayPal and crypto cash-outs display a `due_by` date.
+
+Stripe USD cash-outs go through [Stripe Connect](https://stripe.com/connect). PayPal and Direct Solana USDC payouts do not use Stripe.
 
 ## Set up Stripe payouts
 
 1. The owner verifies their email.
-2. On Earnings, choose **Set up payouts with Stripe** (for Stripe USD Express) or **Start Stripe Crypto onboarding** (for Stripe Global Payouts crypto). That opens Stripe-hosted onboarding in a new tab where identity, tax, and destination details are entered.
+2. On Earnings, choose **Set up payouts with Stripe**. That opens Stripe-hosted onboarding in a new tab where identity, tax, and destination details are entered.
 3. Until payouts are ready, Earnings shows `onboarding_state` (unfinished setup or Stripe review). **Continue payout setup** opens the hosted form again.
 4. When transfers are active, Earnings shows **Open Stripe payout dashboard** and **Cash out**. Blazium pays Stripe's USD transfer processing fees and covers negative Stripe Connect balances; Stripe does not reverse a transfer that was already sent.
 
@@ -72,24 +73,24 @@ Every cash-out waits 64 business hours before dispatch (weekdays from 8:00am to 
 
 ## Crypto payouts
 
-On Earnings (or via `chauffeur payouts` / developer MCP tools), **Stripe Crypto** and **Direct Solana USDC** are configured separately from Stripe USD:
+On Earnings (or via `chauffeur payouts` / developer MCP tools), **Direct Solana USDC** is configured separately from Stripe USD:
 
-- **Payout hold:** Whenever you enable `stripe_crypto` or `solana` or change a destination wallet address, every cash-out is held for **48 business hours** (see [Payout hold](#payout-hold)). Changing an address is blocked while a cash-out is pending.
-- **45-business-day SLA:** Both **Stripe Crypto** and **Direct Solana USDC** cash-outs can take up to **45 business days** to arrive after request. Each cash-out uses the same email check, the same $25.00 minimum, and the same plan cash-out fee, converted one-for-one to USDC up to 10,000 USDC per cash-out.
+- **Payout hold:** Whenever you enable `solana` or change the destination wallet address, every cash-out is held for **48 business hours** (see [Payout hold](#payout-hold)). Changing an address is blocked while a cash-out is pending.
+- **45-business-day SLA:** **Direct Solana USDC** cash-outs can take up to **45 business days** to arrive after request. Each cash-out uses the same email check, the same $25.00 minimum, and the same plan cash-out fee, converted one-for-one to USDC up to 10,000 USDC per cash-out.
 - **Solana network fee deduction:** Direct Solana USDC cash-outs (`solana`) also deduct an estimate of the Solana network transaction fee (plus ATA rent if the destination wallet does not yet have a USDC Associated Token Account) as a separate line on the quote before confirmation. You receive `amount - platform_fee - network_fee`. If an on-chain send fails, the cash-out retries at 3, 6, 12, 24, and 48 hours; if retries still fail, the net amount returns to your available balance.
 
 If a transfer fails or is reversed, the cash-out amount and the fee return to your available balance.
 
 ## Payout hold
 
-When payout information is set or changed, no cash-out of any method can be started for **48 business hours** (weekdays from 8:00am to 5:00pm Pacific, so about five and a half business days). This covers a new or changed PayPal email, Solana or crypto address, Stripe Crypto destination, payout currency, default method, and a linked or disconnected Stripe payout account or bank account. Each new change restarts the hold. We email you every time, saying who changed it (you, an agent by name, or Blazium staff) and when the hold ends. A cash-out started during the hold is refused with `4096`; cancelling a pending cash-out still works. If you didn't make the change, change it back on Earnings and contact support.
+When payout information is set or changed, no cash-out of any method can be started for **48 business hours** (weekdays from 8:00am to 5:00pm Pacific, so about five and a half business days). This covers a new or changed PayPal email, Solana or crypto address, payout currency, default method, and a linked or disconnected Stripe payout account or bank account. Each new change restarts the hold. We email you every time, saying who changed it (you, an agent by name, or Blazium staff) and when the hold ends. A cash-out started during the hold is refused with `4096`; cancelling a pending cash-out still works. If you didn't make the change, change it back on Earnings and contact support.
 
 ## Agent payouts
 
 Payouts belong to a developer account, so they are on the developer MCP server only. The player server has no payout tools, and a player token that calls a payout route gets `4034`.
 
 - Wallet access means a developer token with `mcp:write` or `mcp:money`. Read-only and single-project tokens can't.
-- `start_payout_setup` and `get_payout_dashboard_link` return the Earnings page. You open Stripe from **Set up payouts with Stripe** (or **Stripe Crypto onboarding**). Identity, tax, and bank details are entered on Stripe only after you open that page, never through the agent.
+- `start_payout_setup` and `get_payout_dashboard_link` return the Earnings page. You open Stripe from **Set up payouts with Stripe**. Identity, tax, and bank details are entered on Stripe only after you open that page, never through the agent.
 - `get_payout_methods` returns all payout rails (Stripe USD, Stripe Crypto, Direct Solana USDC, PayPal, and legacy USDC) with the payout hold, `agent_can_set` and `set_by_agent` per method, and `45 business days` notices. `set_solana_payouts`, `set_stripe_crypto_payouts`, `set_paypal_payouts`, and `set_crypto_payouts` let an agent save a destination **once** per method, with owner approval. After that, changing or clearing it, the default method and the payout currency are website only and an agent gets `4083`.
 - `cash_out` sends available earnings to the account's default payout method on that same account; an agent can't pick another source (`4083`) and can't cash out during a payout hold (`4096`). `cancel_cash_out` cancels one that hasn't been sent. An agent can't delete a game or change the payout currency either (`4083`). The same $25 minimum and the account's plan fee apply. Every agent cash-out waits for your approval, and money can't be sent anywhere else.
 - We email you after every cash-out an agent makes, with the amount and the agent's name.

@@ -25,7 +25,8 @@ Accounts that already owned a project, helped run one as an admin, or held a dev
 | Action | Without developer mode |
 |---|---|
 | Creating a project (website, `create_game`, or `POST /api/v1/private/games`) | `4105` |
-| Accepting an invite to help run a project | Turns developer mode on when you accept the developer terms with the invite; `4106` without them |
+| Accepting an admin invitation | Accepting the developer terms with the invitation turns on developer mode. Without acceptance the API returns `4106`. |
+| Accepting a [Developer invitation](./storefront/team-and-keys.md#developer-access), where available | Turn on developer mode and accept the current developer terms before accepting the invitation or resuming work. You can still leave the project. |
 | Creating or rotating a project's deploy keys | `4105` |
 | [Importing from Steam](./steam-import.md) | `4105` |
 | Creating or rotating developer MCP keys, project MCP keys, and signing in to the [developer MCP server](./mcp/index.md) | `4105` |
@@ -50,7 +51,12 @@ If you are leaving a school, review project ownership with your colleagues befor
 
 ## Terms versions
 
-The current developer terms are version `2026-09-30`. The version you accepted is stored with your account. When the terms change, Settings asks you to accept the new version with **Accept the new terms**. Turning developer mode on without accepting the current version returns `4106`.
+The current developer terms are version `2026-12-27`. They add your responsibility for exported events and the rules for anonymous benchmarks. The version you accepted is stored with your account. When the terms change, Settings asks you to accept the new version with **Accept the new terms**. Turning developer mode on without accepting the current version returns `4106`.
+
+If you accepted version `2026-09-30`, your projects, class projects, approved computers and guest links keep working. These features need version `2026-12-27`, and answer `4106` until it is accepted:
+
+- [Exporting events](./analytics/index.md) and saving a daily copy to your own storage. You and the owner of the game both need to accept. A daily copy that is already set up waits, and goes on after the owner accepts.
+- Anonymous benchmarks. The public games of owners who have not accepted are not counted.
 
 ## API
 

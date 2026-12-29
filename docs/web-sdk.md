@@ -10,9 +10,15 @@ description: window.Blazium on the play origin, the calls a browser game can mak
 
 A browser game talks to Blazium through `window.Blazium`. The play origin `https://GAME_UID.play.blazium.online` injects `<script src="/blazium-sdk.js"></script>` before the game. The response sends the version of the file in `X-Blazium-Sdk-Version`, and `window.Blazium.version` has it too.
 
-The public copy is [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js), with the call list in [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). `games_player` embeds the same bytes and serves them. A behavior change is not live until a `games_player` release ships those bytes. `BLAZIUM_SDK=0` omits the script tag. The route still serves the file. The script stays on `window.Blazium` when an engine later assigns its own factory.
+The public repository has [web/blazium-sdk.js](https://github.com/blazium-games/games_sdk/blob/main/web/blazium-sdk.js), with the call list in [web/README.md](https://github.com/blazium-games/games_sdk/blob/main/web/README.md). A behavior change is live when a `games_player` release serves it. `BLAZIUM_SDK=0` omits the script tag. The route still serves the file. The script stays on `window.Blazium` when an engine later assigns its own factory.
 
 Leave `blazium-sdk.js` out of the game zip. The play origin only allows that same-origin script. [BlaziumLauncher](./storefront/desktop-app.md) does not install a browser pack. A desktop game uses the [native SDK](./sdk.md) instead.
+
+## Updating a browser game
+
+The play page supplies the bridge. Remove any older copy from the game and reload the page to pick up the new one. Check `window.Blazium.version`. If you use the optional JavaScript wrapper, update that dependency in your project too. Keep the same game origin and App ID. Clearing site data removes saved answers and queued events.
+
+If the game requires consent, configure analytics with `require_consent: true` before tracking. Read `analytics.getState` after configuration. Keep a saved refusal. If the bridge has no saved answer and the game kept its own, restore it with `analytics.setConsent`. An older yes to analytics does not give permission for play sessions. Keep your own draft reports until the player sends or discards them.
 
 ## Calls
 
@@ -35,7 +41,7 @@ A result is `{ ok: true, data }` or `{ ok: false, error: { code, message, retrya
 | `lobby.token` | A short-lived lobby token. A guest gets `AUTH_REQUIRED`. It authorizes `POST /api/v1/private/lobbies`, `POST /api/v1/private/lobbies/{game_uid}/join`, and `GET /api/v1/private/lobbies/{game_uid}`. The `ticket` in that response is what `auth` sends on `wss://lobby.blazium.online/`. |
 | `lobby.iceServers` | Relay servers. Discord and Telegram return `NOT_SUPPORTED`. |
 | `lobby.forget` | Drop the cached lobby token and relay list. |
-| `lobby.send`, `lobby.start`, `lobby.ready`, `lobby.kick`, `lobby.chat`, `lobby.data` | Live lobby socket ops. The SDK opens `wss://lobby.blazium.online` after the lobby token. A Discord activity uses the proxy host. Discord and Telegram still return `NOT_SUPPORTED` for `lobby.iceServers`. |
+| `lobby.send`, `lobby.start`, `lobby.ready`, `lobby.kick`, `lobby.chat`, `lobby.data` | Live lobby socket ops. The SDK opens `wss://lobby.blazium.online` after the lobby token. A Discord activity uses the proxy host. Discord and Telegram still return `NOT_SUPPORTED` for `lobby.iceServers`. In a class project the server refuses `lobby.chat` with `CHAT_REJECTED`. |
 | `bugs.report`, `bugs.notices`, `bugs.ack` | File a bug and read or ack the notices for this player. `bugs.report` takes `message`, `log`, `screenshot` (a data URL, up to 2 MiB), `engine`, and optionally `report_id`, `build_id` and `session_id`. Use a new random `report_id` of 16 to 128 characters for each report and the same one for a retry: the retry returns the same ticket. |
 | `patches.notices`, `patches.ack` | Read or ack patch notices. |
 | `player.ownership`, `player.progress`, `player.achievement`, `player.stat`, `player.event`, `player.events`, `player.transfer` | Ownership, progress, and one item transfer. The cookie authorizes them. |
@@ -52,6 +58,45 @@ The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invali
 To send analytics events, see [Send your first event](./analytics/first-event.md#browser-game). For browser unload delivery, sessions, and consent rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
 
 ## Ship a browser pack
+
+For a first plain JavaScript pack, create a folder called `web`. Save these two files as `web/index.html` and `web/game.js`, then open `index.html` locally. It should show **Local preview**. On the play page, with the SDK enabled, it shows the SDK version instead.
+
+```html
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>First game</title></head>
+<body>
+<p id="status">Local preview</p>
+<script src="game.js"></script>
+</body>
+</html>
+```
+
+```js
+if (window.Blazium) {
+  document.getElementById("status").textContent = "SDK " + window.Blazium.version;
+}
+```
+
+From the folder containing `web`, use [chauffeur](./cli/index.md#install) to list the files locally.
+
+```bash
+chauffeur setfiles --files ./web --os web --arch wasm32 --version 1.0.0
+```
+
+In `addfiles.yml`, put these lines under `asset` at the same indentation as `arch`. Keep the generated `files` list.
+
+```yaml
+web_engine: web
+web_version: "1"
+web_variant: custom
+```
+
+When you are ready to upload, [set the deploy key](./cli/authentication.md) for this game and run the following command from the same folder.
+
+```bash
+chauffeur addfiles --asset addfiles.yml
+```
 
 Upload with [chauffeur](./cli/index.md) as `os=web` plus `web_engine`, `web_version`, and `web_variant`. A plain page is `web_engine: web`, `web_version: "1"`, `web_variant: custom`, `os: web`, and `arch: wasm32`. three.js is `three` and PixiJS is `pixi`. Promote that build to stable. A deploy-key upload does not create the stable pointer by itself. Turn the [web player](./web-player.md) on with that build, then open the play origin. The file flags are in [builds and files](./cli/reference/builds-and-files.md).
 

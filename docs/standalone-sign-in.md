@@ -15,10 +15,10 @@ The player never types a password into your game. The game shows a link (or a QR
 
 1. The game starts a sign-in for its `game_uid`. `login.blazium.online` answers with a link, a short code, and a secret only the game knows.
 2. The game shows the link as a button or QR code. On a console or TV it shows the code and `https://blazium.games/connect` instead. The player enters the code on a phone or computer.
-3. The player signs in with GitHub, X, Discord, Steam, or email, or creates an account. If the account has a step left (the terms, a username, an authenticator), the game is told the sign-in is pending and the website finishes it.
+3. The player signs in with GitHub, X, Discord, Steam, or email, or creates an account. A player who is already signed in on blazium.games in that browser can press **Continue as** with their account name instead, or choose **Use another account**. If the account has a step left (the terms, a username, an authenticator), the game is told the sign-in is pending and the website finishes it.
 4. The game receives the session. It never leaves `login.blazium.online` and `api.blazium.online` over HTTPS, and a different game cannot ask for it.
 
-The sign-in page names the game the player is signing in to. Before the player signs in, a confirm page shows the game, the device name your game sent, the type of device, how long ago the sign-in started, and whether its network matches the player's. The player must choose Yes. Signing in this way does not sign the player in to the blazium.games website on that device. When the account still owes a step (the terms, a username, the authenticator choice), the browser holds a website session only long enough to finish it, and the "You are signed in" page ends that session again.
+The sign-in page names the game the player is signing in to. Before the player signs in, a confirm page shows the game, the device name your game sent, the type of device, how long ago the sign-in started, and whether its network matches the player's. The player must choose Yes. Nothing is shared with the game before the player presses a button. Signing in this way does not sign the player in to the blazium.games website on that device, and choosing another account does not sign the player out of the website. **Continue as** needs an account that has one of the sign-in methods your game allows, and a game that allows only Steam does not show it. When the account still owes a step (the terms, a username, the authenticator choice), the browser holds a website session only long enough to finish it, and the "You are signed in" page ends that session again.
 
 ## Pick a client
 
@@ -109,7 +109,7 @@ Everything above is plain HTTPS, so the game can call it from its own HTTPS clie
 | `GET https://login.blazium.online/api/v1/session/{cid}?wait=10&seen=waiting` with `Authorization: Bearer <secret>` | Long-polls. Returns `state`: `waiting`, `pending` (with `gate`), or `complete` (with `jwt`, `user_id`, `display_name`). A 404 means the sign-in ended. |
 | `DELETE https://login.blazium.online/api/v1/session/{cid}` with the secret | Gives the sign-in back. |
 | `POST https://api.blazium.online/api/v1/public/token/refresh` with the session | Renews the session. Do it in its last third. |
-| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. |
+| `POST https://api.blazium.online/api/v1/private/games/{game_uid}/tokens` with `{"audience":"sapi"}` | A short-lived token for one service. Audiences: `sapi`, `lobby`, `server`, `events`. The answer has the [usual wrapper](./api-reference.md#responses): `token`, `expires_at` and `expires_in` (seconds) are inside `data`. |
 | `POST https://api.blazium.online/api/v1/private/logout` with the session | Ends the session. |
 
 Renewing the session ends the scoped tokens made with the old one. Ask again after a renewal. A client that caches tokens must drop the cache when the session changes; the Unity and Unreal clients do.

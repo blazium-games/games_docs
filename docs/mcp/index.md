@@ -8,7 +8,7 @@ description: Choose developer or player access for your AI client and understand
 
 # MCP for Blazium Games
 
-Blazium Games is a game publishing platform, with an infrastructure focus. The developer MCP server lets AI agents create and update pages for those projects, ship and promote builds, fill in press kits, link pages on other stores, read analytics, crash reports, reviews, bug tickets, and copyright notices, moderate game chat, manage game keys, set up payouts (Stripe, PayPal or crypto) and cash out earnings, and issue deploy credentials. Version 1.49.0 has 339 developer tools and 112 player tools. A project can register sign-in applications with list_oauth_apps and the create, update, rotate, and delete tools. Buying, wallet, and library are only on the player server. A developer token that purchases or tops up gets `4034`.
+Blazium Games is a game publishing platform, with an infrastructure focus. The developer MCP server lets AI agents create and update pages for those projects, ship and promote builds, fill in press kits, link pages on other stores, read analytics, crash reports, reviews, bug tickets, and copyright notices, moderate game chat, manage game keys, set up payouts (Stripe, PayPal or crypto) and cash out earnings, and issue deploy credentials. Version 1.56.0 has 370 developer tools and 112 player tools. A project can register sign-in applications with list_oauth_apps and the create, update, rotate, and delete tools. Buying, wallet, and library are only on the player server. A developer token that purchases or tops up gets `4034`.
 
 No token is required to connect. Call `initialize`, then `prompts/get` for `setup_account` or `sign_in`. The prompt list, tool list, and resource list are readable with no token. A call that needs an account names that prompt, or `elevate_session` when a key already exists. Do not set Authorization and do not call the server with Python. The developer server turns developer mode on when the human has agreed to the developer terms. The player server leaves the account a player. An existing player turns developer mode on later with `enable_developer_mode` on the developer server. Builds, images, and symbol files stay on the chauffeur CLI. MCP never uploads files.
 
@@ -53,6 +53,22 @@ An authenticator code and an emailed code are different, and each goes to one to
 A client that can show a form asks for the authenticator code itself. A client that cannot gets `totp_required`: ask the person for the code, then call `login` once more with the same `email` and `password` and that `code`. Codes change every 30 seconds and each works once, so ask for it last. If sign-in takes too long, it starts again and asks for a new code.
 
 If a client still cannot finish, use browser sign-in (OAuth), or put a key from [blazium.games/settings/mcp](https://blazium.games/settings/mcp) in the client's settings. Neither asks for a code in the chat.
+
+### Clients that keep no connection ID
+
+MCP 2026-07-28 removed the connection ID, and some clients, such as Claude Code, no longer send one. A sign-in through `login`, `confirm_account` or `elevate_session` cannot last there. The first call that needs an account gets `401` with a `WWW-Authenticate` header, and the client then offers browser sign-in. Discovery and the public catalog stay open without a sign-in.
+
+In Claude Code, run `/mcp`, choose **blazium-games** and then **Authenticate**. If the panel shows only **Reconnect**, ask for something that needs your account, such as “Show my Blazium Games account”, and open the panel again without choosing **Reconnect**. You can also sign in from a terminal:
+
+```sh
+claude mcp login blazium-games
+```
+
+To use a key instead, remove the server from Claude Code and add it with a header. A saved header turns browser sign-in off until you remove it.
+
+```sh
+claude mcp add --transport http blazium-games https://mcp.blazium.games/developer --header "Authorization: Bearer YOUR_KEY"
+```
 
 ### When a sign-in ends
 

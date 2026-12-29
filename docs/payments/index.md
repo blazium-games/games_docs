@@ -41,7 +41,7 @@ A $10 game sold by card or HTTP 402: the buyer pays $10, a $1.05 service fee ($0
 - [Selling games](./selling.md): prices, donations, what you receive, and the sales view.
 - [Buying games](./buying.md): the Buy button, paying from the balance or HTTP 402, your library, and downloads.
 - [Adding balance](./top-up.md): card top-ups and USDC over `MPP` and `x402 V2`.
-- [Wallet and cash-out](./wallet-and-cash-out.md): credit, pending and available earnings, the four payout rails (Stripe USD, Stripe Crypto, Direct Solana USDC, PayPal), the 45-business-day crypto arrival window, and agent payouts.
+- [Wallet and cash-out](./wallet-and-cash-out.md): credit, pending and available earnings, the three payout methods (Stripe USD, Direct Solana USDC, PayPal), the 45-business-day crypto arrival window, and agent payouts.
 - [HTTP 402 (MPP & x402)](./mpp-and-x402.md): Machine Payments Protocol (`MPP`), `x402 V2`, Solana Payment Channels, and metered Scripted API endpoints.
 - [Patron memberships](./patrons.md): tiers, posts, the 12 hour check, and why a membership cannot be refunded.
 - [Refunds](./refunds.md): the 7-day and 2-hour rule, non-refundable donations, and how to ask.

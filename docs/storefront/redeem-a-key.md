@@ -6,7 +6,7 @@ description: Add a game to your library with a key or a gift link from a develop
 
 # Redeem a key or gift link
 
-Developers hand out keys and gift links for press, bundles and giveaways. Each one adds a game to your library for free.
+Developers hand out keys and gift links for press, bundles and giveaways, and some sell keys on other platforms. Each one adds a game to your library, with nothing to pay here.
 
 ## Redeem a key
 
@@ -23,5 +23,5 @@ A gift link looks like `https://blazium.games/redeem/...`. Opening it fills in t
 ## Good to know
 
 - Each code works once.
-- If you already own the game, the code stays unused, so you can pass it on to someone else.
+- If you already own the game, the code stays unused, so you can give it to someone else. You may not sell or trade it.
 - If the page says the code was not found or was already used, check it for typos, then ask whoever gave it to you. For anything else, see [Get help](./get-help.md).

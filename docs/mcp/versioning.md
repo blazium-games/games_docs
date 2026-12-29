@@ -29,17 +29,38 @@ Write clients that ignore fields they don't know.
 
 ## Recent additions
 
+Developer server 1.55.0, crashes and play sessions:
+
+- `list_play_sessions` lists the runs of a game and how each ended. `get_play_session` shows one run in order. Both are empty until the game sends [play sessions](../crash-reporting.md#play-sessions).
+- `get_crash_overview` compares the crashes of the last 7, 14 or 30 days with the days before. `get_crash_setup` says which parts of crash reporting have worked.
+- `list_crash_installs` lists the installations that a crash group affects, and `get_crash_usage` says how much of the daily limits a game has used and why reports were refused.
+- `list_game_crashes` takes `code` (the support code a player sent), `same_install_as`, `scene` and `country`. `list_crash_groups` takes `scene`, `country`, `search`, `assignee` and `sort` `installs`, and has the reports of each of the last 14 days in `days`.
+- `get_crash` says in `stack_state` how far the stack is.
+Developer server 1.53.0, funnels and histograms of a player group:
+
+- `query_funnel` and `query_analytics_histogram` take `segment`, the uid of a [player group](../analytics/player-groups.md). So does a histogram that `set_analytics_view` saves. A histogram takes a group only for playtime and sessions.
+
+Developer server 1.52.0, script errors:
+
+- New tools `get_script_error` and `update_script_error` read and change one [script error](../script-errors.md#work-through-the-errors). `list_script_errors` takes `status`, and its answer has the number of errors for each status.
+
+Developer server 1.50.0, exports and A/B tests:
+
+- `start_analytics_export`, `get_analytics_export_status` and `list_analytics_exports` make a [file of the events](../analytics/exports.md) of a game. The events never appear in chat.
+- `list_experiments`, `get_experiment_results`, `create_experiment` and `promote_experiment_winner` run [A/B tests](../analytics/ab-tests.md) on remote config settings. The last two need a `dry_run=true` preview first.
+- Player groups, alerts and the weekly report are turned on.
+
 Developer server 1.49.0, alerts:
 
-- `get_analytics_alerts` and `set_analytics_alerts` manage [alerts about player numbers](../analytics-alerts.md), and `set_weekly_report` turns the weekly report on or off. They are not turned on yet and say so when you call them.
-- `list_game_events` takes the names of the [alert events](./events.md). They are listed only once alerts are turned on.
+- `get_analytics_alerts` and `set_analytics_alerts` manage [alerts about player numbers](../analytics-alerts.md), and `set_weekly_report` turns the weekly report on or off.
+- `list_game_events` takes the names of the [alert events](./events.md).
 
 Developer server 1.48.0, more analytics questions:
 
 - `query_cohorts` follows players from their start, for example the new players of two builds, and shows for each later day or week who came back, or the sessions, playtime, revenue or one event for each player.
 - `compare_games` puts all your games side by side, with the change since the period before.
 - `query_analytics_histogram` shows how a number is spread. `list_saved_analytics`, `get_analytics_view` and `get_analytics_dashboard` read [saved charts and dashboards](../analytics/explore.md). `set_analytics_view`, `set_analytics_dashboard`, `delete_analytics_view`, `delete_analytics_dashboard` and `revoke_analytics_public_link` change them (`mcp:analytics.write`).
-- `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_retention`, `query_cohorts` and `set_analytics_view`, are for [player groups](../analytics/player-groups.md). They are not turned on yet and say so when you call them.
+- `list_player_groups`, `set_player_group` and `delete_player_group`, and the parameter `segment` of `query_analytics`, `query_retention`, `query_cohorts` and `set_analytics_view`, are for [player groups](../analytics/player-groups.md).
 
 Developer server 1.47.0, classes:
 
@@ -122,7 +143,7 @@ Developer and player servers 1.32:
 - The live cards listed 274 developer and 110 player-server tools.
 - An agent that acts for the account holder can approve owner actions in band: `approve_request` (with `on_behalf_of_user` and `agent_assumes_responsibility`, both true, or `4115`) and `list_approvals` on both servers. The owner is emailed afterwards, a standing no (`4213`) still refuses, and an approval works once. New developer tools `manage_sapi_features` and `disable_developer_mode`. `enable_sapi_feature` and the other dashboard-only owner steps (anonymous downloads, destructive data resets, adult listings, Steam import, key rotation, cash-outs and a player's spend over the limit) no longer need the website. Stripe-hosted onboarding, authenticator codes, passwords, linked sign-in accounts and file uploads stay with the person. See [Your agent approves for you](./approvals.md#your-agent-approves-for-you).
 - New developer payout tools `set_solana_payouts` and `set_stripe_crypto_payouts` separate direct Solana USDC and Stripe Crypto (Global Payouts / Connect) from Stripe USD (`stripe`), PayPal, and legacy `crypto`. All crypto payout rails settle in up to **45 business days** with a 24-business-hour address lock (replaced by the 48-business-hour payout hold in 1.32.1).
-- New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, and `buy_post` accept direct HTTP `402` (`method: "mpp" | "x402"`). `pledge` is `wallet` or `card`, not MPP or x402. `pay_with_mpp` takes `amount_cents`, `authorization`, `payment_signature`, and `idempotency_key`. `open_payment_channel` takes `channel_pda`, `mint`, `escrow_ata`, `deposit_atomic`, `open_tx_sig`, `salt`, `close_after_hours`, and `asset_uid`. `close_payment_channel` takes `channel_uid` only. `skip_authenticator` requires `on_behalf_of_user` and `agent_assumes_responsibility`. `set_channel` is `stable`, `alpha`, or `beta`.
+- New player HTTP `402` and Solana Payment Channel tools: `create_mpp_top_up`, `pay_with_mpp`, `open_payment_channel`, `list_payment_channels`, `get_payment_channel`, `submit_channel_voucher`, and `close_payment_channel`. `purchase_game`, `donate_to_game`, and `buy_post` accept direct HTTP `402` (`method: "mpp" | "x402"`). `pledge` is `wallet` or `card`, not MPP or x402. `pay_with_mpp` takes `amount_cents`, `authorization`, `payment_signature`, and `idempotency_key`. `open_payment_channel` takes `channel_pda`, `payer_pubkey`, `deposit_atomic`, `open_tx_sig`, `salt`, and optionally `close_after_hours` and `asset_uid`. The service selects the mint and verifies the deposit. Older callers may omit `mint` and `escrow_ata`. `close_payment_channel` takes `channel_uid` only. `skip_authenticator` requires `on_behalf_of_user` and `agent_assumes_responsibility`. `set_channel` is `stable`, `alpha`, or `beta`.
 
 Developer server 1.31:
 

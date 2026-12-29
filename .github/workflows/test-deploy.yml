@@ -7,6 +7,41 @@ on:
       - master
 
 jobs:
+  legal-pages:
+    name: Legal pages match blazium.games
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Red means: merge the open request of the branch chore/legal-pages-copy, or run npm run sync:legal-pages.
+      - name: Compare every page with the public one
+        run: node scripts/sync-legal-pages.mjs --live
+
+  private-git-example:
+    name: Private Git workflow examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Run the local receiver, Git LFS and deployment fixtures
+        run: |
+          if ! git diff --quiet HEAD^ HEAD -- examples/private-git-ci; then
+            export TEST_LINUX_EXPORT=1
+          fi
+          python3 -B examples/private-git-ci/test_example.py -v
+
   test-deploy:
     name: Test deployment
     runs-on: ubuntu-latest
@@ -21,12 +56,29 @@ jobs:
 
       - name: Check discovery credential scope
         run: node --test scripts/test_discovery_credentials.mjs
+      - name: Check the copies of the legal pages
+        run: node --test scripts/test_legal_pages_sync.mjs
       - name: Install dependencies
         run: npm ci
       - name: Audit production dependencies
         run: node scripts/audit-prod.mjs
-      - name: Check analytics samples
-        run: node --test scripts/test_analytics_samples.mjs
+      - name: Say when the live web SDK is new
+        continue-on-error: true
+        run: node scripts/web-sdk.mjs --check
+      - name: Check browser and analytics samples
+        run: node --test scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs
+      - name: Check Unreal, native, Defold and JavaScript samples
+        timeout-minutes: 5
+        run: |
+          if ! command -v lua5.3; then
+            sudo apt-get update -qq
+            sudo apt-get install -y lua5.3
+          fi
+          python3 scripts/test_sdk_samples.py
+      - name: Compile the Unity samples
+        run: node --test scripts/test_unity_samples.mjs
+      - name: Compile and run the Godot samples
+        run: node --test scripts/test_godot_samples.mjs
       - name: Test build website
         run: npm run build
       - name: Check built docs structured data

@@ -46,7 +46,7 @@ The store page lists the definitions. The library shows that player's unlocks an
 
 ## Funnels
 
-**Allowed events and writers (legacy name: funnels).** This list sets which custom event names and writers are accepted by the progress routes — available on **every plan** (including Free). To follow players through multi-step ordered conversion funnels, see [Ordered funnels](./analytics/funnels.md). Legacy routes (`/games/{id}/funnels`), `progress.yml`'s `funnels:` key, and the `get_funnels` / `set_funnels` MCP tools stay working unchanged.
+**Allowed events and writers (legacy name: funnels).** This list sets which custom event names and writers are accepted by the progress routes — available on **every plan** (including Free). To follow players through multi-step ordered conversion funnels, see [Ordered funnels](./analytics/funnels.md). A name starts with a letter and has 1 to 64 lowercase letters, digits and `_`. A game can have 50 of them. The names of launch events and connection events are taken. Legacy routes (`/games/{id}/funnels`), `progress.yml`'s `funnels:` key, and the `get_funnels` / `set_funnels` MCP tools stay working unchanged.
 
 `session_start`, `session_end`, `boot_ok`, `first_input`, `quit`, and `crash` stay on `POST /api/v1/public/events` with `X-App-Id` and `X-Build-Id`. `RecordStandardEvents` in the native SDK, Unity, and Unreal sends `session_start` only. A browser build of Unity or Unreal sends it through the play page instead, without a player or device id. They describe a player's install, and `boot_ok` needs an install ID, so a dedicated server records its own steps as allowed events instead.
 

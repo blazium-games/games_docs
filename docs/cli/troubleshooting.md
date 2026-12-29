@@ -13,7 +13,7 @@ API error [4041]: Invalid os
   hint: os, arch, channel, checksum or filename is invalid. os: windows, macos, linux, android, ios, web; ...
 ```
 
-With `--json` the same information is in `code`, `error` and `hint`.
+With `--json` the same information is in `code`, `error` and `hint`. For Git errors with HTTP status `429`, check `retry_after_seconds` before trying again.
 
 ## Exit codes
 
@@ -43,13 +43,15 @@ With `--json` the same information is in `code`, `error` and `hint`.
 | `4096` | The game owner's email isn't verified | Verify it at [blazium.games/settings/verify](https://blazium.games/settings/verify) |
 | `4035` | A web build's files are hosted by Blazium and cannot be downloaded | Pull a native build's files instead |
 | `4090` | A crash's dump or log is not uploaded yet | Run `chauffeur crashes pull` again later; it keeps what it has |
+| `4098` | The build was handed in to a class, so its files cannot change | Upload it with a new version |
 | `4099` | A build file is still being virus scanned | Wait a minute and run `builds files pull` again |
 | `4150` to `4154` | Store image problems | See [Store images](./media.md#errors) |
 | `4166` | A `builds list` filter is invalid | Use the values in [platform values](./configuration.md#platform-values) |
 | `4220` | The virus scan rejected a build file | It is not downloadable. Upload a clean build |
-| `4290` | Rate limited | Wait, then run it again. See [limits](./uploads.md#limits) |
+| `4290` | Too many requests | For Git, wait a minute and try again. For uploads, check the [upload limits](./uploads.md#limits) |
 | `4291` | Too many open upload sessions (8) | Wait for one to finish or expire |
 | `4292` | Too many of this account's files are already waiting for the virus scan | chauffeur waits up to 45 minutes for a place and carries on. Windows, macOS and Linux builds of one version can upload at the same time |
+| `4295` | The repository is busy | Let active Git and Git LFS transfers finish, then wait a few seconds and try again |
 | `5032` | The virus scan queue is full | chauffeur waits for a place and carries on |
 | `5xx` | Server error | chauffeur retries chunks with backoff; if it still fails, try again later |
 

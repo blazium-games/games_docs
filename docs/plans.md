@@ -109,7 +109,7 @@ Both Scripted API logic (`api.http`, `webhook.send`, `items.list`, `api.call`, `
 | Internal calls (`api.call`, `lobby.*`, `sapi.call`, `sapi.read`) per request / callback* | 16 | 64 | 256 |
 | Internal calls per hour* | 20,000 | 500,000 | 5,000,000 |
 
-\* Internal calls are counted separately from third-party outbound calls and are currently tracked in log-only mode without blocking normal games. See [Scripted API reference → Limits](./scripted-api-reference.md#limits) and [Scriptable Functionality](./scriptable/index.md) for storage, CPU, memory, and pack limits.
+\* Internal calls are counted separately from third-party outbound calls. A call over an allowance fails with `over_plan_limit` (per request or callback) or `rate_limited` (per hour). See [Scripted API reference → Limits](./scripted-api-reference.md#limits) and [Scriptable Functionality](./scriptable/index.md) for storage, CPU, memory, and pack limits.
 
 ## Conversion add-on
 

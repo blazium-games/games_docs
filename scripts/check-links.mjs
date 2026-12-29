@@ -20,6 +20,7 @@ const ACCEPT = new Map([
   ["https://mcp.blazium.games/player", [401, 405, 406]],
   ["https://mcp.blazium.games/mcp", [401, 405, 406]],
   ["https://api.blazium.online/api/v1/public/crashes", [404, 405]],
+  ["https://api.blazium.online/api/v1/server/crashes", [404, 405]],
   ["https://api.blazium.online/api/v1/tool/upload/build", [404, 405]],
   ["https://api.blazium.online/api/v1/public/asset-library", [404]],
   ["https://uploader.blazium.online/api/v1/tool/upload/files", [404, 405]],

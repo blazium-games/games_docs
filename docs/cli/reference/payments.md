@@ -159,7 +159,7 @@ chauffeur payouts set-solana --key ~/.blazium/solana.json --enabled=true
 
 ### `chauffeur payouts set-stripe-crypto`
 
-Configure Stripe Crypto USDC payouts (45-business-day settlement SLA).
+Configure Stripe Crypto USDC payouts (45-business-day settlement SLA). **Not available at the moment:** the service answers `5032`.
 
 ```bash
 chauffeur payouts set-stripe-crypto [flags]
@@ -199,7 +199,7 @@ chauffeur payouts set-crypto --address <wallet-address> --enabled=true
 
 ### `chauffeur payouts stripe-crypto-onboard`
 
-Start Stripe Crypto payout onboarding and verification.
+Start Stripe Crypto payout onboarding and verification. **Not available at the moment:** the service answers `5032`.
 
 ```bash
 chauffeur payouts stripe-crypto-onboard [flags]
@@ -305,7 +305,7 @@ chauffeur channels show ch_1234 --json
 
 ### `chauffeur channels open`
 
-Register a Solana Payment Channel (with confirmed open transaction signature).
+Register a Solana Payment Channel (with confirmed open transaction signature). **Not available at the moment.** The command signs with `--key` that this wallet opens the channel for the signed-in account.
 
 ```bash
 chauffeur channels open [flags]

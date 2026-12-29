@@ -17,14 +17,25 @@ Godot uses [games_plugin](https://github.com/blazium-games/games_plugin) and doe
 
 Download `com.blazium.games-<version>.tgz` from a [release](https://github.com/blazium-games/games_unity/releases) and install it with Package Manager (**Add package from tarball**), or copy the package into the project as `Packages/com.blazium.games`.
 
-Package Manager can import two samples:
+**For a browser game, use 2.6.0 or newer.** Versions 2.5.0 and 2.5.1 do not compile for WebGL. 2.6.0 repairs it.
+
+Package Manager can import these samples:
 
 | Sample | What it does |
 | --- | --- |
-| Client | Calls `BlaziumApi.Init`, reads the logged-on user, creates a lobby with type `public`, sends one bug report, and shuts down. A shipping scene does not shut down in `Start`. |
+| Client | Calls `BlaziumApi.Init`, reads the logged-on user, creates a lobby, sends one bug report, and shuts down. A shipping scene does not shut down in `Start`. |
+| Analytics | Asks the player for consent, runs a session and sends level events. Works on every platform. See [Send your first event](./analytics/first-event.md#unity). |
 | Dedicated server | Calls `BlaziumGameServer.Init(27015, "1.0.0")`, `LogOn`, reads the server id and one progress row, and shuts down. |
 
 A push to `master` publishes the UPM tarball. A `templates-*` tag is the engine host, not this library. An `sdk-*` tag publishes the full SDK drop and two player-library zips on that same tag.
+
+### Updating an existing project
+
+Back up the project before updating. Use the same installation method as before. In Package Manager, replace the old tarball dependency with the new tarball. For an embedded package, close Unity and move the old `Packages/com.blazium.games` folder outside the project before copying the new one into place. Keep just one installation. If you copied a player library into `Assets/Plugins/x86_64` by hand for 2.0.0, remove that copy when switching to the bundled library.
+
+Keep your application identifier, game UID, player preferences and saved data. Keep any changes you made to imported samples separately and check that the scene still has just one callback driver. The Analytics sample reads `analytics_allowed` from PlayerPrefs. If your game stores answers elsewhere, restore those answers before recording anything. Preserve a refusal and only use an earlier yes for the choices the player saw.
+
+Version 2.0.0 handed events and reports to the native library. If your game kept its own drafts or event queue, keep that storage separate from the plugin. Updating the plugin does not import those files. Test the update offline with a saved refusal and a waiting report. Check that the refusal still applies before reconnecting. Keep report submission separate from permission to record gameplay.
 
 ## The native library
 
@@ -55,7 +66,7 @@ If the DLL is missing, `BlaziumApi.Init` and `BlaziumGameServer.Init` return `Fa
 
 ## Configure `game.blaze`
 
-UTF-8 JSON beside the player executable. The library checks the working directory only when the executable directory has no file. Unity does not write this file. The schema allows no other keys. `game_uid` is the project id on blazium.games, the same value as `BLAZIUM_GAMES_APP_ID`.
+UTF-8 JSON beside the player executable. The library checks the working directory only when the executable directory has no file. Unity does not write this file. The example shows the one required key. Check the [optional settings](./engines.md#gameblaze) against your library version. `game_uid` is the project id on blazium.games, the same value as `BLAZIUM_GAMES_APP_ID`.
 
 ```json
 {
@@ -66,6 +77,8 @@ UTF-8 JSON beside the player executable. The library checks the working director
 ## Initialize
 
 Add one `BlaziumTick` to one object. It calls `RunCallbacks` from `Update`. Do not also call `RunCallbacks` every frame.
+
+For a desktop client, create a MonoBehaviour script named `GameStartup.cs` and attach it to the same object in the first scene. Put `using UnityEngine;` and `using Blazium.Games;` at the top of the file. Paste the code below inside `void Start()` in the `GameStartup` class. The default launcher mode needs a signed-in player with access to the game. The separate **Client** sample creates a lobby and sends a bug report after sign-in, so leave it out of this scene.
 
 Do not call `BlaziumApi.Init` and `BlaziumGameServer.Init` in the same process. The second call returns `FailedGeneric` and the error `Do not call client init and dedicated-server init in the same process.`
 
@@ -153,11 +166,11 @@ The library asks the host for the token and the host asks the platform. The pack
 
 ## Lobbies
 
-These return the library's JSON string. The client sample passes `public` to `CreateLobby`.
+These return the library's JSON string. The client sample passes an empty text to `CreateLobby`. An empty text uses the lobby type that is set for your game. `relay` or `scripted` is accepted only when it is that type, and the lobby server refuses every other text.
 
 | Method | Argument |
 | --- | --- |
-| `CreateLobby(lobbyType)` | Lobby type string |
+| `CreateLobby(lobbyType)` | Empty, or the lobby type of your game |
 | `JoinLobby(lobbyId)` | Lobby id |
 | `LobbyStatus(lobbyId)` | Lobby id |
 | `FetchIce(sessionId)` | Session id |

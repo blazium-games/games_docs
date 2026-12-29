@@ -5,11 +5,30 @@ description: Join a school on Blazium Games, invite teachers, keep personal clas
 
 # Schools and teaching
 
-Open [Schools](https://blazium.games/schools) from **Settings** or your dashboard. Your teacher status belongs to your account. Each school separately controls access to its own classes.
+Schools are by invitation. **Schools** appears in **Settings** and on your dashboard once a school invited you, you applied to one, or you joined a class. Members can open [Schools](https://blazium.games/schools) from there. Your teacher status belongs to your account. Each school separately controls access to its own classes.
 
-New here? Go through this page in order: join a school, [check the privacy side](#prepare-the-privacy-review), set up a class, make teams and set a milestone. For a first lesson without student accounts, take the [lesson kit](./lesson-kit.md). If your course uses Unreal Engine, read [Teach with Unreal Engine](./unreal-course.md) too.
+Choose where to start.
+
+- **I have an invitation.** [Join the school](#join-a-school) with the invited account.
+- **My school gave me its school link.** [Apply to the school](#apply-with-a-school-link).
+- **My school is not on Blazium Games yet.** [Request school access](#request-school-access) with a verified account.
+- **I am planning a class event.** [Prepare a showcase](#run-a-class-showcase) and check who can open it.
+- **I am a student.** [Join a class](./class-enrollment.md#join-as-a-student) with the details your teacher gave you.
+- **I want to try a lesson first.** Use the [lesson kit](./lesson-kit.md) without student accounts. For an Unreal course, see [Teach with Unreal Engine](./unreal-course.md).
 
 Before using a computer lab, share the [campus network guide](./campus-network.md) with IT and test a class project on a student profile.
+
+## Request school access
+
+1. Sign in with your verified account. Open [Request school access](https://blazium.games/schools/start) and select **Start a request**.
+2. Enter the school name, HTTPS website, two-letter country code and school type. Add your role, course, game engine, expected student count and start date. Leave out student names and identity documents.
+3. Answer the age question. Requests involving students under 18 go on hold. Those students cannot enrol.
+4. If the school already exists, you can allow staff to share your verified email address with its administrators for an invitation. This checkbox is optional.
+5. Select **Submit request**. Return to **Schools** to check the result before submitting another request.
+
+If you see **Staff need more information**, read the question, update the details and select **Send answer**. To stop a pending request, select **Withdraw request** and then **Confirm withdrawal**.
+
+After approval, select **Manage school**. [Invite other teachers](#invite-and-manage-teachers), [review student data](#prepare-the-privacy-review) and [set up your first class](#set-up-a-class-for-a-new-term). If staff referred you to an existing school, wait for its invitation.
 
 ## Join a school
 
@@ -20,36 +39,36 @@ Before using a computer lab, share the [campus network guide](./campus-network.m
 
 If an invitation is unavailable, check the account you used and ask an administrator to resend it. For individual teaching access or an ownership transfer, [contact support](mailto:support@blazium.games).
 
+## Apply with a school link
+
+1. Open the school link. Sign in, or create an account and verify your email address. The name of the school appears after you sign in.
+2. Choose **Student** or **Teacher** and enter the name the school knows you by. You can add a short message, such as your course or group. Leave out private details.
+3. Students confirm that they are 18 or older. If you are younger, ask your teacher how to take part.
+4. Select **Send application**. You get an email when the school answers.
+
+Follow the answer under **Your applications** on [Schools](https://blazium.games/schools). To take an open application back, select **Withdraw**. An accepted teacher gets an invitation to [review](#join-a-school). An accepted student confirms the terms and selects **Join class**.
+
+If the school declines, you can apply again after 30 days. An application without an answer is deleted after 90 days. Your name and message are deleted from the application when the school answers or you withdraw.
+
+## Share your school link and answer applications
+
+School administrators find both on the school card in [Schools](https://blazium.games/schools).
+
+1. Select **Create school link**, then **Copy link**. Share it with the people who belong to your school. The link lets nobody in by itself.
+2. Check the name, username and message of each person under **Applications**. **Uses a school email address** is a hint, not proof of who somebody is.
+3. For a student, choose a class. Select **Accept** or **Decline**. The person gets an email.
+
+The invitation of an accepted student is valid for 14 days. The place stays reserved until the student joins or the class lead removes the invitation. A class lead who is not an administrator sees only student applications, and can accept them into their own classes. Only administrators can decline.
+
+**Replace link** stops the old link. **Turn off** stops new applications, and you can still answer the open ones.
+
 ## Manage your profile and classes
 
 **Your public teacher badge** shows that you teach. Leave **No school** selected to keep your affiliation private. To show a school, select its name and save. To remove the badge from your public profile, check **Hide my teacher badge** and select **Save badge**. Your teaching access stays the same.
 
 ## Prepare the privacy review
 
-Do this with the person who is responsible for data protection at your institution, before you invite students. Start with a made-up project and test accounts. This checklist helps you ask the right questions. It is not an agreement, a certificate or legal advice.
-
-**Write down what you plan to do**
-
-- **Accounts.** Who needs one, and with which email address? Which profile details and badges can other people see?
-- **Teams and assessment.** Who owns each project? Who can open the page, play a build or edit the text? Keep grades, student numbers, accommodations and private letters in the system your institution approved. Use neutral team and project names.
-- **The game itself.** Does it use sign-in, chat, multiplayer or reports? A screenshot, a log or a free text can contain a name. Game telemetry is refused for class projects, and a class can also pause crash and bug reports.
-- **Publishing.** Who approves a wider audience? Who owns the rights to each picture, sound and font?
-- **End of the course.** What must the institution keep? Who removes access, and who answers a question after the teacher has left?
-
-**Check who can see a project**
-
-1. Leave a test project on **Draft** or **Team only**. Open its address while signed out, and again with an account that has nothing to do with the class. Neither should show the page.
-2. Open it as a student of the team and as a teacher of the class. Compare what you see with **Who can see your class work** on the student's class card.
-3. Look at the choices for bug reports, crash reports and browser play. Check which connections the game itself makes. A setting in the class cannot tell you what a game sends elsewhere.
-4. **Link only** is not private. Anyone who gets the address can pass it on. Offer students a way to hand in work without it.
-
-**Give the reviewer the documents**
-
-- The [Privacy Policy](https://blazium.games/privacy-policy). It says what we collect, that data is stored primarily in the United States, how long we keep it, and how to ask for access or deletion.
-- The [Terms of Service](https://blazium.games/terms-of-service), the [list of subprocessors](./legal/subprocessors.md) and the [permissions](./legal/permissions.md) that connected apps can ask for.
-- Your answers from above, the age group of the students, and the date of each document you used.
-
-At a university in the UK or the EU, ask your data protection officer about each flow of data: who is responsible, which agreement is needed, transfers to other countries, contacts for an incident, requests from students, how long records are kept, and whether an impact or accessibility assessment is needed. Get written answers before you rely on them. Questions about our side go to [privacy@blazium.games](mailto:privacy@blazium.games). Do not put student records, passwords or crash dumps in the first message.
+Before inviting students, use the [student data checklist](./school-data-review.md) with your institution’s data protection lead. It covers test accounts, project visibility and the documents to bring to the review.
 
 ## Set up a class for a new term
 
@@ -74,6 +93,8 @@ The class lead can do this under **Teams** in an active class. Each team gets on
 3. Confirm the list and create the projects. They start with the [class settings](#set-up-a-class-for-a-new-term). If something interrupts this, show the list again. It only contains what is still missing.
 
 ![A class with two teams. Below them is the form that creates team projects.](/img/classroom/teams.png)
+
+To let students choose, open **Let students choose their team**, enter **Most students in each team** and select **Let students choose**. Each student then joins or starts a team on their own class card. They see team names and free places, not who is in a team. Once a team has a project, only you can move its students.
 
 What to know before you start:
 
@@ -108,7 +129,7 @@ Open **Your classes** and find the class you lead. If the class is read-only or 
 
 1. Under **Edit class settings**, check the **Time zone**. Open **Milestones** and enter a **Milestone title** that students will recognize.
 2. Set **Due on** to give students the whole day in the class time zone. Leave it blank for an open-ended task. In **Brief**, say where to submit and which receipt to keep.
-3. Under **What students must hand in**, choose at least one item. **Build** starts selected. For a reflection with no build, select **Written note** and clear **Build**. The other choices are **Store page** and **Patch notes**.
+3. Under **What students must hand in**, choose at least one item. **Build** starts selected. For a reflection with no build, select **Written note** and clear **Build**. If you need **Store page** or **Patch notes**, check that students can submit them before assigning the work. If the options are missing, collect those items in your course system.
 4. Check **Allow late hand-ins** if the class accepts work after the deadline. Choose **Add milestone**. Check the date, late policy and required items in the saved entry.
 
 To give one student or team more time, [extend their deadline](#extend-a-deadline). Once a student has handed in work, you cannot remove that milestone.
@@ -118,14 +139,17 @@ To give one student or team more time, [extend their deadline](#extend-a-deadlin
 In [Schools](https://blazium.games/schools), find your class under **Your classes**. The class lead and assigned teachers can choose **Show projects**. If the class has milestones, select one under **Milestone** before checking the table.
 
 1. Enter a name in **Project or team**. The counts follow your search. Clear the search to include the whole class.
-2. Choose **Needs attention** to find late hand-ins or projects without a linked team. Check which applies before following up. **No hand-in** means there is no receipt for this milestone. The class date may still be ahead, the work may be undated or a student may have a private extension.
-3. Check **Hand-in status** and **Sort by**, then choose **Export visible rows to CSV**. Only the rows in the table are exported. To export every project for this milestone, clear the search and choose **All statuses** first. Keep the file in your course’s private storage.
+2. Use **No hand-in** to find projects without a receipt for this milestone. A recent upload can still have no receipt. Check the due date before following up. A student may have a private extension.
+3. Use **Needs attention** to check late work, missing team links and project warnings. If **Look at these projects** appears, read the reason next to each project. A warning about a file scan can appear even when the team handed in on time.
+4. Choose a filter under **Project status** or **Hand-in status**, then **Sort by**. Choose **Export visible rows to CSV**. To export every project for the milestone, clear the search and choose **All statuses** first. Keep the file in your course’s private storage.
 
-**Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Check the milestone title before comparing a receipt with a table row. Submission times use UTC.
+**Recent hand-ins** shows the latest receipt for each project and milestone, newest first. It stays separate from the filters and export. Submission times use UTC. For a written reflection, choose **Read note** in the project row. If several students submitted notes, use **Choose note** to select a writer.
 
 ### Download the builds of a class
 
-On the website, open **Newest builds** on the class card and choose **Download** next to a file. Files still in the virus scan have no button.
+**To mark a submission**, open **Handed-in builds** on the class card. Find the project and milestone, check the version and submission time, then select **Open hand-in**. Choose **Download** beside the file once its virus scan passes. If the scan is still running, reopen the panel later. The receipt keeps the version the team handed in, even if they upload a newer one.
+
+**To test the latest upload**, open **Newest builds** on the class card. Check the version and platform before choosing **Download**. This file may be newer than the one submitted for marking.
 
 `chauffeur class pull` saves the build of every team into its own folder, so you can play and mark them offline. We record which teacher downloads which file, and when. Use `--milestone` for the builds that were handed in. See the [command reference](./cli/reference/class.md#chauffeur-class-pull).
 
@@ -186,13 +210,15 @@ To reuse a guide, select it under **Saved templates** in the destination class a
 5. Use **Changes for one student** to give one member of a team another mark or a note. Teammates do not see it.
 6. Finish the mark of each team, then choose **Release to the class**.
 
-Students see nothing before the release. Everybody in the class gets the results at the same time. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
+Students see nothing before the release. Release shares the results for the teams you marked. If you confirm a release with a team still unmarked, that team gets no result. When two marks differ, the first marker can set a final mark. Without one, the first mark counts.
 
 A released result does not change. **Correct these results** starts a copy, and students keep the released result until you release the correction.
 
-Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records.
+Only the teachers who mark the work can read a draft. Admins of the school can read released results. A teacher who leaves the class loses access to its marks. **Download CSV** saves the released results for your records. If your rubric uses points, the last two columns have the points and the possible points as numbers. You can copy them into the gradebook of your own system. The file has no email addresses.
 
 Students open **Your results** on their class card. They see the result of their team, their own changes and the feedback. They can ask a question about it, which only the markers read.
+
+When you share your screen, use [the fictional example of two teammates’ results](./class-enrollment.md#read-your-results) to explain **Only for you**. Keep real student marks off the shared screen.
 
 **Feedback between students** is off until you turn it on for a milestone. You choose whether teams see who wrote the feedback. You always see the names. Teams read it with the released results.
 
@@ -238,20 +264,112 @@ School administrators can see members, roles, join dates, recent teaching activi
 - Use **Resend** to replace a link or **Cancel** to withdraw an invitation.
 - Choose **Make admin** only for a teacher authorized to manage the roster. A school needs an administrator. Ask support to transfer ownership before the owner leaves.
 
+## Read a report of your course
+
+Reports show how a project changed during the course. Every teacher of a class can open **Report of** your class on its class card, and from there each project. Students see the report of their own project under **Course report**. School administrators find **Report of** the school on the school card.
+
+- **A project** shows builds, crashes, fixed crashes, bug reports and playtest answers for each week of the course. Under **Compare two weeks** you can put two weeks side by side.
+- **A class** shows the same numbers for each project, sorted by team name.
+- **A school** shows only totals: classes, students, projects, builds and showcases. With fewer than 5 students we show no numbers.
+
+Choose the days with **First day** and **Last day**. **Download CSV** saves the numbers. **Print or save as PDF** opens the print window of your browser.
+
+The reports name no student. The numbers describe activity and are not a mark. **No data** means that the game never sent such a report. It does not mean that nothing went wrong. We store no usage data about the players of a class project, so there is no funnel. The plan of the project decides how far back crashes and bugs go, and the report says when it had to start later.
+
+## Run a class showcase
+
+A showcase lists games for an event. It uses **public desktop downloads**. If the class only needs to review a private hand-in, use [Review a class milestone](#review-a-class-milestone) instead.
+
+### Prepare a private draft
+
+1. You need an active school and a class you can edit. As the class lead, open [Schools](https://blazium.games/schools), find your class and choose **Prepare a showcase draft**.
+2. Enter the event title and dates in the class time zone shown. The event can last up to 31 days. Add a school logo only with permission.
+3. Under **Eligible games**, choose a game and select **Add game**. Add games in the order they should appear. If the list is empty, check that a class project has a team and a public desktop download.
+4. Select **Review draft**. Check the teams, order and dates, then confirm and select **Create private draft**.
+
+### Ask each teammate
+
+Each team member opens **Your showcase choices** on [Schools](https://blazium.games/schools), checks the game and event, and decides whether to select **Allow this game** and confirm. A teacher cannot agree for a student. Every member must agree before the game can appear.
+
+**Remove my credit** removes your individual credit and lets the game stay. **Withdraw game** hides the game for the whole team. Adding a team member also hides the game. In either case, the class lead must prepare a new draft and ask everyone again to show the game.
+
+### Publish and check the audience
+
+1. Open **Manage showcases** for the class. Match the title and reference to your draft. Select **Review for publication** and check the dates in UTC.
+2. Check the description, game order and team names for personal details. Choose **Everyone** or **Only people with the link**. Anyone can forward the link. The audience setting applies to the showcase. The game listings keep their own visibility.
+3. Confirm the audience and dates and select **Publish showcase**. During the event, select **Open showcase** if you chose **Everyone**. If you chose **Only people with the link**, use the supplied address. Test the page in a signed-out window before sharing it.
+4. Choose **Projector mode** for the room or **Print posters** for QR codes. Test one printed code on a phone before printing the rest.
+
+**Replace link** invalidates the previous link and printed codes as soon as you confirm. Send the new link and print new posters. **Take down showcase** permanently ends access to the event when confirmed. If a student takes ownership of a project, [check their choice about the showcase](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
+
 ## Finish a course
 
-1. Compare the list of projects with your records. Tell students to [keep their own copy](./class-enrollment.md#keep-your-work) before their access ends.
-2. Save the records your institution must keep in its own system.
-3. Remove project admins, guest links and upload keys that are no longer needed. Archiving a class leaves the project pages where they are, so check the audience of each page.
+Save work before you choose **Archive class**. Archiving is permanent. It makes the coursework read-only and removes access to class build downloads. Linked project pages stay up.
+
+1. Compare the team list with your records. Have each student [save and reopen their own copy](./class-enrollment.md#keep-your-work). Keep source files and an exported game in the private course file store.
+2. For each marked milestone, open **Marks and feedback** and choose **Download CSV** after release. Check the rows against your roster. Follow up on missing teams. The file can include personal notes. Store it in your institution’s grading system and keep it off shared screens.
+3. End temporary access. Remove unneeded project admins, revoke guest links and upload keys, and check the audience of each project page.
+4. Choose **Archive class** only after checking the copies. Confirm the class name and look for **This class is archived and read-only**. Students can still read released results. A school admin can open **Released class results**, select the class and open the milestone to download the marks again.
+
+To reuse the plan, choose **Copy to a new term**, name the class, enter both dates and choose **Copy class**. Check the milestones and adjust their dates. Add the new lesson and invite the next class. Students, staff assignments, projects, hand-ins and marks stay with the original class.
+
+### Allow a temporary team download
+
+Student guest links start off. If your school permits sharing and the control is available, the class lead can open **Student guest downloads** on the class card, choose **Review turning on**, then **Turn on student links**. This applies to the whole class. For one student, consider using the private course file store instead.
+
+Ask students to [review each file before sharing](./class-enrollment.md#show-your-build-to-somebody-outside). When everyone is finished, choose **Review turning off**, then **Turn off student links**. This ends open visits and the entire student link if it includes a class project. Links created by project owners and copies already saved are unaffected.
 
 ## Hand over classes and leave
 
 Select **Leave this school**, or choose **Remove** beside a member if you administer the school. If the departing teacher leads classes, select an active teacher at the same school to take them over. Check the selection, then confirm.
 
+Before you delete your account, hand over the class projects you own. **Delete account** in your settings shows how many there are. If nobody takes them over, your students lose access to them.
+
+When a teacher leaves, access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
+
+A suspended school is read-only. Invitations and class changes pause until the school resumes. A closed school can't be opened by its teachers, see [Export or close a school](#export-or-close-a-school). If teaching access is revoked across your account, contact support before trying to join another school.
+
+## Export or close a school
+
+Open [Export or close a school](https://blazium.games/schools/closing). The account that owns the school and its admins can make an export. Only the owner can close the school.
+
+### Export the class records
+
+Choose **Make an export**. You get an email when the zip file is ready. Download it within 24 hours, because we delete it after that. You can make up to five exports in 24 hours.
+
+- **In the file:** classes, class lists with names and email addresses, teams and projects, milestones, hand-ins, released marks and feedback, and dates. Each table is there as CSV and as JSON. Builds are links.
+- **Not in the file:** marks that are not released, and who wrote anonymous feedback or playtest answers.
+
+The file holds personal data of students. Keep it where your school keeps its records.
+
+### Close the school
+
+1. Ask your teachers to [offer the projects to the students](./storefront/team-and-keys.md#hand-a-class-project-to-a-student) first. After the school has closed, students can't open a team project that nobody took over.
+2. Make an export if your school must keep its records.
+3. Under **Close the school**, type the name of the school and choose **Close the school**.
+
+The school closes after 60 days. Every teacher, admin and student gets an email with the date. Until then classes go on, but nobody can make a new class or invite a teacher. To stop it, choose **Keep the school open**.
+
+After the 60 days, teachers can no longer open the classes of the school, and a plan that we gave to the school ends. Nothing is deleted, and public project pages stay up. The owner and the admins can still make an export. Contact [support](mailto:support@blazium.games) to open the school again.
+
+### Ask us to delete the class records
+
+The owner can ask for this on the same page once the school is closing or closed. We wait at least 30 days after the request, and never delete before the school has closed. Until we delete the records, the owner can choose **Take the request back**.
+
+| What | What happens |
+| --- | --- |
+| Classes, class lists, teams, milestones, hand-ins, marks, feedback, playtests and showcases | Deleted. This can't be undone. |
+| Accounts of teachers and students | Stay. Teachers keep their teacher status and their personal classes. |
+| Projects | Stay with the account that owns them. |
+| Agreements that people accepted | Stay, as proof of what they agreed to. |
+| The request and the deletion | We keep a record of both, to show who asked and when. |
+
+If nobody asks for it, we keep the class records. The [Privacy Policy](https://blazium.games/privacy-policy#5-retention) says how long we keep other data.
+
+### When a student deletes their account
+
+The team's project and hand-ins stay, without the student's name, username and email address. The same goes for marks. A name that somebody typed in a text stays there. The class lead gets an email that a student left. It does not say who it was.
+
 ## Give a project to a student
 
 To give team projects to the students who made them, see [Hand a class project to a student](./storefront/team-and-keys.md#hand-a-class-project-to-a-student).
-
-Access to that school's classes ends immediately. The departing teacher keeps teacher status, personal classes and the original date they became a teacher. Joining a second school gives access to that school independently.
-
-A suspended school is read-only. Invitations and class changes pause until the school resumes. Closure stops school access and cancels pending invitations while preserving existing work. If teaching access is revoked across your account, contact support before trying to join another school.

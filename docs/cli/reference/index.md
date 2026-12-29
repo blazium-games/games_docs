@@ -22,10 +22,12 @@ This section documents every `chauffeur` command and every flag. There is one pa
 |------|----------|
 | [Builds and files](./builds-and-files.md) | `build`, `addfiles`, `genbuild`, `addchangelog`, `setfiles` |
 | [Upload login](./login.md) | `login`, `logout` |
+| [Game repositories](./game-repositories.md) | `auth`, `repo` |
 | [Symbols](./symbols.md) | `symbols` |
 | [Store images](./media.md) | `media list`, `cover`, `thumbnail`, `add`, `delete`, `move`, `order`, `pull` |
 | [Game info](./game-info.md) | `info`, `builds list`, `builds symbols`, `builds symbols pull`, `builds files`, `builds files pull` |
 | [Crashes](./crashes.md) | `crashes`, `crashes groups`, `get`, `stack`, `dump`, `log`, `pull` |
+| [Health and performance](./health-and-performance.md) | `health`, `errors`, `metrics`, `metrics query`, `compare`, `worst` |
 | [Bugs and events](./bugs-and-events.md) | `bugs`, `bugs screenshot`, `bugs log`, `bugs pull` (with `--with-crash`), `events list`, `events tail` |
 | [Scripted lobbies](./lobby.md) | `lobby publish`, `list`, `status`, `set`, `analytics`, `audit` |
 | [Connect hosts](./hosts.md) | `hosts list`, `add`, `verify`, `remove`, `saas` |
@@ -38,7 +40,7 @@ This section documents every `chauffeur` command and every flag. There is one pa
 | [Items](./items.md) | `items list`, `create`, `edit`, `icon`, `schema`, `give`, `set` |
 | [Analytics](./analytics.md) | `analytics query`, `export`, `metrics`, `live`, `check`, `codegen`, `convert`, `sync`, `funnels list`, `funnels create`, `funnels query`, `funnels delete` |
 | [Remote config](./config.md) | `config pull`, `push`, `publish`, `rollback`, `history` |
-| [Classes](./class.md) | `class list`, `status`, `pull` |
+| [Classes](./class.md) | `class list`, `status`, `pull`, `submit` |
 | [Mint keys](./mint-key.md) | `mint-key list`, `create`, `rename`, `revoke` |
 | [Blog](./blog.md) | `blog`, `blog show` |
 | [Patrons](./patron.md) | `patron status`, `list`, `get`, `tiers`, `tier`, `posts`, `post` |

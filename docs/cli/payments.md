@@ -44,6 +44,10 @@ chauffeur pay https://sapi.blazium.online/v1/<game_uid>/shop --channel-id ch_123
 
 ## 4. Open and settle Solana Payment Channels
 
+**Not available at the moment:** new channels can't be opened. The other commands work for channels that exist.
+
+`channels open` signs with your local key that this wallet opens the channel for your account, and prints the account.
+
 ```bash
 chauffeur channels open --deposit-cents 500 --scope sapi --game-uid <game_uid> --tx <sig>
 chauffeur channels list --status open
@@ -59,10 +63,8 @@ See [Command reference: Payments and 402](./reference/payments.md) and [HTTP 402
 ```bash
 chauffeur payouts show
 chauffeur payouts set-solana --address <solana-pubkey> --enabled=true
-chauffeur payouts set-stripe-crypto --chain solana --address <pubkey> --enabled=true
-chauffeur payouts stripe-crypto-onboard
 chauffeur payouts set-paypal --email dev@example.com --enabled=true
 chauffeur payouts cash-out --amount-cents 2500 --method solana
 ```
 
-Any set or change of payout information holds every cash-out for **48 business hours** ([Payout hold](../payments/wallet-and-cash-out.md#payout-hold)). With a deploy key or other key, a payout destination can be saved only once per method; changing it, the default method, the payout currency or deleting a game gets `4083` and is done on the website. Crypto payouts and crypto payouts have a settlement window of up to **45 business days** (PayPal up to **14 business days**; Stripe USD processed weekdays 8:00am–5:00pm Pacific).
+Any set or change of payout information holds every cash-out for **48 business hours** ([Payout hold](../payments/wallet-and-cash-out.md#payout-hold)). With a deploy key or other key, a payout destination can be saved only once per method; changing it, the default method, the payout currency or deleting a game gets `4083` and is done on the website. Solana payouts have a settlement window of up to **45 business days** (PayPal up to **14 business days**; Stripe USD processed weekdays 8:00am–5:00pm Pacific).

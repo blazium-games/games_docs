@@ -78,6 +78,7 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 ## Listings
 
 - [Listings](https://docs.blazium.games/docs/listings): Taxonomy, the listing check, image sizes, search, and shelves.
+- [Mods for your game](https://docs.blazium.games/docs/mods): A tested script that loads mods in a Blazium Engine or Godot game, how to pack and publish a mod, and the risks.
 - [Alpha and beta](https://docs.blazium.games/docs/storefront/alpha-beta): A listing stage. Visitors apply or auto-join on the store page. A preview seat is not ownership, and buying still works. This is not the release-channel beta.
 - [Import from Steam](https://docs.blazium.games/docs/steam-import): Copy a Steam store page into a new or existing listing with a Steamworks Web API key.
 
@@ -96,8 +97,8 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 
 ## Payments
 
-- [Plans](https://docs.blazium.games/docs/plans): Free, Grow at $29 per game per month, and Scale at $99 per game per month. Paid yearly, Grow is $278.40 and Scale is $950.40 per game. A sale costs the developer nothing on every plan: the buyer pays a service fee of 8% + $0.25 on top of the price. A cash-out costs 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A $25 cash-out on Free costs $2.25 and transfers $22.75. Buyers pay card processing.
-- [Payments](https://docs.blazium.games/docs/payments): Selling, buying, the balance, cash-outs across 4 rails (Stripe USD on weekdays 8:00am–5:00pm Pacific, Stripe Crypto up to 45 business days, Direct Solana USDC up to 45 business days, PayPal up to 14 business days) at 8% + $0.25 on Free, 7% + $0.25 on Grow, or 6% + $0.25 on Scale, from the best plan the account owns. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A buyer asks for a purchase refund from the library inside the 7-day, under-2-hours window; staff decide, and the refund goes to the account balance as credit that cannot be cashed out. Donations are not refundable. The buyer pays a service fee of 8% + $0.25 on top of the price, plus card processing. The developer gets the full price.
+- [Plans](https://docs.blazium.games/docs/plans): What Free, Grow and Scale include. The current prices and fees are on [Pricing](https://blazium.games/pricing). A sale costs the developer nothing on every plan: the buyer pays a service fee on top of the price, and the developer pays a fee only when cashing out. Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. Buyers pay card processing.
+- [Payments](https://docs.blazium.games/docs/payments): Selling, buying, the balance, cash-outs with 3 methods (Stripe USD on weekdays 8:00am–5:00pm Pacific, Direct Solana USDC up to 45 business days, PayPal up to 14 business days). The cash-out fee depends on the best plan the account owns, see [Pricing](https://blazium.games/pricing). Sale earnings can be cashed out once the refund window ends, 7 days after the sale. Playtime does not release them sooner. A buyer asks for a purchase refund from the library inside the 7-day, under-2-hours window; staff decide, and the refund goes to the account balance as credit that cannot be cashed out. Donations are not refundable. The buyer pays a service fee on top of the price, plus card processing. The developer gets the full price.
 - [HTTP 402 (MPP, x402 V2, and Payment Channels)](https://docs.blazium.games/docs/payments/mpp-and-x402): Machine Payments Protocol (`MPP`), `x402 V2`, direct store checkout, Solana Payment Channels (`session` / `upto`), metered Scripted API endpoints, and `chauffeur` payment commands ([CLI payments](https://docs.blazium.games/docs/cli/payments)).
 
 ## Teaching
@@ -111,7 +112,8 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 ## Desktop launcher
 
 - Download BlaziumLauncher at https://blazium.games/app. The page shows the version, filenames, sizes, and checksums from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 and Linux x86_64. macOS is not supported. There is no arm64 launcher package.
-- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
+- [Move a game from GitHub](https://docs.blazium.games/docs/cli/reference/game-repositories#move-a-game-from-github): Copy branches and Git LFS files, keep tags in a private bundle and check the result.
+- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup, Linux x86_64 (.deb) and Linux x86_64 (AppImage). This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
 
 ## chauffeur
 
@@ -148,8 +150,10 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 - [What each number means](https://docs.blazium.games/docs/analytics/numbers): Formulas, UTC days, delays and limits.
 - [Cohort tables](https://docs.blazium.games/docs/cohorts): Follow players from the day, week or build they started with, and compare how many came back.
 - [Explore and dashboards](https://docs.blazium.games/docs/analytics/explore): Your own charts, saved views, and dashboards for a team.
-- [Player groups](https://docs.blazium.games/docs/analytics/player-groups): Not turned on yet. Save a group of players by rules, use it as a filter on reports, and why small groups stay hidden.
-- [Alerts and weekly report](https://docs.blazium.games/docs/analytics-alerts): Not turned on yet. One message when a player number changes and one when it is back, and a weekly report by email or Discord.
+- [Player groups](https://docs.blazium.games/docs/analytics/player-groups): Save a group of players by rules, use it as a filter on reports, and why small groups stay hidden.
+- [A/B tests](https://docs.blazium.games/docs/analytics/ab-tests): Give players different versions of a remote config setting and see which one works better.
+- [Take the data out](https://docs.blazium.games/docs/analytics/exports): CSV files, raw events, and a daily copy to your own storage.
+- [Alerts and weekly report](https://docs.blazium.games/docs/analytics-alerts): One message when a player number changes and one when it is back, and a weekly report by email or Discord.
 - [Unified SDK event API](https://docs.blazium.games/docs/analytics/sdk-event-api): Typed game events, built-in fields, sessions, persistent queue, retries, consent, and shared contract tests across every Blazium SDK.
 - [Progress](https://docs.blazium.games/docs/progress): Achievements, stats, registered funnel events, and rich presence.
 - [Engines](https://docs.blazium.games/docs/engines): Godot, Unity, and Unreal bindings.
@@ -171,6 +175,7 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 ## SEO and discovery
 
 - [SEO and indexing](https://docs.blazium.games/docs/seo-and-indexing): What may be indexed, sitemaps, and share titles.
+- AI assistants may read, quote and summarize every public page of blazium.games and docs.blazium.games, and AI models may be trained on them. Both `robots.txt` files say the same (`Content-Signal: search=yes, ai-input=yes, ai-train=yes`). Please link to the page that you used.
 - [Discovery files](https://docs.blazium.games/docs/discovery): robots.txt, sitemaps, security.txt, the API catalog, and llms.txt.
 
 ## Legal and support

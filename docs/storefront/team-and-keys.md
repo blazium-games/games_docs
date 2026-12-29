@@ -1,14 +1,16 @@
 ---
 title: Team and keys
 sidebar_position: 16
-description: Invite admins to help run a project, create deploy keys for uploads, and give out game keys and gift links.
+description: Choose a project role, invite a team member, manage keys and share gift links.
 ---
 
 # Team and keys
 
 ## Who can do what
 
-Besides admins, an owner can invite people with a smaller role under **Testers, reviewers and contributors**. These three roles work while the project is a **Draft** or **Team only**. The role ends on its end date, when the owner removes the person or when they leave.
+Testers, reviewers and contributors can work on **Draft** and **Team only** projects. To invite someone, the owner opens **Admins** and chooses **invite a project member**. Where Developer invitations are enabled, the page is called **Project team**. Otherwise it is called **Testers, reviewers and contributors**.
+
+For development builds and private Git, see [Developer access](#developer-access) below the table. A limited role ends when it expires, the owner removes access or the member leaves.
 
 In a [class](../schools.md), the class lead and staff have the rights of a reviewer in the projects of the class. Students have the rights of a contributor in the project of their own team. They have none in the projects of other teams.
 
@@ -20,7 +22,7 @@ In a [class](../schools.md), the class lead and staff have the rights of a revie
 | Edit name, tagline and description of a private project | No | No | Yes | Yes | Yes |
 | Edit everything else, change bug and crash tickets | No | No | No | Yes | Yes |
 | Publish, create a deploy key, delete a build | No | No | No | [After approval](#when-the-owner-has-to-approve) | Yes |
-| Invite people in the three smaller roles, delete the project | No | No | No | No | Yes |
+| Invite people to limited roles, delete the project | No | No | No | No | Yes |
 | **Command line** | | | | | |
 | Upload to `dev` and `beta` with a personal upload key | No | No | Yes | No | No |
 | Upload with a [deploy key](#deploy-keys) | No | No | No | Yes | Yes |
@@ -29,8 +31,26 @@ In a [class](../schools.md), the class lead and staff have the rights of a revie
 | **Multiplayer and Scripted API** | Play | Play | Play | Play and manage | Play and manage |
 
 - An AI tool never gets more rights than the person it works for, and [some actions always need a person](../mcp/approvals.md).
-- Projects of a class have no project chat.
+- Projects of a class have no project chat and no [lobby chat](../multiplayer.md).
 - No limited role sees keys, prices, payouts or the raw memory file of a crash.
+
+## Developer access
+
+If **Developer** appears under **Invite someone**, the owner can invite a person to test development builds. Class projects do not offer this role. Both people must accept the current Privacy Policy. Turning on Git also gives an accepted Developer access to the **whole repository and its history**, including names and email addresses in commits. Choose a tester instead if the person only needs to play the shared browser build and send feedback.
+
+1. **Owner.** Enter the username, select **Developer** and choose **Review invitation**. Check the access and end date, then choose **Send invitation email**. An admin or someone with a pending admin invitation cannot take this role on the same game.
+2. **Recipient.** Turn on [developer mode](../developer-mode.md) and accept the current developer terms. Open **Shared projects**, choose **Review and accept** and then **Accept invitation**. Turning on developer mode alone gives no project access.
+3. **Developer.** Open the project under **Shared projects**. Play the shared browser build, send feedback or install a development build that passed the virus scan. You can see bug and crash counts without player details.
+
+If the owner enables Git, open **Source code** to [connect your own device](../cli/reference/game-repositories.md#developer-device-access). You can clone the full history, pull and push signed commits to any branch, including `main`. Admin status alone gives no Git access.
+
+A Developer cannot manage the repository, change the listing or billing, manage admins, see keys or publish. To end access, the owner chooses **Remove access**, or the member chooses **Leave project**. This stops future Git connections. A build download link already issued can work for up to five minutes. The member keeps any copies they downloaded.
+
+### Web editor setup
+
+If **Web editor** appears on the game’s edit page, the owner can review the setting for that private Git repository. Web editing starts off. To opt in, check **Allow web editing for this repository.** and choose **Turn on web editing**. Browser sessions are unavailable during setup. The setting leaves editor MCP off.
+
+To withdraw permission, check **End editor access for this project.** and choose **Turn off web editing**. The owner can do this even when the site cannot check Git.
 
 ## Admins
 
@@ -105,7 +125,8 @@ With the handover the project leaves the class:
 
 - The rules for class projects end, such as no selling and the class rule for AI tools. Teachers can no longer open the project, unless it is public.
 - Usage data about players is stored from then on, like for any other project. Class projects don't store it.
-- The project no longer uses the school plan. Showcase entries of the class and links for guests end.
+- The project leaves the school plan and guest links end.
+- By default, the game leaves the [class showcase](../schools.md#run-a-class-showcase). When accepting the offer, the new owner can choose to keep it there until the event ends. Team members can still withdraw the game under **Your showcase choices** on [Schools](https://blazium.games/schools).
 - The school keeps the hand-ins, receipts and marks of the class.
 
 Protections for children's accounts follow the person. They stay the same in every project.
@@ -124,7 +145,9 @@ To remove a key, click **Delete** next to it. Uploads that used it stop working.
 
 ## Game keys and gift links
 
-Game keys give the game to someone for free, for press, bundles or giveaways. Each code works once.
+A game key adds the game to the library of a player without a payment on Blazium Games. Use keys for press, bundles or giveaways. You may also sell keys for your own games on other platforms, at a price you choose. It can differ from your price here. Each code works once.
+
+Only the developer of a game may sell its keys. Everyone else may not sell or trade them.
 
 1. Open the **Game keys** tab.
 2. Create a pool: enter a name such as "Press", optionally a campaign, and click **New pool**.

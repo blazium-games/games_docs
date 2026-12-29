@@ -1,6 +1,6 @@
 ---
 name: blazium-games-analytics
-description: Read and summarize Blazium Games analytics for one game, including store page views, unique visitors, countries, downloads, browser plays, purchases, sign-ins, registered events, build health and hosted services. Use when the user asks how their game page is doing, for traffic numbers, or for an analytics summary.
+description: Read and summarize Blazium Games analytics for one game, including store page views, unique visitors, countries, downloads, browser plays, purchases, sign-ins, registered events, build health and hosted services. Also change remote config settings, and create and read A/B tests. Use when the user asks how their game page is doing, for traffic numbers, for an analytics summary, or to change or test a setting of a live game.
 license: MIT
 ---
 
@@ -13,6 +13,7 @@ Summarize store page traffic, downloads and plays for one game.
 - "How is my game page doing?", "how many visitors did I get?"
 - "Which countries are my players from?"
 - The user runs the `analytics_summary` prompt
+- "Change the start gold without a new build", "which version works better?"
 
 ## Prerequisites
 
@@ -70,7 +71,7 @@ Days are UTC, written `YYYY-MM-DD`. `daily[]`, `downloads.daily[]` and `plays.da
 | `connections.ice_sessions`, `connections.ice_denied`, `connections.signal_connections` | Plan history | Multiplayer connections. Every number in `connections` also has a 30-day twin, such as `connections.sign_ins_30d` |
 | `events[].name`, `events[].count`, `events[].unique_devices`, `events[].daily[].count` | Plan history | Allowed events registered with `set_funnels` (legacy name for allowed events). `complete` is `false` when the numbers could not be worked out. `get_event_results` has the fields and builds. Launch events such as `boot_ok` are never here. For ordered multi-step funnels, call `list_funnels` and `query_funnel` |
 | `health.band`, `health.devices`, `health.boot_ok`, `health.crash_on_boot`, `health.median_session_seconds` | 30 days | Launch health of the stable build, counted in devices. It is updated about once an hour while launch events arrive, so a build that nobody launches keeps its last numbers. Left out when the build never had launch events. `get_build_health` has the newest 50 builds, with the time of each update |
-| `crashes_7d` | 7 days | Crash reports |
+| `crashes_7d`, `crashes_internal_7d` | 7 days | Crash reports of players. The second number has those from developers, testers and game servers |
 | `reviews.count`, `reviews.enjoyed`, `reviews.quality_avg`, `reviews.unreplied` | All time | Player reviews |
 | `sapi.enabled`, `sapi.totals.calls`, `sapi.totals.errors`, `sapi.totals.refused`, `sapi.daily[].calls`, `sapi.logics[].logic` | Plan history | Scripted API use. `get_sapi_analytics` returns the same block |
 | `lobby.plan`, `lobby.totals.lobbies_created`, `lobby.totals.peak_players`, `lobby.totals.cap_rejected`, `lobby.daily[].joins` | Plan history | Lobby use, the plan and refusals at its limits. `get_lobby_analytics` returns the same block |
@@ -93,7 +94,7 @@ For "how many players come back", call `query_retention`. Split it by `platform`
 
 "Did build 1.3 keep new players better than 1.2?" is one call of `query_cohorts` with `group_by` "first_build". Compare the two rows in the same column, such as day 7, and say how many players each group has. A small difference between small groups can be chance.
 
-Player groups are not turned on yet: `list_player_groups` says so. Once they are, for "only players who did X" call `list_player_groups` and send the uid of the group as `segment`. If no group fits, propose rules and save one with `set_player_group` when the person agrees. A hidden number is not 0. Never work it out from other answers.
+For "only players who did X" call `list_player_groups` and send the uid of the group as `segment`, also to `query_funnel` and to `query_analytics_histogram` for playtime and sessions. If no group fits, propose rules and save one with `set_player_group` when the person agrees. A hidden number is not 0. Never work it out from other answers.
 
 Read the answer with care:
 
@@ -107,13 +108,27 @@ Read the answer with care:
 
 ## 5. Alerts and the weekly report
 
-Alerts and the weekly report are not turned on yet, and the tools say so. Once they are, `get_analytics_alerts` lists the alerts of a game, which are open now, and the last starts and ends. Read it first when somebody asks what changed.
+`get_analytics_alerts` lists the alerts of a game, which are open now, and the last starts and ends. Read it first when somebody asks what changed.
 
 To add an alert, read the list, add one rule and send the whole list with `set_analytics_alerts`. A rule that you leave out is removed. "Tell me when players drop by a third" is `{"metric": "active_players", "condition": "falls_by", "value": 33}`, against the same weekday a week before. Sales have no alerts.
 
 `set_weekly_report` turns the weekly report on or off. Turn it on only when the person asks for it.
 
-## 6. Summarize
+## 6. Remote config and A/B tests
+
+Remote config changes a setting for players who already have the game. The game must read that setting in its code. An A/B test gives players different values at random and compares the versions.
+
+- **Read:** `get_remote_config` has the draft and the live values. `list_experiments` has the tests of a game, and `get_experiment_results` compares the versions of one test.
+- **Change:** `set_remote_config` saves a draft, and `publish_remote_config` makes it live for players. `rollback_remote_config` goes back to an earlier version.
+- **Test:** `create_experiment` saves a test, and starts it only with `start_now`. `promote_experiment_winner` ends it and makes one version the normal setting for everybody.
+
+Before each change, call the tool with `dry_run: true` and show the preview. Send `confirm: true` only when the person agrees, because publishing, starting a test and choosing a winner reach players.
+
+When you report a result, say how many players each version has and how certain the difference is. While players are missing, say that it is too early to tell, and do not name a winner. If the split is not as planned, look for the cause first.
+
+Only players who agreed to usage events are in a test. A test on prices is refused, and you cannot allow it. Never put a key or a password into a setting: every player can read it.
+
+## 7. Summarize
 
 Report in a few sentences, with the period of each number:
 
@@ -128,4 +143,6 @@ For setting up, validating, and verifying custom or built-in analytics events en
 ## Docs
 
 - https://docs.blazium.games/docs/download-analytics
+- https://docs.blazium.games/docs/analytics/remote-config
+- https://docs.blazium.games/docs/analytics/ab-tests
 - https://docs.blazium.games/docs/mcp/reference

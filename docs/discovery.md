@@ -14,7 +14,7 @@ Blazium Games is a game publishing platform, with an infrastructure focus. The f
 
 | URL | What it says |
 |---|---|
-| `https://blazium.games/robots.txt` | `User-agent: *` and `Allow: /`. Disallows the signed-in routes `/settings`, `/login`, `/signup`, `/setup`, `/logout`, `/password`, `/library`, `/friends`, `/redeem`, `/purchase`, `/approve`, `/dashboard`, `/edit`, and `/new`. Home, browse, the desktop app, support, the legal pages, `llms.txt`, `humans.txt`, and the sitemap stay allowed. |
+| `https://blazium.games/robots.txt` | One group for `*` and the known AI crawlers, with `Allow: /`. Disallows the signed-in routes `/settings`, `/login`, `/signup`, `/setup`, `/logout`, `/password`, `/library`, `/friends`, `/redeem`, `/purchase`, `/approve`, `/dashboard`, `/edit`, and `/new`. Home, browse, the desktop app, support, the legal pages, `llms.txt`, `humans.txt`, and the sitemap stay allowed. |
 | `https://<you>.blazium.games/robots.txt` | Allows the public developer site and disallows `/<game>/embed`. |
 | `https://blazium.games/sitemap.xml` | The platform's public pages (including `/blog` and each published post), every developer profile with an indexable listing, and every indexable store page. |
 | `https://blazium.games/blog` | The blog. Posts are also at `GET https://api.blazium.online/api/v1/public/articles` and `GET https://api.blazium.online/api/v1/public/articles/{slug}`, and in [the RSS file](https://cdn.blazium.online/articles/rss.xml). |
@@ -51,7 +51,7 @@ These files are maps. They do not replace `robots.txt` or the sitemaps.
 - `https://<you>.blazium.games/<game>/llms.txt` summarizes one indexable listing.
 - [https://docs.blazium.games/llms.txt](https://docs.blazium.games/llms.txt) is a short map of these docs, starting with the MCP steps.
 
-There is no training opt-out file. Public pages stay allowed for every user-agent. Naming training crawlers, or publishing a Content-Signal or a text-and-data-mining reservation, would be a separate decision.
+AI crawlers may read the public pages of `blazium.games`, `docs.blazium.games` and `blazium.app`, for search, to answer a question, and to train models. Each `robots.txt` names the known AI crawlers in the same group as `*`, so all of them follow the same rules, and says `Content-Signal: search=yes, ai-input=yes, ai-train=yes`. Signed-in routes stay closed to all of them. The `robots.txt` of a developer site (`https://<you>.blazium.games`) allows every crawler and gives no such signal, because those pages belong to their developers. To keep a store page away from crawlers, see [SEO and indexing](./seo-and-indexing.md).
 
 Guides, blog posts, and docs pages have a Markdown URL. The store does not convert every other HTML page to Markdown. The docs map above is the Markdown entry point for the rest of the site.
 
@@ -105,4 +105,4 @@ Indexable store pages publish `VideoGame` or `SoftwareApplication` JSON-LD, incl
 - **ads.txt.** Blazium Games does not sell ad inventory.
 - **Apple or Android association files.** The desktop program people can download today is BlaziumLauncher for Windows and Linux, not a mobile app.
 - **ai.txt, identity.json, an A2A agent card, or an empty agent card.** Agents call the MCP servers, and those servers already publish server cards. An empty card would claim a protocol this site does not serve.
-- **A training opt-out file.** See the guidance section above.
+- **A training opt-out file.** Training is allowed on our own pages, see the guidance section above.

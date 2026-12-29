@@ -23,7 +23,7 @@ These rules apply when you sign up, finish setting up an account made through Gi
 
 - 10 to 128 characters. A password that matches your email or username is refused.
 - Passwords that have appeared in known data breaches are refused. Only the first 5 characters of the password's SHA-1 hash leave our servers for that check (the [Have I Been Pwned](https://haveibeenpwned.com/Passwords) range API), never the password itself.
-- Change it at [Settings > Password](https://blazium.games/settings/password). If you forget it, use **Forgot password** on the login page.
+- Change it at [Settings > Password](https://blazium.games/settings/password). If you forget it, use **Forgot password** on the login page, or **Email me a reset code** on the password settings page if you are still signed in.
 
 ### Changing or setting a password
 
@@ -35,9 +35,13 @@ Saving signs out every session, including the one you used, so log in again with
 
 ### Resetting a forgotten password
 
+You do not need the current password for this, and it works whether you are signed in or not.
+
 1. On [blazium.games/password/forgot](https://blazium.games/password/forgot), enter your email and choose **Email me a code**.
-2. We email a 6-digit password reset code, valid for 10 minutes. Enter it on the same page, or open **Reset your password** in the email, which takes you back to that page with your email filled in.
-3. Choose a new password and select **Reset password**. Your other sessions are signed out.
+2. We email a 6-digit password reset code, valid for 10 minutes. Enter it on the same page, or open **Reset your password** in the email, which takes you back to that page, where you enter your email again.
+3. Choose a new password and select **Reset password**. Every session of the account is signed out, including the one you used.
+
+A reset does not turn off your authenticator app. The next sign-in still asks for its code or a recovery code. Recovery codes stand in for the app and cannot reset a password.
 
 The page answers the same way whether or not the email has an account, so it never reveals who has one. An account that only signed in through GitHub, X, or Discord and never had a password gets a code too; the reset sets its first password. If no code arrives, check your spam folder for mail from noreply@blazium.games, then use **Send a new code**. A code meant for a password reset doesn't work as a sign-in code.
 
@@ -72,18 +76,31 @@ If you chose **Skip for now** (or turned the authenticator off), [Settings > Aut
 
 From [Settings > Authenticator app](https://blazium.games/settings/authenticator):
 
-- **Replace the authenticator** (for example, on a new phone) needs your password and a code from the current app. The old app keeps working until you confirm the new one.
-- **Turn off the authenticator** needs your password and a code. Sign-in goes back to emailed codes, your recovery codes stop working, and the choice is recorded as skipped.
+- **Replace the authenticator** (for example, on a new phone) needs your password and a code from the current app or a recovery code. The old app keeps working until you confirm the new one.
+- **Turn off the authenticator** needs your password and an authenticator or recovery code. Sign-in goes back to emailed codes, your recovery codes stop working, and the choice is recorded as skipped.
 - **Generate recovery codes** replaces your recovery codes with 10 new ones.
 
-### Phone not with you? Use an emailed code
+### Phone not with you? Use a recovery code
 
-Wherever an authenticator code is asked for, you can use an emailed code instead:
+Wherever an authenticator code is asked for, you can use one of your recovery codes instead. Each works once. An emailed code does not work in place of an authenticator code, at sign-in or in settings.
 
-- **At sign-in:** choose **Email me a code instead** on the authenticator step.
-- **In settings:** choose **Email me a code** before replacing or turning off the authenticator.
+### Lost your phone and your recovery codes
 
-The code works for 10 minutes. You can ask for another after 30 seconds. A recovery code works too.
+Sign in with your password. When the page asks for an authenticator code, choose **Ask us to remove the app**.
+
+1. Enter your password again, then the 6-digit code we email you.
+2. Prove that the account is yours. If you linked GitHub, Discord or X to it at least 30 days ago, start by signing in with that account. Somebody on our staff may still have to approve the request. If you have no such account, or set a new password in the last 30 days, write to [support@blazium.games](mailto:support@blazium.games) with the reference from the page, such as `AR-12`. Two people on our staff check the request. We never ask for an ID, a photo, a password or a card number.
+3. We remove the app seven days after the request is approved.
+
+We email you at every step. If your Discord account is linked, we may also send you a message there. Each email before the removal has a link that stops the request. You can also stop it on any page while you are signed in, or by signing in with your app or a recovery code.
+
+When we remove the app:
+
+- all your sessions end, and MCP keys, connected agents and personal upload keys stop working. Keys that belong to a project keep working.
+- your password stops working. Set a new one with **Forgot password**, then sign in with an emailed code. You can set up a new app right after that.
+- cash-outs wait for 48 business hours.
+
+You can't ask for this if your email address was confirmed or changed in the last 30 days, if a request was stopped or refused in the last 30 days, if your app or a recovery code was used in the last day, or if the account is banned. Accounts of schools, teachers and students, and accounts with earnings, need one more approval. A request that nobody approves ends after 30 days.
 
 ## Signed out once
 
@@ -111,9 +128,9 @@ Your timezone sets when daily limits and reports roll over. New accounts take it
 
 **The email with my code didn't arrive.** Check spam and any filters for `@blazium.games`. Wait 30 seconds, then ask for another code. Each new code replaces the last one. Delivery is usually under a minute. If it takes longer, check [status.blazium.games](https://status.blazium.games) for an email delay, or contact [support](https://blazium.games/support).
 
-**The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code or an emailed code.
+**The authenticator code is refused.** Make sure your phone's clock is set automatically; codes depend on the time. Each code can be used once, so wait for the next one. Or use a recovery code.
 
-**I lost my phone.** Sign in with a recovery code or an emailed code, then replace the authenticator from settings.
+**I lost my phone.** Sign in with a recovery code, then replace the authenticator from settings with another recovery code. No recovery codes left? See [Lost your phone and your recovery codes](#lost-your-phone-and-your-recovery-codes).
 
 **"Too many attempts".** Wait a minute and try again. Sign-in, signup, and code checks are limited per address and per network.
 

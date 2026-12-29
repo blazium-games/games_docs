@@ -45,7 +45,7 @@ Blazium Engine includes the `Analytics` and `CrashReporter` singletons plus the 
 Configure your game's public IDs (never put secrets in Project Settings):
 
 - `application/analytics/enabled = true`
-- `application/analytics/require_user_consent = true` (default for new projects; existing projects that set `false` keep their setting and see an editor notice)
+- `application/analytics/require_user_consent = true` (default for new projects; existing projects that set `false` keep their setting and see an editor notice. A project that never set it gets `true` from version 0.9.125 on, see [After an update of Blazium Engine](./analytics/consent.md#after-an-update-of-blazium-engine))
 - `application/analytics/endpoint = "https://api.blazium.online/api/v1/public/events"`
 - `application/analytics/app_id = "<game uid>"`
 - `application/analytics/build_id = "<build uid or registered external id>"`
@@ -59,15 +59,20 @@ Configure your game's public IDs (never put secrets in Project Settings):
 #### 2. Show the ready-made consent dialog on first run and in settings
 
 ```gdscript
-extends Control
+extends Node
 
 var _consent_dialog: TelemetryConsentDialog
 
 func _ready() -> void:
+	# Above everything else in the game, and as large as the screen.
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
 	_consent_dialog = TelemetryConsentDialog.new()
+	_consent_dialog.hide()
 	_consent_dialog.privacy_policy_url = "https://blazium.games/privacy-policy"
 	_consent_dialog.choices_saved.connect(_on_consent_saved)
-	add_child(_consent_dialog)
+	layer.add_child(_consent_dialog)
 
 	# First start: ask once before collecting anything.
 	if not Analytics.has_consent_choice():
@@ -111,13 +116,13 @@ For player-submitted bug tickets with an optional log and screenshot, call `Blaz
 2. Turn on `blazium/analytics/require_user_consent` in Project Settings. Without it, events are sent before the player has chosen.
 3. Call `set_consent(...)` on your `BlaziumGames` node with the player's choices, for example `{"crashes": true, "errors": true, "performance": false, "usage": true}`. The addon saves them. When `usage` is declined it deletes the events that wait on the device. See [Consent and children](./analytics/consent.md).
 4. Send standard launch events with `record_standard_batch(build_id, events, anonymous)` and in-game bug reports with `report_bug(...)`.
-5. Send crash reports over HTTP to `POST https://api.blazium.online/api/v1/public/crashes` only after the player agrees to `crashes` (see [Crash reporting](./crash-reporting.md#custom-reporter)).
+5. For crash reports, add the [native extension](./crash-reporting.md#stock-godot). It reads the same `crashes` choice and sends nothing before a yes.
 
 ### Unity
 
 1. Install `com.blazium.games` (see [Unity](./unity.md)).
-2. Prompt for the four telemetry categories on first start and save the player's choices in `Application.persistentDataPath`.
-3. Only call `BlaziumUser.RecordStandardEvents(buildId, deviceUid)` or `BlaziumUser.RecordEvent(...)` when `usage` is accepted. Use a random per-game 32-character lowercase hex install ID—never `SystemInfo.deviceUniqueIdentifier` or another hardware ID—and delete it if the player declines `usage`.
+2. Prompt for the four telemetry categories on first start and save the player's choices, for example in `PlayerPrefs`.
+3. Add **Blazium > Analytics Session** to your first scene and pass the choices to `BlaziumAnalytics.SetConsent(crashes, errors, performance, usage)`. The package makes the random install ID, starts and ends the session, and deletes the ID when the player declines `usage`. See [Consent and children](./analytics/consent.md#ask-the-player-in-unity).
 4. Only post crash reports to `POST https://api.blazium.online/api/v1/public/crashes` when `crashes` is accepted.
 5. Call `BlaziumUser.ReportBug(...)` when the player chooses to file a bug report.
 
@@ -151,7 +156,7 @@ Content-Type: application/json
 { "install_id": "<32 lowercase hex characters>" }
 ```
 
-The service computes both the anonymous and identified keyed hashes server-side, never stores or returns the raw `install_id` or its hashes, and returns all matching event rows for that game.
+The service computes both the anonymous and identified keyed hashes server-side, never stores or returns the raw `install_id` or its hashes, and returns all matching rows for that game, with its crash reports and play sessions.
 
 ### Delete stored telemetry rows
 
@@ -163,9 +168,17 @@ Content-Type: application/json
 { "install_id": "<32 lowercase hex characters>" }
 ```
 
-The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
+The service permanently deletes all matching rows across both anonymous and identified privacy modes for that game (`game_analytics_events`, and the play sessions in `game_sessions`) and clears any matching device identifier on `guest_merges`. Follow with `Analytics.reset_install_id()` locally so the device starts clean.
+
+Crash reports that carry the installation stay, so that the number of reports of a problem does not change. They lose the installation, the play session, the country, the memory dump, the log and the picture. Games do not send the installation with a crash report yet, so for now this finds no reports. An answer with status `500` means that a file could not be deleted: send the same request again.
+
+### When a player deletes the account
+
+The reports that the player sent while signed in lose the account, the contact email and their files. The game keeps the report itself. If the account is restored, it does not get its reports back.
 
 > **Aggregate totals:** Historical aggregate totals (such as 30-day build launch-health counts and daily event totals) carry no installation identifier and remain in place after an install reset or deletion.
+>
+> **Copies that you exported:** you are responsible for every [copy that you make](./analytics/exports.md). When a player asks for deletion, delete their events there too.
 
 ## School projects and child sessions
 
@@ -190,7 +203,7 @@ Every telemetry field collected by the engine and platform is verified by automa
 | **Crashes** | `user_message`, `metadata` (`cpu`, `gpu`, `driver`, `locale`, `window_size`, `focused`, `scene`, `uptime_ms`, `breadcrumbs`, `tags`) | Give developers context to reproduce the crash | Game developers and Blazium staff | Readable per plan; deleted on 5-year sweep |
 | **Crashes** | Optional minidump (`has_dump`) and redacted log tail (`has_log`), server stackwalk (`has_stack`, `analysis`) | Native stack symbolication and error context; tokens, keys, emails, and home paths are scrubbed from logs | Game developers and Blazium staff | Readable per plan; deleted on 5-year sweep |
 | **Errors** | `kind` (`script_error`, `hang`), `scene`, `breadcrumbs`, `tags`, optional `scene_tree` and 144px `preview_jpeg` (separate preview consent) | Reproduce non-crashing script errors and freezes | Game developers and Blazium staff | Readable per plan; deleted on 5-year sweep |
-| **Performance** | `fps`, `frame_time_ms`, `memory_bytes`, `gpu_family`, `scene`, `network_rtt_ms` (aggregated windows: count, sum, min, max, histogram buckets) | Spot frame-rate drops, memory spikes, and rendering bottlenecks by build and scene | Game developers and Blazium staff (aggregates) | Readable per plan; deleted on 5-year sweep |
+| **Performance** | `fps`, `frame_time_ms`, `memory_bytes`, `gpu_family`, `gpu_driver` (only if the developer turned it on), `scene`, `network_rtt_ms` (aggregated windows: count, sum, min, max, histogram buckets) | Spot frame-rate drops, memory spikes, and rendering bottlenecks by build and scene | Game developers and Blazium staff (aggregates) | Readable per plan; deleted on 5-year sweep |
 | **Bug reports** | `message`, `os`, `arch`, `client_version`, `build_id`, optional redacted `log`, optional `screenshot`, `reporter_user_id` (when signed in) | Let players report issues and receive fix notices | Game developers and Blazium staff | Closed or fixed tickets and attachments deleted 90 days later |
 | **Downloads & Web plays** | `source`, `client`, `access`, `outcome`, `country` (IP never stored), `referrer_host`, `duration_seconds` | Show developers download and browser play trends | Game developers (aggregates only) | Readable per plan; `user_id` cleared on account deletion |
 | **Website visits** | `session_uid`, `country`, `action`, `section`, `referrer` (plus `ip_address`, `browser`, fingerprint hashes only when analytics cookies accepted) | Measure store page traffic | Game developers (aggregates); IP staff-only | IP, user agent, and fingerprint erased after 1 year; aggregate counts kept |

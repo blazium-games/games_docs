@@ -17,19 +17,23 @@ Every game has a store page at `developer.blazium.games/game`. The top shows the
 
 ## Buy a paid game
 
-1. If the game has more than one edition, pick one under **Edition**. Each edition says what it includes, for example "Includes the beta channel."
+1. If the game has more than one edition, pick one under **Edition**. Each edition says what it includes, for example "Includes the full game and its beta builds." An edition that says "Beta builds only. The full game is not included." gives you [access to the beta](./alpha-beta.md#buy-access) and not the game. The page says so again before you pay.
 2. Choose how to pay:
    - **Buy for $X by card** opens a secure checkout. Card payments add a processing fee, shown at checkout before you pay.
    - **Pay from balance ($X available)** uses money you added to your [wallet](../payments/wallet-and-cash-out.md). A summary shows the price, tax and total. Click **Confirm $X from balance** to finish.
-3. After a card payment you land on a confirmation page. It says "Payment received. The game is in your library." once the payment clears. If it is still processing, the game is added as soon as the payment is confirmed.
+3. After a card payment you land on a confirmation page. It says "Payment received. The game is in your library." once the payment clears. After buying only alpha access it says "Payment received. You have alpha access. The full game is sold separately." If it is still processing, the game is added as soon as the payment is confirmed.
 
 If your balance is too low, the panel says "Not enough balance. Add funds or pay by card."
 
-Once you own the game, the panel says "You own this game." or "You own the Deluxe edition." While a refund is still possible it also shows the deadline. See [Refunds](../payments/refunds.md).
+Once you own the game, the panel says "You own this game." or "You own the Deluxe edition." While a refund is still possible it also shows the deadline, and **Request a refund**. Alpha or beta access you bought beside your copy has its own. See [Refunds](../payments/refunds.md).
 
 ### Upgrade to another edition
 
-If you already own an edition, the panel shows **Upgrade to** with the editions above yours. You only pay the difference.
+If you already own an edition, the panel shows **Upgrade to** with the editions above yours. You only pay the difference. Alpha or beta access without the full game does not lower the price of the game.
+
+Alpha and beta access are not upgrades. You see them as an offer when your copy does not include them, also when your edition cost more. You pay the full price, unless the developer subtracts what you already paid. You keep the edition you have.
+
+The developer can change what an edition includes. If that happens while you are buying, the page says so, for example "This edition no longer includes the full game. Check the new offer before you pay", and shows the new offer. You are not charged.
 
 ### Donate to a free game
 
@@ -45,7 +49,7 @@ Each platform has its own button, such as **Download for windows amd64**. Builds
 - The virus scan result, such as **Virus scan passed** or **Virus scan in progress**.
 - A checksum, so you can check the file you downloaded.
 
-Paid games say "Downloads unlock after you buy the game." until you own them. A [preview seat](./alpha-beta.md) in an alpha or beta is not a purchase: you can play, and the buy button stays.
+Paid games say "Downloads unlock after you buy the game." until you own them. If you bought only alpha or beta access, you see the builds of that channel. A [preview seat](./alpha-beta.md) in an alpha or beta is not a purchase: you can play, and the buy button stays.
 
 To get an earlier build, open **Older versions** and pick one from **Choose an older build**. Some developers only offer the latest build, and then this menu is missing.
 
@@ -64,6 +68,8 @@ These controls follow newer builds. They are not an [alpha or beta listing](./al
 - On beta, they are **Use stable builds** and **Switch to alpha builds**.
 
 While the listing is in a stage and you still need a seat, these buttons stay hidden. A channel that is for sale says so and does not switch you. An invite-only channel says so and does not switch you. A seat in one stage does not unlock the other sold channel.
+
+While the game is in alpha or beta, an edition that includes that channel shows its builds right after you buy it. You do not have to switch first. Once the game is released, you start on stable and can still pick the channel your edition includes.
 
 Alpha or beta builds then appear in your download list, marked with that channel. The public web build stays stable. If you follow alpha or beta and that channel has a web build, playback uses it.
 

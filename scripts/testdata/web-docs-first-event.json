@@ -2,7 +2,7 @@
  "sdk": "web-docs-first-event",
  "repository": "games_docs",
  "version": "scripts/testdata/web-docs-first-event.json",
- "recorded": "node with a made-up page, running the browser sample of docs.blazium.games/docs/analytics/first-event with web/blazium-sdk.js 1.2.0 of games_sdk c48ef4c.",
+ "recorded": "node with a made-up page, running the browser sample of docs.blazium.games/docs/analytics/first-event with the play origin’s blazium-sdk.js 1.5.0.",
  "requests": [
   {
    "id": "first-event-browser",
@@ -13,6 +13,7 @@
    },
    "body": {
     "partial": true,
+    "sent_at": 1798104318,
     "editor_test": true,
     "events": [
      {
@@ -22,7 +23,7 @@
       "client_time": 1798104318,
       "anonymous": true,
       "platform": "web",
-      "sdk_version": "blazium-web/1.2.0",
+      "sdk_version": "blazium-web/1.5.0",
       "language": "en-US",
       "score": 120,
       "level": "1-1",

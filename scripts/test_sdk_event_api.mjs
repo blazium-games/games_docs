@@ -148,6 +148,20 @@ test("limits, consent categories, envelope fields, and forbidden identifiers mat
   assert.ok(spec.forbidden_identifiers.includes("advertising_id"));
 });
 
+test("a batch from a wrong clock carries sent_at from the same clock", () => {
+  assert.deepEqual(spec.batch_fields.map(f => [f.name, f.required]), [["partial", true], ["sent_at", false]]);
+  assert.ok(docText.includes("`sent_at`"), "docs missing the batch field sent_at");
+  const { preconditions, expected_request } = vectors.cases.find(c => c.id === "wrong_clock_batch_carries_sent_at");
+  const { sent_at, events } = expected_request.body;
+  assert.equal(sent_at, preconditions.device_time);
+  const shift = preconditions.service_time - sent_at;
+  assert.ok(Math.abs(shift) > spec.limits.client_time_max_future_seconds);
+  for (const ev of events) {
+    assert.ok(ev.client_time > preconditions.service_time + spec.limits.client_time_max_future_seconds, "refused without the correction");
+    assert.ok(ev.client_time + shift <= preconditions.service_time, "accepted with it");
+  }
+});
+
 test("contract test vectors cover all required scenarios and satisfy wire invariants", () => {
   assert.equal(vectors.schema_version, spec.schema_version);
   assert.equal(vectors.spec, spec.id);

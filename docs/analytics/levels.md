@@ -60,7 +60,7 @@ Only public `https://` image URLs are accepted and displayed.
 
 ## Filters, build comparison, and CSV export
 
-- **Filters**: date range (`from` / `to` or `days`, UTC), `build`, `country` (2-letter ISO code), `platform`, `world`, and `origin` (`players` by default, which leaves out developer and test runs).
+- **Filters**: date range (`from` / `to` or `days`, UTC), `build`, `country` (2-letter ISO code), `platform`, `world`, `source` for where the game ran (`player` (the launcher or an exported game), `web` (a browser) or `server`), and `origin` (`players` by default, which leaves out developer and test runs).
 - **Compare two builds side by side**: pass both `build` (baseline) and `compare_build` (for example after a balance patch) to compare win share, drop-off, average attempts, and median time to win per level with exact percentage-point deltas.
 - **CSV export**: click **Export CSV** on the website, or send `Accept: text/csv` (or `?format=csv`) to the API endpoint.
 

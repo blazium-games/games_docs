@@ -26,7 +26,7 @@ Inside a Discord activity the same path is under `https://{applicationId}.discor
 | `X-Sapi-User` | With `X-Sapi-Key`, the player id the call acts for (at most 64 characters). |
 | `X-Sapi-Timestamp`, `X-Sapi-Nonce`, `X-Sapi-Signature` | A [signed request](#signed-requests). |
 | `X-Blazium-Channel` | Release channel. `?channel=` works too. Default `stable`. |
-| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. |
+| `Idempotency-Key` | Replays the first answer for the same game, logic, caller and key for 24 hours. A refusal or an error that [changed nothing](./scripted-api.md#repeat-a-call-safely) is not kept. |
 
 Every answer carries `X-Request-Id` and `X-Blazium-Server-Time`, the server clock in Unix seconds. A replayed answer adds `Idempotent-Replayed: true`. `429` and most `503` answers carry `Retry-After` in seconds.
 
@@ -75,7 +75,7 @@ An unknown field, scope, use or method fails validation.
 | `req.method`, `req.logic`, `req.action`, `req.game`, `req.channel`, `req.request_id`, `req.ip` | The call. |
 | `req.caller` | `anonymous`, `user`, `service`, `signed`, `schedule`, `admin` or `test`. |
 | `req.plan` | The game's plan slug (`"free"` on Free, or the tier slug for Grow and Scale). |
-| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-protocol`, `x-payment-network`, `x-payment-amount-cents`, `x-payment-payer`, `x-payment-channel-id`, and `x-payment-tx` carry the verified settlement details. |
+| `req.query`, `req.headers` | Strings. Header names are lowercase. When `payment` is enabled, `x-payment-verified`, `x-payment-price-cents`, `x-payment-protocol`, `x-payment-channel`, `x-payment-method`, and `x-payment-ref` carry the [verified payment](./payments/mpp-and-x402.md#metered-scripted-api-endpoints-games_sapi). |
 | `req.body`, `req.raw` | Decoded JSON and the raw text. |
 | `req.user` | `{ id, username, avatar_url, owns_game }` for a signed-in player, or `nil`. |
 
@@ -236,8 +236,8 @@ The same codes come back through `api.blazium.online` when the website, chauffeu
 | Log lines kept | 1,000 | 20,000 | 100,000 |
 | Log retention | 1 day | 7 days | 30 days |
 
-\* Internal calls (`api.call` and `lobby.*`) are counted separately from third-party outbound calls (`api.http`, `webhook.send`, `items.list`). During the current log-only period, internal calls exceeding the allowances above are counted and logged without blocking normal games.
+\* Internal calls (`api.call` and `lobby.*`) are counted separately from third-party outbound calls (`api.http`, `webhook.send`, `items.list`). A call over an allowance is not sent. It raises `over_plan_limit` (HTTP 402) over the number for each request and `rate_limited` (HTTP 429) over the number for each hour, and the message names the limit.
 
-Where to see these numbers: `get_sapi_usage` and `chauffeur sapi usage` list the allowances (`outbound_per_request`, `outbound_per_hour`, `internal_per_request`, `internal_per_hour`). `get_sapi_analytics`, `chauffeur sapi analytics` and the activity panel on the game page show `outbound_calls` (third-party), `script_internal_calls` (calls your scripts made to Blazium) and `internal_would_reject` (calls that went over an internal allowance and were only logged). `internal_calls` is a different number: requests other Blazium services made to your game. Lobby scripts report the same three counters through `get_lobby_analytics`.
+Where to see these numbers: `get_sapi_usage` and `chauffeur sapi usage` list the allowances (`outbound_per_request`, `outbound_per_hour`, `internal_per_request`, `internal_per_hour`). `get_sapi_analytics`, `chauffeur sapi analytics` and the activity panel on the game page show `outbound_calls` (third-party), `script_internal_calls` (calls your scripts made to Blazium) and `internal_would_reject` (calls that went over an internal allowance while the limits were only logged; it stays at 0 now that such calls fail). `internal_calls` is a different number: requests other Blazium services made to your game. Lobby scripts report the same three counters through `get_lobby_analytics`.
 
 A pack that is over the plan's pack, file or schedule limits is refused when it is published. When a plan ends, stored data stays readable and deletable, and writes are refused with `4308` while the game is over a data limit.
