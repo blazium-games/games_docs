@@ -55,7 +55,7 @@ These calls are same-origin posts to the play page (`/blazium/...`). The browser
 
 ## Events
 
-The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invalidated`, `lobby.message` (what the lobby server sent), `lobby.closed` (the lobby connection ended by itself), `wallet.updated`, `focus.gained`, `focus.lost`, `lifecycle.visible`, `lifecycle.hidden`, `net.online`, `net.offline`, `overlay.changed`, `launch.intent`, `audio.host_mute`, and `lifecycle.fullscreen`. `getInitDataJson()` is the init payload the host sent, or `{}` before it arrives.
+The names a game sees include `ready`, `auth.changed`, `lobby.credentials_invalidated`, `lobby.message` (what the lobby server sent), `lobby.chat_rejected` (from 1.8.0), `lobby.closed` (the lobby connection ended by itself), `wallet.updated`, `focus.gained`, `focus.lost`, `lifecycle.visible`, `lifecycle.hidden`, `net.online`, `net.offline`, `overlay.changed`, `launch.intent`, `audio.host_mute`, and `lifecycle.fullscreen`. `getInitDataJson()` is the init payload the host sent, or `{}` before it arrives.
 
 To send analytics events, see [Send your first event](./analytics/first-event.md#browser-game). For browser unload delivery, sessions, and consent rules, see [Unified SDK event API](./analytics/sdk-event-api.md#web-sdk-phaser-and-defold).
 

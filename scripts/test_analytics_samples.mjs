@@ -189,7 +189,7 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   assert.equal(names(start)[1], "mode");
   assert.ok(dispatch.includes("mode: str(params.mode)"));
   const events = names(text.split("## Events\n")[1].split("`getInitDataJson")[0]);
-  assert.equal(events.length, 16);
+  assert.equal(events.length, 17);
   for (const name of events) assert.ok(sdk.includes("'" + name + "'"), name);
 
   const { bridge, sent } = browser(sdk);

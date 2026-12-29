@@ -68,9 +68,12 @@ Your lobby script can refuse a message with `_can_peer_chat`, and a class projec
 | Your game uses | How it hears about the refusal |
 | --- | --- |
 | Godot addon, on desktop and in a browser | From 1.17.0: the signal `chat_rejected(code, message)` of `BlaziumLobby`. In every version: `lobby_failed` with the same text |
-| Web SDK | `lobby.message` with the answer of the server: `ok` is `false` and `err.code` is `CHAT_REJECTED` |
+| Web SDK | From 1.8.0: the event `lobby.chat_rejected` with `request_id`, `code` and `message`. In every version: `lobby.message` with the answer of the server: `ok` is `false` and `err.code` is `CHAT_REJECTED` |
+| Unity package, in a browser | From 2.12.0: `BlaziumWebHost.LobbyChatRejected`, with JSON that has `request_id`, `code` and `message` |
+| Unreal plugin, in a browser | From 2.11.0: `OnLobbyChatRejected` of the Blazium subsystem, with the same JSON |
+| Defold extension | From 1.3.0: your lobby listener gets `lobby.chat_rejected` with the same JSON |
 
-If your game listens to both signals of the addon, show the text only once.
+The [native Godot extension](./engines.md#godot-native-extension) has addon 1.17.0 in its larger ZIP from 0.4.0. In a browser, Unity, Unreal and Defold need web SDK 1.8.0, which the browser player supplies. The older signal or event still comes too, so show the text only once.
 
 ### Relay, STUN, TURN and ICE in plain words
 

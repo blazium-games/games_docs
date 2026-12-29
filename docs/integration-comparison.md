@@ -126,7 +126,7 @@ On a small screen, swipe across each table to see the tests and limitations.
 | Crash reports | No native crash uploader found | not tested |
 | Bug reports | `ReportBug` 2.0.0 | [Blazium.BugForm][pc-eb] response handling from 2.8.0, upload not tested by this test |
 | Lobby | `CreateLobby` 2.0.0 | [contract_test.py][pc-el] token route only, room creation not tested |
-| Chat | `GetChatAccess` 2.3.0 for IRC, not tested. `SendChat` 2.3.0 sends an empty message on the web up to 2.10.2 | [contract_test.py][pc-el] checks the route. A local socket test with web SDK 1.6.3 reproduced the empty message |
+| Chat | `GetChatAccess` 2.3.0 for IRC, not tested. `SendChat` 2.3.0 sends an empty message on the web up to 2.10.2. Use 2.11.0 or newer | [contract_test.py][pc-el] checks the route. A local socket test with web SDK 1.6.3 reproduced the empty message |
 | Scripted API | `CallLogic` 2.3.0 | [contract_test.py][pc-es] token request only, response not tested |
 | Server tokens | `GetToken` 2.3.0 | [Blazium.ServerToken][pc-et] fresh tokens, server verification not tested |
 
