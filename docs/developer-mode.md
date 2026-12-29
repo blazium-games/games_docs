@@ -25,7 +25,8 @@ Accounts that already owned a project, helped run one as an admin, or held a dev
 | Action | Without developer mode |
 |---|---|
 | Creating a project (website, `create_game`, or `POST /api/v1/private/games`) | `4105` |
-| Accepting an invite to help run a project | Turns developer mode on when you accept the developer terms with the invite; `4106` without them |
+| Accepting an admin invitation | Accepting the developer terms with the invitation turns on developer mode. Without acceptance the API returns `4106`. |
+| Accepting a [Developer invitation](./storefront/team-and-keys.md#developer-access), where available | Turn on developer mode and accept the current developer terms before accepting the invitation or resuming work. You can still leave the project. |
 | Creating or rotating a project's deploy keys | `4105` |
 | [Importing from Steam](./steam-import.md) | `4105` |
 | Creating or rotating developer MCP keys, project MCP keys, and signing in to the [developer MCP server](./mcp/index.md) | `4105` |

@@ -6,9 +6,21 @@ description: "Use private Git and Git LFS with an HTTPS token or an approved dev
 
 # Game repositories
 
-Open **Edit game → Source** as the game owner to create a private repository. Install Git and Git LFS. Each game has its own HTTPS URL and supports LFS from the first push. Run `git lfs track "*.glb"` for large 3D assets and commit the resulting `.gitattributes` file.
+As the game owner, open **Source code** on the game’s edit page to create a private repository. Install Git and Git LFS. Each game has its own HTTPS URL and supports LFS from the first push. Run `git lfs track "*.glb"` for large 3D assets and commit the resulting `.gitattributes` file.
 
-You can use an [HTTPS token](#external-git-workflows) with ordinary Git or Chauffeur without creating an SSH key. For interactive device login with signed commits, use [Chauffeur auth](#chauffeur-auth). Use the exact game UID shown on the Source page in place of `GAME_UID`. For test build permissions, see [Upload login](./login.md).
+The owner manages the repository, Git access tokens and any push webhooks. For an external integration, the owner can create an [HTTPS token](#external-git-workflows) for ordinary Git or Chauffeur. For interactive work, use [Chauffeur auth](#chauffeur-auth). Use the game UID shown on the Source page in place of `GAME_UID`. For test build permissions, see [Upload login](./login.md).
+
+## Developer device access
+
+If you accepted a [Developer invitation](../../storefront/team-and-keys.md#developer-access) and the owner enabled Git, open **Shared projects**, choose the game and select **Source code**. Admin status alone gives no Git access.
+
+1. Run `chauffeur auth login --game GAME_UID` on your own computer. Enter the eight characters from that terminal under **Connect Chauffeur** and choose **Review access**. Compare the fingerprint before choosing **Approve this device**. Never approve a code someone sent you.
+2. Run `chauffeur repo clone --game GAME_UID my-game`. This sets up Git LFS and commit signing. The clone includes the full repository history.
+3. Pull the current branch with `git -C my-game pull --ff-only`. Review your signed commits before pushing with `git -C my-game push blazium HEAD`.
+
+You can push signed commits to any branch, including `main`. Use fast-forward updates. Force pushes and deleting `main` are blocked. A push can trigger a matching webhook. The Developer role gives no permission to publish a build.
+
+Device approval lasts up to 24 hours. It ends sooner if your sign-in or Developer access ends. To disconnect a computer, choose **Revoke access** under **Approved devices**. Removing access cannot take back existing clones.
 
 ## External Git workflows
 
