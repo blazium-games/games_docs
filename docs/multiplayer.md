@@ -50,7 +50,7 @@ func _on_create_pressed() -> void:
 - **The lobby has the type set for your game.** A type in the second argument changes nothing in a browser.
 - **Do not only `await lobby.lobby_created`.** A create or join that still waits gets no answer any more when the game calls `leave_lobby` (only `lobby_left` fires) or another player signs in. A failure arrives as `lobby_failed`. Connect the signals as above, or set your own time limit and call `leave_lobby` when it is over.
 - **A lost connection** arrives as `lobby_failed` with "Connection lost".
-- **A class project has no lobby chat.** `send_chat` then gives `chat_rejected` since addon 1.17.0, and `lobby_failed` with the same text "Chat is off for class projects" in every version. The player stays in the lobby.
+- **A class project has no lobby chat.** The server refuses `send_chat` with "Chat is off for class projects". See [When the server refuses a chat message](#chat-rejected).
 - **Script presence:** when your lobby script sets a player's presence, a browser game passes it on with one [Scripted API](./scripted-api.md) call each time.
 
 Up to 1.13.1 the addon reported a lobby in a browser although there was none. Version 1.14.0 answers with `lobby_failed`.
@@ -60,6 +60,20 @@ Up to 1.13.1 the addon reported a lobby in a browser although there was none. Ve
 In a browser, Blazium Engine 0.9.198 and newer can create and join lobbies without the Godot addon. Use web SDK 1.7.0 or newer. Wait for `web_call_finished` with `lobby.create` or `lobby.join` and check `ok`. Listen for `web_lobby_event` for lobby messages.
 
 In 0.9.193 these calls returned `NOT_SUPPORTED`. Before that they returned a lobby token, although there was no lobby. If your game used that token, call `BlaziumGames.request_token("lobby")` instead.
+
+### When the server refuses a chat message {/* #chat-rejected */}
+
+Your lobby script can refuse a message with `_can_peer_chat`, and a class project has no lobby chat. Sending still works at first. The refusal comes a moment later, with the code `CHAT_REJECTED`, and the player stays in the lobby. Do not treat it like a failed join.
+
+| Your game uses | How it hears about the refusal |
+| --- | --- |
+| Godot addon, on desktop and in a browser | From 1.17.0: the signal `chat_rejected(code, message)` of `BlaziumLobby`. In every version: `lobby_failed` with the same text |
+| Web SDK | From 1.8.0: the event `lobby.chat_rejected` with `request_id`, `code` and `message`. In every version: `lobby.message` with the answer of the server: `ok` is `false` and `err.code` is `CHAT_REJECTED` |
+| Unity package, in a browser | From 2.12.0: `BlaziumWebHost.LobbyChatRejected`, with JSON that has `request_id`, `code` and `message` |
+| Unreal plugin, in a browser | From 2.11.0: `OnLobbyChatRejected` of the Blazium subsystem, with the same JSON |
+| Defold extension | From 1.3.0: your lobby listener gets `lobby.chat_rejected` with the same JSON |
+
+The [native Godot extension](./engines.md#godot-native-extension) has addon 1.17.0 in its larger ZIP from 0.4.0. In a browser, Unity, Unreal and Defold need web SDK 1.8.0, which the browser player supplies. The older signal or event still comes too, so show the text only once.
 
 ### Relay, STUN, TURN and ICE in plain words
 

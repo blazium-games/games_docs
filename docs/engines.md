@@ -167,7 +167,7 @@ Version 2.0.0 handed events and reports to the native library. If your game kept
 
 Use the [Blazium Games native extension](https://github.com/blazium-games/games_defold) with [official Defold](https://defold.com/). If you used an engine with Blazium built in, switch to the official editor and remove the old engine override and any copied Blazium sources first. Loading both copies can register the same Lua functions twice.
 
-1. Copy the link to [blazium-games.zip for v1.2.0](https://github.com/blazium-games/games_defold/releases/download/v1.2.0/blazium-games.zip) or choose another version from [the extension releases](https://github.com/blazium-games/games_defold/releases). Keep the version pinned so everyone on the team builds with the same files.
+1. Open the [latest release](https://github.com/blazium-games/games_defold/releases/latest) of the extension and copy the link to `blazium-games.zip`. The link names the version, so everyone on the team builds with the same files.
 2. In `game.project`, open **Project → Dependencies**. For a first install, click **+** and paste the link. For an update, replace the existing Blazium link in its current slot. Keep one copy, save and keep the same App ID and save directory so the game can find previous answers, queued events and any reports waiting to be sent.
 3. Choose **Project → Fetch Libraries**. Check that `blazium_games` appears in the project. Build the game with an internet connection so Defold can compile the [native extension](https://defold.com/manuals/extensions/).
 4. Add this check to a script attached to a game object in the collection that loads at startup. Run the game and check the console for the assertion message. If you already have an `init` function, add just the assertion inside it.
@@ -192,7 +192,7 @@ UTF-8 JSON beside the player executable. Unity and Unreal do not write this file
 }
 ```
 
-`game_uid` is the project id on blazium.games. The [SDK 2.4.13 schema](https://github.com/blazium-games/games_sdk/blob/sdk-v2.4.13/public/blazium/blaze.schema.json) also accepts `mode`, `persist`, `build_id`, `app_version`, `channel` and `require_consent`. Check the schema for the library you ship before adding optional fields.
+`game_uid` is the project id on blazium.games. The [schema of the newest SDK](https://github.com/blazium-games/games_sdk/blob/main/public/blazium/blaze.schema.json) also accepts `mode`, `persist`, `build_id`, `app_version`, `channel` and `require_consent`. Check the schema for the library you ship before adding optional fields.
 
 By default (`"mode": "launcher"`) the native library talks to the Blazium launcher on the player's machine. With `"mode": "standalone"` there is no launcher: the SDK signs the player in itself over HTTPS, and `"persist": true` keeps the session between runs. See [Sign-in without the launcher](./standalone-sign-in.md).
 
