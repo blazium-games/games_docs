@@ -1,72 +1,33 @@
-name: Exercise the desktop guide examples
+name: Offline reports in the previous Linux release
 on:
   push:
     branches: [checks/desktop-guide-examples]
 permissions:
   contents: read
 jobs:
-  transfer:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Prepare Git's history viewer
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get -qq update
-          sudo apt-get -y install --no-install-recommends tk xvfb xauth scrot xdotool
-          cd "$RUNNER_TEMP"
-          apt-get download gitk
-          dpkg-deb -x gitk_*.deb viewer
-          echo "$RUNNER_TEMP/viewer/usr/bin" >> "$GITHUB_PATH"
-      - name: Transfer branches, recover tags and verify the LFS payloads
-        shell: bash
-        run: |
-          if [ "$RUNNER_OS" = Linux ]; then
-            xvfb-run -a -s '-screen 0 1360x850x24 -nolisten tcp' python3 scripts/check_transfer.py
-          else
-            python scripts/check_transfer.py
-          fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: transfer-${{ runner.os }}
-          path: proof/
-  offline:
+  previous:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Get the published standard editor
+      - name: Check the previous behavior using the published engine and library
         run: |
-          set -eu
+          set -euo pipefail
           curl --fail --location --silent --show-error --retry 3 https://github.com/blazium-games/blazium/releases/download/v0.9.193/BlaziumEditor_v0.9.193_linux.x86_64.zip -o engine.zip
           echo 'e2b32496a0fa2b6f82115b075e928553d7484878e00a9a6da0fbeb82e9960c8e  engine.zip' | sha256sum -c -
           unzip -q engine.zip -d engine
-          test -n "$(find engine -type f -iname '*x86_64' | head -1)"
-      - name: Two launches of a synthetic project with external networking disabled
-        run: |
-          set -euo pipefail
-          sudo apt-get -qq update
-          sudo apt-get -y install --no-install-recommends xvfb xauth libgl1-mesa-dri
           app=$(realpath "$(find engine -type f -iname '*x86_64' | head -1)")
-          chmod +x "$app"
-          mkdir -p proof "$RUNNER_TEMP/bugtest"
-          for mode in fill restart; do
-            sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/bugtest" LANG=C.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 timeout 75 xvfb-run -a "$app" --rendering-method gl_compatibility --audio-driver Dummy --path scripts/offline --script res://check.gd -- "$mode" | tee "proof/$mode.log"
-            cp "$RUNNER_TEMP/bugtest/$mode.png" proof/
-            grep -Fq "PASS $mode" "proof/$mode.log"
-          done
+          test -f "$app"
+          if ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get -qq update
+            sudo apt-get -y install --no-install-recommends xvfb xauth libgl1-mesa-dri
+          fi
+          bash native/check.sh "$app" proof old
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: offline
+          name: previous-release
           path: proof/
+          retention-days: 7
