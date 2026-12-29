@@ -251,9 +251,19 @@ With the rule on, changing a project to **Link only** follows the [owner approva
 
 ## Check school coverage
 
-The school has a project limit. Open the game's **Plan** page to check the level and end time in UTC. School coverage stays with the linked project when another teacher takes over. It never follows a teacher to a personal game.
+The school has a project limit. Open the game's **Plan** page to check the level and end time in UTC. School coverage stays with the linked project when another teacher takes over. It never follows a teacher to a personal game. When a student [takes over a project](./storefront/team-and-keys.md#hand-a-class-project-to-a-student), it leaves the class and is on Free from that moment.
 
 If you already pay for the project, the higher level applies. Check the separate subscription before deciding whether to cancel it. School coverage never starts a charge or cancels one for you. Read [school coverage and billing](./plans.md#school-coverage-and-billing) for reminders and what happens at the end.
+
+### Use a plan code
+
+If Blazium Games gave your school a code for a plan, a school administrator can use it.
+
+1. Open **Schools** and find your school.
+2. Open **I have a plan code**, enter the code and click **Check the code**. Nothing changes yet. You see the plan, how many class projects it covers and until when.
+3. Click **Use the code**.
+
+A code works once, only for the school it was made for, and only until its last day. It is free, starts no subscription and never turns into a paid plan. If your school already has the same plan, the time is added at its end. A code that would give your school less than it has now is not used up. After ten tries, wait an hour.
 
 ## Invite and manage teachers
 
