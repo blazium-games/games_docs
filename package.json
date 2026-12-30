@@ -10,6 +10,7 @@
     "refresh:web-sdk": "node scripts/web-sdk.mjs",
     "check:connectors": "node scripts/connectors.mjs --check && node --test scripts/test_connectors.mjs",
     "start": "docusaurus start",
+    "prebuild": "node --test scripts/test_minifier.mjs",
     "build": "node scripts/llms-full.mjs && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
