@@ -10,6 +10,7 @@
     "refresh:web-sdk": "node scripts/web-sdk.mjs",
     "check:connectors": "node scripts/connectors.mjs --check && node --test scripts/test_connectors.mjs",
     "start": "docusaurus start",
+    "prebuild": "node --test scripts/test_minifier.mjs",
     "build": "node scripts/llms-full.mjs && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
@@ -22,7 +23,7 @@
     "check:links": "node scripts/check-links.mjs",
     "check:cli-docs": "node scripts/check-cli-docs.mjs",
     "sync:legal-pages": "node scripts/sync-legal-pages.mjs",
-    "test": "node --test scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs scripts/test_legal_pages_sync.mjs scripts/test_sdk_event_api.mjs scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs scripts/test_lesson_kit.mjs"
+    "test": "node --test scripts/test_minifier.mjs scripts/test_discovery.mjs scripts/test_docs_search.mjs scripts/test_docs_jsonld.mjs scripts/test_legal_pages_sync.mjs scripts/test_sdk_event_api.mjs scripts/test_analytics_samples.mjs scripts/test_browser_examples.mjs scripts/test_lesson_kit.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
@@ -32,7 +33,9 @@
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "html-minifier": "5.7.0",
+    "html-minifier-terser": "file:scripts/html-minifier"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
@@ -51,9 +54,10 @@
     ]
   },
   "engines": {
-    "node": ">=22.0"
+    "node": ">=22.13"
   },
   "overrides": {
+    "html-minifier-terser": "$html-minifier-terser",
     "domutils": "4.1.2",
     "parse5": "8.1.1",
     "serialize-javascript": "7.1.2",

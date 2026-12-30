@@ -224,3 +224,33 @@ chauffeur setfiles --files build/linux --os linux --symbols build/symbols
 **Needs.** Nothing. It works offline and sends nothing.
 
 **Fails when.** The `--files` folder is missing or is not a folder, it holds a symlink (without `--follow-symlinks`, or a symlink that does not point at a file), the platform values are invalid, or the engine version is invalid (exit 1).
+
+## `chauffeur delivery`
+
+Manage the distribution settings for a game. These commands do not submit a build to a store. First save the destination and channel in **Managed delivery** on the game page. Use the game owner's developer login on a trusted computer with the default Blazium API.
+
+## `chauffeur delivery status`
+
+Check which details the destination needs and whether settings are saved. Use `--game` for the game ID and `--channel` for the saved channel (`dev`, `alpha`, `beta` or `stable`). Saved credentials stay hidden.
+
+```sh
+chauffeur delivery status google-play --game GAME_UID --channel dev
+```
+
+## `chauffeur delivery push`
+
+Save the settings for the same destination and `--channel`. Supply `--app-id`. Include `--account-id`, `--key-id` or `--credential-file` only when `status` asks for them. Keep the store API credential file outside source control and builds. Keep app-signing keys separate. Use `--replace` only to replace saved settings.
+
+```sh
+chauffeur delivery push google-play --game GAME_UID --channel dev --app-id com.example.game --credential-file /private/play.json
+```
+
+Saving the details does not verify them with the store. If the settings change while you work, run `status` again before retrying.
+
+## `chauffeur delivery remove`
+
+Remove the saved distribution settings for the destination. Check the game and `--channel` first. Removal requires `--confirm`.
+
+```sh
+chauffeur delivery remove google-play --game GAME_UID --channel dev --confirm
+```
