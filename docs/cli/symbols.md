@@ -22,6 +22,38 @@ The binary you ship can be stripped, but you need the debug information from the
 
 For Blazium and Godot, use export templates built with debug symbols (for example `debug_symbols=yes`, and `separate_debug_symbols=yes` to keep them out of the shipped binary). Symbols must come from the exact binary you ship; a rebuild of the same source won't match.
 
+### Unity on Windows
+
+Keep the symbols from the exact Windows build you ship. A second build of the same project can have different debug IDs.
+
+1. Select Windows in [Build Settings for Unity 2021.3](https://docs.unity3d.com/2021.3/Documentation/Manual/WindowsStandaloneBinaries.html) or [Build Profiles for Unity 6](https://docs.unity.com/en-us/engine/6000.0/manual/platform-specific/windows/standalone-binaries). Turn on **Copy PDB files**, turn off **Development Build** and build the game.
+2. Before packaging the game, move the `.pdb` files and any folder ending in `BackUpThisFolder_ButDontShipItWithYourGame` outside the player folder. Keep them private. Include only files you have permission to share in the next step.
+3. Start with an empty `symbols` folder. Copy in one matching native PDB for each executable or DLL, including `UnityPlayer.dll`. For IL2CPP, include `GameAssembly.pdb` once, even if the backup has an identical copy. Leave out managed portable PDBs and old `.sym` files.
+
+If Unity gives you both `name.pdb` and `name_s.pdb` for the same module and debug ID, use the full `name.pdb`. The smaller file can lack source lines. When converting a folder, chauffeur keeps the first match and gives existing `.sym` files priority.
+
+Install `dump_syms` as shown in the next section. Upload the game and keep the build ID that chauffeur prints. In PowerShell, set `$env:BLAZIUM_GAMES_BUILD_ID` to that ID and run this from the folder containing `symbols`.
+
+```powershell
+chauffeur symbols --build-id "$env:BLAZIUM_GAMES_BUILD_ID" .\symbols
+```
+
+**Reading a native stack.** With IL2CPP, you may see generated names for your C# functions. With Mono, use a script error report to investigate C# code. A native function name can appear without a source line. Uploading symbols does not send a crash report.
+
+### Unreal on Windows
+
+For [native crash reports](../crash-reporting.md#unreal-on-windows), keep the PDB from the exact Windows x64 build you shipped. A voluntary Blueprint bug report has no native stack. Uploading symbols cannot add one.
+
+1. Identify the program that ran the game. The program at the top of the package can start a second executable. For example, a Shipping build might run `MyGame/Binaries/Win64/MyGame-Win64-Shipping.exe`.
+2. Match the executable and PDB by debug ID and age. In this example, check `MyGame-Win64-Shipping.pdb`. A Development PDB or a file from a later build can have the wrong ID even if the name matches. Keep the matching PDB private and out of the player download.
+3. Install `dump_syms` as described below. In PowerShell, set `$env:BLAZIUM_GAMES_BUILD_ID` to the original build ID and run this from the folder containing the PDB.
+
+```powershell
+chauffeur symbols --build-id "$env:BLAZIUM_GAMES_BUILD_ID" .\MyGame-Win64-Shipping.pdb
+```
+
+After a patch or rollback, open the original report and check its build ID before choosing symbols. Two maps can share an executable and PDB but have different build IDs. A native function name can appear without a source line and may not identify the Blueprint node that ran.
+
 ## 2. Install dump_syms once
 
 chauffeur turns your debug files into Breakpad `.sym` files with Mozilla's `dump_syms`. This happens on your computer; your debug files are not uploaded. Install the tool with Rust's `cargo`, or take a ready program from its [releases](https://github.com/mozilla/dump_syms/releases):

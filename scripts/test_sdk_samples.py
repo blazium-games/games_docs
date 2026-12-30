@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 RELEASES = {
-    "games_unreal": ("v2.10.1", "ee0ca503f8d22d42b7d8bff1b2db932bd03d8583"),
+    "games_unreal": ("v2.12.0", "386b5b5cb61b64e1a3ab7df5b068720ad7ae82ab"),
     "games_defold": ("v1.2.0", "fac1f7caa0328dd0b97dc6870299386249b4d162"),
     "games_sdk": ("sdk-v2.4.10", "66641709417951b61d107b1a66d4620fb15427ed"),
 }

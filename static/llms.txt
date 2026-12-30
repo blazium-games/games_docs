@@ -112,7 +112,8 @@ The live tool list is `tools/list`. The server cards are https://mcp.blazium.gam
 ## Desktop launcher
 
 - Download BlaziumLauncher at https://blazium.games/app. The page shows the version, filenames, sizes, and checksums from https://cdn.blazium.online/launcher/launcher.json. Today that is Windows x86_64 and Linux x86_64. macOS is not supported. There is no arm64 launcher package.
-- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup and the Linux `.deb`. This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
+- [Move a game from GitHub](https://docs.blazium.games/docs/cli/reference/game-repositories#move-a-game-from-github): Copy branches and Git LFS files, keep tags in a private bundle and check the result.
+- [The desktop app](https://docs.blazium.games/docs/storefront/desktop-app): Windows setup, Linux x86_64 (.deb) and Linux x86_64 (AppImage). This is not BlaziumHub. The launcher checks the catalog for updates unless the lab policy disables them. `blazium://install`, `blazium://game`, and `blazium://buy` open this program.
 
 ## chauffeur
 

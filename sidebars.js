@@ -62,6 +62,7 @@ const sidebars = {
           ],
         },
         'storefront/team-and-keys',
+        'storefront/web-editor',
         'storefront/embed',
         'storefront/builds-and-reports',
         'deploy',

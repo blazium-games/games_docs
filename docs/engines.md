@@ -62,7 +62,11 @@ func _on_web_call_finished(method: String, result: Dictionary) -> void:
 
 Games on Windows and Linux get their answers as before.
 
-`create_lobby()` and `join_lobby()` do not work in a browser game yet. Since 0.9.193 they return the code `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
+**`create_lobby()` and `join_lobby()`**
+
+In a browser, Blazium Engine 0.9.198 and newer can create and join lobbies without the Godot addon. Use web SDK 1.7.0 or newer. Wait for `web_call_finished` with `lobby.create` or `lobby.join` and check `ok`. Listen for `web_lobby_event` for lobby messages.
+
+In 0.9.193 these calls returned `NOT_SUPPORTED`. See [Lobbies in a Godot browser game](./multiplayer.md#godot-browser).
 
 ### Editor dock
 
@@ -143,6 +147,8 @@ The public `ReportBug` method always sends the in-game report. An empty build id
 
 ## Unreal
 
+Browser support is experimental. We tested a packaged Unreal Engine 5.9.0 game in Edge using Epic’s Wasm target and Emscripten 6.0.10. The game sent one event and one chat message to a local test page. Unreal received one chat rejection. We haven’t verified builds for the older HTML5 or community WebGPU targets.
+
 The plugin is [blazium-games/games_unreal](https://github.com/blazium-games/games_unreal). Copy the `BlaziumGames` folder from `BlaziumGames-<version>.zip` into a `Plugins` folder beside your `.uproject` file. Check that `Plugins/BlaziumGames/BlaziumGames.uplugin` exists. Reopen the project and check **Blazium Games** under **Edit → Plugins**. The plugin includes C++ source, so have the C++ build tools for your Unreal version ready even for a Blueprint project. Windows (`Win64`) and Linux are the targets for the native library. The player session (`UBlaziumPlayerSession`) needs no native library, so the module also loads on Mac, Android, and iOS, and on a console once you add its platform name to `PlatformAllowList` in `BlaziumGames.uplugin`. See [Sign-in without the launcher](./standalone-sign-in.md).
 
 The plugin includes `blazium_api64.dll` and `libblazium_api.so`, and packaging a game copies the right one. For a [packaged Windows game](./unreal-course.md#package-the-game), put `game.blaze` beside the game executable in your project’s `Binaries/Win64` folder. Start the game from the top of the package. `UBlaziumSubsystem` calls `RunCallbacks` while a session is open. Do not also call it every frame. Blueprint nodes are in the Blazium category.
@@ -152,6 +158,8 @@ Do not call client init and dedicated-server init in the same process.
 In the editor, version 2.4.0 and later has a test mode: set `TestGameUid` and `TestBuildId` under `[BlaziumGames]` in `Config/DefaultGame.ini`, and the Output Log shows what the service says about each event. See [Developer runs and test mode](./analytics/sdk-event-api.md#developer-runs-and-test-mode).
 
 `ReportBug` always sends the in-game report. An empty build id and an empty screenshot path omit those parts. The screenshot path check lives in the engine host, not in the plugin. This plugin does not proxy a Discord activity.
+
+For a packaged Windows x64 game, plugin 2.12.0 or later can ask the player about a crash on the next launch. Follow [Unreal on Windows](./crash-reporting.md#unreal-on-windows) to check eligibility, show the consent form and handle a player change. Keep this feature off for class projects. The ordinary bug form still sends a ticket without a native stack.
 
 ### Updating an existing project
 
@@ -163,7 +171,7 @@ Version 2.0.0 handed events and reports to the native library. If your game kept
 
 Use the [Blazium Games native extension](https://github.com/blazium-games/games_defold) with [official Defold](https://defold.com/). If you used an engine with Blazium built in, switch to the official editor and remove the old engine override and any copied Blazium sources first. Loading both copies can register the same Lua functions twice.
 
-1. Copy the link to [blazium-games.zip for v1.2.0](https://github.com/blazium-games/games_defold/releases/download/v1.2.0/blazium-games.zip) or choose another version from [the extension releases](https://github.com/blazium-games/games_defold/releases). Keep the version pinned so everyone on the team builds with the same files.
+1. Open the [latest release](https://github.com/blazium-games/games_defold/releases/latest) of the extension and copy the link to `blazium-games.zip`. The link names the version, so everyone on the team builds with the same files.
 2. In `game.project`, open **Project → Dependencies**. For a first install, click **+** and paste the link. For an update, replace the existing Blazium link in its current slot. Keep one copy, save and keep the same App ID and save directory so the game can find previous answers, queued events and any reports waiting to be sent.
 3. Choose **Project → Fetch Libraries**. Check that `blazium_games` appears in the project. Build the game with an internet connection so Defold can compile the [native extension](https://defold.com/manuals/extensions/).
 4. Add this check to a script attached to a game object in the collection that loads at startup. Run the game and check the console for the assertion message. If you already have an `init` function, add just the assertion inside it.
@@ -188,7 +196,7 @@ UTF-8 JSON beside the player executable. Unity and Unreal do not write this file
 }
 ```
 
-`game_uid` is the project id on blazium.games. The [SDK 2.4.13 schema](https://github.com/blazium-games/games_sdk/blob/sdk-v2.4.13/public/blazium/blaze.schema.json) also accepts `mode`, `persist`, `build_id`, `app_version`, `channel` and `require_consent`. Check the schema for the library you ship before adding optional fields.
+`game_uid` is the project id on blazium.games. The [schema of the newest SDK](https://github.com/blazium-games/games_sdk/blob/main/public/blazium/blaze.schema.json) also accepts `mode`, `persist`, `build_id`, `app_version`, `channel` and `require_consent`. Check the schema for the library you ship before adding optional fields.
 
 By default (`"mode": "launcher"`) the native library talks to the Blazium launcher on the player's machine. With `"mode": "standalone"` there is no launcher: the SDK signs the player in itself over HTTPS, and `"persist": true` keeps the session between runs. See [Sign-in without the launcher](./standalone-sign-in.md).
 

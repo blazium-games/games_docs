@@ -53,7 +53,7 @@ Blazium Games is an indie game store and hosted backend for Godot, Unity, Unreal
 
 ## BlaziumLauncher
 
-- [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux (x86_64, Debian package). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
+- [BlaziumLauncher](https://blazium.games/app): The desktop launcher installs, updates, and launches your library. It runs on Windows 10 and 11 (64-bit) and on Linux x86_64 (.deb or AppImage). macOS and phones are not supported. Guide: [desktop app](https://docs.blazium.games/docs/storefront/desktop-app).
 
 ## Skills for agents
 
@@ -95,7 +95,6 @@ Call initialize with no token. A new person follows the setup_account prompt: cr
 ## Plans, publishing, and education
 
 - [Pricing](https://blazium.games/pricing): Free to start. The current prices of Free, Grow and Scale, the buyer's service fee and the cash-out fees. The page also has the quote form for the conversion add-on: Blazium converts your game and sets up hosting, crash reports, and distribution for a one-time fee, and you keep ownership and your own store accounts. Plans: https://docs.blazium.games/docs/plans.
-- [Publishing](https://blazium.games/publishing): Apply with your game. Blazium reviews every title and builds a launch plan around it. Blazium hosts the store page, launcher builds, and the browser player. Other stores stay as links on the page. Blazium does not submit the pack.
 - [Education](https://blazium.games/education): Programs for schools and students who make and ship a game.
 
 ## Blog

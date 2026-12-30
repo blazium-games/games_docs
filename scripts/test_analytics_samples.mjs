@@ -171,7 +171,7 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   const methods = rows.flatMap(row => names(row.split("|")[1]));
   const dispatch = sdk.slice(sdk.indexOf("async function dispatch("));
   const routes = [...dispatch.matchAll(/case '([\w.]+\.[\w.]+)':/g)].map(m => m[1]);
-  assert.equal(methods.length, 32);
+  assert.equal(methods.length, 34);
   documented(methods, routes, "calls");
   const shortCalls = text.split("\n").find(line => line.startsWith("`hub`,"));
   const [namespaces, actions] = shortCalls.split(" are `GET`")[0].split("`namespace.action`. ");
@@ -189,7 +189,7 @@ test("Web SDK reference matches the player API, dispatch names, payloads and eve
   assert.equal(names(start)[1], "mode");
   assert.ok(dispatch.includes("mode: str(params.mode)"));
   const events = names(text.split("## Events\n")[1].split("`getInitDataJson")[0]);
-  assert.equal(events.length, 14);
+  assert.equal(events.length, 17);
   for (const name of events) assert.ok(sdk.includes("'" + name + "'"), name);
 
   const { bridge, sent } = browser(sdk);

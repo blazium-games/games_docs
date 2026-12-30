@@ -35,6 +35,7 @@ Eligible projects [linked to a school class](./schools.md#check-school-coverage)
 - With school coverage alone there is no subscription or automatic renewal. You cannot start a checkout for a level the school already covers.
 - If the game already has a paid subscription, the project owner receives a notice. The existing subscription keeps its renewal terms. Compare the plans before choosing **Cancel at the end of this period**. A school grant leaves your cash-out rate unchanged.
 - School administrators receive reminders 60, 30 and 7 days before coverage ends when the grant spans those dates. At expiry the project uses its remaining paid plan or returns to Free. Open lobbies stay open. Free shows the latest 45 days of history. Earlier records remain stored.
+- A project that a student takes over completely leaves its class. The school plan no longer covers it, and it is on Free from that moment. Nothing is deleted at that moment.
 
 ## What each plan adds
 
